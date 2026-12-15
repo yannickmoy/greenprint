@@ -1,0 +1,142 @@
+\chapter{The geometric family and the theta chain}
+\label{chapter:family}
+
+The families are built from chains of theta lifts. In the author's description, iterated theta lifts between totally definite unitary groups, $U(X_0)\to U(X_1)\to\dots\to U(X_m)$ with $m$ of order $\sqrt X$, play the role that multiplicity plays in Stepanov's function-field argument; norms, levels and cancellation are estimated with Chowla--Selberg, Weyl and the Siegel mass formula, a seesaw identifies periods of lifts with Bessel periods, and a slope inequality controls the cost of each lift. In the code, \ref{family-design} produces families with the tied property from a list of closed conditions, with the loss exponents fixed at $e_D=2$, $e_L=0$ by \ref{shape}; \ref{rank} fixes the ranks, including a chain length of order $\sqrt{x}$. Some local tools appear on their own: a minor divisible by a square root of $p$ (\ref{minor}), the lattice slope inequality (\ref{slope}), and a constant period weight (\ref{empty-data}).
+
+\begin{lemma}[Applying the shape to a record]
+\label{goal-shape}
+\lean{GlobalTheory.Fc.forall_goal_of_shape_of_hyps}
+\leanok
+For all propositions $V$, $NR$, $G$ and every predicate $N$ on classes of families: if the shape statement $\mathrm{TopShapeAlt}(V,NR,N,G)$ holds, and $V$ and $NR$ hold, and a hypothesis record of type $\mathrm{HypsAlt}(N,\mathrm{DefiniteSideCondition})$ is given, then $G$ holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{shape-fields}
+This is \ref{shape-fields}, with its arguments taken in the same order.
+\end{proof}
+
+\begin{lemma}[Feeding the record into the shape]
+\label{shape-fields}
+\lean{GlobalTheory.Fc.goal_of_shape_of_hyps}
+\leanok
+Let $V$, $NR$, $G$ be propositions and $N$ a predicate on classes of families. Given a proof of $\mathrm{TopShapeAlt}(V,NR,N,G)$, proofs of $V$ and $NR$, and a record $h$ of type $\mathrm{HypsAlt}(N,\mathrm{DefiniteSideCondition})$, the proposition $G$ holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+$\mathrm{TopShapeAlt}(V,NR,N,G)$ is a long implication whose premises are, in order, the fields of such a record (a class $\mathcal{A}$ of families, constants, existence of designs, a selection of families with its spectral condition, base level, definite heights, columns and bundles, rank and twist bounds, divisibility inputs, period and local data, and further bounds), together with $V$ and $NR$. The proof applies it to the fields of $h$, reshaping a few of them (the selection is unpacked into its components, and one divisibility field is converted by an equivalence of the code).
+\end{proof}
+
+\begin{lemma}[Green's theorem gives the shape]
+\label{shape}
+\lean{UpperTheory.Top.shape_closed_link_n_of_green}
+\leanok
+If the proposition \texttt{Green} holds (the parametrisation of cuspidal characters of $\mathrm{GL}_d(\mathbb{F}_g)$ by prime labels), then $\mathrm{TopShapeAlt}(\mathrm{True},\mathrm{True},N,\mathrm{TopG})$ holds, where $N(\mathcal{C})$ is the property ``\texttt{Closed} $\mathcal{C}$ \texttt{LinkN}'' and $\mathrm{TopG}$ is the statement used in \ref{zero-top}. In words: from the fields of any hypothesis record for this $N$ one can derive $\mathrm{TopG}$.
+
+Here, for a class $\mathcal{C}$ of families and a property $P$, ``\texttt{Closed} $\mathcal{C}$ $P$'' means: there is $\varepsilon_1>0$ such that for every $\varepsilon\in(0,\varepsilon_1]$ there are thresholds beyond which every family of $\mathcal{C}$ with parameter $\varepsilon$ satisfies $P$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{family-design}
+Introduce all the fields of the record and the data of $\mathrm{TopG}$ (a scale $\lambda>1$, a requirement $G$ with hosts at scale $\lambda$, and the hypothesis \texttt{HypV} on its class). Derive from them the global link, the remaining bounds, and closedness statements for the class of designs of the record (nonnegativity of sizes, one map per selection, and so on), using \texttt{Green} for the link at the base. Then apply \ref{family-design} with the constants $C_{\mathrm{abs}}=2$, $C_0=3$ and the loss exponents $e_D=2$, $e_L=0$, which yields the connectedness of the class, that is, $\mathrm{TopG}$ for this requirement.
+\end{proof}
+
+\begin{lemma}[A connected class of designed families]
+\label{family-design}
+\lean{UpperTheory.Top.topDesWin}
+\leanok
+Let $\mathcal{C},\mathcal{C}',\mathcal{E}$ be classes of families of type \texttt{FamP} and $C_{\mathrm{abs}},C_0,e_D,e_L$ reals. Assume:
+\begin{enumerate}
+\item designs exist with constant $C_0$ in the class of twisted, smoothed families of $\mathcal{C}'$ (\texttt{DesignExists});
+\item every family in $\mathcal{C}'$ lies in $\mathcal{C}$ and in $\mathcal{E}$, and every family in $\mathcal{E}$ satisfies \texttt{HypV};
+\item on the designs of $\mathcal{C}$ with constant $C_0$, each of the following is \texttt{Closed}: the links \texttt{LinkN}, \texttt{LinkEta}, \texttt{LinkIRR}, \texttt{LinkG}; the rank equality \texttt{SmallLevelRankEq}; the divisibility link \texttt{LinkDIVt} (given the size conditions \texttt{TuSize}, \texttt{DGamSize}); the rank conditions \texttt{NuFullF} and \texttt{MuRank} (given the chosen data \texttt{ChosenE}); the link \texttt{LinkS} (given \texttt{TuSize}); and the global link \texttt{LinkGLOBAL} with constants $C_{\mathrm{abs}},C_0,e_D,e_L$ (given the size conditions).
+\end{enumerate}
+Then $\mathcal{E}$ is connected (\texttt{FamilyClassConnected}): there are exponents $e_D',e_L'$ and $\varepsilon_1>0$ such that for every $\varepsilon\in(0,\varepsilon_1)$ some family of $\mathcal{E}$ with parameter $\varepsilon$ satisfies the tied relation \texttt{ChainTied} with exponents $e_D',e_L'$ (for some further constants) at every large enough point of its window set. (The proof takes $e_D'=e_D$, $e_L'=e_L$, but the statement only asserts existence.)
+
+Here, for a class $\mathcal{C}$ of families and a property $P$, ``\texttt{Closed} $\mathcal{C}$ $P$'' means: there is $\varepsilon_1>0$ such that for every $\varepsilon\in(0,\varepsilon_1]$ there are thresholds beyond which every family of $\mathcal{C}$ with parameter $\varepsilon$ satisfies $P$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{divin}
+Combine the nine closedness statements into one, with a common $\varepsilon_1$, and take the minimum with the threshold of the design existence. For $\varepsilon$ below it, take the thresholds $K$ of the combined statement and a design $F$ beyond them. All nine properties hold for $F$; the divisibility property \texttt{DIVinN} needed by the divisibility link comes from \ref{divin}, and the link of ranks follows from the divisibility and rank properties. The global link then gives the tied relation for $F$, which lies in $\mathcal{E}$.
+\end{proof}
+
+\begin{lemma}[Controlling the local divisibility loss]
+\label{divin}
+\lean{UpperTheory.Top.divinN_of_hypV}
+\leanok
+Let $\varepsilon>0$ and let $F$ be a family of type \texttt{FamP} with parameter $\varepsilon$ whose core satisfies \texttt{HypV}, which satisfies the link \texttt{LinkN} and the rank equality \texttt{SmallLevelRankEq}. Then $F$ satisfies the divisibility bound \texttt{DIVinN} (for some constant and threshold).
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{vv-sum}
+Take the thresholds of the three hypotheses and one beyond which $(\log x)^2\le x^\varepsilon$. At a point $x$ beyond all of them and an index $i$, \texttt{HypV} gives the bound \texttt{VVle} for the host; \ref{vv-sum} turns it into finiteness of the relevant Tate--Shafarevich lengths and a bound on the summed local losses. With the constant $|C|+1$, $C$ being the constant of \texttt{LinkN}, a local lemma of the code then gives the divisibility bound at $(x,i)$ from \texttt{LinkN}, this bound, the rank equality, and the inequality $(\log x)^2\le x^\varepsilon$ (after rewriting the scale and parameter of the family at $x$).
+\end{proof}
+
+\begin{lemma}[Summing the local losses]
+\label{vv-sum}
+\lean{UpperTheory.Top.vvRecord}
+\leanok
+\uses{vv}
+Let $D$ be a datum of the code (type \texttt{D7}) and $B\in\mathbb{R}$. If the bound $\mathrm{VVle}(E,t,B)$ of \ref{vv} holds for the field $E$ and the integer $t$ of $D$, then for every prime $p$ and every $e$ with $0<e<t$ the length $\mathrm{sha}(\mathrm{ld}_p,e)$ of $D$ is finite (\texttt{ShaFinOdd}; despite the name, all degrees $0<e<t$), the series $\sum_\ell\mathrm{vvTerm}_D(\ell)$ converges, and its sum is at most $B$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\texttt{VVle} gives finiteness of the lengths and a bound for the partial sums over primes. Each term $\mathrm{vvTerm}_D(\ell)$ is nonnegative, and for prime $\ell$ it is at most $\log\ell$ times the sum of the lengths in degrees $1\le e<t$; a nonnegative series with bounded partial sums converges, with sum at most the bound.
+\end{proof}
+
+\begin{definition}[The geometric ranks]
+\label{rank}
+\lean{GlobalTheory.EX.RankVal}
+\leanok
+For a scale $s$ (with point $x$, parameter $\varepsilon$ and auxiliary quantity $\delta_1$) and ranks $R=(n,m,k,r,t,f,\dots)$, $\mathrm{RankVal}(s,R)$ means
+\[x^{2+8\varepsilon}\le n\le2x^{2+8\varepsilon},\qquad \sqrt{x\delta_1}\le m\le2\sqrt{x\delta_1},\qquad x^{9/2+10\varepsilon}\le k\le2x^{9/2+10\varepsilon},\]
+and $r+t=8fr+4+T(s)\,n_W(R,s)$, with $T$ and $n_W$ functions of the code.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{definition}
+
+\begin{lemma}[A minor divisible by a square root of p]
+\label{minor}
+\lean{Formalism.MainNotions.ColumnSystems.Pf.key_minor_dvd}
+\leanok
+Let $A$ be a commutative ring, $p$ a prime, $w\in A$ with $w^2=p$, and $k,e\in\mathbb{N}$. Let $u,u'\in A^{k+1}$ and $M,N'$ be $(k+1)\times(k+1)$ matrices over $A$ with $M_{ba}^{p^e}\equiv N'_{ba}\pmod p$ for all $b,a$, and suppose $w$ divides $u_b$ and $u'_b$ for every $b\neq0$. Then for every column $c$,
+\[w\ \Big|\ \Bigl(\sum_b u'_bN'_{bc}\Bigr)\Bigl(\sum_b u_bM_{b0}\Bigr)^{p^e}-\Bigl(\sum_b u'_bN'_{b0}\Bigr)\Bigl(\sum_b u_bM_{bc}\Bigr)^{p^e}.\]
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+Work modulo $w$. Then $p=w^2\equiv0$, so $M_{0a}^{p^e}\equiv N'_{0a}$; and $\sum_bx_bQ_{ba}\equiv x_0Q_{0a}$ whenever $w\mid x_b$ for $b\neq0$. The expression becomes $u'_0N'_{0c}\,u_0^{p^e}N'_{00}-u'_0N'_{00}\,u_0^{p^e}N'_{0c}=0$.
+\end{proof}
+
+\begin{lemma}[A constant period weight]
+\label{empty-data}
+\lean{GlobalTheory.Fam.volLev_mul_wt_mid_alt}
+\leanok
+Consider the data of the code: a base $B$, the successive packages up to a ``real pack'' $W$ satisfying all family conditions (\texttt{AllFamilyConditions}), a word $u$, and a geometric family $a$ for $W$ and $u$ that satisfies \texttt{Is} and \texttt{True}. For every index $j$ with $j+2\le m$ (the rank $m$ of $B$) there is a nonzero complex number $v$ such that, for every $t$, every quadratic extension datum $J$ for $a$ and $t$ that \texttt{Reads}, and every $\alpha$,
+\[\mathrm{volLev}\bigl(\mathrm{vol}_j,\,U_j(\iota_j\alpha)\bigr)\cdot\mathrm{wt}_j(\alpha)=v,\]
+where $\mathrm{volLev}$ is the volume of a level subgroup for the measure of the $j$-th stage and $\mathrm{wt}_j$ the weight of $J$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+A geometric step of the code provides a subgroup $U_p$ attached to the stage $j$. For every admissible $J$ and $\alpha$, the level subgroup $U_j(\iota_j\alpha)$ and $U_p$ are compared through a relative index that factors as a product over places; the representatives of the unitary double cosets and the archimedean volume computation then show that the product of the volume and the weight equals the volume of $U_p$, and that both factors are nonzero. If some admissible $J$ with a nonempty character set exists, $v=\mathrm{volLev}(\mathrm{vol}_j,U_p)$ works and is nonzero. If none exists, the statement is vacuous and the proof takes $v=1$.
+\end{proof}
+
+\begin{lemma}[The lattice slope inequality]
+\label{slope}
+\lean{Formalism.F.slopeInequality_of}
+\leanok
+Assume $\mathrm{SlopeLeMuMax}$: for every finite-dimensional real inner product space $E$, every discrete subgroup $L\subseteq E$ (a $\mathbb{Z}$-submodule with the discrete topology) and every nonzero submodule $N\subseteq L$, $\mathrm{slope}(N)\le\mu_{\max}(L)$. Then $\mathrm{SlopeInequality}$ holds: for finite-dimensional real inner product spaces $E,F$, discrete subgroups $L\subseteq E$, $M\subseteq F$ with $L\neq0$, every injective $\mathbb{Z}$-linear map $\varphi:L\to M$ and every $C$ with $\|\varphi(x)\|\le C\|x\|$ for all $x\in L$,
+\[\mathrm{slope}(L)\le\mu_{\max}(M)+\log C.\]
+Here $\mathrm{slope}$ and $\mu_{\max}$ are the slope of a lattice and the maximal slope of its sublattices, as defined in the code.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+Let $N=\varphi(L)\subseteq M$, a nonzero discrete subgroup isomorphic to $L$. A Gram determinant comparison shows that the covolume of $N$ is at most $C^{\operatorname{rank}L}$ times that of $L$, so $\mathrm{slope}(L)\le\mathrm{slope}(N)+\log C$; and $\mathrm{slope}(N)\le\mu_{\max}(M)$ by the hypothesis.
+\end{proof}

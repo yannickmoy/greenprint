@@ -1,0 +1,81 @@
+\chapter{The finite character comparison}
+\label{chapter:comparison}
+
+This chapter turns arithmetic information into the bound on the prime sum. A finite Fourier argument on a group of characters (\ref{ch-core}) and a bound for a geometric discrepancy at each index (\ref{ch-top}) give $G_{\mathcal{L}}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}$ for large $x$ (\ref{core-gm}), once the host data at $x$ satisfy the attachment and core conditions; \ref{artin-window} and \ref{prime-bound} package this for the families used later. The square root comes from balancing two costs in the discrepancy, one growing like $x/m$ and one like $m$. The author's note mentions an integral structure glued across Hecke characters, a relative trace formula and a Cauchy--Schwarz step at this point.
+
+\begin{lemma}[The prime-sum inequality on chained families]
+\label{prime-bound}
+\lean{UpperTheory.Comparison₂.level_gm_le_on_family_scales}
+\leanok
+Recall that for a level $\mathcal{L}$ and a notion of families with windows and a ``tied'' relation (as in \ref{window-def}), the \emph{Chebyshev inequality on windows} for $\mathcal{L}$ says: for all $e_D,e_L$, all $\varepsilon>0$ and every family $F$ of parameter $\varepsilon$ attached to $\mathcal{L}$ that satisfies the tied relation at all large points of its window set $W$ (with some constants $K,c,e_K,C$), there is $x_1$ such that
+\[G_{\mathcal{L}}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\quad\text{for all }x\ge x_1\text{ in }W.\]
+
+For every level $\mathcal{L}$, the Chebyshev inequality on windows holds for the families of type \texttt{FamP}, with their cores, and with the tied relation \texttt{ChainTied}.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{artin-window}
+Apply \ref{artin-window}; its hypothesis, that the tied relation yields the constant bounds of the family core, is a lemma of the code for \texttt{ChainTied}.
+\end{proof}
+
+\begin{lemma}[The window inequality from host data]
+\label{artin-window}
+\lean{UpperTheory.Comparison₂.windowInequality_of_artinInputs}
+\leanok
+Recall that for a level $\mathcal{L}$ and a notion of families with windows and a ``tied'' relation (as in \ref{window-def}), the \emph{Chebyshev inequality on windows} for $\mathcal{L}$ says: for all $e_D,e_L$, all $\varepsilon>0$ and every family $F$ of parameter $\varepsilon$ attached to $\mathcal{L}$ that satisfies the tied relation at all large points of its window set $W$ (with some constants $K,c,e_K,C$), there is $x_1$ such that
+\[G_{\mathcal{L}}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\quad\text{for all }x\ge x_1\text{ in }W.\]
+
+Let families, cores and a tied relation be given, and suppose the tied relation implies the constant bounds of the core: whenever $\mathrm{Tied}(F;e_D,e_L,K,c,e_K,C,x)$ holds, the core of $F$ satisfies \texttt{FamCoreConstantBounds} at $x$ with the same constants (in the code: for some index $i$, the core condition \texttt{CoreAtH} for the host attached to $x$ and $i$). Then for every level $\mathcal{L}$, the Chebyshev inequality on windows holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{core-gm}
+Given $e_D,e_L,\varepsilon$, a family $F$ attached to $\mathcal{L}$ and its tied constants, take $x_1$ from \ref{core-gm} for these constants. For $x$ in the window set beyond $x_1$, the tied threshold and the threshold of the attachment condition, the hypothesis provides an index $i$ satisfying the core condition at $x$; the attachment condition gives the matching \texttt{EAtH}; \ref{core-gm} then gives $G_{\mathcal{L}}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}$.
+\end{proof}
+
+\begin{lemma}[From the height discrepancy to the prime sum]
+\label{core-gm}
+\lean{UpperTheory.Comparison₂.core_gm}
+\leanok
+\uses{g-m}
+For every level $\mathcal{L}$, all reals $e_D,e_L,K,c,e_K,C$ and every $\varepsilon>0$, there is $x_1$ such that for every $x\ge x_1$, every frame $\varphi$ with host axioms $H$ and every finite set $T$ of indices of $\varphi$: if the attachment condition $\mathrm{EAtH}(\mathcal{L},H,T,x,\varepsilon,C)$ and the core condition $\mathrm{CoreAtH}(H,T,e_D,e_L,K,c,e_K,\varepsilon,x)$ hold, then
+\[G_{\mathcal{L}}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon},\]
+with $G_{\mathcal{L}}$ the centred prime sum of \ref{g-m}. (\texttt{EAtH} and \texttt{CoreAtH} are packages of identifications, sizes, scales and error bounds defined in the code.)
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{ch-core, ch-top}
+Choose $x_1$ as the maximum of three thresholds: the one of \ref{ch-core} for the parameters of the level (with the weight $1/(3o+1)$, whose absolute value is at most $1$), one making the size conditions of the family hold, and one making $x^\varepsilon\ge1+4o$. Unpack the core condition into its identification, size, window and error components. \ref{ch-top} bounds the discrepancy at each index of the unit set; \ref{ch-core} averages these bounds over characters to bound $G_{\mathcal{L}}(x)$ by $x^{1/2+(C'+3)\varepsilon}$ plus a remainder; the remaining steps absorb the remainder and the level-dependent constants into the factor $x^{(e_D+e_L+7)\varepsilon}$ for large $x$.
+\end{proof}
+
+\begin{lemma}[The discrepancy at one index]
+\label{ch-top}
+\lean{Deduction.ch_top}
+\leanok
+Let $H$ be a finite abelian group and let $D$ be an arithmetic datum on $H$, together with the data of the code's \texttt{Data} structure (index sets $U_0$, $W(u_0)$ and a set \texttt{Top}, sizes $m,f$, a scale $x$ and a parameter $\varepsilon$), a translation $u\mapsto\mathrm{tr}(u)\in H$, constants $C$, reals $X'',e_K,K$, a function $\ell$ on additive characters of $E_0\times H$, an integer $N$, finite subsets $T,T_2\subseteq H$, weights $a$ and $w$, and bijections $\mathrm{Top}\simeq T$ and $\mathrm{Fin}\,f\simeq\Phi$. Assume the identification \texttt{IdentU}, the size data \texttt{SizeData}$_2$, the error windows \texttt{ErrWindows}, the norm bounds \texttt{BNBoundsU} and the largeness condition \texttt{LargeX}. Then for every $u\in U_0$ the discrepancy $\mathrm{gapA}(\mathrm{tr}(u))$ satisfies
+\[\mathrm{gapA}(\mathrm{tr}(u))\le x^{C_{\mathrm{Err}}\varepsilon}\cdot E\bigl(x,\varepsilon,|H|,|T|,|T_2|,m,b,k,a\bigr),\]
+where $E$ is the explicit error bracket \texttt{errorBracketSizeWindows} of the code and $b,k,a$ are parameters of the data.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+By the identification, $\mathrm{gapA}(\mathrm{tr}(u))$ equals the difference $\mathrm{ASK}(u)-\mathrm{Main}(u)$ of two sums of the data. The size data bound this difference by an error term at $u$; the error windows and the largeness condition bound that error term by $x^{C_{\mathrm{Err}}\varepsilon}$ times a textual error expression; and the norm bounds, with $|\mathrm{Top}|=|T|$, bound the expression by the error bracket.
+\end{proof}
+
+\begin{lemma}[Averaging over characters]
+\label{ch-core}
+\lean{Deduction.ch_core}
+\leanok
+Let $C\ge0$, $\varepsilon>0$ and $C_E,K_o,c,M$ be reals with $|c|\le1$. There is $x_1$ such that for every $x\ge x_1$, every finite abelian group $H$, every arithmetic datum $D$ on $H$ with host facts for a set $S$, and all data $m,\ell,N,T,T_2,a,w,b,b',k,a_E,\eta,X',\theta$, a subgroup $A_0\le H$ and a finite set $K_p$ of additive characters, the following holds. If $b>0$, $a_E\ge0$, $k>0$, $m\le x^{1/2+\varepsilon/2}$, $xm\le k$, the size conditions \texttt{SizesA}, the thin-scale condition \texttt{ThinScales}, the cost windows \texttt{CostWindows}, the remainder size \texttt{RestSize}, $T_2\subseteq A_0$, the character comparison \texttt{CharsA} (with constants $c,M,K_o,C_E,\varepsilon$), and for every $u\in A_0$ the discrepancy bound
+\[\mathrm{gapA}(u)\le x^{C\varepsilon}\,E(x,\varepsilon,|H|,|T|,|T_2|,m,b,k,a_E)\]
+hold, then
+\[\mathrm{GmA}(D,\ell,K_p,c,x)\le x^{1/2+(C+3)\varepsilon}+\mathrm{SigA}(D,\ell,A_0,K_p,x).\]
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+Fix the constant $C_d$ of an integral estimate for derivatives and take $x_1$ large enough that $x^{3\varepsilon/8}\ge26$ and $x^{1/4}$ exceeds an explicit combination of $C_d,K_o,M,C_E$. Combine the size and remainder conditions into the size windows at $x$. Then expand $\mathrm{GmA}$ by orthogonality of the additive characters in $K_p$ over $A_0$, bound the contribution of each unit index by the assumed discrepancy bound, and collect the scale estimates: the main part is at most $x^{1/2+(C+3)\varepsilon}$, and what is left is the term $\mathrm{SigA}$.
+\end{proof}

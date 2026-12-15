@@ -1,0 +1,63 @@
+\chapter{The window criterion}
+\label{chapter:criterion}
+
+A localised form of Landau's theorem: if the prime sum of a positive family stays below $Cy^\theta$ on arbitrarily late windows $[Y,Y^{1+\delta}]$, no $L$-function of the family vanishes right of $\theta$ (\ref{landau}). The proof compares high derivatives of the transform at a point near the nearest pole, which the window bound controls from above, with the growth that the pole forces (\ref{oscillation}); the positivity of residues at real points is what lets a one-sided bound suffice. \ref{form-b} applies the criterion to levels. The author describes the final estimate as a smoothed positivity statement obtained by iterating Parseval.
+
+\begin{lemma}[The analytic criterion for a level]
+\label{form-b}
+\lean{UpperTheory.Comparison₂.formB}
+\leanok
+For every level $\mathcal{L}$, every $\lambda>1$ and every $\theta\in(0,1)$: if the set $\{x:\ G_{\mathcal{L}}(x)\le x^\theta\}$ contains windows $[Y,Y^\lambda]$ with $Y$ arbitrarily large, then $L(s,\psi)\neq0$ for every kept character $\psi$ of $\mathcal{L}$ and every $s$ with $\operatorname{Re}s>\theta$. Here $G_{\mathcal{L}}$ is the centred prime sum of \ref{g-m}.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{landau}
+A level corresponds to a character family with the same prime sum and the same characters (a lemma of the code). Apply \ref{landau} to that family with $\delta=\lambda-1$ and $C=1$; the window hypothesis is exactly the one given.
+\end{proof}
+
+\begin{lemma}[Power windows exclude zeros]
+\label{landau}
+\lean{Deduction.zeroFree_of_rpow_window}
+\leanok
+A \emph{character family} $F$ is a finite set of indices $i$, each with a modulus $N_i\ge1$, a Dirichlet character $\chi_i$ modulo $N_i$ and a weight $a_i>0$, such that $\chi_i\neq1$ unless $N_i=1$. Its prime sum is $G_F(y)=\sum_i a_i\operatorname{Re}G_{\chi_i}(y)$, where $G_\chi$ is the centred sum $\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)$ completed by its main term ($-y\log y+(1+\gamma)y$ for the trivial character, $+\,y\,L'(1,\chi)/L(1,\chi)$ otherwise).
+
+Let $F$ be a character family, $0<\theta<1$, $\delta>0$ and $C\in\mathbb{R}$. Suppose that for every $Y_0$ there is $Y\ge Y_0$ with $G_F(y)\le C\,y^\theta$ for all $y\in[Y,Y^{1+\delta}]$. Then $L(s,\chi_i)\neq0$ for every $i$ and every $s$ with $\operatorname{Re}s>\theta$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{landau-lemma}
+Such a one-sided bound on arbitrarily late windows implies the integrated window hypothesis of \ref{landau-lemma} (with $R$ a multiple of $y^\theta$, the weighted integral over $[Y,Y^{1+\delta}]$ grows only like $\log Y$, hence is eventually below $Y^\eta$); then apply \ref{landau-lemma}.
+\end{proof}
+
+\begin{lemma}[Zero-free region from the window hypothesis]
+\label{landau-lemma}
+\lean{Deduction.lemmaL}
+\leanok
+A \emph{character family} $F$ is a finite set of indices $i$, each with a modulus $N_i\ge1$, a Dirichlet character $\chi_i$ modulo $N_i$ and a weight $a_i>0$, such that $\chi_i\neq1$ unless $N_i=1$. Its prime sum is $G_F(y)=\sum_i a_i\operatorname{Re}G_{\chi_i}(y)$, where $G_\chi$ is the centred sum $\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)$ completed by its main term ($-y\log y+(1+\gamma)y$ for the trivial character, $+\,y\,L'(1,\chi)/L(1,\chi)$ otherwise).
+
+Let $F$ be a character family, $0<\theta<1$ and $\delta>0$. Assume the window hypothesis: for every $\eta>0$ and every $Y_0$ there are $Y\ge Y_0$ and a function $R\ge0$ on $[Y,Y^{1+\delta}]$ with $G_F\le R$ there, $R(y)y^{-\theta-1}$ integrable there, and
+\[\int_Y^{Y^{1+\delta}}R(y)\,y^{-\theta-1}\,dy\le Y^\eta.\]
+Then $L(s,\chi_i)\neq0$ for every $i$ and every $s$ with $\operatorname{Re}s>\theta$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{oscillation, pole}
+Take the pole data of \ref{pole}. After the change of variables $y=e^u$ the hypothesis becomes the window hypothesis for $g(u)=G_F(e^u)$ on $[U,(1+\delta)U]$, so \ref{oscillation} shows that every point of the zero set $Z$ has real part at most $\theta$. A zero of $L(\cdot,\chi_i)$ with $\theta<\operatorname{Re}s<1$ would lie in $Z$, and there are no zeros with $\operatorname{Re}s\ge1$ (a classical fact, proved in the code for each character of the family).
+\end{proof}
+
+\begin{lemma}[An isolated pole beats a window bound]
+\label{oscillation}
+\lean{Deduction.landau_window}
+\leanok
+Let $g:\mathbb{R}\to\mathbb{R}$, $\Phi:\mathbb{C}\to\mathbb{C}$ and $Z\subseteq\mathbb{C}$ satisfy the conditions listed in \ref{pole}: $g$ is measurable with $|g(u)|\le Ce^{2u}$ for $u\ge0$; $\Phi(s)=\int_0^\infty g(u)e^{-su}\,du$ for $\operatorname{Re}s>2$; every point of $Z$ has positive real part, and $Z$ has no accumulation point in $\operatorname{Re}s>0$; $\Phi$ is holomorphic on $\{\operatorname{Re}s>0\}\setminus Z$; and at each $\rho\in Z$, $\Phi$ has a simple pole with nonzero residue $c$, real and positive when $\rho$ is real. Let $0<\theta<1$, $\delta>0$, and assume: for every $\eta>0$ and every $U_0$ there are $U\ge U_0$ and a function $R$ with $0\le R$ and $g\le R$ on $[U,(1+\delta)U]$, such that $u\mapsto R(u)e^{-\theta u}$ is integrable on $[U,(1+\delta)U]$ and
+\[\int_U^{(1+\delta)U}R(u)\,e^{-\theta u}\,du\le e^{\eta U}.\]
+Then every $\rho\in Z$ has $\operatorname{Re}\rho\le\theta$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+Suppose some $\rho_0\in Z$ has $\operatorname{Re}\rho_0>\theta$. Fix $\sigma$ beyond the real parts of all points of $Z$ in the relevant region. Either there is a disc around $\sigma$ free of $Z$ that reaches a point of $Z$ right of $\theta$, or the point of $Z$ with largest real part is real; in both cases choose a point $\rho$ of $Z$ nearest to a point $z=\sigma+i\gamma$. Compare two estimates for the high derivatives $\Phi^{(k)}(z)$: the pole at $\rho$ with nonzero residue forces $|\Phi^{(k)}(z)|$ to grow like $k!\,|c|/d^{k+1}$, with $d=|z-\rho|$; Cauchy's estimate on the $Z$-free disc, together with the window bound (which controls the Laplace integral from above on long windows), forces a smaller growth. For large $k$ these are incompatible.
+\end{proof}

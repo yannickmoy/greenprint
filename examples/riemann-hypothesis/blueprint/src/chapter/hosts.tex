@@ -1,0 +1,17 @@
+\chapter{Hosts for every character}
+\label{chapter:hosts}
+
+For each primitive character, the cohomological window of \ref{vwin-def} supplies arithmetic hosts of width $\tfrac32$ at all large scales (\ref{supply}). The supply is per character; no host common to all characters is needed.
+
+\begin{lemma}[Hosts for every primitive character]
+\label{supply}
+\lean{UpperTheory.Top.supplyChi}
+\leanok
+\uses{vwin-def}
+For every primitive Dirichlet character $\psi$: if the window property $\mathrm{VWinAt}(\psi,401)$ of \ref{vwin-def} holds, then hosts exist at scale $\tfrac32$ for the requirement attached to $\psi$. Here ``hosts exist at scale $\lambda$'' (\texttt{HostExW}) means: for every $\varepsilon\in(0,\tfrac1{52})$ there are constants $C_{T2}\in\mathbb{R}$, $C_8\ge1$, $C_5>0$, $c_6>0$, $C_b>0$, a threshold $x_0$ and a family of scales of width $\lambda$ such that every scale $s$ of the family with parameter $\varepsilon$ and $s.x\ge x_0$ carries ranks, a host $H$ and an integer $q_0$ with the expected ranks, the constant $C_{T2}$, the goodness conditions with $C_8,C_5,c_6,C_b$, and the requirement of $\psi$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+A lemma of the code reduces host existence for $\psi$ to the window property together with the admissibility of the twisted character classes on all large scales; the latter is supplied, for each $\varepsilon\in(0,\tfrac1{52})$, by another lemma of the code with its own threshold $x_0$.
+\end{proof}

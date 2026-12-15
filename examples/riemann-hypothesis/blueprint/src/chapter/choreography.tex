@@ -1,0 +1,71 @@
+\chapter{The order of choices}
+\label{chapter:choreography}
+
+Here the arithmetic and the analysis meet, and the order of choices matters: the loss exponents are fixed first; given a would-be zero at $s$ with $\operatorname{Re}s>\tfrac12$, one picks $\theta$ between $\tfrac12$ and $\operatorname{Re}s$, and only then $\varepsilon$ small enough that $\tfrac12+(e_D+e_L+7)\varepsilon\le\theta$ (\ref{window-consumer}). The arithmetic side must therefore supply, for every small $\varepsilon$, families whose prime sums are at most $x^{1/2+(e_D+e_L+7)\varepsilon}$ on arbitrarily late windows; the families may depend on $\varepsilon$, the exponents may not. \ref{zero-top} and \ref{zero-green} assemble this for the cyclic level of every primitive character.
+
+\begin{lemma}[Zero-free for primitive characters from three inputs]
+\label{zero-green}
+\lean{UpperTheory.Top.zero_free_all_of_green_v_win}
+\leanok
+Assume the proposition \texttt{Green} (the parametrisation of cuspidal characters of $\mathrm{GL}_d(\mathbb{F}_g)$ by prime labels, with their degrees), the window property \texttt{VWin} of \ref{vwin-def} for every primitive Dirichlet character, and that the hypothesis records \texttt{HypsAlt} for the family condition ``\texttt{Closed} $\mathcal{C}$ with \texttt{LinkN}'' and the condition \texttt{DefiniteSideCondition} form a nonempty type. Then \texttt{ZeroFreeAll} holds: $L(s,\psi)\neq0$ for every primitive Dirichlet character $\psi$ and every $s$ with $\operatorname{Re}s>\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{goal-shape, shape, supply, zero-top}
+Take a record from the nonempty type. \ref{shape} turns \texttt{Green} into the shape statement used by \ref{goal-shape}, which, fed with the record, yields the statement \texttt{TopG}. Apply \ref{zero-top} with window scale $\lambda=\tfrac32$; the hosts it needs for each primitive $\psi$ come from \ref{supply} applied to \texttt{VWin} at $\psi$.
+\end{proof}
+
+\begin{lemma}[Zero-free levels for every primitive character]
+\label{zero-top}
+\lean{UpperTheory.Top.zeroFreeAll_of_topG}
+\leanok
+Let $\lambda>1$. Assume \texttt{TopG}: for every $\lambda'>1$ and every family requirement $G$, if hosts exist at scale $\lambda'$ for $G$ (\texttt{HostExW}) and every family of type \texttt{FamP} in the class of $G$ at $\lambda'$ satisfies the hypothesis \texttt{HypV}, then that class is connected (\texttt{FamilyClassConnected}: there are exponents $e_D,e_L$ and $\varepsilon_1>0$ such that for each $\varepsilon\in(0,\varepsilon_1)$ the class contains a family of parameter $\varepsilon$ satisfying the tied relation on its windows). Assume also that every primitive character $\psi$ has hosts at scale $\lambda$ for the requirement attached to it (\texttt{HostExW}). Then $L(s,\psi)\neq0$ for every primitive $\psi$ and every $s$ with $\operatorname{Re}s>\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{form-b, prime-bound, tied-cyc}
+Apply \ref{tied-cyc} to the cyclic level of each $\psi$, with the families \texttt{FamP} and the tied relation \texttt{ChainTied}. Its three hypotheses are: the Chebyshev inequality on windows, given by \ref{prime-bound}; the analytic criterion, given by \ref{form-b}; and the existence of tied families with windows at scale $\lambda$ attached to the level, obtained from \texttt{TopG} applied to the requirement of $\psi$ with its hosts (that families of its class satisfy \texttt{HypV}, and are attached to the cyclic level and have the windows, are lemmas of the code).
+\end{proof}
+
+\begin{lemma}[Assembling the cyclic levels]
+\label{tied-cyc}
+\lean{Formalism.HC.zeroFreeOn_of_tiedWin_cyc}
+\leanok
+\uses{window-def}
+Let $Q$ be a property of primitive characters and $\lambda>1$. Suppose that for every primitive $\psi$ with $Q(\psi)$, the cyclic level of $\psi$ satisfies the Chebyshev inequality on windows (for given families, cores and tied relation), the analytic criterion \texttt{FormB}, and the Chebyshev inequality at window scale $\lambda$ of \ref{window-def}. Then $L(s,\psi)\neq0$ for every primitive $\psi$ with $Q(\psi)$ and every $s$ with $\operatorname{Re}s>\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{tied}
+A primitive character belongs to its own cyclic level, so \ref{tied} applies with that level and $\lambda$.
+\end{proof}
+
+\begin{lemma}[From levels to characters]
+\label{tied}
+\lean{Formalism.HC.zeroFreeOn_of_tiedWin}
+\leanok
+\uses{window-def}
+Let $Q$ be a property of primitive characters. Suppose that for every primitive $\psi$ with $Q(\psi)$ there are a level $\mathcal{L}$ containing $\psi$ among its kept characters and $\lambda>1$ such that $\mathcal{L}$ satisfies the Chebyshev inequality on windows, the analytic criterion \texttt{FormB}, and the Chebyshev inequality at window scale $\lambda$ (\ref{window-def}). Then $L(s,\psi)\neq0$ for every such $\psi$ and every $s$ with $\operatorname{Re}s>\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{window-consumer}
+For each $\psi$, \ref{window-consumer} shows that every kept character of the level, in particular $\psi$, has no zero right of $\tfrac12$.
+\end{proof}
+
+\begin{lemma}[Choosing epsilon after a candidate zero]
+\label{window-consumer}
+\lean{Formalism.HC.level_of_tiedWin}
+\leanok
+\uses{window-def}
+Let $\mathcal{L}$ be a level and $\lambda\in\mathbb{R}$. Assume the Chebyshev inequality on windows for $\mathcal{L}$, the analytic criterion at scale $\lambda$ (for every $\theta\in(0,1)$: if $\{x: G_{\mathcal{L}}(x)\le x^\theta\}$ contains windows $[Y,Y^\lambda]$ with $Y$ arbitrarily large, no kept $L$-function vanishes right of $\theta$), and the Chebyshev inequality at window scale $\lambda$ of \ref{window-def}. Then no kept character of $\mathcal{L}$ has an $L$-function vanishing at any $s$ with $\operatorname{Re}s>\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+Let $s$ have $\operatorname{Re}s>\tfrac12$ and put $\mu=\min(\operatorname{Re}s-\tfrac12,\tfrac12)$. Choose $\varepsilon\in(0,\varepsilon_1)$ so small that $(e_D+e_L+7)\varepsilon<\mu/2$, with $e_D,e_L,\varepsilon_1$ from the window-scale hypothesis, and take the family it provides. The Chebyshev inequality on windows gives $G_{\mathcal{L}}(x)\le x^{1/2+(e_D+e_L+7)\varepsilon}\le x^{1/2+\mu/2}$ for large $x$ in the windows of that family, which contain arbitrarily late intervals $[Y,Y^\lambda]$. The analytic criterion with $\theta=\tfrac12+\mu/2<\operatorname{Re}s$ then excludes a zero at $s$.
+\end{proof}

@@ -1,0 +1,1699 @@
+{
+ "nodes": {
+  "main-rh": {
+   "title": "The Riemann Hypothesis",
+   "statement": "Mathlib's proposition \\texttt{RiemannHypothesis} holds: for every $s\\in\\mathbb{C}$ with $\\zeta(s)=0$, $s\\notin\\{-2,-4,-6,\\dots\\}$ and $s\\neq 1$, one has $\\operatorname{Re}(s)=\\tfrac12$.\n\nHere $\\zeta$ is Mathlib's \\texttt{riemannZeta}, defined on all of $\\mathbb{C}$; at the pole $s=1$ Mathlib gives it a finite value, which is why $s\\neq1$ is among the hypotheses.",
+   "proof": "This is \\ref{rh-all}.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "e926b99286cf81bd"
+  },
+  "main-zeta": {
+   "title": "RH in expanded form",
+   "statement": "The proposition of \\ref{stmt-zeta} holds: every $s\\in\\mathbb{C}$ with $\\zeta(s)=0$ that is not of the form $-2(n+1)$ with $n\\in\\mathbb{N}$ and is not $1$ has real part $\\tfrac12$.",
+   "proof": "The same proof term as for the Riemann Hypothesis in Mathlib's form, namely \\ref{rh-all}: the proposition of \\ref{stmt-zeta} unfolds to Mathlib's \\texttt{RiemannHypothesis}, so Lean accepts the proof of one as a proof of the other.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "89d68993cdf44ece"
+  },
+  "main-right": {
+   "title": "Dirichlet L-functions do not vanish right of one half",
+   "statement": "The proposition of \\ref{stmt-right} holds: for every integer $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ with values in $\\mathbb{C}$, and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$, one has $L(s,\\chi)\\neq0$, unless $\\chi$ is the trivial character modulo $N$ and $s=1$.",
+   "proof": "This is \\ref{all-chi}: the proposition of \\ref{stmt-right} is literally the same as the statement proved there.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "7f7dadc8cdf4dfd0"
+  },
+  "main-strip": {
+   "title": "Dirichlet GRH in the critical strip",
+   "statement": "The proposition of \\ref{stmt-strip} holds: for every integer $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$, one has $\\operatorname{Re}(s)=\\tfrac12$.",
+   "proof": "Take the second component of the conjunction \\ref{claim-all}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "6f01958ffab3c9ae"
+  },
+  "main-prim": {
+   "title": "GRH for primitive characters",
+   "statement": "The proposition of \\ref{stmt-prim} holds: for every integer $N\\ge1$, every primitive Dirichlet character $\\chi$ modulo $N$ and every $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$, one has $\\operatorname{Re}(s)=\\tfrac12$.",
+   "proof": "This is \\ref{crit-all}, read as a statement about all $N$, $\\chi$ and $s$ at once.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "90eef3d544d30152"
+  },
+  "stmt-zeta": {
+   "title": "Zeros of zeta on the line",
+   "statement": "$\\texttt{RiemannZetaZerosOnLine}$ is the proposition: for all $s\\in\\mathbb{C}$, if $\\zeta(s)=0$, if there is no $n\\in\\mathbb{N}$ with $s=-2(n+1)$, and if $s\\neq1$, then $\\operatorname{Re}(s)=\\tfrac12$.\n\nIt has the same content as Mathlib's \\texttt{RiemannHypothesis}, written out.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "7463d61c55418311"
+  },
+  "stmt-right": {
+   "title": "Nonvanishing right of one half",
+   "statement": "$\\texttt{DirichletLNonvanishingRightOfHalf}$ is the proposition: for all integers $N\\ge1$, all Dirichlet characters $\\chi$ modulo $N$ (values in $\\mathbb{C}$) and all $s\\in\\mathbb{C}$, if $\\operatorname{Re}(s)>\\tfrac12$ and ($\\chi\\neq1$ or $s\\neq1$), then $L(s,\\chi)\\neq0$.\n\nHere $L(s,\\chi)$ is Mathlib's \\texttt{DirichletCharacter.LFunction}, the meromorphic continuation, and $1$ is the trivial character modulo $N$; the condition excludes only the pole of $L(s,1)$ at $s=1$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "b7934c548b81f635"
+  },
+  "stmt-strip": {
+   "title": "Zeros in the strip on the line",
+   "statement": "$\\texttt{DirichletLZerosOnLine}$ is the proposition: for all integers $N\\ge1$, all Dirichlet characters $\\chi$ modulo $N$ and all $s\\in\\mathbb{C}$, if $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$, then $\\operatorname{Re}(s)=\\tfrac12$.\n\nNo condition is put on $\\chi$: imprimitive characters, including the trivial one, are covered.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "6a0937ea5494c765"
+  },
+  "stmt-prim": {
+   "title": "Zeros for primitive characters",
+   "statement": "$\\texttt{PrimitiveDirichletLZerosOnLine}$ is the proposition: for all integers $N\\ge1$ and all primitive Dirichlet characters $\\chi$ modulo $N$, every $s\\in\\mathbb{C}$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$ has $\\operatorname{Re}(s)=\\tfrac12$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "387fce1d3e2169df"
+  },
+  "g-m": {
+   "title": "The centred prime sum of a level",
+   "statement": "Let $\\Lambda$ denote the von Mangoldt function. For $x>0$ put\n\\[S(x)=\\sum_{1\\le n\\le x}\\Lambda(n)\\Bigl(\\frac{x}{n}-1\\Bigr),\\qquad G(x)=S(x)-x\\log x+(1+\\gamma)\\,x,\\]\nwhere $\\gamma$ is Euler's constant, and for a nontrivial Dirichlet character $\\chi$ put\n\\[g_\\chi(x)=\\sum_{1\\le n\\le x}\\Lambda(n)\\chi(n)\\Bigl(\\frac{x}{n}-1\\Bigr)+x\\,\\frac{L'}{L}(1,\\chi)\\]\n(for the trivial character, $g_\\chi=G$).\n\nA \\emph{level} $\\mathcal{L}$ carries a finite set of primitive characters (its kept characters), possibly a distinguished one $\\psi_{\\mathcal{L}}$, and a natural number $o$. Its centred prime sum is\n\\[G_{\\mathcal{L}}(y)=G(y)+\\sum_{\\psi}w(\\psi)\\,\\operatorname{Re} g_\\psi(y),\\]\nthe sum running over the kept characters other than the trivial one, with weight $w(\\psi)=1$ if $\\psi=\\psi_{\\mathcal{L}}$ and $w(\\psi)=1/(3o+1)$ otherwise.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "5a9d70db9f65bc9e"
+  },
+  "window-def": {
+   "title": "Chebyshev inequality at a window scale",
+   "statement": "Fix a type of families $\\mathrm{Fam}(\\varepsilon)$ indexed by $\\varepsilon>0$, a map sending a family to its core (which carries a set $W\\subseteq\\mathbb{R}$ of admissible points, its \\emph{windows}), and a relation $\\mathrm{Tied}(F;e_D,e_L,K,c,e_K,C,x)$. For $\\lambda\\in\\mathbb{R}$ and a level $\\mathcal{L}$ (\\ref{g-m}), the proposition $\\mathrm{ChebyshevInequalityAtWindowScale}(\\lambda,\\mathcal{L})$ says: there are $e_D,e_L$ and $\\varepsilon_1>0$ such that for every $\\varepsilon\\in(0,\\varepsilon_1)$ there is a family $F$ of parameter $\\varepsilon$ with\n\\begin{itemize}\n\\item its core attached to $\\mathcal{L}$ (the condition \\texttt{EFamC});\n\\item whole windows at scale $\\lambda$: for every $y$ there is $Y\\ge y$ with $[Y,Y^\\lambda]\\subseteq W$;\n\\item the tied inequality on windows: there are $K,c,e_K,C,x_0$ such that $\\mathrm{Tied}(F;e_D,e_L,K,c,e_K,C,x)$ holds for every $x\\ge x_0$ in $W$.\n\\end{itemize}\nThe exponents $e_D,e_L$ do not depend on $\\varepsilon$; the family may.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "37373ffbc968d30c"
+  },
+  "vv": {
+   "title": "Weighted lengths of local--global kernels",
+   "statement": "Let $E$ be a number field, $t\\in\\mathbb{N}$ and $B\\in\\mathbb{R}$. $\\mathrm{VVle}(E,t,B)$ is the proposition: for every algebraic closure $\\Omega$ of $E$ and every choice $\\ell\\mapsto\\mathrm{ld}_\\ell$ of local data (\\texttt{LData}) for the primes $\\ell$,\n\\begin{enumerate}\n\\item for every prime $\\ell$ and every $e$ with $0<e<t$, the length $\\mathrm{sha}(\\mathrm{ld}_\\ell,e)$ (a Tate--Shafarevich-type length, an extended natural number) is finite;\n\\item for every finite set $S$ of primes,\n\\[\\sum_{\\ell\\in S}\\log\\ell\\sum_{1\\le e<t}\\mathrm{sha}(\\mathrm{ld}_\\ell,e)\\le B.\\]\n\\end{enumerate}",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "f233d644c177a188"
+  },
+  "vwin-def": {
+   "title": "The cohomological window",
+   "statement": "For a primitive Dirichlet character $\\psi$ and $C_t\\in\\mathbb{R}$, $\\mathrm{VWinAt}(\\psi,C_t)$ is the proposition: for every $\\varepsilon\\in(0,\\tfrac1{52})$ and every function $e:\\mathbb{R}\\to\\mathbb{N}$ with $x^{2+8\\varepsilon}\\le2^{e(x)}\\le2x^{2+8\\varepsilon}$ for all $x\\ge1$, there are $J\\ge1$ and $X_0$ such that for all $X\\ge X_0$ and all $q,d\\in\\mathbb{N}$ forming a window pair (\\texttt{WinPair}$(\\varepsilon,X^{1/J},q,d)$) there is $Y$ with $X^{1/J}\\le Y$, $Y^2\\le X$, and, for every $x\\in[Y,Y^2]$ and every number field $E$ that is a $\\psi$-field for $(e(x),q,d)$ (\\texttt{IsChiField}),\n\\[\\mathrm{VVle}\\Bigl(E,\\ \\lfloor x^{C_t}\\rfloor,\\ \\sqrt{\\exp(x^{\\varepsilon})}\\Bigr)\\]\n(\\ref{vv}). The window property \\texttt{VWin} is $\\mathrm{VWinAt}(\\psi,401)$ for every primitive $\\psi$.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "115f05710895bbb9"
+  },
+  "row-def": {
+   "title": "The Galois row",
+   "statement": "Fix a notion $\\mathrm{Rc}$ of local compatibility (to a finite place $w$ of a number field, a valuation subring of an algebraic closure above $w$, and a map $rc$ from local representations to Weil--Deligne classes, it assigns a proposition). The proposition $\\mathrm{Row0b}(\\mathrm{Rc})$ says: for every CM number field $E$ with maximal real subfield $E^+$ and algebraic closure $\\Omega$, every prime $\\ell$, every ring isomorphism $\\iota:\\overline{\\mathbb{Q}}_\\ell\\cong\\mathbb{C}$, every $a\\ge1$, every cuspidal subrepresentation $\\pi$ of $\\mathrm{GL}_a(\\mathbb{A}_E)$ and every Hecke character $\\chi$ of $E^+$ such that $\\pi$ is regular algebraic and $(\\pi,\\chi)$ is a polarized pair, there exist a homomorphism $r:\\mathrm{Gal}(\\Omega/E)\\to\\mathrm{GL}_a(\\overline{\\mathbb{Q}}_\\ell)$, an integer $w$ and multisets of Hodge--Tate weights $HT_\\tau$ (one for each embedding $\\tau:E\\to\\overline{\\mathbb{Q}}_\\ell$) satisfying the list of properties $\\mathrm{PropsB}(\\mathrm{Rc},\\pi,\\iota,r,w,HT)$ of the code (continuity, semisimplicity, local--global compatibility in the sense of $\\mathrm{Rc}$, and the relations between weights).",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "9b810ff8dadc4c96"
+  },
+  "rh-all": {
+   "title": "RH from every character",
+   "statement": "Mathlib's \\texttt{RiemannHypothesis} holds.",
+   "proof": "Apply \\ref{rh-every}, which derives the Riemann Hypothesis from the nonvanishing of all Dirichlet $L$-functions right of $\\tfrac12$, to \\ref{all-chi}, which proves that nonvanishing. All the depth of the proof is in \\ref{all-chi}; the deduction \\ref{rh-every} is classical.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "089429fd9562c642"
+  },
+  "all-chi": {
+   "title": "Every character",
+   "statement": "For every integer $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$, $L(s,\\chi)\\neq0$, unless $\\chi$ is trivial and $s=1$. (This is the proposition \\texttt{UpperTheory.EveryCharacter}.)",
+   "proof": "This is \\ref{every}, under a shorter name.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "d2260a6be6cf5328"
+  },
+  "crit-all": {
+   "title": "Critical line for primitive characters",
+   "statement": "Let $N\\ge1$, let $\\chi$ be a primitive Dirichlet character modulo $N$, and let $s\\in\\mathbb{C}$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$. Then $\\operatorname{Re}(s)=\\tfrac12$.",
+   "proof": "Apply \\ref{vw-crit}, which reflects a zero through the functional equation of a primitive $L$-function, to the nonvanishing right of $\\tfrac12$ given by \\ref{all-chi}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "0e05b02703d4b899"
+  },
+  "claim-all": {
+   "title": "The three endpoint claims together",
+   "statement": "The following three propositions hold.\n\\begin{enumerate}\n\\item (Half-plane) For all $N\\ge1$, all Dirichlet characters $\\chi$ modulo $N$ and all $s$ with $\\operatorname{Re}(s)>\\tfrac12$ and ($\\chi\\neq1$ or $s\\neq1$): $L(s,\\chi)\\neq0$.\n\\item (Strip) For all $N\\ge1$, all $\\chi$ modulo $N$ and all $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$: $\\operatorname{Re}(s)=\\tfrac12$.\n\\item (Zeta) Every $s\\in\\mathbb{C}$ with $\\zeta(s)=0$, $s\\neq-2(n+1)$ for all $n\\in\\mathbb{N}$ and $s\\neq1$ has $\\operatorname{Re}(s)=\\tfrac12$.\n\\end{enumerate}",
+   "proof": "The half-plane statement is \\ref{all-chi}. The strip statement follows from it by \\ref{strip}, and the zeta statement by \\ref{bundle-zeta}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "a2d7a990fbbb17b6"
+  },
+  "rh-every": {
+   "title": "RH from the nonvanishing of all L-functions",
+   "statement": "Assume that for every $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$ one has $L(s,\\chi)\\neq0$ unless $\\chi=1$ and $s=1$ (the proposition \\texttt{EveryCharacter}). Then Mathlib's \\texttt{RiemannHypothesis} holds.",
+   "proof": "By \\ref{rh-right} it suffices to show $\\zeta(s)\\neq0$ when $\\operatorname{Re}(s)>\\tfrac12$ and $s\\neq1$. Apply the hypothesis with $N=1$ and $\\chi$ the unique character modulo $1$, using $s\\neq1$ for the side condition; Mathlib identifies the $L$-function of this character with $\\zeta$.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "fefc4142b310f785"
+  },
+  "rh-right": {
+   "title": "RH from nonvanishing right of one half",
+   "statement": "Suppose $\\zeta(s)\\neq0$ for every $s\\in\\mathbb{C}$ with $\\operatorname{Re}(s)>\\tfrac12$ and $s\\neq1$. Then Mathlib's \\texttt{RiemannHypothesis} holds: every zero $s\\neq1$ of $\\zeta$ outside $\\{-2,-4,\\dots\\}$ has $\\operatorname{Re}(s)=\\tfrac12$.",
+   "proof": "Let $s$ be such a zero and compare $\\operatorname{Re}(s)$ with $\\tfrac12$. If $\\operatorname{Re}(s)>\\tfrac12$, the hypothesis is contradicted. If $\\operatorname{Re}(s)<\\tfrac12$, then $s\\neq0$ (as $\\zeta(0)=-\\tfrac12$), $1-s\\neq1$, $1-s$ is not a non-positive integer and $\\operatorname{Re}(1-s)>\\tfrac12$. The functional equation in the form\n\\[\\zeta(1-s)=2\\,(2\\pi)^{-s}\\,\\Gamma(s)\\cos\\!\\big(\\tfrac{\\pi s}{2}\\big)\\,\\zeta(s),\\]\napplied at $1-s$, expresses $\\zeta(s)$ through $\\zeta(1-s)\\neq0$ times factors $2(2\\pi)^{-(1-s)}$, $\\Gamma(1-s)$ (nonzero since $\\operatorname{Re}(1-s)>0$) and $\\cos(\\pi(1-s)/2)$; the cosine vanishes only when $s$ is a non-positive even integer, which is excluded ($s=0$ is not a zero, and the others are trivial zeros). So $\\zeta(s)\\neq0$, a contradiction. Hence $\\operatorname{Re}(s)=\\tfrac12$.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "731d5bb1a530f3e5"
+  },
+  "vw-crit": {
+   "title": "Reflecting a zero of a primitive L-function",
+   "statement": "Assume \\texttt{EveryCharacter} (for all $N\\ge1$, $\\chi$ modulo $N$ and $\\operatorname{Re}(s)>\\tfrac12$: $L(s,\\chi)\\neq0$ unless $\\chi=1$ and $s=1$). Let $\\chi$ be a primitive Dirichlet character modulo $N\\ge1$ and $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$. Then $\\operatorname{Re}(s)=\\tfrac12$.",
+   "proof": "Suppose not. If $\\operatorname{Re}(s)>\\tfrac12$, the hypothesis applied to $\\chi$ at $s$ (with $s\\neq1$) is contradicted. If $\\operatorname{Re}(s)<\\tfrac12$: writing $L(s,\\chi)=\\Lambda(s,\\chi)/\\gamma_\\chi(s)$ with the completed $L$-function $\\Lambda$ and the gamma factor $\\gamma_\\chi$, which does not vanish for $\\operatorname{Re}(s)>0$ by \\ref{gamma}, we get $\\Lambda(s,\\chi)=0$. The functional equation for primitive characters relates $\\Lambda(1-s,\\chi^{-1})$ to $\\Lambda(s,\\chi)$ by a nonzero factor, so $\\Lambda(1-s,\\chi^{-1})=0$ and hence $L(1-s,\\chi^{-1})=0$ (note $\\chi^{-1}$ is primitive, with the same conductor). Since $\\operatorname{Re}(1-s)>\\tfrac12$ and $1-s\\neq1$, this contradicts the hypothesis applied to $\\chi^{-1}$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "e8704a6bc3d742b5"
+  },
+  "gamma": {
+   "title": "Gamma factors do not vanish",
+   "statement": "Let $\\chi$ be a Dirichlet character modulo $N$ and $s\\in\\mathbb{C}$ with $\\operatorname{Re}(s)>0$. Then the gamma factor of $\\chi$ at $s$ is nonzero: $\\Gamma_{\\mathbb{R}}(s)\\neq0$ if $\\chi$ is even, and $\\Gamma_{\\mathbb{R}}(s+1)\\neq0$ if $\\chi$ is odd, where $\\Gamma_{\\mathbb{R}}(s)=\\pi^{-s/2}\\Gamma(s/2)$.",
+   "proof": "Split according to the parity of $\\chi$. In both cases the argument of $\\Gamma_{\\mathbb{R}}$ has positive real part, and $\\Gamma_{\\mathbb{R}}$ has no zeros there.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "b664e729ed8264aa"
+  },
+  "strip": {
+   "title": "From the half-plane to the strip",
+   "statement": "Assume that for every $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$ and ($\\chi\\neq1$ or $s\\neq1$), $L(s,\\chi)\\neq0$. Then for every $N\\ge1$, every $\\chi$ modulo $N$ and every $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$, one has $\\operatorname{Re}(s)=\\tfrac12$.",
+   "proof": "Let $s$ be such a zero. If $\\operatorname{Re}(s)>\\tfrac12$, the hypothesis is contradicted directly (here $s\\neq1$). If $\\operatorname{Re}(s)<\\tfrac12$: by \\ref{prim-zero} the $L$-function of the primitive character $\\chi^*$ inducing $\\chi$ also vanishes at $s$ (the Euler factors removed by passing to $\\chi^*$ do not vanish for $\\operatorname{Re}(s)>0$); by \\ref{prim-reflect}, $L(1-s,(\\chi^*)^{-1})=0$. As $\\operatorname{Re}(1-s)>\\tfrac12$ and $1-s\\neq1$, this contradicts the hypothesis at the conductor of $\\chi$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "a5cd216425a0c7b4"
+  },
+  "prim-zero": {
+   "title": "A zero passes to the primitive character",
+   "statement": "Let $\\chi$ be a Dirichlet character modulo $N\\ge1$, with primitive inducing character $\\chi^*$ (of conductor $q\\ge1$), and let $s$ satisfy $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$. Then $L(s,\\chi^*)=0$.",
+   "proof": "Since $s\\neq1$, Mathlib's change-of-level formula gives\n\\[L(s,\\chi)=L(s,\\chi^*)\\prod_{p\\mid N}\\bigl(1-\\chi^*(p)\\,p^{-s}\\bigr).\\]\nThe left side is zero; no factor of the product vanishes by \\ref{factor}; hence $L(s,\\chi^*)=0$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "8d70e2402afe0830"
+  },
+  "factor": {
+   "title": "Euler factors do not vanish",
+   "statement": "Let $\\psi$ be a Dirichlet character (any modulus), $p$ a prime and $s$ with $\\operatorname{Re}(s)>0$. Then $1-\\psi(p)\\,p^{-s}\\neq0$.",
+   "proof": "$|\\psi(p)|\\le1$ and $|p^{-s}|=p^{-\\operatorname{Re}(s)}<1$, so $|\\psi(p)p^{-s}|<1$ and the factor cannot vanish.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "b1dca496da29e68c"
+  },
+  "prim-reflect": {
+   "title": "A strip zero moves to 1 - s",
+   "statement": "Let $\\psi$ be a primitive Dirichlet character modulo $M\\ge1$ and $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\psi)=0$. Then $L(1-s,\\psi^{-1})=0$.",
+   "proof": "Write $L(s,\\psi)$ as the completed $L$-function divided by the gamma factor; the gamma factor does not vanish since $\\operatorname{Re}(s)>0$, so the completed $L$-function vanishes at $s$. The character $\\psi^{-1}$ is primitive (same conductor), and the functional equation of the completed $L$-function of $\\psi^{-1}$ at $s$ gives that its value at $1-s$ is a multiple of the completed value of $\\psi$ at $s$, hence zero. Dividing by the gamma factor at $1-s$ (with $1-s\\neq0$) gives $L(1-s,\\psi^{-1})=0$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "46998c53bfe3439d"
+  },
+  "bundle-zeta": {
+   "title": "From the half-plane to zeta",
+   "statement": "Assume that for every $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$ and ($\\chi\\neq1$ or $s\\neq1$), $L(s,\\chi)\\neq0$. Then every $s\\in\\mathbb{C}$ with $\\zeta(s)=0$, $s\\neq-2(n+1)$ for all $n\\in\\mathbb{N}$, and $s\\neq1$ has $\\operatorname{Re}(s)=\\tfrac12$.",
+   "proof": "Note $s\\neq0$ since $\\zeta(0)\\neq0$. If $0<\\operatorname{Re}(s)<1$, apply \\ref{strip} with $N=1$ and the trivial character, whose $L$-function is $\\zeta$. If $\\operatorname{Re}(s)\\ge1$, $\\zeta(s)\\neq0$ by the classical nonvanishing on $\\operatorname{Re}(s)\\ge1$ (in Mathlib), a contradiction. If $\\operatorname{Re}(s)\\le0$: $\\Gamma_{\\mathbb{R}}(s)\\neq0$ because $s$ is neither $0$ nor a trivial zero, so the completed zeta function vanishes at $s$; by its symmetry under $s\\mapsto1-s$, $\\zeta(1-s)=0$ with $\\operatorname{Re}(1-s)\\ge1$, again a contradiction.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "7494676fd6902716"
+  },
+  "every": {
+   "title": "Every character",
+   "statement": "\\texttt{EveryCharacter} holds: for every $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$, $L(s,\\chi)\\neq0$ unless $\\chi=1$ and $s=1$.",
+   "proof": "Apply \\ref{from-row}, which derives \\texttt{EveryCharacter} from the Galois row $\\mathrm{Row0b}(\\mathrm{IsRecT})$, to \\ref{row-prod}, which proves that row. This is where the proof divides into its two large parts: the Galois row on one side, the analytic and cohomological argument on the other.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "2a5310dc13fc0b49"
+  },
+  "from-row": {
+   "title": "Every character from the Galois row",
+   "statement": "If the Galois row $\\mathrm{Row0b}$ of \\ref{row-def} holds for the local compatibility notion \\texttt{IsRecT}, then \\texttt{EveryCharacter} holds.",
+   "proof": "Let $h$ be the Galois row. Build a proof of \\texttt{OpenLiteratureStatements} from $h$, the existence of local parameters \\ref{rec}, and $h$ again (the record has two fields of the row's type, and one of local parameters). From $h$, \\ref{vwin-row} gives the window property \\texttt{VWin}. Then \\ref{lit} gives \\texttt{EveryCharacter}.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "d24927d9664aabff"
+  },
+  "row-prod": {
+   "title": "The Galois row holds",
+   "statement": "$\\mathrm{Row0b}(\\mathrm{recT})$ holds (\\ref{row-def}), where $\\mathrm{recT}$ is the local compatibility notion \\texttt{IsRecT}: Galois representations with the properties $\\mathrm{PropsB}$ exist for all regular algebraic polarized cuspidal representations of $\\mathrm{GL}_a$ over CM fields.",
+   "proof": "Apply \\ref{row-geo}, which proves $\\mathrm{Row0b}(\\mathrm{recT})$ from the theta-lift statement $\\mathrm{TLiftK}$, to the proof \\ref{tlift} of that statement.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "934c7a56051c5e59"
+  },
+  "row-geo": {
+   "title": "Galois representations from theta lifts",
+   "statement": "If the theta-lift statement $\\mathrm{TLiftK}$ of \\ref{tlift-def} holds, then $\\mathrm{Row0b}(\\mathrm{recT})$ of \\ref{row-def} holds.",
+   "proof": "A theorem of the code derives $\\mathrm{Row0b}(\\mathrm{recT})$ from two inputs: the geometric statement \\texttt{GeoOne} and $\\mathrm{TLiftK}$. The first is supplied by \\ref{geo-one}, so only $\\mathrm{TLiftK}$ remains as a hypothesis.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "b562b709e71c31bb"
+  },
+  "tlift": {
+   "title": "Theta lifts exist in high rank",
+   "statement": "The theta-lift statement $\\mathrm{TLiftK}$ of \\ref{tlift-def} holds.",
+   "proof": "It is the theorem \\texttt{tLift\\_holds\\_k} of the code, whose statement \\texttt{TLift\\_k} has the same text as $\\mathrm{TLiftK}$, so Lean accepts it after unfolding. That theorem is proved from a package of tools (which includes a Siegel--Weil formula) and a stability statement.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "db686c686cc629c5"
+  },
+  "geo-one": {
+   "title": "The weight-one geometric realization",
+   "statement": "The geometric statement \\texttt{GeoOne} of the code holds. In outline (its hypotheses are long): for CM fields $E$, primes $\\ell$, odd $a$ and automorphic representations of the unitary group $U_a(\\mathbb{A}_E)$ satisfying its hypotheses at the given places and sets of places, suitable $\\ell$-adic Galois representations exist, with prescribed Frobenius behaviour at good split places away from $\\ell$ and crystalline conditions above $\\ell$.",
+   "proof": "A theorem of the code derives \\texttt{GeoOne} from a holomorphic Lefschetz fixed-point formula for finite étale correspondences on smooth projective varieties; another theorem of the code proves that formula.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "3daef09b74d67c92"
+  },
+  "rec": {
+   "title": "Local Langlands parameters exist",
+   "statement": "$\\mathrm{RecTExists}$ holds: for every number field $E$, algebraic closure $\\Omega$ of $E$, valuation subring $A$ of $\\Omega$ and finite place $w$ of $E$ with $A$ lying over $w$, there is a map $rc$ from irreducible representations of the groups $\\mathrm{GL}_n(E_w)$ to Weil--Deligne classes satisfying \\texttt{IsRecT}: there is a local Artin map for which $rc$ satisfies the list of laws \\texttt{LawsT} (dimension, compatibility with characters, twists, and the other properties of a local Langlands correspondence listed in the code).",
+   "proof": "Take a local Artin map $a$ (a lemma of the code). Define $rc$ first on cuspidal representations, using a lemma that provides a map with the required properties there, and extend it to all irreducible representations by the Langlands classification (another lemma: extension from cuspidal representations, using exhaustion and multisegments). The extension agrees with the cuspidal map on cuspidals; the laws are then checked one by one, the dimension and twist laws by lemmas of the code, the character law through the cuspidal map.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "41c962526c323afe"
+  },
+  "lit": {
+   "title": "Every character from the literature record and windows",
+   "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) and the window property \\texttt{VWin} (\\ref{vwin-def} for every primitive character) hold, then \\texttt{EveryCharacter} holds.",
+   "proof": "Apply \\ref{seven} to seven inputs, all built from the record $O$ except the last: the unitary-group package \\ref{eigen-package}, the local theta package \\ref{theta-package}, the two halves of \\ref{theta-match}, the covolume bound \\ref{covol} (whose geometric hypotheses are themselves derived from $O$ by lemmas of the code, the Hodge-bundle ones through \\ref{hodge-package}), the local parameters \\ref{local-rec}, and \\texttt{VWin}.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "319f3eb5314ecb6f"
+  },
+  "open-record": {
+   "title": "The literature record",
+   "statement": "\\texttt{OpenLiteratureStatements} is the proposition, presented as a record with three fields, that:\n\\begin{enumerate}\n\\item the row statement \\texttt{Row} holds (field \\texttt{caraianiLocalGlobalDual});\n\\item $\\mathrm{RecTExists}$ holds (field \\texttt{localLanglandsExists});\n\\item the row statement \\texttt{Row} holds again (field \\texttt{galoisRepOfPolarizedPairLit}).\n\\end{enumerate}\nAs a proposition it is equivalent to $\\texttt{Row}\\wedge\\mathrm{RecTExists}$; \\texttt{Row} has the content of the Galois row $\\mathrm{Row0b}(\\mathrm{IsRecT})$ (\\ref{from-row} fills both row fields with the same proof).",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "5ea1d78e976d2593"
+  },
+  "eigen-package": {
+   "title": "The unitary-group package",
+   "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then \\texttt{UnitaryGroupThirdPlaceHypotheses} holds: a record of about sixty propositions, most of them statements named after published results on unitary groups and automorphic forms (cohomological representations after Clozel, Green's cuspidal characters, $\\ell$-adic Hecke characters, a degree-one Chebotarev statement, Galois representations of polarized cuspidal representations, base change for definite unitary groups, crystalline lattices after Bhatt--Scholze, and others).",
+   "proof": "Each field is filled by a lemma of the code that derives the corresponding statement from the record.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "aadfb4f90526acd5"
+  },
+  "theta-package": {
+   "title": "The local theta package",
+   "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then \\texttt{ThetaLocalInputs} holds: a record of about fifty propositions named after published local results (Green series, Linnik's theorem, complex multiplication, cuspidal mirabolic restriction, Weyl branching, irreducibility of unitary products after Bernstein, Zelevinsky's polynomial ring, Flath factorisation, Weil--Siegel formulas, local zeta integrals of the doubling method, Stone--von Neumann, Casselman--Wallach, existence of the Weil representation, and others).",
+   "proof": "Each field is filled by a lemma of the code that derives the corresponding statement from the record.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "a4ccd7f9c4d54498"
+  },
+  "hodge-package": {
+   "title": "The Hodge-bundle package",
+   "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then \\texttt{PublishedHodgeBundleTheorems} holds: a record of about thirty propositions named after published results in arithmetic geometry (toroidal compactifications, volume inequalities, nef volumes, arithmetic intersection calculus, the de Rham theory of abelian schemes, ray class fields, semistable reduction, strong approximation, Green series, Chern--Weil, and others).",
+   "proof": "Each field is filled by a lemma of the code that derives the corresponding statement from the record.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "b129b5ea67c1263f"
+  },
+  "local-rec": {
+   "title": "Local parameters at the call site",
+   "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then $\\mathrm{RecTExists}$ holds (see \\ref{rec}).",
+   "proof": "A lemma of the code compares local correspondences: it produces $\\mathrm{RecTExists}$ from the parameter field of the record (\\ref{local-rec-proj}) together with statements derived from the record (local converse theorem for $\\mathrm{GL}_n$, depth-zero induction, Brauer, Chevalley units, global Artin reciprocity, Langlands exhaustion, multisegments).",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "c5793bd1cd366ccd"
+  },
+  "local-rec-proj": {
+   "title": "The parameter field of the record",
+   "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then $\\mathrm{RecTExists}$ holds.",
+   "proof": "It is the second field of the record.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "a37327b8bf0a3bf4"
+  },
+  "green": {
+   "title": "Green's parametrisation from regular characters",
+   "statement": "Assume \\texttt{GreenRegularCharacters}: for every prime $g$, every $d>0$ and the degree-$d$ extension $K$ of $\\mathbb{F}_g$, there is a map $\\theta\\mapsto\\tau_\\theta$ from characters of $K^\\times$ to class functions on $\\mathrm{GL}_d(\\mathbb{F}_g)$ such that $\\tau_\\theta$ is cuspidal of degree $\\prod_{i=1}^{d-1}(g^i-1)$ (with its value formula) for regular $\\theta$ (the conjugates $\\theta^{g^i}$, $0\\le i<d$, are distinct), with the injectivity and exhaustion properties of Green's theory. Then \\texttt{Green} holds: for every prime $g$, label datum $L$ and $d>0$ there is a map $P\\mapsto\\tau_P$ from polynomials over $\\mathbb{F}_g$ to functions on $\\mathrm{GL}_d(\\mathbb{F}_g)$ such that for every prime label $P$ (monic irreducible of degree $d$ with nonzero constant term) $\\tau_P$ is a cuspidal character attached to $L$ and $P$ of degree $\\prod_{i=1}^{d-1}(g^i-1)$, the map is injective on prime labels, and every cuspidal character is some $\\tau_P$.",
+   "proof": "Send a prime label $P$ to $\\tau_\\theta$ for $\\theta$ the character attached by $L$ to a root of $P$. A root of a prime label generates $K$, so its character is regular; this gives cuspidality and the degree. The value formula of $\\tau_\\theta$ on elements with given characteristic polynomial gives the required values; injectivity on labels and exhaustion follow from those of $\\theta\\mapsto\\tau_\\theta$, since the Frobenius conjugates of a root give the same label.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "8483d8056b54fc3a"
+  },
+  "linked-two-three": {
+   "title": "The bounds at 2 and 3 on linked data",
+   "statement": "Assume the hypothesis package \\texttt{Hypotheses}$_2$ and $\\mathrm{RecTExists}$, and let $p$ be a parameter of the type the code attaches to $\\mathrm{RecTExists}$. Then the slot norm condition, for the family property ``\\texttt{Closed} $\\mathcal{C}$ \\texttt{BoundAtTwoThreeFamilyFonAlt}'', holds on the data linked at $p$ (\\texttt{LinkedAt}).",
+   "proof": "A lemma of the code links such a bound at every parameter once it holds for every family; the bound at $2$ and $3$ for each family is another lemma of the code, applied with \\texttt{Hypotheses}$_2$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "1a27ddda969c48be"
+  },
+  "goal-shape": {
+   "title": "Applying the shape to a record",
+   "statement": "For all propositions $V$, $NR$, $G$ and every predicate $N$ on classes of families: if the shape statement $\\mathrm{TopShapeAlt}(V,NR,N,G)$ holds, and $V$ and $NR$ hold, and a hypothesis record of type $\\mathrm{HypsAlt}(N,\\mathrm{DefiniteSideCondition})$ is given, then $G$ holds.",
+   "proof": "This is \\ref{shape-fields}, with its arguments taken in the same order.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "66b577a6ec9b8ee4"
+  },
+  "shape-fields": {
+   "title": "Feeding the record into the shape",
+   "statement": "Let $V$, $NR$, $G$ be propositions and $N$ a predicate on classes of families. Given a proof of $\\mathrm{TopShapeAlt}(V,NR,N,G)$, proofs of $V$ and $NR$, and a record $h$ of type $\\mathrm{HypsAlt}(N,\\mathrm{DefiniteSideCondition})$, the proposition $G$ holds.",
+   "proof": "$\\mathrm{TopShapeAlt}(V,NR,N,G)$ is a long implication whose premises are, in order, the fields of such a record (a class $\\mathcal{A}$ of families, constants, existence of designs, a selection of families with its spectral condition, base level, definite heights, columns and bundles, rank and twist bounds, divisibility inputs, period and local data, and further bounds), together with $V$ and $NR$. The proof applies it to the fields of $h$, reshaping a few of them (the selection is unpacked into its components, and one divisibility field is converted by an equivalence of the code).",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "a966ac0f168a2ae8"
+  },
+  "tlift-def": {
+   "title": "The theta-lift statement",
+   "statement": "$\\mathrm{TLiftK}$ is the proposition: for every CM number field $E$ with maximal real subfield $F=E^+$ and complex conjugation $c$, every base $B$ of $E/F$ satisfying the condition $\\mathrm{GoodK}(c,B)$, every $n\\ge1$ and every space $X$ of rank $n$ with Gram matrix $1$ that is hermitian for $(c,B)$, there is $d_0\\in\\mathbb{N}$ such that the following holds for every $d\\ge d_0$. For every space $W$ of rank $d$ with Gram matrix $\\delta\\cdot1$ ($\\delta\\in E$) that is skew-hermitian for $(c,B)$, all Hecke characters $\\chi_X,\\chi_W$ of $\\mathbb{A}_E^\\times$ whose restrictions to $\\mathbb{A}_F^\\times$ are the appropriate powers of the quadratic character (\\texttt{ResEtaPow} with $n$ and with $d$), all integer exponents $m_X,m_W$ at the infinite places of $F$ with \\texttt{HasExp}, every automorphic representation $U$ of $U_n(\\mathbb{A}_E)$ and dominant weights $\\lambda_w$ such that $U$ has weight $\\lambda_w$ at each infinite place $w$ and\n\\[d+m_W(w)\\le2\\,\\lambda_{w,k}\\quad\\text{for all }w\\text{ and }k,\\]\nthere is a space $U'$ of functions on $U_d(\\mathbb{A}_E)$ that is a theta lift of $U$ in the sense of \\texttt{IsLift}$(B,\\chi_X,\\chi_W,m_X,m_W,\\lambda,U,U')$.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "7573958e368872c6"
+  },
+  "theta-match": {
+   "title": "Theta integrals agree and local data match",
+   "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then \\texttt{ThetaIntegralsAgree} and \\texttt{LocalMatching} hold. In outline: \\texttt{LocalMatching} provides, for each admissible configuration of a unitary dual pair over a CM extension, local data at every place whose Weil representations have matching quotients onto one irreducible representation; \\texttt{ThetaIntegralsAgree} says that two matched global theta integrals into the same unitary group are proportional with a nonzero constant.",
+   "proof": "A theorem of the code (``Theorem K'') derives both from an Eisenstein-series statement and a Siegel--Weil formula, which are derived from the record by lemmas of the code.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "cb6806f03bd794e7"
+  },
+  "covol": {
+   "title": "The covolume bound",
+   "statement": "Assume the following named statements: resolution of singularities and principalisation in characteristic zero, the Poincaré--Lelong formula (in the form \\texttt{PoincareLelongInv}), the arithmetic Hilbert--Samuel statement \\texttt{HSUse}, Moriwaki's bigness statement, an exactness statement after Fargues, Zarhin's statement, a nef Riemann--Roch statement, Siegel's toroidal integral, toroidal compactifications for fans, seminegativity of semi-abelian Lie algebras, point separation, the arithmetic degree statement, the package \\texttt{PublishedHodgeBundleTheorems}, and Grothendieck's deformation statement. Then \\texttt{CovolumeBoundOfX} holds.",
+   "proof": "Assemble the hypotheses into the two packages the covolume theorem needs: geometric hypotheses (toroidal data, Green's parametrisation, obtained from \\ref{green} and the code's proof of the regular-character statement, point separation, and a Chow height formula) and height hypotheses (Siegel's integral, toroidal charts, the arithmetic degree). Then apply the code's covolume theorem, with a Chow form height comparison and an injectivity statement for small sections, and fields of the Hodge-bundle package.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "3d30703ff6f301ea"
+  },
+  "seven": {
+   "title": "Seven inputs for every character",
+   "statement": "Assume: the unitary-group package \\texttt{UnitaryGroupThirdPlaceHypotheses} ($P$), the local theta package \\texttt{ThetaLocalInputs} ($F$), \\texttt{ThetaIntegralsAgree}, \\texttt{LocalMatching}, the covolume bound \\texttt{CovolumeBoundOfX}, $\\mathrm{RecTExists}$, and the window property \\texttt{VWin}. Then \\texttt{EveryCharacter} holds.",
+   "proof": "Apply \\ref{every-green}. Its first input, \\texttt{Green}, comes from \\ref{green} applied to the regular-character field of $P$; its second is \\texttt{VWin}; its third, a nonempty type of hypothesis records, is \\ref{definite} applied to the first six inputs and to the bounds at $2$ and $3$, which \\ref{linked-two-three} provides at every parameter (using the field \\texttt{nLink} of $P$).",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "b39577203c41b4c9"
+  },
+  "definite": {
+   "title": "A nonempty definite-side record",
+   "statement": "Assume \\texttt{UnitaryGroupThirdPlaceHypotheses}, \\texttt{ThetaLocalInputs}, \\texttt{ThetaIntegralsAgree}, \\texttt{LocalMatching}, \\texttt{CovolumeBoundOfX} and $\\mathrm{RecTExists}$, and assume that for every real $c$ the slot norm condition for ``\\texttt{Closed} $\\mathcal{C}$ \\texttt{BoundAtTwoThreeFamilyFonAlt}'' holds on the data linked at the parameter of dependence $c$. Then the type of hypothesis records $\\mathrm{HypsAlt}(\\mathrm{S0.NL},\\mathrm{DefiniteSideCondition})$ is nonempty.",
+   "proof": "Build a record field by field. Separation of functionals comes from the unramified Howe duality and the convergence of the Siegel--Weil integral; rationality of the rows from the assembly of test vectors; the fit of constant functions from the Fourier-coefficient grid; then the evaluation grid, the linked bundles, and the remaining fields from the packages and the covolume bound, with a single threshold taken as the maximum of two thresholds.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "9998471ed8c2d90c"
+  },
+  "every-green": {
+   "title": "Every character from three inputs",
+   "statement": "Assume:\n\\begin{enumerate}\n\\item the proposition \\texttt{Green}, a statement about the cuspidal characters of $\\mathrm{GL}_d(\\mathbb{F}_g)$ for primes $g$: they are parametrised, injectively and exhaustively, by prime labels (monic irreducible polynomials over $\\mathbb{F}_g$ of degree $d$ with nonzero constant term), with the classical degree $\\prod_{i=1}^{d-1}(g^i-1)$;\n\\item the window property \\texttt{VWin} of \\ref{vwin-def} for every primitive Dirichlet character;\n\\item that the type of hypothesis records \\texttt{HypsAlt}, for the family condition ``\\texttt{Closed} $\\mathcal{C}$ with the bound \\texttt{LinkN}'' and the definite-side condition \\texttt{DefiniteSideCondition}, is nonempty.\n\\end{enumerate}\nThen \\texttt{EveryCharacter} holds: for all $N\\ge1$, all Dirichlet characters $\\chi$ modulo $N$ and all $s$ with $\\operatorname{Re}(s)>\\tfrac12$, $L(s,\\chi)\\neq0$ unless $\\chi=1$ and $s=1$.",
+   "proof": "\\ref{zero-green} turns the three inputs into \\texttt{ZeroFreeAll}: $L(s,\\psi)\\neq0$ for every primitive $\\psi$ and $\\operatorname{Re}(s)>\\tfrac12$. Then \\ref{imprimitive} extends this to all characters.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "249e46e537b9c6c4"
+  },
+  "imprimitive": {
+   "title": "From primitive to all characters",
+   "statement": "Assume \\texttt{ZeroFreeAll}: for every primitive Dirichlet character $\\psi$ (of conductor $\\ge1$) and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$, $L(s,\\psi)\\neq0$. Then for every $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$ and ($\\chi\\neq1$ or $s\\neq1$), $L(s,\\chi)\\neq0$.",
+   "proof": "Let $\\chi^*$ be the primitive character inducing $\\chi$. If $\\chi^*=1$ then $\\chi=1$, so the side condition gives $\\chi^*\\neq1$ or $s\\neq1$, and the change-of-level formula\n\\[L(s,\\chi)=L(s,\\chi^*)\\prod_{p\\mid N}\\bigl(1-\\chi^*(p)p^{-s}\\bigr)\\]\napplies. The first factor is nonzero by the hypothesis; each Euler factor is nonzero because $|\\chi^*(p)|\\le1$ and $|p^{-s}|<1$ (the code repeats this estimate rather than citing it).",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "8a5725b082e5a5cd"
+  },
+  "zero-green": {
+   "title": "Zero-free for primitive characters from three inputs",
+   "statement": "Assume the proposition \\texttt{Green} (the parametrisation of cuspidal characters of $\\mathrm{GL}_d(\\mathbb{F}_g)$ by prime labels, with their degrees), the window property \\texttt{VWin} of \\ref{vwin-def} for every primitive Dirichlet character, and that the hypothesis records \\texttt{HypsAlt} for the family condition ``\\texttt{Closed} $\\mathcal{C}$ with \\texttt{LinkN}'' and the condition \\texttt{DefiniteSideCondition} form a nonempty type. Then \\texttt{ZeroFreeAll} holds: $L(s,\\psi)\\neq0$ for every primitive Dirichlet character $\\psi$ and every $s$ with $\\operatorname{Re}s>\\tfrac12$.",
+   "proof": "Take a record from the nonempty type. \\ref{shape} turns \\texttt{Green} into the shape statement used by \\ref{goal-shape}, which, fed with the record, yields the statement \\texttt{TopG}. Apply \\ref{zero-top} with window scale $\\lambda=\\tfrac32$; the hosts it needs for each primitive $\\psi$ come from \\ref{supply} applied to \\texttt{VWin} at $\\psi$.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "f0ba83025f668a00"
+  },
+  "shape": {
+   "title": "Green's theorem gives the shape",
+   "statement": "If the proposition \\texttt{Green} holds (the parametrisation of cuspidal characters of $\\mathrm{GL}_d(\\mathbb{F}_g)$ by prime labels), then $\\mathrm{TopShapeAlt}(\\mathrm{True},\\mathrm{True},N,\\mathrm{TopG})$ holds, where $N(\\mathcal{C})$ is the property ``\\texttt{Closed} $\\mathcal{C}$ \\texttt{LinkN}'' and $\\mathrm{TopG}$ is the statement used in \\ref{zero-top}. In words: from the fields of any hypothesis record for this $N$ one can derive $\\mathrm{TopG}$.\n\nHere, for a class $\\mathcal{C}$ of families and a property $P$, ``\\texttt{Closed} $\\mathcal{C}$ $P$'' means: there is $\\varepsilon_1>0$ such that for every $\\varepsilon\\in(0,\\varepsilon_1]$ there are thresholds beyond which every family of $\\mathcal{C}$ with parameter $\\varepsilon$ satisfies $P$.",
+   "proof": "Introduce all the fields of the record and the data of $\\mathrm{TopG}$ (a scale $\\lambda>1$, a requirement $G$ with hosts at scale $\\lambda$, and the hypothesis \\texttt{HypV} on its class). Derive from them the global link, the remaining bounds, and closedness statements for the class of designs of the record (nonnegativity of sizes, one map per selection, and so on), using \\texttt{Green} for the link at the base. Then apply \\ref{family-design} with the constants $C_{\\mathrm{abs}}=2$, $C_0=3$ and the loss exponents $e_D=2$, $e_L=0$, which yields the connectedness of the class, that is, $\\mathrm{TopG}$ for this requirement.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "48f74d20ccfb4d82"
+  },
+  "family-design": {
+   "title": "A connected class of designed families",
+   "statement": "Let $\\mathcal{C},\\mathcal{C}',\\mathcal{E}$ be classes of families of type \\texttt{FamP} and $C_{\\mathrm{abs}},C_0,e_D,e_L$ reals. Assume:\n\\begin{enumerate}\n\\item designs exist with constant $C_0$ in the class of twisted, smoothed families of $\\mathcal{C}'$ (\\texttt{DesignExists});\n\\item every family in $\\mathcal{C}'$ lies in $\\mathcal{C}$ and in $\\mathcal{E}$, and every family in $\\mathcal{E}$ satisfies \\texttt{HypV};\n\\item on the designs of $\\mathcal{C}$ with constant $C_0$, each of the following is \\texttt{Closed}: the links \\texttt{LinkN}, \\texttt{LinkEta}, \\texttt{LinkIRR}, \\texttt{LinkG}; the rank equality \\texttt{SmallLevelRankEq}; the divisibility link \\texttt{LinkDIVt} (given the size conditions \\texttt{TuSize}, \\texttt{DGamSize}); the rank conditions \\texttt{NuFullF} and \\texttt{MuRank} (given the chosen data \\texttt{ChosenE}); the link \\texttt{LinkS} (given \\texttt{TuSize}); and the global link \\texttt{LinkGLOBAL} with constants $C_{\\mathrm{abs}},C_0,e_D,e_L$ (given the size conditions).\n\\end{enumerate}\nThen $\\mathcal{E}$ is connected (\\texttt{FamilyClassConnected}): there are exponents $e_D',e_L'$ and $\\varepsilon_1>0$ such that for every $\\varepsilon\\in(0,\\varepsilon_1)$ some family of $\\mathcal{E}$ with parameter $\\varepsilon$ satisfies the tied relation \\texttt{ChainTied} with exponents $e_D',e_L'$ (for some further constants) at every large enough point of its window set. (The proof takes $e_D'=e_D$, $e_L'=e_L$, but the statement only asserts existence.)\n\nHere, for a class $\\mathcal{C}$ of families and a property $P$, ``\\texttt{Closed} $\\mathcal{C}$ $P$'' means: there is $\\varepsilon_1>0$ such that for every $\\varepsilon\\in(0,\\varepsilon_1]$ there are thresholds beyond which every family of $\\mathcal{C}$ with parameter $\\varepsilon$ satisfies $P$.",
+   "proof": "Combine the nine closedness statements into one, with a common $\\varepsilon_1$, and take the minimum with the threshold of the design existence. For $\\varepsilon$ below it, take the thresholds $K$ of the combined statement and a design $F$ beyond them. All nine properties hold for $F$; the divisibility property \\texttt{DIVinN} needed by the divisibility link comes from \\ref{divin}, and the link of ranks follows from the divisibility and rank properties. The global link then gives the tied relation for $F$, which lies in $\\mathcal{E}$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "158b0b833abfb6e2"
+  },
+  "divin": {
+   "title": "Controlling the local divisibility loss",
+   "statement": "Let $\\varepsilon>0$ and let $F$ be a family of type \\texttt{FamP} with parameter $\\varepsilon$ whose core satisfies \\texttt{HypV}, which satisfies the link \\texttt{LinkN} and the rank equality \\texttt{SmallLevelRankEq}. Then $F$ satisfies the divisibility bound \\texttt{DIVinN} (for some constant and threshold).",
+   "proof": "Take the thresholds of the three hypotheses and one beyond which $(\\log x)^2\\le x^\\varepsilon$. At a point $x$ beyond all of them and an index $i$, \\texttt{HypV} gives the bound \\texttt{VVle} for the host; \\ref{vv-sum} turns it into finiteness of the relevant Tate--Shafarevich lengths and a bound on the summed local losses. With the constant $|C|+1$, $C$ being the constant of \\texttt{LinkN}, a local lemma of the code then gives the divisibility bound at $(x,i)$ from \\texttt{LinkN}, this bound, the rank equality, and the inequality $(\\log x)^2\\le x^\\varepsilon$ (after rewriting the scale and parameter of the family at $x$).",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "34a9c148029c3041"
+  },
+  "vv-sum": {
+   "title": "Summing the local losses",
+   "statement": "Let $D$ be a datum of the code (type \\texttt{D7}) and $B\\in\\mathbb{R}$. If the bound $\\mathrm{VVle}(E,t,B)$ of \\ref{vv} holds for the field $E$ and the integer $t$ of $D$, then for every prime $p$ and every $e$ with $0<e<t$ the length $\\mathrm{sha}(\\mathrm{ld}_p,e)$ of $D$ is finite (\\texttt{ShaFinOdd}; despite the name, all degrees $0<e<t$), the series $\\sum_\\ell\\mathrm{vvTerm}_D(\\ell)$ converges, and its sum is at most $B$.",
+   "proof": "\\texttt{VVle} gives finiteness of the lengths and a bound for the partial sums over primes. Each term $\\mathrm{vvTerm}_D(\\ell)$ is nonnegative, and for prime $\\ell$ it is at most $\\log\\ell$ times the sum of the lengths in degrees $1\\le e<t$; a nonnegative series with bounded partial sums converges, with sum at most the bound.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "bfc4422082e73b48"
+  },
+  "supply": {
+   "title": "Hosts for every primitive character",
+   "statement": "For every primitive Dirichlet character $\\psi$: if the window property $\\mathrm{VWinAt}(\\psi,401)$ of \\ref{vwin-def} holds, then hosts exist at scale $\\tfrac32$ for the requirement attached to $\\psi$. Here ``hosts exist at scale $\\lambda$'' (\\texttt{HostExW}) means: for every $\\varepsilon\\in(0,\\tfrac1{52})$ there are constants $C_{T2}\\in\\mathbb{R}$, $C_8\\ge1$, $C_5>0$, $c_6>0$, $C_b>0$, a threshold $x_0$ and a family of scales of width $\\lambda$ such that every scale $s$ of the family with parameter $\\varepsilon$ and $s.x\\ge x_0$ carries ranks, a host $H$ and an integer $q_0$ with the expected ranks, the constant $C_{T2}$, the goodness conditions with $C_8,C_5,c_6,C_b$, and the requirement of $\\psi$.",
+   "proof": "A lemma of the code reduces host existence for $\\psi$ to the window property together with the admissibility of the twisted character classes on all large scales; the latter is supplied, for each $\\varepsilon\\in(0,\\tfrac1{52})$, by another lemma of the code with its own threshold $x_0$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "45d8a18d71f8bbb7"
+  },
+  "vwin-row": {
+   "title": "The window from the Galois row",
+   "statement": "If the Galois row $\\mathrm{Row0b}(\\mathrm{IsRecT})$ (\\ref{row-def}) holds, then \\texttt{VWin} holds (\\ref{vwin-def}).",
+   "proof": "Apply \\ref{window-inputs} to the open-image record made from the row, the base-change theorem \\texttt{BaseChangeIsobaricN} (a theorem of the code), and the row itself.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "72f5ea99fd287994"
+  },
+  "window-inputs": {
+   "title": "The window from three automorphic inputs",
+   "statement": "Assume the open-image record \\texttt{OpenImageCondition}, isobaric base change \\texttt{BaseChangeIsobaricN}, and $\\mathrm{RowT}$ (the Galois row $\\mathrm{Row0b}(\\mathrm{IsRecT})$). Then \\texttt{VWin} holds.",
+   "proof": "Apply \\ref{depth-window}, adding the CM inputs on abelian varieties, which a lemma of the code derives from the open-image record.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "5ab6e45691152ad0"
+  },
+  "depth-window": {
+   "title": "The window from four inputs",
+   "statement": "Assume \\texttt{OpenImageCondition}, \\texttt{BaseChangeIsobaricN}, $\\mathrm{RowT}$ and the CM hypothesis \\texttt{LiteratureCMHypothesis} (a record of statements on abelian varieties with complex multiplication). Then \\texttt{VWin} holds.",
+   "proof": "Form the rank-$N$ package \\texttt{LiteratureRankNHypothesis} from local inputs, automorphic inputs and Galois-cohomological inputs (each derived from the hypotheses by lemmas of the code) and the CM hypothesis, and apply \\ref{lit-window}.",
+   "used_sources": [
+    "atlas",
+    "tamnd"
+   ],
+   "disagreements": [],
+   "_src": "ed6659c0f499fe1b"
+  },
+  "lit-window": {
+   "title": "The window from the rank-N package",
+   "statement": "If the rank-$N$ package \\texttt{LiteratureRankNHypothesis} holds, then \\texttt{VWin} holds.",
+   "proof": "This is \\ref{patch-window}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "1fc1e461367d0550"
+  },
+  "patch-window": {
+   "title": "Through the descent hypotheses",
+   "statement": "If \\texttt{LiteratureRankNHypothesis} holds, then \\texttt{VWin} holds.",
+   "proof": "A lemma of the code produces the hypothesis package \\texttt{HypothesesH}$'$ from the rank-$N$ package by patching, using a weak descent theorem of the code; then apply \\ref{four-produce}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "b4e868c7a15a7676"
+  },
+  "four-produce": {
+   "title": "Producing the four counting bounds",
+   "statement": "If the hypothesis package \\texttt{HypothesesH}$'$ holds, then \\texttt{VWin} holds.",
+   "proof": "From the package: obtain the bound \\texttt{LemmaK} by \\ref{tower-fixed-growth}; obtain the descent endpoints; obtain cases II and III by \\ref{counts-ii-iii} (with the density of symplectic images); obtain case I by \\ref{counts-i} (with Kato's statement and unramified automorphy); obtain case V by \\ref{counts-v}. Then apply \\ref{four-use}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "692829dc4cca393f"
+  },
+  "four-use": {
+   "title": "Combining the counts",
+   "statement": "Assume \\texttt{LiteratureRankNHypothesis}, that $\\mathrm{LemmaK}(C_K)$ holds for some $C_K$, and the counting statements \\texttt{CountI}, \\texttt{CountII}, \\texttt{CountIII}, \\texttt{CountV}. Then \\texttt{VWin} holds.",
+   "proof": "From the package take Poitou--Tate duality and the local finiteness and duality statements. \\ref{tower-window-from-lemma-k}, with the Ferrero--Washington theorem \\ref{tower-class-rank}, gives tower constants $K$ with $\\mathrm{ThmBab}(K,C_t)$ for all $C_t\\ge1$, in particular for $C_t=401$. The remaining inputs of \\ref{counts-window} are a freeness statement \\texttt{ThmBcFree} (from the package) and the count \\texttt{CountZ} (a theorem of the code); apply it.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "b8223f48227b12d7"
+  },
+  "zero-top": {
+   "title": "Zero-free levels for every primitive character",
+   "statement": "Let $\\lambda>1$. Assume \\texttt{TopG}: for every $\\lambda'>1$ and every family requirement $G$, if hosts exist at scale $\\lambda'$ for $G$ (\\texttt{HostExW}) and every family of type \\texttt{FamP} in the class of $G$ at $\\lambda'$ satisfies the hypothesis \\texttt{HypV}, then that class is connected (\\texttt{FamilyClassConnected}: there are exponents $e_D,e_L$ and $\\varepsilon_1>0$ such that for each $\\varepsilon\\in(0,\\varepsilon_1)$ the class contains a family of parameter $\\varepsilon$ satisfying the tied relation on its windows). Assume also that every primitive character $\\psi$ has hosts at scale $\\lambda$ for the requirement attached to it (\\texttt{HostExW}). Then $L(s,\\psi)\\neq0$ for every primitive $\\psi$ and every $s$ with $\\operatorname{Re}s>\\tfrac12$.",
+   "proof": "Apply \\ref{tied-cyc} to the cyclic level of each $\\psi$, with the families \\texttt{FamP} and the tied relation \\texttt{ChainTied}. Its three hypotheses are: the Chebyshev inequality on windows, given by \\ref{prime-bound}; the analytic criterion, given by \\ref{form-b}; and the existence of tied families with windows at scale $\\lambda$ attached to the level, obtained from \\texttt{TopG} applied to the requirement of $\\psi$ with its hosts (that families of its class satisfy \\texttt{HypV}, and are attached to the cyclic level and have the windows, are lemmas of the code).",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "91b24cdb57260972"
+  },
+  "tied-cyc": {
+   "title": "Assembling the cyclic levels",
+   "statement": "Let $Q$ be a property of primitive characters and $\\lambda>1$. Suppose that for every primitive $\\psi$ with $Q(\\psi)$, the cyclic level of $\\psi$ satisfies the Chebyshev inequality on windows (for given families, cores and tied relation), the analytic criterion \\texttt{FormB}, and the Chebyshev inequality at window scale $\\lambda$ of \\ref{window-def}. Then $L(s,\\psi)\\neq0$ for every primitive $\\psi$ with $Q(\\psi)$ and every $s$ with $\\operatorname{Re}s>\\tfrac12$.",
+   "proof": "A primitive character belongs to its own cyclic level, so \\ref{tied} applies with that level and $\\lambda$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "f243d1fa0b837a80"
+  },
+  "tied": {
+   "title": "From levels to characters",
+   "statement": "Let $Q$ be a property of primitive characters. Suppose that for every primitive $\\psi$ with $Q(\\psi)$ there are a level $\\mathcal{L}$ containing $\\psi$ among its kept characters and $\\lambda>1$ such that $\\mathcal{L}$ satisfies the Chebyshev inequality on windows, the analytic criterion \\texttt{FormB}, and the Chebyshev inequality at window scale $\\lambda$ (\\ref{window-def}). Then $L(s,\\psi)\\neq0$ for every such $\\psi$ and every $s$ with $\\operatorname{Re}s>\\tfrac12$.",
+   "proof": "For each $\\psi$, \\ref{window-consumer} shows that every kept character of the level, in particular $\\psi$, has no zero right of $\\tfrac12$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "a894bb3bbb9788fa"
+  },
+  "window-consumer": {
+   "title": "Choosing epsilon after a candidate zero",
+   "statement": "Let $\\mathcal{L}$ be a level and $\\lambda\\in\\mathbb{R}$. Assume the Chebyshev inequality on windows for $\\mathcal{L}$, the analytic criterion at scale $\\lambda$ (for every $\\theta\\in(0,1)$: if $\\{x: G_{\\mathcal{L}}(x)\\le x^\\theta\\}$ contains windows $[Y,Y^\\lambda]$ with $Y$ arbitrarily large, no kept $L$-function vanishes right of $\\theta$), and the Chebyshev inequality at window scale $\\lambda$ of \\ref{window-def}. Then no kept character of $\\mathcal{L}$ has an $L$-function vanishing at any $s$ with $\\operatorname{Re}s>\\tfrac12$.",
+   "proof": "Let $s$ have $\\operatorname{Re}s>\\tfrac12$ and put $\\mu=\\min(\\operatorname{Re}s-\\tfrac12,\\tfrac12)$. Choose $\\varepsilon\\in(0,\\varepsilon_1)$ so small that $(e_D+e_L+7)\\varepsilon<\\mu/2$, with $e_D,e_L,\\varepsilon_1$ from the window-scale hypothesis, and take the family it provides. The Chebyshev inequality on windows gives $G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}\\le x^{1/2+\\mu/2}$ for large $x$ in the windows of that family, which contain arbitrarily late intervals $[Y,Y^\\lambda]$. The analytic criterion with $\\theta=\\tfrac12+\\mu/2<\\operatorname{Re}s$ then excludes a zero at $s$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "1d2f25cb8ab58cd5"
+  },
+  "prime-bound": {
+   "title": "The prime-sum inequality on chained families",
+   "statement": "Recall that for a level $\\mathcal{L}$ and a notion of families with windows and a ``tied'' relation (as in \\ref{window-def}), the \\emph{Chebyshev inequality on windows} for $\\mathcal{L}$ says: for all $e_D,e_L$, all $\\varepsilon>0$ and every family $F$ of parameter $\\varepsilon$ attached to $\\mathcal{L}$ that satisfies the tied relation at all large points of its window set $W$ (with some constants $K,c,e_K,C$), there is $x_1$ such that\n\\[G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}\\quad\\text{for all }x\\ge x_1\\text{ in }W.\\]\n\nFor every level $\\mathcal{L}$, the Chebyshev inequality on windows holds for the families of type \\texttt{FamP}, with their cores, and with the tied relation \\texttt{ChainTied}.",
+   "proof": "Apply \\ref{artin-window}; its hypothesis, that the tied relation yields the constant bounds of the family core, is a lemma of the code for \\texttt{ChainTied}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "913ddc7e2891319d"
+  },
+  "artin-window": {
+   "title": "The window inequality from host data",
+   "statement": "Recall that for a level $\\mathcal{L}$ and a notion of families with windows and a ``tied'' relation (as in \\ref{window-def}), the \\emph{Chebyshev inequality on windows} for $\\mathcal{L}$ says: for all $e_D,e_L$, all $\\varepsilon>0$ and every family $F$ of parameter $\\varepsilon$ attached to $\\mathcal{L}$ that satisfies the tied relation at all large points of its window set $W$ (with some constants $K,c,e_K,C$), there is $x_1$ such that\n\\[G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}\\quad\\text{for all }x\\ge x_1\\text{ in }W.\\]\n\nLet families, cores and a tied relation be given, and suppose the tied relation implies the constant bounds of the core: whenever $\\mathrm{Tied}(F;e_D,e_L,K,c,e_K,C,x)$ holds, the core of $F$ satisfies \\texttt{FamCoreConstantBounds} at $x$ with the same constants (in the code: for some index $i$, the core condition \\texttt{CoreAtH} for the host attached to $x$ and $i$). Then for every level $\\mathcal{L}$, the Chebyshev inequality on windows holds.",
+   "proof": "Given $e_D,e_L,\\varepsilon$, a family $F$ attached to $\\mathcal{L}$ and its tied constants, take $x_1$ from \\ref{core-gm} for these constants. For $x$ in the window set beyond $x_1$, the tied threshold and the threshold of the attachment condition, the hypothesis provides an index $i$ satisfying the core condition at $x$; the attachment condition gives the matching \\texttt{EAtH}; \\ref{core-gm} then gives $G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "8bd38305e0786194"
+  },
+  "core-gm": {
+   "title": "From the height discrepancy to the prime sum",
+   "statement": "For every level $\\mathcal{L}$, all reals $e_D,e_L,K,c,e_K,C$ and every $\\varepsilon>0$, there is $x_1$ such that for every $x\\ge x_1$, every frame $\\varphi$ with host axioms $H$ and every finite set $T$ of indices of $\\varphi$: if the attachment condition $\\mathrm{EAtH}(\\mathcal{L},H,T,x,\\varepsilon,C)$ and the core condition $\\mathrm{CoreAtH}(H,T,e_D,e_L,K,c,e_K,\\varepsilon,x)$ hold, then\n\\[G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon},\\]\nwith $G_{\\mathcal{L}}$ the centred prime sum of \\ref{g-m}. (\\texttt{EAtH} and \\texttt{CoreAtH} are packages of identifications, sizes, scales and error bounds defined in the code.)",
+   "proof": "Choose $x_1$ as the maximum of three thresholds: the one of \\ref{ch-core} for the parameters of the level (with the weight $1/(3o+1)$, whose absolute value is at most $1$), one making the size conditions of the family hold, and one making $x^\\varepsilon\\ge1+4o$. Unpack the core condition into its identification, size, window and error components. \\ref{ch-top} bounds the discrepancy at each index of the unit set; \\ref{ch-core} averages these bounds over characters to bound $G_{\\mathcal{L}}(x)$ by $x^{1/2+(C'+3)\\varepsilon}$ plus a remainder; the remaining steps absorb the remainder and the level-dependent constants into the factor $x^{(e_D+e_L+7)\\varepsilon}$ for large $x$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "66b8e62b5f529cac"
+  },
+  "ch-top": {
+   "title": "The discrepancy at one index",
+   "statement": "Let $H$ be a finite abelian group and let $D$ be an arithmetic datum on $H$, together with the data of the code's \\texttt{Data} structure (index sets $U_0$, $W(u_0)$ and a set \\texttt{Top}, sizes $m,f$, a scale $x$ and a parameter $\\varepsilon$), a translation $u\\mapsto\\mathrm{tr}(u)\\in H$, constants $C$, reals $X'',e_K,K$, a function $\\ell$ on additive characters of $E_0\\times H$, an integer $N$, finite subsets $T,T_2\\subseteq H$, weights $a$ and $w$, and bijections $\\mathrm{Top}\\simeq T$ and $\\mathrm{Fin}\\,f\\simeq\\Phi$. Assume the identification \\texttt{IdentU}, the size data \\texttt{SizeData}$_2$, the error windows \\texttt{ErrWindows}, the norm bounds \\texttt{BNBoundsU} and the largeness condition \\texttt{LargeX}. Then for every $u\\in U_0$ the discrepancy $\\mathrm{gapA}(\\mathrm{tr}(u))$ satisfies\n\\[\\mathrm{gapA}(\\mathrm{tr}(u))\\le x^{C_{\\mathrm{Err}}\\varepsilon}\\cdot E\\bigl(x,\\varepsilon,|H|,|T|,|T_2|,m,b,k,a\\bigr),\\]\nwhere $E$ is the explicit error bracket \\texttt{errorBracketSizeWindows} of the code and $b,k,a$ are parameters of the data.",
+   "proof": "By the identification, $\\mathrm{gapA}(\\mathrm{tr}(u))$ equals the difference $\\mathrm{ASK}(u)-\\mathrm{Main}(u)$ of two sums of the data. The size data bound this difference by an error term at $u$; the error windows and the largeness condition bound that error term by $x^{C_{\\mathrm{Err}}\\varepsilon}$ times a textual error expression; and the norm bounds, with $|\\mathrm{Top}|=|T|$, bound the expression by the error bracket.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "8b583e2efffcd3bd"
+  },
+  "ch-core": {
+   "title": "Averaging over characters",
+   "statement": "Let $C\\ge0$, $\\varepsilon>0$ and $C_E,K_o,c,M$ be reals with $|c|\\le1$. There is $x_1$ such that for every $x\\ge x_1$, every finite abelian group $H$, every arithmetic datum $D$ on $H$ with host facts for a set $S$, and all data $m,\\ell,N,T,T_2,a,w,b,b',k,a_E,\\eta,X',\\theta$, a subgroup $A_0\\le H$ and a finite set $K_p$ of additive characters, the following holds. If $b>0$, $a_E\\ge0$, $k>0$, $m\\le x^{1/2+\\varepsilon/2}$, $xm\\le k$, the size conditions \\texttt{SizesA}, the thin-scale condition \\texttt{ThinScales}, the cost windows \\texttt{CostWindows}, the remainder size \\texttt{RestSize}, $T_2\\subseteq A_0$, the character comparison \\texttt{CharsA} (with constants $c,M,K_o,C_E,\\varepsilon$), and for every $u\\in A_0$ the discrepancy bound\n\\[\\mathrm{gapA}(u)\\le x^{C\\varepsilon}\\,E(x,\\varepsilon,|H|,|T|,|T_2|,m,b,k,a_E)\\]\nhold, then\n\\[\\mathrm{GmA}(D,\\ell,K_p,c,x)\\le x^{1/2+(C+3)\\varepsilon}+\\mathrm{SigA}(D,\\ell,A_0,K_p,x).\\]",
+   "proof": "Fix the constant $C_d$ of an integral estimate for derivatives and take $x_1$ large enough that $x^{3\\varepsilon/8}\\ge26$ and $x^{1/4}$ exceeds an explicit combination of $C_d,K_o,M,C_E$. Combine the size and remainder conditions into the size windows at $x$. Then expand $\\mathrm{GmA}$ by orthogonality of the additive characters in $K_p$ over $A_0$, bound the contribution of each unit index by the assumed discrepancy bound, and collect the scale estimates: the main part is at most $x^{1/2+(C+3)\\varepsilon}$, and what is left is the term $\\mathrm{SigA}$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "2f2609af4de05592"
+  },
+  "form-b": {
+   "title": "The analytic criterion for a level",
+   "statement": "For every level $\\mathcal{L}$, every $\\lambda>1$ and every $\\theta\\in(0,1)$: if the set $\\{x:\\ G_{\\mathcal{L}}(x)\\le x^\\theta\\}$ contains windows $[Y,Y^\\lambda]$ with $Y$ arbitrarily large, then $L(s,\\psi)\\neq0$ for every kept character $\\psi$ of $\\mathcal{L}$ and every $s$ with $\\operatorname{Re}s>\\theta$. Here $G_{\\mathcal{L}}$ is the centred prime sum of \\ref{g-m}.",
+   "proof": "A level corresponds to a character family with the same prime sum and the same characters (a lemma of the code). Apply \\ref{landau} to that family with $\\delta=\\lambda-1$ and $C=1$; the window hypothesis is exactly the one given.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "b5b84695b2d8f68c"
+  },
+  "landau": {
+   "title": "Power windows exclude zeros",
+   "statement": "A \\emph{character family} $F$ is a finite set of indices $i$, each with a modulus $N_i\\ge1$, a Dirichlet character $\\chi_i$ modulo $N_i$ and a weight $a_i>0$, such that $\\chi_i\\neq1$ unless $N_i=1$. Its prime sum is $G_F(y)=\\sum_i a_i\\operatorname{Re}G_{\\chi_i}(y)$, where $G_\\chi$ is the centred sum $\\sum_{n\\le y}\\Lambda(n)\\chi(n)(y/n-1)$ completed by its main term ($-y\\log y+(1+\\gamma)y$ for the trivial character, $+\\,y\\,L'(1,\\chi)/L(1,\\chi)$ otherwise).\n\nLet $F$ be a character family, $0<\\theta<1$, $\\delta>0$ and $C\\in\\mathbb{R}$. Suppose that for every $Y_0$ there is $Y\\ge Y_0$ with $G_F(y)\\le C\\,y^\\theta$ for all $y\\in[Y,Y^{1+\\delta}]$. Then $L(s,\\chi_i)\\neq0$ for every $i$ and every $s$ with $\\operatorname{Re}s>\\theta$.",
+   "proof": "Such a one-sided bound on arbitrarily late windows implies the integrated window hypothesis of \\ref{landau-lemma} (with $R$ a multiple of $y^\\theta$, the weighted integral over $[Y,Y^{1+\\delta}]$ grows only like $\\log Y$, hence is eventually below $Y^\\eta$); then apply \\ref{landau-lemma}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "54feffae792fb666"
+  },
+  "landau-lemma": {
+   "title": "Zero-free region from the window hypothesis",
+   "statement": "A \\emph{character family} $F$ is a finite set of indices $i$, each with a modulus $N_i\\ge1$, a Dirichlet character $\\chi_i$ modulo $N_i$ and a weight $a_i>0$, such that $\\chi_i\\neq1$ unless $N_i=1$. Its prime sum is $G_F(y)=\\sum_i a_i\\operatorname{Re}G_{\\chi_i}(y)$, where $G_\\chi$ is the centred sum $\\sum_{n\\le y}\\Lambda(n)\\chi(n)(y/n-1)$ completed by its main term ($-y\\log y+(1+\\gamma)y$ for the trivial character, $+\\,y\\,L'(1,\\chi)/L(1,\\chi)$ otherwise).\n\nLet $F$ be a character family, $0<\\theta<1$ and $\\delta>0$. Assume the window hypothesis: for every $\\eta>0$ and every $Y_0$ there are $Y\\ge Y_0$ and a function $R\\ge0$ on $[Y,Y^{1+\\delta}]$ with $G_F\\le R$ there, $R(y)y^{-\\theta-1}$ integrable there, and\n\\[\\int_Y^{Y^{1+\\delta}}R(y)\\,y^{-\\theta-1}\\,dy\\le Y^\\eta.\\]\nThen $L(s,\\chi_i)\\neq0$ for every $i$ and every $s$ with $\\operatorname{Re}s>\\theta$.",
+   "proof": "Take the pole data of \\ref{pole}. After the change of variables $y=e^u$ the hypothesis becomes the window hypothesis for $g(u)=G_F(e^u)$ on $[U,(1+\\delta)U]$, so \\ref{oscillation} shows that every point of the zero set $Z$ has real part at most $\\theta$. A zero of $L(\\cdot,\\chi_i)$ with $\\theta<\\operatorname{Re}s<1$ would lie in $Z$, and there are no zeros with $\\operatorname{Re}s\\ge1$ (a classical fact, proved in the code for each character of the family).",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "724c361c7e84fdac"
+  },
+  "pole": {
+   "title": "Pole data for a character family",
+   "statement": "A \\emph{character family} $F$ is a finite set of indices $i$, each with a modulus $N_i\\ge1$, a Dirichlet character $\\chi_i$ modulo $N_i$ and a weight $a_i>0$, such that $\\chi_i\\neq1$ unless $N_i=1$. Its prime sum is $G_F(y)=\\sum_i a_i\\operatorname{Re}G_{\\chi_i}(y)$, where $G_\\chi$ is the centred sum $\\sum_{n\\le y}\\Lambda(n)\\chi(n)(y/n-1)$ completed by its main term ($-y\\log y+(1+\\gamma)y$ for the trivial character, $+\\,y\\,L'(1,\\chi)/L(1,\\chi)$ otherwise).\n\nFor every character family $F$ there is $\\Phi:\\mathbb{C}\\to\\mathbb{C}$ such that, with $g(u)=G_F(e^u)$ and $Z$ the set of $\\rho$ with $\\operatorname{Re}\\rho>0$ at which some $L(\\cdot,\\chi_i)$ vanishes at $\\rho$ or at $\\bar\\rho$:\n\\begin{enumerate}\n\\item $g$ is measurable and $|g(u)|\\le Ce^{2u}$ for $u\\ge0$;\n\\item $\\Phi(s)=\\int_0^\\infty g(u)e^{-su}\\,du$ for $\\operatorname{Re}s>2$;\n\\item every point of $Z$ has positive real part, and $Z$ has no accumulation point in $\\operatorname{Re}s>0$;\n\\item $\\Phi$ is holomorphic on $\\{\\operatorname{Re}s>0\\}\\setminus Z$;\n\\item at each $\\rho\\in Z$, $\\Phi(s)=c/(s-\\rho)+h(s)$ near $\\rho$ with $h$ analytic at $\\rho$ and $c\\neq0$, and $c$ is real and positive when $\\rho$ is real.\n\\end{enumerate}",
+   "proof": "Build, for each character $\\chi_i$ and for $\\chi_i^{-1}$, the Laplace transform of the corresponding centred sum with its own pole data (given by a lemma of the code for a single character), and take $\\Phi(s)=\\sum_i\\frac{a_i}{2}\\bigl(\\Phi_{\\chi_i}(s)+\\Phi_{\\chi_i^{-1}}(s)\\bigr)$; the real part of $G_{\\chi_i}$ is the average of the sums for $\\chi_i$ and its conjugate. Zeros of $L(\\cdot,\\chi_i)$ at $\\bar\\rho$ are zeros of $L(\\cdot,\\chi_i^{-1})$ at $\\rho$. The growth bound is the sum of the bounds for each character, and the positivity of the weights makes the residues at real points positive.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "104c995a6dd0fa77"
+  },
+  "oscillation": {
+   "title": "An isolated pole beats a window bound",
+   "statement": "Let $g:\\mathbb{R}\\to\\mathbb{R}$, $\\Phi:\\mathbb{C}\\to\\mathbb{C}$ and $Z\\subseteq\\mathbb{C}$ satisfy the conditions listed in \\ref{pole}: $g$ is measurable with $|g(u)|\\le Ce^{2u}$ for $u\\ge0$; $\\Phi(s)=\\int_0^\\infty g(u)e^{-su}\\,du$ for $\\operatorname{Re}s>2$; every point of $Z$ has positive real part, and $Z$ has no accumulation point in $\\operatorname{Re}s>0$; $\\Phi$ is holomorphic on $\\{\\operatorname{Re}s>0\\}\\setminus Z$; and at each $\\rho\\in Z$, $\\Phi$ has a simple pole with nonzero residue $c$, real and positive when $\\rho$ is real. Let $0<\\theta<1$, $\\delta>0$, and assume: for every $\\eta>0$ and every $U_0$ there are $U\\ge U_0$ and a function $R$ with $0\\le R$ and $g\\le R$ on $[U,(1+\\delta)U]$, such that $u\\mapsto R(u)e^{-\\theta u}$ is integrable on $[U,(1+\\delta)U]$ and\n\\[\\int_U^{(1+\\delta)U}R(u)\\,e^{-\\theta u}\\,du\\le e^{\\eta U}.\\]\nThen every $\\rho\\in Z$ has $\\operatorname{Re}\\rho\\le\\theta$.",
+   "proof": "Suppose some $\\rho_0\\in Z$ has $\\operatorname{Re}\\rho_0>\\theta$. Fix $\\sigma$ beyond the real parts of all points of $Z$ in the relevant region. Either there is a disc around $\\sigma$ free of $Z$ that reaches a point of $Z$ right of $\\theta$, or the point of $Z$ with largest real part is real; in both cases choose a point $\\rho$ of $Z$ nearest to a point $z=\\sigma+i\\gamma$. Compare two estimates for the high derivatives $\\Phi^{(k)}(z)$: the pole at $\\rho$ with nonzero residue forces $|\\Phi^{(k)}(z)|$ to grow like $k!\\,|c|/d^{k+1}$, with $d=|z-\\rho|$; Cauchy's estimate on the $Z$-free disc, together with the window bound (which controls the Laplace integral from above on long windows), forces a smaller growth. For large $k$ these are incompatible.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "2905ba122c50eae8"
+  },
+  "alternate-rh": {
+   "title": "A second deduction of RH",
+   "statement": "Assume \\texttt{EveryCharacter} (for all $N\\ge1$, $\\chi$ modulo $N$ and $\\operatorname{Re}(s)>\\tfrac12$: $L(s,\\chi)\\neq0$ unless $\\chi=1$ and $s=1$). Then Mathlib's \\texttt{RiemannHypothesis} holds.",
+   "proof": "Let $s$ be a zero as in the Riemann Hypothesis and suppose $\\operatorname{Re}(s)\\neq\\tfrac12$. If $\\operatorname{Re}(s)>\\tfrac12$, the hypothesis gives $\\zeta(s)\\neq0$ (through the modulus-one character). If $\\operatorname{Re}(s)<\\tfrac12$, the hypothesis gives $\\zeta(1-s)\\neq0$; writing $\\zeta(s)$ as completed zeta divided by $\\Gamma_{\\mathbb{R}}(s)$, either completed zeta vanishes at $s$, hence at $1-s$ by symmetry, forcing $\\zeta(1-s)=0$, or $\\Gamma_{\\mathbb{R}}(s)=0$, which makes $s$ zero or a trivial zero; both are excluded. This argument is an alternative to the deduction that the main theorems use.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "121c9c483df8158f"
+  },
+  "rank": {
+   "title": "The geometric ranks",
+   "statement": "For a scale $s$ (with point $x$, parameter $\\varepsilon$ and auxiliary quantity $\\delta_1$) and ranks $R=(n,m,k,r,t,f,\\dots)$, $\\mathrm{RankVal}(s,R)$ means\n\\[x^{2+8\\varepsilon}\\le n\\le2x^{2+8\\varepsilon},\\qquad \\sqrt{x\\delta_1}\\le m\\le2\\sqrt{x\\delta_1},\\qquad x^{9/2+10\\varepsilon}\\le k\\le2x^{9/2+10\\varepsilon},\\]\nand $r+t=8fr+4+T(s)\\,n_W(R,s)$, with $T$ and $n_W$ functions of the code.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "5a1be546eeb4c3ce"
+  },
+  "minor": {
+   "title": "A minor divisible by a square root of p",
+   "statement": "Let $A$ be a commutative ring, $p$ a prime, $w\\in A$ with $w^2=p$, and $k,e\\in\\mathbb{N}$. Let $u,u'\\in A^{k+1}$ and $M,N'$ be $(k+1)\\times(k+1)$ matrices over $A$ with $M_{ba}^{p^e}\\equiv N'_{ba}\\pmod p$ for all $b,a$, and suppose $w$ divides $u_b$ and $u'_b$ for every $b\\neq0$. Then for every column $c$,\n\\[w\\ \\Big|\\ \\Bigl(\\sum_b u'_bN'_{bc}\\Bigr)\\Bigl(\\sum_b u_bM_{b0}\\Bigr)^{p^e}-\\Bigl(\\sum_b u'_bN'_{b0}\\Bigr)\\Bigl(\\sum_b u_bM_{bc}\\Bigr)^{p^e}.\\]",
+   "proof": "Work modulo $w$. Then $p=w^2\\equiv0$, so $M_{0a}^{p^e}\\equiv N'_{0a}$; and $\\sum_bx_bQ_{ba}\\equiv x_0Q_{0a}$ whenever $w\\mid x_b$ for $b\\neq0$. The expression becomes $u'_0N'_{0c}\\,u_0^{p^e}N'_{00}-u'_0N'_{00}\\,u_0^{p^e}N'_{0c}=0$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "63d6d40900edf465"
+  },
+  "behrend": {
+   "title": "Behrend sets have no short relations",
+   "statement": "Let $L,S,d,k\\in\\mathbb{N}$ with $L\\ge1$. Let $T\\subseteq\\mathbb{N}$ be the image of the sphere $\\{v\\in\\{0,\\dots,d-1\\}^S:\\ \\sum_m v_m^2=k\\}$ under the base-$4Ld$ encoding $v\\mapsto\\sum_m v_m(4Ld)^m$. Then $T$ has no short relation: for pairwise distinct $s_1,s_2,s_3\\in T$ and integers $i\\neq j$ with $0<|i|,|j|\\le L$,\n\\[j\\,(s_2-s_1)\\neq i\\,(s_3-s_1).\\]",
+   "proof": "Suppose $j(s_2-s_1)=i(s_3-s_1)$ with $s_r$ the encodings of $v_r$. Each digit difference $j(v_{2,m}-v_{1,m})-i(v_{3,m}-v_{1,m})$ has absolute value less than $4Ld$, so, as there are no carries in base $4Ld$, the relation holds digit by digit: $j(v_2-v_1)=i(v_3-v_1)$ as vectors. Then $v_1,v_2,v_3$ lie on a line; since $i\\neq j$ and the points are distinct, they are three distinct points of a sphere on one line, which is impossible since a line meets a sphere in at most two points.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "908c0043d107a2b8"
+  },
+  "empty-data": {
+   "title": "A constant period weight",
+   "statement": "Consider the data of the code: a base $B$, the successive packages up to a ``real pack'' $W$ satisfying all family conditions (\\texttt{AllFamilyConditions}), a word $u$, and a geometric family $a$ for $W$ and $u$ that satisfies \\texttt{Is} and \\texttt{True}. For every index $j$ with $j+2\\le m$ (the rank $m$ of $B$) there is a nonzero complex number $v$ such that, for every $t$, every quadratic extension datum $J$ for $a$ and $t$ that \\texttt{Reads}, and every $\\alpha$,\n\\[\\mathrm{volLev}\\bigl(\\mathrm{vol}_j,\\,U_j(\\iota_j\\alpha)\\bigr)\\cdot\\mathrm{wt}_j(\\alpha)=v,\\]\nwhere $\\mathrm{volLev}$ is the volume of a level subgroup for the measure of the $j$-th stage and $\\mathrm{wt}_j$ the weight of $J$.",
+   "proof": "A geometric step of the code provides a subgroup $U_p$ attached to the stage $j$. For every admissible $J$ and $\\alpha$, the level subgroup $U_j(\\iota_j\\alpha)$ and $U_p$ are compared through a relative index that factors as a product over places; the representatives of the unitary double cosets and the archimedean volume computation then show that the product of the volume and the weight equals the volume of $U_p$, and that both factors are nonzero. If some admissible $J$ with a nonempty character set exists, $v=\\mathrm{volLev}(\\mathrm{vol}_j,U_p)$ works and is nonzero. If none exists, the statement is vacuous and the proof takes $v=1$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "1e98846212547a38"
+  },
+  "slope": {
+   "title": "The lattice slope inequality",
+   "statement": "Assume $\\mathrm{SlopeLeMuMax}$: for every finite-dimensional real inner product space $E$, every discrete subgroup $L\\subseteq E$ (a $\\mathbb{Z}$-submodule with the discrete topology) and every nonzero submodule $N\\subseteq L$, $\\mathrm{slope}(N)\\le\\mu_{\\max}(L)$. Then $\\mathrm{SlopeInequality}$ holds: for finite-dimensional real inner product spaces $E,F$, discrete subgroups $L\\subseteq E$, $M\\subseteq F$ with $L\\neq0$, every injective $\\mathbb{Z}$-linear map $\\varphi:L\\to M$ and every $C$ with $\\|\\varphi(x)\\|\\le C\\|x\\|$ for all $x\\in L$,\n\\[\\mathrm{slope}(L)\\le\\mu_{\\max}(M)+\\log C.\\]\nHere $\\mathrm{slope}$ and $\\mu_{\\max}$ are the slope of a lattice and the maximal slope of its sublattices, as defined in the code.",
+   "proof": "Let $N=\\varphi(L)\\subseteq M$, a nonzero discrete subgroup isomorphic to $L$. A Gram determinant comparison shows that the covolume of $N$ is at most $C^{\\operatorname{rank}L}$ times that of $L$, so $\\mathrm{slope}(L)\\le\\mathrm{slope}(N)+\\log C$; and $\\mathrm{slope}(N)\\le\\mu_{\\max}(M)$ by the hypothesis.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "455bcb1dae9e9b25"
+  },
+  "tower-window-from-lemma-k": {
+   "title": "Tower constants from duality",
+   "statement": "Assume global Poitou--Tate duality (\\texttt{PoitouTateDuality}), local finiteness (\\texttt{LocalFinitenessK}) and local Tate duality (\\texttt{LocalTateDualityK}), the Ferrero--Washington statement, and that $\\mathrm{LemmaK}(C_K)$ holds for some $C_K$. Then there are tower constants $K$ (\\texttt{BConst}) such that $\\mathrm{ThmBab}(K,C_t)$ holds for every $C_t\\ge1$.",
+   "proof": "The duality statements give the tower bound \\texttt{ABound} for every tower by \\ref{tower-bound-from-rank}. Together with Ferrero--Washington, this yields the inputs \\texttt{FixedIn} (fixed odd primes) and \\texttt{TwoIn} (two-adic bases), and \\ref{tower-window-constants} concludes.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "d6e7bff330fefc5f"
+  },
+  "tower-window-constants": {
+   "title": "One set of tower constants",
+   "statement": "If $\\mathrm{LemmaK}(C_K)$ holds for some $C_K$, and \\texttt{FixedIn} and \\texttt{TwoIn} hold, then there are tower constants $K$ such that $\\mathrm{ThmBab}(K,C_t)$ holds for every $C_t\\ge1$.\n\nIn outline (the atlas's description), $\\mathrm{ThmBab}$ asks for windows of scales avoiding the forbidden ranges of finitely many exceptional twists, with lengths bounded through the tower constants.",
+   "proof": "Replace $C_K$ by $\\max(C_K,1)$ (\\texttt{LemmaK} is monotone). Choose the two-adic rank $R_0$ from \\texttt{TwoIn} and, for each prime $\\ell$ and abelian field, a rank $R_\\ell$ from \\texttt{FixedIn} when one exists; these define $K$. For given $C_t\\ge1$, the remaining work collects the exceptional twists and finds one interval of scales avoiding all their forbidden ranges.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "d1b9f78a5904fc72"
+  },
+  "tower-bound-from-rank": {
+   "title": "A bound for each tower",
+   "statement": "Assume global Poitou--Tate duality (\\texttt{PoitouTateDuality}), local finiteness (\\texttt{LocalFinitenessK}) and local Tate duality (\\texttt{LocalTateDualityK}). Let $\\ell$ be a prime, $L_0$ a number field and $R\\in\\mathbb{N}$ such that $(\\ell,L_0,R)$ is a tower (\\texttt{IsTower}). Then the tower bound $\\mathrm{ABound}(\\ell,R,L_0)$ holds.\n\nIn outline (the atlas's description), $\\mathrm{ABound}$ consists of a bound of the relevant cohomological lengths away from at most $R$ $\\ell$-adic centres, and a bound in terms of a fixed layer.",
+   "proof": "Choose a Galois element $\\gamma$ generating the cyclotomic direction at a suitable level $c$, with a primitive $\\ell^c$-th root of unity in $L_0$ (a lemma of the code); show that the twists descend along $\\gamma$; then apply \\ref{tower-operator-bound}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "22acbad6a94f4cd3"
+  },
+  "tower-operator-bound": {
+   "title": "Controlling twists by the fixed layer",
+   "statement": "Assume global Poitou--Tate duality (\\texttt{PoitouTateDuality}), local finiteness (\\texttt{LocalFinitenessK}) and local Tate duality (\\texttt{LocalTateDualityK}). Let $(\\ell,L_0,R)$ be a tower, $\\gamma$ an element of the absolute Galois group of $L_0$ whose cyclotomic character has level $c$, suppose $L_0$ contains a primitive $\\ell^c$-th root of unity, and suppose the twists descend along $\\gamma$ (\\texttt{Descends}). Then $\\mathrm{ABound}(\\ell,R,L_0)$ holds.",
+   "proof": "The tower module is generated by $R$ elements, and $\\gamma$ acts unipotently modulo $\\ell$. The first part of the bound comes from at most $R$ centres in $\\mathbb{Z}_\\ell$ outside which the twisted lengths are controlled (the descent equality identifies the lengths). The second part, for all twists, uses descent and duality to bound the lengths by the fixed-layer $H^2$ length plus $R$ times the excess layer index.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "d0ad808cf025c598"
+  },
+  "tower-class-rank": {
+   "title": "Ferrero--Washington",
+   "statement": "For every prime $\\ell$ and every abelian number field $K$ containing a primitive $\\ell$-th root of unity (a primitive fourth root of unity if $\\ell=2$), there is $r\\in\\mathbb{N}$ such that for every $n$ and every extension $K'$ of $K$ generated by the $\\ell^n$-th roots of unity,\n\\[\\bigl|\\mathrm{Cl}(K')/\\mathrm{Cl}(K')^\\ell\\bigr|\\le\\ell^r.\\]",
+   "proof": "Embed $K$ in a cyclotomic field, at a degree bounded by some $D$. A cyclotomic index estimate gives $B$ and $n_0$ bounding the index of $\\ell$-th powers in the class groups of the cyclotomic layers; descending to the layers $K'$ across degrees at most $D$ bounds the order by $D\\,\\ell^{n_0}B$, and $r=D\\,\\ell^{n_0}B$ works since $x<\\ell^x$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "950811491232bc9d"
+  },
+  "tower-fixed-growth": {
+   "title": "The bound for the reference layer",
+   "statement": "If \\texttt{LiteratureRankNHypothesis} holds, then $\\mathrm{LemmaK}(C_K)$ holds for some $C_K$.\n\nIn outline, $\\mathrm{LemmaK}(C_K)$ says: for every prime $\\ell$, every totally complex number field $L$ containing a primitive $\\ell$-th root of unity, or a primitive fourth root of unity if $\\ell=2$ (\\texttt{HasMuQ}), every algebraic closure, every local datum and every twist $e\\ge1$, the group $H^2$ of $\\mathbb{Z}_\\ell(e+1)$ is finite and\n\\[\\log\\bigl|H^2\\bigr|\\le\\exp\\Bigl((2e\\,[L:\\mathbb{Q}])^{C_K}\\,\\log\\bigl(2\\,|\\mathrm{disc}\\,L|\\bigr)\\Bigr).\\]",
+   "proof": "A reduction of the code from the rank-$N$ package, applied with an estimate for the rank of odd-degree integral homology.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "7c93a545689c3e29"
+  },
+  "counts-i": {
+   "title": "Counting case I",
+   "statement": "Assume \\texttt{HypothesesH}$'$, $\\mathrm{LemmaK}(C_K)$ for some $C_K$, Kato's statement \\texttt{KatoTwoW}, and unramified automorphy of coefficients \\texttt{AutomorphyUnramifiedCoefficientsAlt}. Then \\texttt{CountI} holds.\n\nIn outline (the atlas's description), case I bounds, away from the exceptional set and when $\\ell-1$ does not divide twice the twist, the sum over any allowed finite set of coefficient primes by one polynomial bound.",
+   "proof": "Combine a count of rank-three eigensystems (from the classical theorems of the package) with a rigidity bound for a single character (from Kato's statement, unramified automorphy and further cohomological inputs) into the common-integer statement \\texttt{PropGK} by \\ref{counts-common-integer}, and derive \\texttt{CountI} from it.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "b9b8c0858688910f"
+  },
+  "counts-ii-iii": {
+   "title": "Counting cases II and III",
+   "statement": "Assume \\texttt{HypothesesH}$'$, $\\mathrm{LemmaK}(C_K)$ for some $C_K$, and the density of symplectic images \\texttt{SymplecticFourImageDense}. Then \\texttt{CountII} and \\texttt{CountIII} hold.",
+   "proof": "Both follow from one rank-four symplectic theorem of the code, given symplectic rigidity, an eigensystem count, a residual Bernoulli nonvanishing statement, and, for each coefficient prime, the bounds derived from \\texttt{LemmaK}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "708ec2b697bdce6f"
+  },
+  "counts-v": {
+   "title": "Counting case V",
+   "statement": "Assume \\texttt{HypothesesH}$'$, $\\mathrm{LemmaK}(C_K)$ for some $C_K$, and the core statement \\texttt{ThmS6Core\\_s}. Then \\texttt{CountV} holds.",
+   "proof": "A rank-three inertia argument of the code gives case V from a reduced unitary lift (obtained from the core statement), local and global finiteness, duality and Euler-characteristic statements of the package, and a vanishing bound for hosts derived from \\texttt{LemmaK}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "bd0225deb7630692"
+  },
+  "counts-common-integer": {
+   "title": "A nonzero integer for one character orbit",
+   "statement": "If the eigensystem count \\texttt{NumberU3U\\_s} and the single-character bound \\texttt{OneCharU\\_s} hold, then \\texttt{PropGK} holds.\n\nIn outline (the atlas's description), \\texttt{PropGK} provides, for a field $K$, a twist, a level and an admissible auxiliary prime, a nonzero integer with a logarithmic size bound whose valuations bound the local lengths at the other eligible primes.",
+   "proof": "Fix $K$. If $K$ is not an imaginary quadratic field, the conclusion holds vacuously (with constants $0$ and the integer $1$), since the relevant characters live on imaginary quadratic fields. Otherwise apply the eigensystem count to $K$, and for each admissible twist, level and prime (not dividing $30N$ or the discriminant) combine it with the single-character bound.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "f84747c6e679042b"
+  },
+  "counts-window": {
+   "title": "From counts to the window",
+   "statement": "Assume global Poitou--Tate duality (\\texttt{PoitouTateDuality}), local finiteness (\\texttt{LocalFinitenessK}) and local Tate duality (\\texttt{LocalTateDualityK}), $\\mathrm{LemmaK}(C_K)$, $\\mathrm{ThmBab}(K,401)$ for tower constants $K$, the freeness statement \\texttt{ThmBcFree}, and \\texttt{CountI}, \\texttt{CountII}, \\texttt{CountIII}, \\texttt{CountV}, \\texttt{CountZ}. Then \\texttt{VWin} holds.",
+   "proof": "\\ref{counts-joint} gives the joint window \\texttt{JointWin} at exponent $401$; \\texttt{ThmBcFree} is equivalent to the negative-part bound at that exponent; a lemma of the code combines the two into \\texttt{VWin}.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "89a4b3bc68e5e2af"
+  },
+  "counts-joint": {
+   "title": "One interval for both bounds",
+   "statement": "Under the hypotheses of \\ref{counts-window} except \\texttt{ThmBcFree}, the joint window statement $\\mathrm{JointWin}(401)$ holds.",
+   "proof": "Apply the height estimate \\ref{counts-height} with the same tower constants on the interval chosen by $\\mathrm{ThmBab}(K,401)$; a lemma of the code turns the two into the joint window.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "934aa9e9ef7a9eb9"
+  },
+  "counts-height": {
+   "title": "The height estimate on windows",
+   "statement": "Assume global Poitou--Tate duality (\\texttt{PoitouTateDuality}), local finiteness (\\texttt{LocalFinitenessK}) and local Tate duality (\\texttt{LocalTateDualityK}), $\\mathrm{LemmaK}(C_K)$, and \\texttt{CountI}, \\texttt{CountII}, \\texttt{CountIII}, \\texttt{CountV}, \\texttt{CountZ}. Then for all tower constants $K$ and every $C_t>0$, $\\mathrm{ThmHV}(K,C_t)$ holds.",
+   "proof": "A lemma of the code specialises the pointwise estimate \\ref{counts-pointwise} to the windows.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "15f3d95df9a6ea69"
+  },
+  "counts-pointwise": {
+   "title": "The pointwise estimate",
+   "statement": "Under the hypotheses of \\ref{counts-height}, the pointwise estimate \\texttt{PointHV} holds.\n\nIn outline (the atlas's description), once the character and the layer index are fixed, one polynomial bound controls the positive cohomological sum on eligible hosts, up to a multiple of the layer budget.",
+   "proof": "Split the sum into primes inside and outside the exceptional set. \\ref{counts-inside} bounds the first part, using cases II and V, the strict-threshold case \\texttt{CountVs} (derived from duality and \\texttt{LemmaK}) and case IV (a theorem of the code); \\ref{counts-outside} bounds the second, using cases I, Z, II and III. A lemma of the code adds them.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "251b4a1c3164726f"
+  },
+  "counts-inside": {
+   "title": "Inside the exceptional set",
+   "statement": "If \\texttt{CountII}, \\texttt{CountV}, \\texttt{CountVs} and \\texttt{CountIV} hold, then \\texttt{SumIn} holds.\n\nIn outline (the atlas's description), for a fixed character, exceptional coefficient prime and layer index, the positive-part sum at that prime is at most $(Nt)^C+C\\,B$ when the fixed layer has budget $B$.",
+   "proof": "Take the constants $C_2,C_5,C_6$ of cases II, V and Vs for the character and $C_4$ of case IV for the prime and layer, and let $C_m=\\max(C_2,C_5,C_6)$. The constant $C_4+2C_m+9+\\ell N$ works: twist one is handled by cases V and Vs according to the threshold, higher twists by case II or, in the odd-order branch, by case IV with the layer bound.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "2c568e5ab6111424"
+  },
+  "counts-outside": {
+   "title": "Outside the exceptional set",
+   "statement": "If \\texttt{CountI}, \\texttt{CountZ}, \\texttt{CountII} and \\texttt{CountIII} hold, then \\texttt{SumOut} holds.\n\nIn outline (the atlas's description), with a common exponent and two auxiliary primes chosen before the host, the positive-part sum over any allowed finite set of non-exceptional odd primes is at most $(Nt)^C$.",
+   "proof": "Take the exponent and the auxiliary primes from case I and the constants of cases Z, II, III, and use $C_1+3\\max(C_Z,C_2,C_3)+4$. Case I bounds the contribution of primes with $\\ell-1\\nmid 2t$; for the remaining primes, $\\ell-1$ divides twice the twist, which bounds their number, and cases Z, II and III bound each contribution.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "6667f54fd73e250b"
+  },
+  "moment-target": {
+   "title": "The first moment of the Chebyshev error",
+   "statement": "$\\mathrm{PsiZeroConst}$ is the proposition\n\\[\\lim_{U\\to\\infty}\\int_1^U\\frac{\\psi(u)-u}{u^2}\\,du=-1-\\gamma,\\]\nwhere $\\psi(u)=\\sum_{1\\le n\\le u}\\Lambda(n)$ is Chebyshev's function and $\\gamma$ is Euler's constant.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "proof": "",
+   "_src": "81c9d55f032eaa55"
+  },
+  "moment-theorem": {
+   "title": "Evaluating the first moment",
+   "statement": "$\\displaystyle\\lim_{U\\to\\infty}\\int_1^U\\frac{\\psi(u)-u}{u^2}\\,du=-1-\\gamma$; that is, \\ref{moment-target} holds.",
+   "proof": "This is \\ref{moment-calculation}, which is a private theorem of another file; this public theorem only restates it. No form of the Riemann Hypothesis is assumed.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "b5ab8dba9db79042"
+  },
+  "moment-calculation": {
+   "title": "The first moment, computed",
+   "statement": "$\\displaystyle\\lim_{U\\to\\infty}\\int_1^U\\frac{\\psi(u)-u}{u^2}\\,du=-1-\\gamma$ (\\ref{moment-target}).",
+   "proof": "Let $r(t)=\\psi(t)-t$. By \\ref{moment-majorant} at the modulus one, $|r(t)|\\le Kt/\\log^2t$ for large $t$. For real $\\sigma>1$, partial summation and the Dirichlet series of $\\Lambda$ give\n\\[\\sigma\\int_1^\\infty r(t)\\,t^{-\\sigma-1}\\,dt=-\\Bigl(\\frac{\\zeta'(\\sigma)}{\\zeta(\\sigma)}+\\frac1{\\sigma-1}\\Bigr)-1.\\]\nAs $\\sigma\\to1^+$, the left side tends to $\\int_1^\\infty r(t)\\,t^{-2}\\,dt$ by \\ref{moment-dominated}, and the right side tends to $-\\gamma-1$ by \\ref{moment-laurent}. The improper integral thus equals $-1-\\gamma$, and it is the limit of the truncated integrals because the integrand is integrable.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "ae6221879da65860"
+  },
+  "moment-majorant": {
+   "title": "A remainder bound for each character",
+   "statement": "Let $q\\ge1$ and let $\\chi$ be a Dirichlet character modulo $q$. Put $m=1$ if $\\chi$ is trivial and $m=0$ otherwise. There are $K$ and $x_1>1$ such that for all $t\\ge x_1$\n\\[\\Bigl|\\sum_{1\\le n\\le t}\\Lambda(n)\\chi(n)-m\\,t\\Bigr|\\le\\frac{K\\,t}{(\\log t)^2}.\\]",
+   "proof": "By the Siegel--Walfisz theorem (in the code, in the form: for $q\\le\\log t$, the error is at most $Ct\\,e^{-c\\sqrt{\\log t}}$), applied once $t$ is large enough that $q\\le\\log t$; and $e^{-c\\sqrt{\\log t}}\\le 24/(c^4\\log^2t)$, which follows from $e^{u}\\ge u^4/24$ with $u=c\\sqrt{\\log t}$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "9c4d46c89b4d7f3c"
+  },
+  "moment-dominated": {
+   "title": "Passing the Mellin integral to one",
+   "statement": "Let $a:\\mathbb{N}\\to\\mathbb{C}$ and $m\\in\\mathbb{C}$, and put $r(t)=\\sum_{1\\le k\\le t}a(k)-mt$. Suppose there are $K$ and $x_1>1$ with $|r(t)|\\le Kt/(\\log t)^2$ for $t\\ge x_1$. Then, as $\\sigma\\to1^+$ through real values,\n\\[\\sigma\\int_1^\\infty r(t)\\,t^{-\\sigma-1}\\,dt\\ \\longrightarrow\\ \\int_1^\\infty r(t)\\,t^{-2}\\,dt.\\]",
+   "proof": "The integrands are measurable and, for $\\sigma\\ge1$, bounded by $|r(t)|t^{-2}$, which is integrable on $(1,\\infty)$ thanks to the bound on $r$. Dominated convergence gives the limit of the integrals, and the factor $\\sigma$ tends to $1$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "da4c8424e964cfd3"
+  },
+  "moment-laurent": {
+   "title": "Euler's constant from the logarithmic derivative",
+   "statement": "As $s\\to1$ in $\\mathbb{C}\\setminus\\{1\\}$,\n\\[\\frac{\\zeta'(s)}{\\zeta(s)}+\\frac{1}{s-1}\\ \\longrightarrow\\ \\gamma.\\]",
+   "proof": "Let $g(s)=(s-1)\\zeta(s)$ for $s\\neq1$ and $g(1)=1$. Since $\\zeta$ has a simple pole with residue $1$ at $s=1$, $g$ is continuous at $1$, hence entire. Near $1$, $\\zeta'/\\zeta+1/(s-1)=g'/g$, and $g'/g$ tends to $g'(1)/g(1)=g'(1)$, and $g'(1)=\\gamma$ is computed from Mathlib's limit $\\zeta(s)-\\frac{1}{s-1}\\to\\gamma$ as $s\\to1$.",
+   "used_sources": [
+    "atlas"
+   ],
+   "disagreements": [],
+   "_src": "9213003e86e4f4d9"
+  }
+ },
+ "checks": {
+  "main-rh": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2a144f51a41e1614"
+  },
+  "main-zeta": {
+   "verdict": "match",
+   "note": "",
+   "_src": "12f8525784e9acd7"
+  },
+  "main-right": {
+   "verdict": "match",
+   "note": "",
+   "_src": "750ca6cf022a6551"
+  },
+  "main-strip": {
+   "verdict": "match",
+   "note": "",
+   "_src": "88709aa7ae3f03e8"
+  },
+  "main-prim": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5b1536a230205a5f"
+  },
+  "stmt-zeta": {
+   "verdict": "match",
+   "note": "",
+   "_src": "7549da5d32745ea2"
+  },
+  "stmt-right": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2949b480a2c6e19e"
+  },
+  "stmt-strip": {
+   "verdict": "match",
+   "note": "",
+   "_src": "48e8f220bf2d8651"
+  },
+  "stmt-prim": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9cb80a6b0647cea7"
+  },
+  "g-m": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5d216278cd4d6c3d"
+  },
+  "window-def": {
+   "verdict": "match",
+   "note": "",
+   "_src": "8048f4ed84a3952e"
+  },
+  "vv": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2bce452c98a5ca55"
+  },
+  "vwin-def": {
+   "verdict": "match",
+   "note": "",
+   "_src": "af10192ab7ca4cd3"
+  },
+  "row-def": {
+   "verdict": "match",
+   "note": "",
+   "_src": "318283c4d425dcdf"
+  },
+  "rh-all": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f302577673f7f8ec"
+  },
+  "all-chi": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0905760da89b1ced"
+  },
+  "crit-all": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d410c355ef7368b3"
+  },
+  "claim-all": {
+   "verdict": "match",
+   "note": "",
+   "_src": "66404af1a3046204"
+  },
+  "rh-every": {
+   "verdict": "match",
+   "note": "",
+   "_src": "8c2b40f53ae6d7ca"
+  },
+  "rh-right": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1b0f5538ae84c1e8"
+  },
+  "vw-crit": {
+   "verdict": "match",
+   "note": "",
+   "_src": "cae20ebce7bd1b20"
+  },
+  "gamma": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9878886d3e261c7a"
+  },
+  "strip": {
+   "verdict": "match",
+   "note": "",
+   "_src": "736234728c97659c"
+  },
+  "prim-zero": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4d22e8b800704910"
+  },
+  "factor": {
+   "verdict": "match",
+   "note": "",
+   "_src": "eba4b065cc82f6bf"
+  },
+  "prim-reflect": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bb2a67b778794992"
+  },
+  "bundle-zeta": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b13eb940edad9461"
+  },
+  "every": {
+   "verdict": "match",
+   "note": "",
+   "_src": "ccb22561fd8e954c"
+  },
+  "from-row": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a90ef52fad823ef1"
+  },
+  "row-prod": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9136091365216467"
+  },
+  "row-geo": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d407af750472f24a"
+  },
+  "tlift": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e174ddf782030da5"
+  },
+  "geo-one": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b8e127d0a73f97d3"
+  },
+  "rec": {
+   "verdict": "match",
+   "note": "",
+   "_src": "32a1701dc58080c9"
+  },
+  "lit": {
+   "verdict": "match",
+   "note": "",
+   "_src": "84c97d653e58078e"
+  },
+  "open-record": {
+   "verdict": "match",
+   "note": "",
+   "_src": "068cd98ce4771c0e"
+  },
+  "eigen-package": {
+   "verdict": "match",
+   "note": "",
+   "_src": "85924ff4779aad42"
+  },
+  "theta-package": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3206cfa383bf6129"
+  },
+  "hodge-package": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2b6792730d38efa3"
+  },
+  "local-rec": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0ed14dc4c099ebe5"
+  },
+  "local-rec-proj": {
+   "verdict": "match",
+   "note": "",
+   "_src": "97338c9dad7fa633"
+  },
+  "green": {
+   "verdict": "match",
+   "note": "",
+   "_src": "7f5316e087ec29bf"
+  },
+  "linked-two-three": {
+   "verdict": "match",
+   "note": "",
+   "_src": "80ea182a15bc5954"
+  },
+  "goal-shape": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f7ca6a639c66f74d"
+  },
+  "shape-fields": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0fdeebd2f98ece29"
+  },
+  "tlift-def": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a084bb38ef7fbf01"
+  },
+  "theta-match": {
+   "verdict": "match",
+   "note": "",
+   "_src": "daa0071b24fb5cdb"
+  },
+  "covol": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0b7f680a8ef2e6a9"
+  },
+  "seven": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d900779fe4d15f2a"
+  },
+  "definite": {
+   "verdict": "match",
+   "note": "",
+   "_src": "432efde733707e19"
+  },
+  "every-green": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c4f516c7ee622d39"
+  },
+  "imprimitive": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bd72c0a7b36d175d"
+  },
+  "zero-green": {
+   "verdict": "match",
+   "note": "",
+   "_src": "447fa38c90cc4e59"
+  },
+  "shape": {
+   "verdict": "match",
+   "note": "",
+   "_src": "08b5a06263bde91b"
+  },
+  "family-design": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d9c1c8bee51418db"
+  },
+  "divin": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e3e9e1c81c73716c"
+  },
+  "vv-sum": {
+   "verdict": "match",
+   "note": "",
+   "_src": "86b675a22440d2db"
+  },
+  "supply": {
+   "verdict": "match",
+   "note": "",
+   "_src": "8123563d096523bb"
+  },
+  "vwin-row": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4c777049e4dcb919"
+  },
+  "window-inputs": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bf4f01e54420f9eb"
+  },
+  "depth-window": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c461de32e0765357"
+  },
+  "lit-window": {
+   "verdict": "match",
+   "note": "",
+   "_src": "269c754869dd9534"
+  },
+  "patch-window": {
+   "verdict": "match",
+   "note": "",
+   "_src": "236009581e272836"
+  },
+  "four-produce": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2e32e913c1ff9153"
+  },
+  "four-use": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f930a1f46d11893c"
+  },
+  "zero-top": {
+   "verdict": "match",
+   "note": "",
+   "_src": "8a18de0cfdfdb90f"
+  },
+  "tied-cyc": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0e5c5996173a60a5"
+  },
+  "tied": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3bb45c626dca7cb9"
+  },
+  "window-consumer": {
+   "verdict": "match",
+   "note": "",
+   "_src": "10df654d6bb65ee2"
+  },
+  "prime-bound": {
+   "verdict": "match",
+   "note": "",
+   "_src": "05564652fc13b07c"
+  },
+  "artin-window": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c775c2f14cee0f32"
+  },
+  "core-gm": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1567e53c862d8659"
+  },
+  "ch-top": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c3f95e3157ea7bb1"
+  },
+  "ch-core": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6a449ec655f185bc"
+  },
+  "form-b": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3718145d913ca09f"
+  },
+  "landau": {
+   "verdict": "match",
+   "note": "",
+   "_src": "dda00f37074a5a66"
+  },
+  "landau-lemma": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3ba6009da82a2ec8"
+  },
+  "pole": {
+   "verdict": "match",
+   "note": "",
+   "_src": "80fa7a28cabcb477"
+  },
+  "oscillation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2517923c0163d7a9"
+  },
+  "alternate-rh": {
+   "verdict": "match",
+   "note": "",
+   "_src": "444bdd7a2e97bc49"
+  },
+  "rank": {
+   "verdict": "match",
+   "note": "",
+   "_src": "602eaace9d519976"
+  },
+  "minor": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5135e7af8c6df5db"
+  },
+  "behrend": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1c4fa46a01e18c2f"
+  },
+  "empty-data": {
+   "verdict": "match",
+   "note": "",
+   "_src": "152530abb5f1b822"
+  },
+  "slope": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9feaef1ca909297a"
+  },
+  "tower-window-from-lemma-k": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0cb7aa3fdd04c2b0"
+  },
+  "tower-window-constants": {
+   "verdict": "match",
+   "note": "",
+   "_src": "484bb1fe8cd03a66"
+  },
+  "tower-bound-from-rank": {
+   "verdict": "match",
+   "note": "",
+   "_src": "fb6eb6c0d13f2655"
+  },
+  "tower-operator-bound": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3b19888cde7f49a6"
+  },
+  "tower-class-rank": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3795668db3b6046a"
+  },
+  "tower-fixed-growth": {
+   "verdict": "match",
+   "note": "",
+   "_src": "80c5488327b2aed0"
+  },
+  "counts-i": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c8373a63aa851444"
+  },
+  "counts-ii-iii": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4c5d41b8a712df0e"
+  },
+  "counts-v": {
+   "verdict": "match",
+   "note": "",
+   "_src": "ee4bbdeb2a8f4934"
+  },
+  "counts-common-integer": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1a491b891b269469"
+  },
+  "counts-window": {
+   "verdict": "match",
+   "note": "",
+   "_src": "35c9f8c0bb142d87"
+  },
+  "counts-joint": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f9873cd9f85d66d8"
+  },
+  "counts-height": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0861879beb8165eb"
+  },
+  "counts-pointwise": {
+   "verdict": "match",
+   "note": "",
+   "_src": "27108d04eed96abe"
+  },
+  "counts-inside": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5af94f552da4cee1"
+  },
+  "counts-outside": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5a0ee7b7c69b701a"
+  },
+  "moment-target": {
+   "verdict": "match",
+   "note": "",
+   "_src": "67f4ae3838f46462"
+  },
+  "moment-theorem": {
+   "verdict": "match",
+   "note": "",
+   "_src": "14879bb6d4841707"
+  },
+  "moment-calculation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b21812106def52ac"
+  },
+  "moment-majorant": {
+   "verdict": "match",
+   "note": "",
+   "_src": "fd123b0ebd8177c6"
+  },
+  "moment-dominated": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d528965a5e17d962"
+  },
+  "moment-laurent": {
+   "verdict": "match",
+   "note": "",
+   "_src": "7ecaed68e95a0a54"
+  }
+ },
+ "chapters": {
+  "endpoints": {
+   "intro": "The Lean release ends in five theorems: the Riemann Hypothesis in exactly the form Mathlib states it (\\ref{main-rh}), the same statement written out (\\ref{main-zeta}), and three forms of the Generalized Riemann Hypothesis for Dirichlet $L$-functions, namely nonvanishing for $\\operatorname{Re}s>\\tfrac12$ (\\ref{main-right}), zeros of the strip on the critical line for all characters (\\ref{main-strip}) and for primitive ones (\\ref{main-prim}). All five come from a single statement, \\texttt{EveryCharacter}: no Dirichlet $L$-function vanishes right of $\\tfrac12$, apart from the pole of the trivial one. This chapter records the statements and the short deductions that lead to them; everything deep is in the proof of \\ref{all-chi}. In his note announcing the work, the author says that the proof was found with Claude, that the Lean proof is complete and assumption-free, that no readable account exists yet, and that he expects the argument to become much shorter.",
+   "_src": "3ca222da8850c733"
+  },
+  "reflection": {
+   "intro": "Nonvanishing right of $\\tfrac12$ is all that has to be proved, because the functional equations reflect any zero on the left to a zero on the right. For $\\zeta$ this is \\ref{rh-right}: the Gamma, power and cosine factors in the functional equation do not vanish at a nontrivial zero. For a primitive character the completed $L$-function relates $s$ to $1-s$ and $\\chi$ to $\\chi^{-1}$ (\\ref{prim-reflect}), and \\ref{strip} handles all characters by first passing to the primitive one. These deductions are classical and use only Mathlib's theory of $L$-functions.",
+   "_src": "a14e3201ce90c3f4"
+  },
+  "descent": {
+   "intro": "An imprimitive character differs from the primitive character inducing it by finitely many Euler factors $1-\\chi^*(p)p^{-s}$, which do not vanish for $\\operatorname{Re}s>0$ (\\ref{factor}). So zeros pass from a character to its primitive version (\\ref{prim-zero}), and nonvanishing for primitive characters gives it for all characters (\\ref{imprimitive}). The chapter also contains \\ref{every-green}, the point where the three large inputs of the argument (\\texttt{Green}, the window property \\texttt{VWin}, and a record of hypotheses) are turned into \\texttt{EveryCharacter}.",
+   "_src": "f31c7acf0f060417"
+  },
+  "statistic": {
+   "intro": "The analytic argument controls a centred sum over primes rather than the zeros directly. For a level, a finite set of primitive characters generated by one character, the quantity is $G_{\\mathcal{L}}(y)$ of \\ref{g-m}: a ramp-weighted von Mangoldt sum $\\sum_{n\\le y}\\Lambda(n)(y/n-1)$ with its main terms removed exactly, plus weighted twisted sums for the other characters of the level. By the explicit formula its size reflects the zeros: under GRH it would be of order $\\sqrt y$, and the proof only needs a one-sided bound $G_{\\mathcal{L}}(x)\\le x^{1/2+O(\\varepsilon)}$ on long windows, in the form of \\ref{window-def}. The moment computation of this chapter (\\ref{moment-theorem}) evaluates $\\int_1^\\infty(\\psi(u)-u)u^{-2}\\,du=-1-\\gamma$ unconditionally; it fixes the constant $1+\\gamma$ in the centring. In the author's account, this switch from a determinant method to a von Mangoldt sum, with a sign from the explicit formula, is one step of the route.",
+   "_src": "cf8e23459a9c16aa"
+  },
+  "residues": {
+   "intro": "The Laplace transform of the family sum $u\\mapsto G_F(e^u)$ is meromorphic in $\\operatorname{Re}s>0$ with simple poles exactly at the zeros of the $L$-functions of the family (or of their conjugates), with residues that do not cancel because the weights are positive (\\ref{pole}). This is the bridge from prime sums to zeros.",
+   "_src": "4464b0476ca221e5"
+  },
+  "criterion": {
+   "intro": "A localised form of Landau's theorem: if the prime sum of a positive family stays below $Cy^\\theta$ on arbitrarily late windows $[Y,Y^{1+\\delta}]$, no $L$-function of the family vanishes right of $\\theta$ (\\ref{landau}). The proof compares high derivatives of the transform at a point near the nearest pole, which the window bound controls from above, with the growth that the pole forces (\\ref{oscillation}); the positivity of residues at real points is what lets a one-sided bound suffice. \\ref{form-b} applies the criterion to levels. The author describes the final estimate as a smoothed positivity statement obtained by iterating Parseval.",
+   "_src": "7249fec68ce71e85"
+  },
+  "choreography": {
+   "intro": "Here the arithmetic and the analysis meet, and the order of choices matters: the loss exponents are fixed first; given a would-be zero at $s$ with $\\operatorname{Re}s>\\tfrac12$, one picks $\\theta$ between $\\tfrac12$ and $\\operatorname{Re}s$, and only then $\\varepsilon$ small enough that $\\tfrac12+(e_D+e_L+7)\\varepsilon\\le\\theta$ (\\ref{window-consumer}). The arithmetic side must therefore supply, for every small $\\varepsilon$, families whose prime sums are at most $x^{1/2+(e_D+e_L+7)\\varepsilon}$ on arbitrarily late windows; the families may depend on $\\varepsilon$, the exponents may not. \\ref{zero-top} and \\ref{zero-green} assemble this for the cyclic level of every primitive character.",
+   "_src": "73ba580b03e11960"
+  },
+  "comparison": {
+   "intro": "This chapter turns arithmetic information into the bound on the prime sum. A finite Fourier argument on a group of characters (\\ref{ch-core}) and a bound for a geometric discrepancy at each index (\\ref{ch-top}) give $G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}$ for large $x$ (\\ref{core-gm}), once the host data at $x$ satisfy the attachment and core conditions; \\ref{artin-window} and \\ref{prime-bound} package this for the families used later. The square root comes from balancing two costs in the discrepancy, one growing like $x/m$ and one like $m$. The author's note mentions an integral structure glued across Hecke characters, a relative trace formula and a Cauchy--Schwarz step at this point.",
+   "_src": "b8ce942a4845a124"
+  },
+  "family": {
+   "intro": "The families are built from chains of theta lifts. In the author's description, iterated theta lifts between totally definite unitary groups, $U(X_0)\\to U(X_1)\\to\\dots\\to U(X_m)$ with $m$ of order $\\sqrt X$, play the role that multiplicity plays in Stepanov's function-field argument; norms, levels and cancellation are estimated with Chowla--Selberg, Weyl and the Siegel mass formula, a seesaw identifies periods of lifts with Bessel periods, and a slope inequality controls the cost of each lift. In the code, \\ref{family-design} produces families with the tied property from a list of closed conditions, with the loss exponents fixed at $e_D=2$, $e_L=0$ by \\ref{shape}; \\ref{rank} fixes the ranks, including a chain length of order $\\sqrt{x}$. Some local tools appear on their own: a minor divisible by a square root of $p$ (\\ref{minor}), the lattice slope inequality (\\ref{slope}), and a constant period weight (\\ref{empty-data}).",
+   "_src": "e422cfc489b61fed"
+  },
+  "hosts": {
+   "intro": "For each primitive character, the cohomological window of \\ref{vwin-def} supplies arithmetic hosts of width $\\tfrac32$ at all large scales (\\ref{supply}). The supply is per character; no host common to all characters is needed.",
+   "_src": "377f763716ef3dcb"
+  },
+  "cohomology": {
+   "intro": "The window property \\texttt{VWin} bounds, on whole intervals $[Y,Y^2]$, weighted lengths of locally trivial Galois cohomology of twisted modules by $\\sqrt{\\exp(x^\\varepsilon)}$, uniformly over the relevant fields (\\ref{vwin-def}, \\ref{vv}). It is derived from the Galois row (\\ref{vwin-row}) through a rank-$N$ package and patching, and then from two kinds of input: a tower argument, which finds windows avoiding the finitely many exceptional twists using Ferrero--Washington (\\ref{tower-class-rank}) and duality (\\ref{tower-window-from-lemma-k}), and a case analysis of the cohomological sums into counting cases I to V (\\ref{counts-pointwise}). According to the author's note, the square-root-quality remainder comes from a cohomological estimate in the style of Katz, and the classes left over in $H^1$ are handled by a weakened form of Vandiver's conjecture.",
+   "_src": "4c4a11baa0af9f84"
+  },
+  "primes": {
+   "intro": "The arithmetic argument chooses auxiliary primes and a tower. One self-contained tool is recorded here: sets built from integer points on a sphere and encoded in a large base have no short linear relations (\\ref{behrend}), the Behrend-type construction the author's note uses in the choice of a tower and calls probably unnecessary.",
+   "_src": "eef6eaac276b1c61"
+  },
+  "galois": {
+   "intro": "The Galois row $\\mathrm{Row0b}$ (\\ref{row-def}) asserts the existence of $\\ell$-adic Galois representations attached to regular algebraic polarized cuspidal representations of $\\mathrm{GL}_a$ over CM fields, with local--global compatibility. The code proves it (\\ref{row-prod}) from a theta-lift statement in high rank (\\ref{tlift-def}, \\ref{tlift}) and a geometric realization in weight one (\\ref{geo-one}). This is one of the two large parts of the proof; the statement resembles known theorems of the literature, but here it is proved inside the release.",
+   "_src": "0cc933e38d4af67d"
+  },
+  "inputs": {
+   "intro": "Below \\texttt{EveryCharacter}, the proof splits into two parts: the Galois row of the previous chapter, and an arithmetic theorem with seven inputs (\\ref{seven}): a unitary-group package, a local theta package, agreement of theta integrals, local matching, a covolume bound, local Langlands parameters and the window property. \\ref{from-row} builds all of them from the Galois row and the local parameters of \\ref{rec}. The packages are records of statements named after published results; each is derived inside the code from the record \\ref{open-record}. Such a name is where verification of what the code proves should start, not evidence of it.",
+   "_src": "f49e7d889cd05fa3"
+  }
+ }
+}

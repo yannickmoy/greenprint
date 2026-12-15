@@ -1,0 +1,25 @@
+\chapter{Mellin transform and positive residues}
+\label{chapter:residues}
+
+The Laplace transform of the family sum $u\mapsto G_F(e^u)$ is meromorphic in $\operatorname{Re}s>0$ with simple poles exactly at the zeros of the $L$-functions of the family (or of their conjugates), with residues that do not cancel because the weights are positive (\ref{pole}). This is the bridge from prime sums to zeros.
+
+\begin{proposition}[Pole data for a character family]
+\label{pole}
+\lean{Deduction.poleData}
+\leanok
+A \emph{character family} $F$ is a finite set of indices $i$, each with a modulus $N_i\ge1$, a Dirichlet character $\chi_i$ modulo $N_i$ and a weight $a_i>0$, such that $\chi_i\neq1$ unless $N_i=1$. Its prime sum is $G_F(y)=\sum_i a_i\operatorname{Re}G_{\chi_i}(y)$, where $G_\chi$ is the centred sum $\sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)$ completed by its main term ($-y\log y+(1+\gamma)y$ for the trivial character, $+\,y\,L'(1,\chi)/L(1,\chi)$ otherwise).
+
+For every character family $F$ there is $\Phi:\mathbb{C}\to\mathbb{C}$ such that, with $g(u)=G_F(e^u)$ and $Z$ the set of $\rho$ with $\operatorname{Re}\rho>0$ at which some $L(\cdot,\chi_i)$ vanishes at $\rho$ or at $\bar\rho$:
+\begin{enumerate}
+\item $g$ is measurable and $|g(u)|\le Ce^{2u}$ for $u\ge0$;
+\item $\Phi(s)=\int_0^\infty g(u)e^{-su}\,du$ for $\operatorname{Re}s>2$;
+\item every point of $Z$ has positive real part, and $Z$ has no accumulation point in $\operatorname{Re}s>0$;
+\item $\Phi$ is holomorphic on $\{\operatorname{Re}s>0\}\setminus Z$;
+\item at each $\rho\in Z$, $\Phi(s)=c/(s-\rho)+h(s)$ near $\rho$ with $h$ analytic at $\rho$ and $c\neq0$, and $c$ is real and positive when $\rho$ is real.
+\end{enumerate}
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{proposition}
+\begin{proof}
+\leanok
+Build, for each character $\chi_i$ and for $\chi_i^{-1}$, the Laplace transform of the corresponding centred sum with its own pole data (given by a lemma of the code for a single character), and take $\Phi(s)=\sum_i\frac{a_i}{2}\bigl(\Phi_{\chi_i}(s)+\Phi_{\chi_i^{-1}}(s)\bigr)$; the real part of $G_{\chi_i}$ is the average of the sums for $\chi_i$ and its conjugate. Zeros of $L(\cdot,\chi_i)$ at $\bar\rho$ are zeros of $L(\cdot,\chi_i^{-1})$ at $\rho$. The growth bound is the sum of the bounds for each character, and the positivity of the weights makes the residues at real points positive.
+\end{proof}

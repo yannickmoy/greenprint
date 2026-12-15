@@ -1,0 +1,170 @@
+\chapter{The five endpoints}
+\label{chapter:endpoints}
+
+The Lean release ends in five theorems: the Riemann Hypothesis in exactly the form Mathlib states it (\ref{main-rh}), the same statement written out (\ref{main-zeta}), and three forms of the Generalized Riemann Hypothesis for Dirichlet $L$-functions, namely nonvanishing for $\operatorname{Re}s>\tfrac12$ (\ref{main-right}), zeros of the strip on the critical line for all characters (\ref{main-strip}) and for primitive ones (\ref{main-prim}). All five come from a single statement, \texttt{EveryCharacter}: no Dirichlet $L$-function vanishes right of $\tfrac12$, apart from the pole of the trivial one. This chapter records the statements and the short deductions that lead to them; everything deep is in the proof of \ref{all-chi}. In his note announcing the work, the author says that the proof was found with Claude, that the Lean proof is complete and assumption-free, that no readable account exists yet, and that he expects the argument to become much shorter.
+
+\begin{theorem}[The Riemann Hypothesis]
+\label{main-rh}
+\lean{riemannHypothesis}
+\leanok
+Mathlib's proposition \texttt{RiemannHypothesis} holds: for every $s\in\mathbb{C}$ with $\zeta(s)=0$, $s\notin\{-2,-4,-6,\dots\}$ and $s\neq 1$, one has $\operatorname{Re}(s)=\tfrac12$.
+
+Here $\zeta$ is Mathlib's \texttt{riemannZeta}, defined on all of $\mathbb{C}$; at the pole $s=1$ Mathlib gives it a finite value, which is why $s\neq1$ is among the hypotheses.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Checked by two kernels.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{rh-all}
+This is \ref{rh-all}.
+\end{proof}
+
+\begin{theorem}[RH in expanded form]
+\label{main-zeta}
+\lean{riemannZeta_eq_zero_re}
+\leanok
+\uses{stmt-zeta}
+The proposition of \ref{stmt-zeta} holds: every $s\in\mathbb{C}$ with $\zeta(s)=0$ that is not of the form $-2(n+1)$ with $n\in\mathbb{N}$ and is not $1$ has real part $\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Checked by two kernels.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{rh-all}
+The same proof term as for the Riemann Hypothesis in Mathlib's form, namely \ref{rh-all}: the proposition of \ref{stmt-zeta} unfolds to Mathlib's \texttt{RiemannHypothesis}, so Lean accepts the proof of one as a proof of the other.
+\end{proof}
+
+\begin{theorem}[Dirichlet L-functions do not vanish right of one half]
+\label{main-right}
+\lean{LFunction_ne_zero_of_half_lt_re}
+\leanok
+\uses{stmt-right}
+The proposition of \ref{stmt-right} holds: for every integer $N\ge1$, every Dirichlet character $\chi$ modulo $N$ with values in $\mathbb{C}$, and every $s$ with $\operatorname{Re}(s)>\tfrac12$, one has $L(s,\chi)\neq0$, unless $\chi$ is the trivial character modulo $N$ and $s=1$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Checked by two kernels.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{all-chi}
+This is \ref{all-chi}: the proposition of \ref{stmt-right} is literally the same as the statement proved there.
+\end{proof}
+
+\begin{theorem}[Dirichlet GRH in the critical strip]
+\label{main-strip}
+\lean{LFunction_eq_zero_re}
+\leanok
+\uses{stmt-strip}
+The proposition of \ref{stmt-strip} holds: for every integer $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s$ with $0<\operatorname{Re}(s)<1$ and $L(s,\chi)=0$, one has $\operatorname{Re}(s)=\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Checked by two kernels.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{claim-all}
+Take the second component of the conjunction \ref{claim-all}.
+\end{proof}
+
+\begin{theorem}[GRH for primitive characters]
+\label{main-prim}
+\lean{LFunction_eq_zero_re_of_isPrimitive}
+\leanok
+\uses{stmt-prim}
+The proposition of \ref{stmt-prim} holds: for every integer $N\ge1$, every primitive Dirichlet character $\chi$ modulo $N$ and every $s$ with $0<\operatorname{Re}(s)<1$ and $L(s,\chi)=0$, one has $\operatorname{Re}(s)=\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Checked by two kernels.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{crit-all}
+This is \ref{crit-all}, read as a statement about all $N$, $\chi$ and $s$ at once.
+\end{proof}
+
+\begin{definition}[Zeros of zeta on the line]
+\label{stmt-zeta}
+\lean{RiemannZetaZerosOnLine}
+\leanok
+$\texttt{RiemannZetaZerosOnLine}$ is the proposition: for all $s\in\mathbb{C}$, if $\zeta(s)=0$, if there is no $n\in\mathbb{N}$ with $s=-2(n+1)$, and if $s\neq1$, then $\operatorname{Re}(s)=\tfrac12$.
+
+It has the same content as Mathlib's \texttt{RiemannHypothesis}, written out.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{definition}
+
+\begin{definition}[Nonvanishing right of one half]
+\label{stmt-right}
+\lean{DirichletLNonvanishingRightOfHalf}
+\leanok
+$\texttt{DirichletLNonvanishingRightOfHalf}$ is the proposition: for all integers $N\ge1$, all Dirichlet characters $\chi$ modulo $N$ (values in $\mathbb{C}$) and all $s\in\mathbb{C}$, if $\operatorname{Re}(s)>\tfrac12$ and ($\chi\neq1$ or $s\neq1$), then $L(s,\chi)\neq0$.
+
+Here $L(s,\chi)$ is Mathlib's \texttt{DirichletCharacter.LFunction}, the meromorphic continuation, and $1$ is the trivial character modulo $N$; the condition excludes only the pole of $L(s,1)$ at $s=1$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{definition}
+
+\begin{definition}[Zeros in the strip on the line]
+\label{stmt-strip}
+\lean{DirichletLZerosOnLine}
+\leanok
+$\texttt{DirichletLZerosOnLine}$ is the proposition: for all integers $N\ge1$, all Dirichlet characters $\chi$ modulo $N$ and all $s\in\mathbb{C}$, if $0<\operatorname{Re}(s)<1$ and $L(s,\chi)=0$, then $\operatorname{Re}(s)=\tfrac12$.
+
+No condition is put on $\chi$: imprimitive characters, including the trivial one, are covered.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{definition}
+
+\begin{definition}[Zeros for primitive characters]
+\label{stmt-prim}
+\lean{PrimitiveDirichletLZerosOnLine}
+\leanok
+$\texttt{PrimitiveDirichletLZerosOnLine}$ is the proposition: for all integers $N\ge1$ and all primitive Dirichlet characters $\chi$ modulo $N$, every $s\in\mathbb{C}$ with $0<\operatorname{Re}(s)<1$ and $L(s,\chi)=0$ has $\operatorname{Re}(s)=\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{definition}
+
+\begin{lemma}[RH from every character]
+\label{rh-all}
+\lean{rhOfAll}
+\leanok
+Mathlib's \texttt{RiemannHypothesis} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{all-chi, rh-every}
+Apply \ref{rh-every}, which derives the Riemann Hypothesis from the nonvanishing of all Dirichlet $L$-functions right of $\tfrac12$, to \ref{all-chi}, which proves that nonvanishing. All the depth of the proof is in \ref{all-chi}; the deduction \ref{rh-every} is classical.
+\end{proof}
+
+\begin{lemma}[Every character]
+\label{all-chi}
+\lean{allChi}
+\leanok
+For every integer $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s$ with $\operatorname{Re}(s)>\tfrac12$, $L(s,\chi)\neq0$, unless $\chi$ is trivial and $s=1$. (This is the proposition \texttt{UpperTheory.EveryCharacter}.)
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{every}
+This is \ref{every}, under a shorter name.
+\end{proof}
+
+\begin{lemma}[Critical line for primitive characters]
+\label{crit-all}
+\lean{critAll}
+\leanok
+Let $N\ge1$, let $\chi$ be a primitive Dirichlet character modulo $N$, and let $s\in\mathbb{C}$ with $0<\operatorname{Re}(s)<1$ and $L(s,\chi)=0$. Then $\operatorname{Re}(s)=\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{all-chi, vw-crit}
+Apply \ref{vw-crit}, which reflects a zero through the functional equation of a primitive $L$-function, to the nonvanishing right of $\tfrac12$ given by \ref{all-chi}.
+\end{proof}
+
+\begin{lemma}[The three endpoint claims together]
+\label{claim-all}
+\lean{claimAll}
+\leanok
+The following three propositions hold.
+\begin{enumerate}
+\item (Half-plane) For all $N\ge1$, all Dirichlet characters $\chi$ modulo $N$ and all $s$ with $\operatorname{Re}(s)>\tfrac12$ and ($\chi\neq1$ or $s\neq1$): $L(s,\chi)\neq0$.
+\item (Strip) For all $N\ge1$, all $\chi$ modulo $N$ and all $s$ with $0<\operatorname{Re}(s)<1$ and $L(s,\chi)=0$: $\operatorname{Re}(s)=\tfrac12$.
+\item (Zeta) Every $s\in\mathbb{C}$ with $\zeta(s)=0$, $s\neq-2(n+1)$ for all $n\in\mathbb{N}$ and $s\neq1$ has $\operatorname{Re}(s)=\tfrac12$.
+\end{enumerate}
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{all-chi, bundle-zeta, strip}
+The half-plane statement is \ref{all-chi}. The strip statement follows from it by \ref{strip}, and the zeta statement by \ref{bundle-zeta}.
+\end{proof}

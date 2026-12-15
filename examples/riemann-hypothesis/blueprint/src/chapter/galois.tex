@@ -1,0 +1,75 @@
+\chapter{The Galois row}
+\label{chapter:galois}
+
+The Galois row $\mathrm{Row0b}$ (\ref{row-def}) asserts the existence of $\ell$-adic Galois representations attached to regular algebraic polarized cuspidal representations of $\mathrm{GL}_a$ over CM fields, with local--global compatibility. The code proves it (\ref{row-prod}) from a theta-lift statement in high rank (\ref{tlift-def}, \ref{tlift}) and a geometric realization in weight one (\ref{geo-one}). This is one of the two large parts of the proof; the statement resembles known theorems of the literature, but here it is proved inside the release.
+
+\begin{definition}[The Galois row]
+\label{row-def}
+\lean{UpperTheory.GalStar.Row0b}
+\leanok
+Fix a notion $\mathrm{Rc}$ of local compatibility (to a finite place $w$ of a number field, a valuation subring of an algebraic closure above $w$, and a map $rc$ from local representations to Weil--Deligne classes, it assigns a proposition). The proposition $\mathrm{Row0b}(\mathrm{Rc})$ says: for every CM number field $E$ with maximal real subfield $E^+$ and algebraic closure $\Omega$, every prime $\ell$, every ring isomorphism $\iota:\overline{\mathbb{Q}}_\ell\cong\mathbb{C}$, every $a\ge1$, every cuspidal subrepresentation $\pi$ of $\mathrm{GL}_a(\mathbb{A}_E)$ and every Hecke character $\chi$ of $E^+$ such that $\pi$ is regular algebraic and $(\pi,\chi)$ is a polarized pair, there exist a homomorphism $r:\mathrm{Gal}(\Omega/E)\to\mathrm{GL}_a(\overline{\mathbb{Q}}_\ell)$, an integer $w$ and multisets of Hodge--Tate weights $HT_\tau$ (one for each embedding $\tau:E\to\overline{\mathbb{Q}}_\ell$) satisfying the list of properties $\mathrm{PropsB}(\mathrm{Rc},\pi,\iota,r,w,HT)$ of the code (continuity, semisimplicity, local--global compatibility in the sense of $\mathrm{Rc}$, and the relations between weights).
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{definition}
+
+\begin{proposition}[The Galois row holds]
+\label{row-prod}
+\lean{UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter}
+\leanok
+\uses{row-def}
+$\mathrm{Row0b}(\mathrm{recT})$ holds (\ref{row-def}), where $\mathrm{recT}$ is the local compatibility notion \texttt{IsRecT}: Galois representations with the properties $\mathrm{PropsB}$ exist for all regular algebraic polarized cuspidal representations of $\mathrm{GL}_a$ over CM fields.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{row-geo, tlift}
+Apply \ref{row-geo}, which proves $\mathrm{Row0b}(\mathrm{recT})$ from the theta-lift statement $\mathrm{TLiftK}$, to the proof \ref{tlift} of that statement.
+\end{proof}
+
+\begin{lemma}[Galois representations from theta lifts]
+\label{row-geo}
+\lean{UpperTheory.Gal.Int.galoisRepresentations_of_thetaLift}
+\leanok
+\uses{row-def, tlift-def}
+If the theta-lift statement $\mathrm{TLiftK}$ of \ref{tlift-def} holds, then $\mathrm{Row0b}(\mathrm{recT})$ of \ref{row-def} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{geo-one}
+A theorem of the code derives $\mathrm{Row0b}(\mathrm{recT})$ from two inputs: the geometric statement \texttt{GeoOne} and $\mathrm{TLiftK}$. The first is supplied by \ref{geo-one}, so only $\mathrm{TLiftK}$ remains as a hypothesis.
+\end{proof}
+
+\begin{proposition}[Theta lifts exist in high rank]
+\label{tlift}
+\lean{UpperTheory.TP.K.tLiftK}
+\leanok
+\uses{tlift-def}
+The theta-lift statement $\mathrm{TLiftK}$ of \ref{tlift-def} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+It is the theorem \texttt{tLift\_holds\_k} of the code, whose statement \texttt{TLift\_k} has the same text as $\mathrm{TLiftK}$, so Lean accepts it after unfolding. That theorem is proved from a package of tools (which includes a Siegel--Weil formula) and a stability statement.
+\end{proof}
+
+\begin{proposition}[The weight-one geometric realization]
+\label{geo-one}
+\lean{UpperTheory.Gal.Int.Geo.geoOne_holds}
+\leanok
+The geometric statement \texttt{GeoOne} of the code holds. In outline (its hypotheses are long): for CM fields $E$, primes $\ell$, odd $a$ and automorphic representations of the unitary group $U_a(\mathbb{A}_E)$ satisfying its hypotheses at the given places and sets of places, suitable $\ell$-adic Galois representations exist, with prescribed Frobenius behaviour at good split places away from $\ell$ and crystalline conditions above $\ell$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+A theorem of the code derives \texttt{GeoOne} from a holomorphic Lefschetz fixed-point formula for finite étale correspondences on smooth projective varieties; another theorem of the code proves that formula.
+\end{proof}
+
+\begin{definition}[The theta-lift statement]
+\label{tlift-def}
+\lean{UpperTheory.TP.TLiftK}
+\leanok
+$\mathrm{TLiftK}$ is the proposition: for every CM number field $E$ with maximal real subfield $F=E^+$ and complex conjugation $c$, every base $B$ of $E/F$ satisfying the condition $\mathrm{GoodK}(c,B)$, every $n\ge1$ and every space $X$ of rank $n$ with Gram matrix $1$ that is hermitian for $(c,B)$, there is $d_0\in\mathbb{N}$ such that the following holds for every $d\ge d_0$. For every space $W$ of rank $d$ with Gram matrix $\delta\cdot1$ ($\delta\in E$) that is skew-hermitian for $(c,B)$, all Hecke characters $\chi_X,\chi_W$ of $\mathbb{A}_E^\times$ whose restrictions to $\mathbb{A}_F^\times$ are the appropriate powers of the quadratic character (\texttt{ResEtaPow} with $n$ and with $d$), all integer exponents $m_X,m_W$ at the infinite places of $F$ with \texttt{HasExp}, every automorphic representation $U$ of $U_n(\mathbb{A}_E)$ and dominant weights $\lambda_w$ such that $U$ has weight $\lambda_w$ at each infinite place $w$ and
+\[d+m_W(w)\le2\,\lambda_{w,k}\quad\text{for all }w\text{ and }k,\]
+there is a space $U'$ of functions on $U_d(\mathbb{A}_E)$ that is a theta lift of $U$ in the sense of \texttt{IsLift}$(B,\chi_X,\chi_W,m_X,m_W,\lambda,U,U')$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{definition}

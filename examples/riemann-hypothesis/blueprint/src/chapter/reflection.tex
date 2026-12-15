@@ -1,0 +1,106 @@
+\chapter{Reflection}
+\label{chapter:reflection}
+
+Nonvanishing right of $\tfrac12$ is all that has to be proved, because the functional equations reflect any zero on the left to a zero on the right. For $\zeta$ this is \ref{rh-right}: the Gamma, power and cosine factors in the functional equation do not vanish at a nontrivial zero. For a primitive character the completed $L$-function relates $s$ to $1-s$ and $\chi$ to $\chi^{-1}$ (\ref{prim-reflect}), and \ref{strip} handles all characters by first passing to the primitive one. These deductions are classical and use only Mathlib's theory of $L$-functions.
+
+\begin{lemma}[RH from the nonvanishing of all L-functions]
+\label{rh-every}
+\lean{Formalism.VW.rh_of_every}
+\leanok
+Assume that for every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s$ with $\operatorname{Re}(s)>\tfrac12$ one has $L(s,\chi)\neq0$ unless $\chi=1$ and $s=1$ (the proposition \texttt{EveryCharacter}). Then Mathlib's \texttt{RiemannHypothesis} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{rh-right}
+By \ref{rh-right} it suffices to show $\zeta(s)\neq0$ when $\operatorname{Re}(s)>\tfrac12$ and $s\neq1$. Apply the hypothesis with $N=1$ and $\chi$ the unique character modulo $1$, using $s\neq1$ for the side condition; Mathlib identifies the $L$-function of this character with $\zeta$.
+\end{proof}
+
+\begin{lemma}[RH from nonvanishing right of one half]
+\label{rh-right}
+\lean{Formalism.VW.rh_of_right}
+\leanok
+Suppose $\zeta(s)\neq0$ for every $s\in\mathbb{C}$ with $\operatorname{Re}(s)>\tfrac12$ and $s\neq1$. Then Mathlib's \texttt{RiemannHypothesis} holds: every zero $s\neq1$ of $\zeta$ outside $\{-2,-4,\dots\}$ has $\operatorname{Re}(s)=\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+Let $s$ be such a zero and compare $\operatorname{Re}(s)$ with $\tfrac12$. If $\operatorname{Re}(s)>\tfrac12$, the hypothesis is contradicted. If $\operatorname{Re}(s)<\tfrac12$, then $s\neq0$ (as $\zeta(0)=-\tfrac12$), $1-s\neq1$, $1-s$ is not a non-positive integer and $\operatorname{Re}(1-s)>\tfrac12$. The functional equation in the form
+\[\zeta(1-s)=2\,(2\pi)^{-s}\,\Gamma(s)\cos\!\big(\tfrac{\pi s}{2}\big)\,\zeta(s),\]
+applied at $1-s$, expresses $\zeta(s)$ through $\zeta(1-s)\neq0$ times factors $2(2\pi)^{-(1-s)}$, $\Gamma(1-s)$ (nonzero since $\operatorname{Re}(1-s)>0$) and $\cos(\pi(1-s)/2)$; the cosine vanishes only when $s$ is a non-positive even integer, which is excluded ($s=0$ is not a zero, and the others are trivial zeros). So $\zeta(s)\neq0$, a contradiction. Hence $\operatorname{Re}(s)=\tfrac12$.
+\end{proof}
+
+\begin{lemma}[Reflecting a zero of a primitive L-function]
+\label{vw-crit}
+\lean{Formalism.VW.critLine}
+\leanok
+Assume \texttt{EveryCharacter} (for all $N\ge1$, $\chi$ modulo $N$ and $\operatorname{Re}(s)>\tfrac12$: $L(s,\chi)\neq0$ unless $\chi=1$ and $s=1$). Let $\chi$ be a primitive Dirichlet character modulo $N\ge1$ and $s$ with $0<\operatorname{Re}(s)<1$ and $L(s,\chi)=0$. Then $\operatorname{Re}(s)=\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{gamma}
+Suppose not. If $\operatorname{Re}(s)>\tfrac12$, the hypothesis applied to $\chi$ at $s$ (with $s\neq1$) is contradicted. If $\operatorname{Re}(s)<\tfrac12$: writing $L(s,\chi)=\Lambda(s,\chi)/\gamma_\chi(s)$ with the completed $L$-function $\Lambda$ and the gamma factor $\gamma_\chi$, which does not vanish for $\operatorname{Re}(s)>0$ by \ref{gamma}, we get $\Lambda(s,\chi)=0$. The functional equation for primitive characters relates $\Lambda(1-s,\chi^{-1})$ to $\Lambda(s,\chi)$ by a nonzero factor, so $\Lambda(1-s,\chi^{-1})=0$ and hence $L(1-s,\chi^{-1})=0$ (note $\chi^{-1}$ is primitive, with the same conductor). Since $\operatorname{Re}(1-s)>\tfrac12$ and $1-s\neq1$, this contradicts the hypothesis applied to $\chi^{-1}$.
+\end{proof}
+
+\begin{lemma}[Gamma factors do not vanish]
+\label{gamma}
+\lean{Formalism.VW.gammaFactor_ne_zero}
+\leanok
+Let $\chi$ be a Dirichlet character modulo $N$ and $s\in\mathbb{C}$ with $\operatorname{Re}(s)>0$. Then the gamma factor of $\chi$ at $s$ is nonzero: $\Gamma_{\mathbb{R}}(s)\neq0$ if $\chi$ is even, and $\Gamma_{\mathbb{R}}(s+1)\neq0$ if $\chi$ is odd, where $\Gamma_{\mathbb{R}}(s)=\pi^{-s/2}\Gamma(s/2)$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+Split according to the parity of $\chi$. In both cases the argument of $\Gamma_{\mathbb{R}}$ has positive real part, and $\Gamma_{\mathbb{R}}$ has no zeros there.
+\end{proof}
+
+\begin{lemma}[From the half-plane to the strip]
+\label{strip}
+\lean{Claim.strip}
+\leanok
+Assume that for every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s$ with $\operatorname{Re}(s)>\tfrac12$ and ($\chi\neq1$ or $s\neq1$), $L(s,\chi)\neq0$. Then for every $N\ge1$, every $\chi$ modulo $N$ and every $s$ with $0<\operatorname{Re}(s)<1$ and $L(s,\chi)=0$, one has $\operatorname{Re}(s)=\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{prim-reflect, prim-zero}
+Let $s$ be such a zero. If $\operatorname{Re}(s)>\tfrac12$, the hypothesis is contradicted directly (here $s\neq1$). If $\operatorname{Re}(s)<\tfrac12$: by \ref{prim-zero} the $L$-function of the primitive character $\chi^*$ inducing $\chi$ also vanishes at $s$ (the Euler factors removed by passing to $\chi^*$ do not vanish for $\operatorname{Re}(s)>0$); by \ref{prim-reflect}, $L(1-s,(\chi^*)^{-1})=0$. As $\operatorname{Re}(1-s)>\tfrac12$ and $1-s\neq1$, this contradicts the hypothesis at the conductor of $\chi$.
+\end{proof}
+
+\begin{lemma}[A strip zero moves to 1 - s]
+\label{prim-reflect}
+\lean{Claim.prim_reflect}
+\leanok
+Let $\psi$ be a primitive Dirichlet character modulo $M\ge1$ and $s$ with $0<\operatorname{Re}(s)<1$ and $L(s,\psi)=0$. Then $L(1-s,\psi^{-1})=0$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+Write $L(s,\psi)$ as the completed $L$-function divided by the gamma factor; the gamma factor does not vanish since $\operatorname{Re}(s)>0$, so the completed $L$-function vanishes at $s$. The character $\psi^{-1}$ is primitive (same conductor), and the functional equation of the completed $L$-function of $\psi^{-1}$ at $s$ gives that its value at $1-s$ is a multiple of the completed value of $\psi$ at $s$, hence zero. Dividing by the gamma factor at $1-s$ (with $1-s\neq0$) gives $L(1-s,\psi^{-1})=0$.
+\end{proof}
+
+\begin{lemma}[From the half-plane to zeta]
+\label{bundle-zeta}
+\lean{Claim.zeta}
+\leanok
+Assume that for every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s$ with $\operatorname{Re}(s)>\tfrac12$ and ($\chi\neq1$ or $s\neq1$), $L(s,\chi)\neq0$. Then every $s\in\mathbb{C}$ with $\zeta(s)=0$, $s\neq-2(n+1)$ for all $n\in\mathbb{N}$, and $s\neq1$ has $\operatorname{Re}(s)=\tfrac12$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{strip}
+Note $s\neq0$ since $\zeta(0)\neq0$. If $0<\operatorname{Re}(s)<1$, apply \ref{strip} with $N=1$ and the trivial character, whose $L$-function is $\zeta$. If $\operatorname{Re}(s)\ge1$, $\zeta(s)\neq0$ by the classical nonvanishing on $\operatorname{Re}(s)\ge1$ (in Mathlib), a contradiction. If $\operatorname{Re}(s)\le0$: $\Gamma_{\mathbb{R}}(s)\neq0$ because $s$ is neither $0$ nor a trivial zero, so the completed zeta function vanishes at $s$; by its symmetry under $s\mapsto1-s$, $\zeta(1-s)=0$ with $\operatorname{Re}(1-s)\ge1$, again a contradiction.
+\end{proof}
+
+\begin{lemma}[A second deduction of RH]
+\label{alternate-rh}
+\lean{UpperTheory.riemannHypothesis_of_everyCharacter}
+\leanok
+Assume \texttt{EveryCharacter} (for all $N\ge1$, $\chi$ modulo $N$ and $\operatorname{Re}(s)>\tfrac12$: $L(s,\chi)\neq0$ unless $\chi=1$ and $s=1$). Then Mathlib's \texttt{RiemannHypothesis} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+Let $s$ be a zero as in the Riemann Hypothesis and suppose $\operatorname{Re}(s)\neq\tfrac12$. If $\operatorname{Re}(s)>\tfrac12$, the hypothesis gives $\zeta(s)\neq0$ (through the modulus-one character). If $\operatorname{Re}(s)<\tfrac12$, the hypothesis gives $\zeta(1-s)\neq0$; writing $\zeta(s)$ as completed zeta divided by $\Gamma_{\mathbb{R}}(s)$, either completed zeta vanishes at $s$, hence at $1-s$ by symmetry, forcing $\zeta(1-s)=0$, or $\Gamma_{\mathbb{R}}(s)=0$, which makes $s$ zero or a trivial zero; both are excluded. This argument is an alternative to the deduction that the main theorems use.
+\end{proof}

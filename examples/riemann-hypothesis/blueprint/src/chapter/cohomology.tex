@@ -1,0 +1,336 @@
+\chapter{The cohomological window}
+\label{chapter:cohomology}
+
+The window property \texttt{VWin} bounds, on whole intervals $[Y,Y^2]$, weighted lengths of locally trivial Galois cohomology of twisted modules by $\sqrt{\exp(x^\varepsilon)}$, uniformly over the relevant fields (\ref{vwin-def}, \ref{vv}). It is derived from the Galois row (\ref{vwin-row}) through a rank-$N$ package and patching, and then from two kinds of input: a tower argument, which finds windows avoiding the finitely many exceptional twists using Ferrero--Washington (\ref{tower-class-rank}) and duality (\ref{tower-window-from-lemma-k}), and a case analysis of the cohomological sums into counting cases I to V (\ref{counts-pointwise}). According to the author's note, the square-root-quality remainder comes from a cohomological estimate in the style of Katz, and the classes left over in $H^1$ are handled by a weakened form of Vandiver's conjecture.
+
+\begin{definition}[Weighted lengths of local--global kernels]
+\label{vv}
+\lean{UpperTheory.Top.VVle}
+\leanok
+Let $E$ be a number field, $t\in\mathbb{N}$ and $B\in\mathbb{R}$. $\mathrm{VVle}(E,t,B)$ is the proposition: for every algebraic closure $\Omega$ of $E$ and every choice $\ell\mapsto\mathrm{ld}_\ell$ of local data (\texttt{LData}) for the primes $\ell$,
+\begin{enumerate}
+\item for every prime $\ell$ and every $e$ with $0<e<t$, the length $\mathrm{sha}(\mathrm{ld}_\ell,e)$ (a Tate--Shafarevich-type length, an extended natural number) is finite;
+\item for every finite set $S$ of primes,
+\[\sum_{\ell\in S}\log\ell\sum_{1\le e<t}\mathrm{sha}(\mathrm{ld}_\ell,e)\le B.\]
+\end{enumerate}
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{definition}
+
+\begin{definition}[The cohomological window]
+\label{vwin-def}
+\lean{UpperTheory.Top.VWinAt}
+\leanok
+For a primitive Dirichlet character $\psi$ and $C_t\in\mathbb{R}$, $\mathrm{VWinAt}(\psi,C_t)$ is the proposition: for every $\varepsilon\in(0,\tfrac1{52})$ and every function $e:\mathbb{R}\to\mathbb{N}$ with $x^{2+8\varepsilon}\le2^{e(x)}\le2x^{2+8\varepsilon}$ for all $x\ge1$, there are $J\ge1$ and $X_0$ such that for all $X\ge X_0$ and all $q,d\in\mathbb{N}$ forming a window pair (\texttt{WinPair}$(\varepsilon,X^{1/J},q,d)$) there is $Y$ with $X^{1/J}\le Y$, $Y^2\le X$, and, for every $x\in[Y,Y^2]$ and every number field $E$ that is a $\psi$-field for $(e(x),q,d)$ (\texttt{IsChiField}),
+\[\mathrm{VVle}\Bigl(E,\ \lfloor x^{C_t}\rfloor,\ \sqrt{\exp(x^{\varepsilon})}\Bigr)\]
+(\ref{vv}). The window property \texttt{VWin} is $\mathrm{VWinAt}(\psi,401)$ for every primitive $\psi$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{definition}
+
+\begin{proposition}[The window from the Galois row]
+\label{vwin-row}
+\lean{UpperTheory.One.vwin_of_row}
+\leanok
+\uses{row-def}
+If the Galois row $\mathrm{Row0b}(\mathrm{IsRecT})$ (\ref{row-def}) holds, then \texttt{VWin} holds (\ref{vwin-def}).
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{window-inputs}
+Apply \ref{window-inputs} to the open-image record made from the row, the base-change theorem \texttt{BaseChangeIsobaricN} (a theorem of the code), and the row itself.
+\end{proof}
+
+\begin{lemma}[The window from three automorphic inputs]
+\label{window-inputs}
+\lean{UpperTheory.One.Join.automorphic_window_of_inputs}
+\leanok
+Assume the open-image record \texttt{OpenImageCondition}, isobaric base change \texttt{BaseChangeIsobaricN}, and $\mathrm{RowT}$ (the Galois row $\mathrm{Row0b}(\mathrm{IsRecT})$). Then \texttt{VWin} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{depth-window}
+Apply \ref{depth-window}, adding the CM inputs on abelian varieties, which a lemma of the code derives from the open-image record.
+\end{proof}
+
+\begin{lemma}[The window from four inputs]
+\label{depth-window}
+\lean{UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm}
+\leanok
+Assume \texttt{OpenImageCondition}, \texttt{BaseChangeIsobaricN}, $\mathrm{RowT}$ and the CM hypothesis \texttt{LiteratureCMHypothesis} (a record of statements on abelian varieties with complex multiplication). Then \texttt{VWin} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lit-window}
+Form the rank-$N$ package \texttt{LiteratureRankNHypothesis} from local inputs, automorphic inputs and Galois-cohomological inputs (each derived from the hypotheses by lemmas of the code) and the CM hypothesis, and apply \ref{lit-window}.
+\end{proof}
+
+\begin{lemma}[The window from the rank-N package]
+\label{lit-window}
+\lean{UpperTheory.V.v_window_of_literal_automorphy_n}
+\leanok
+If the rank-$N$ package \texttt{LiteratureRankNHypothesis} holds, then \texttt{VWin} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{patch-window}
+This is \ref{patch-window}.
+\end{proof}
+
+\begin{lemma}[Through the descent hypotheses]
+\label{patch-window}
+\lean{UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd}
+\leanok
+If \texttt{LiteratureRankNHypothesis} holds, then \texttt{VWin} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{four-produce}
+A lemma of the code produces the hypothesis package \texttt{HypothesesH}$'$ from the rank-$N$ package by patching, using a weak descent theorem of the code; then apply \ref{four-produce}.
+\end{proof}
+
+\begin{lemma}[Producing the four counting bounds]
+\label{four-produce}
+\lean{UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt}
+\leanok
+If the hypothesis package \texttt{HypothesesH}$'$ holds, then \texttt{VWin} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{counts-i, counts-ii-iii, counts-v, four-use, tower-fixed-growth}
+From the package: obtain the bound \texttt{LemmaK} by \ref{tower-fixed-growth}; obtain the descent endpoints; obtain cases II and III by \ref{counts-ii-iii} (with the density of symplectic images); obtain case I by \ref{counts-i} (with Kato's statement and unramified automorphy); obtain case V by \ref{counts-v}. Then apply \ref{four-use}.
+\end{proof}
+
+\begin{lemma}[Combining the counts]
+\label{four-use}
+\lean{UpperTheory.V.HV.Core.of_four_alt}
+\leanok
+Assume \texttt{LiteratureRankNHypothesis}, that $\mathrm{LemmaK}(C_K)$ holds for some $C_K$, and the counting statements \texttt{CountI}, \texttt{CountII}, \texttt{CountIII}, \texttt{CountV}. Then \texttt{VWin} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{counts-window, tower-class-rank, tower-window-from-lemma-k}
+From the package take Poitou--Tate duality and the local finiteness and duality statements. \ref{tower-window-from-lemma-k}, with the Ferrero--Washington theorem \ref{tower-class-rank}, gives tower constants $K$ with $\mathrm{ThmBab}(K,C_t)$ for all $C_t\ge1$, in particular for $C_t=401$. The remaining inputs of \ref{counts-window} are a freeness statement \texttt{ThmBcFree} (from the package) and the count \texttt{CountZ} (a theorem of the code); apply it.
+\end{proof}
+
+\begin{lemma}[Tower constants from duality]
+\label{tower-window-from-lemma-k}
+\lean{UpperTheory.V.Win.thmBab_of_lemmaK}
+\leanok
+Assume global Poitou--Tate duality (\texttt{PoitouTateDuality}), local finiteness (\texttt{LocalFinitenessK}) and local Tate duality (\texttt{LocalTateDualityK}), the Ferrero--Washington statement, and that $\mathrm{LemmaK}(C_K)$ holds for some $C_K$. Then there are tower constants $K$ (\texttt{BConst}) such that $\mathrm{ThmBab}(K,C_t)$ holds for every $C_t\ge1$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{tower-bound-from-rank, tower-window-constants}
+The duality statements give the tower bound \texttt{ABound} for every tower by \ref{tower-bound-from-rank}. Together with Ferrero--Washington, this yields the inputs \texttt{FixedIn} (fixed odd primes) and \texttt{TwoIn} (two-adic bases), and \ref{tower-window-constants} concludes.
+\end{proof}
+
+\begin{lemma}[One set of tower constants]
+\label{tower-window-constants}
+\lean{UpperTheory.V.Win.thmBab_of}
+\leanok
+If $\mathrm{LemmaK}(C_K)$ holds for some $C_K$, and \texttt{FixedIn} and \texttt{TwoIn} hold, then there are tower constants $K$ such that $\mathrm{ThmBab}(K,C_t)$ holds for every $C_t\ge1$.
+
+In outline (the atlas's description), $\mathrm{ThmBab}$ asks for windows of scales avoiding the forbidden ranges of finitely many exceptional twists, with lengths bounded through the tower constants.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+Replace $C_K$ by $\max(C_K,1)$ (\texttt{LemmaK} is monotone). Choose the two-adic rank $R_0$ from \texttt{TwoIn} and, for each prime $\ell$ and abelian field, a rank $R_\ell$ from \texttt{FixedIn} when one exists; these define $K$. For given $C_t\ge1$, the remaining work collects the exceptional twists and finds one interval of scales avoiding all their forbidden ranges.
+\end{proof}
+
+\begin{lemma}[A bound for each tower]
+\label{tower-bound-from-rank}
+\lean{UpperTheory.V.PropA.aBound_of_isTower}
+\leanok
+Assume global Poitou--Tate duality (\texttt{PoitouTateDuality}), local finiteness (\texttt{LocalFinitenessK}) and local Tate duality (\texttt{LocalTateDualityK}). Let $\ell$ be a prime, $L_0$ a number field and $R\in\mathbb{N}$ such that $(\ell,L_0,R)$ is a tower (\texttt{IsTower}). Then the tower bound $\mathrm{ABound}(\ell,R,L_0)$ holds.
+
+In outline (the atlas's description), $\mathrm{ABound}$ consists of a bound of the relevant cohomological lengths away from at most $R$ $\ell$-adic centres, and a bound in terms of a fixed layer.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{tower-operator-bound}
+Choose a Galois element $\gamma$ generating the cyclotomic direction at a suitable level $c$, with a primitive $\ell^c$-th root of unity in $L_0$ (a lemma of the code); show that the twists descend along $\gamma$; then apply \ref{tower-operator-bound}.
+\end{proof}
+
+\begin{lemma}[Controlling twists by the fixed layer]
+\label{tower-operator-bound}
+\lean{UpperTheory.V.PropA.aBound_of_descends}
+\leanok
+Assume global Poitou--Tate duality (\texttt{PoitouTateDuality}), local finiteness (\texttt{LocalFinitenessK}) and local Tate duality (\texttt{LocalTateDualityK}). Let $(\ell,L_0,R)$ be a tower, $\gamma$ an element of the absolute Galois group of $L_0$ whose cyclotomic character has level $c$, suppose $L_0$ contains a primitive $\ell^c$-th root of unity, and suppose the twists descend along $\gamma$ (\texttt{Descends}). Then $\mathrm{ABound}(\ell,R,L_0)$ holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+The tower module is generated by $R$ elements, and $\gamma$ acts unipotently modulo $\ell$. The first part of the bound comes from at most $R$ centres in $\mathbb{Z}_\ell$ outside which the twisted lengths are controlled (the descent equality identifies the lengths). The second part, for all twists, uses descent and duality to bound the lengths by the fixed-layer $H^2$ length plus $R$ times the excess layer index.
+\end{proof}
+
+\begin{proposition}[Ferrero--Washington]
+\label{tower-class-rank}
+\lean{UpperTheory.V.FW.ferreroWashington}
+\leanok
+For every prime $\ell$ and every abelian number field $K$ containing a primitive $\ell$-th root of unity (a primitive fourth root of unity if $\ell=2$), there is $r\in\mathbb{N}$ such that for every $n$ and every extension $K'$ of $K$ generated by the $\ell^n$-th roots of unity,
+\[\bigl|\mathrm{Cl}(K')/\mathrm{Cl}(K')^\ell\bigr|\le\ell^r.\]
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+Embed $K$ in a cyclotomic field, at a degree bounded by some $D$. A cyclotomic index estimate gives $B$ and $n_0$ bounding the index of $\ell$-th powers in the class groups of the cyclotomic layers; descending to the layers $K'$ across degrees at most $D$ bounds the order by $D\,\ell^{n_0}B$, and $r=D\,\ell^{n_0}B$ works since $x<\ell^x$.
+\end{proof}
+
+\begin{proposition}[The bound for the reference layer]
+\label{tower-fixed-growth}
+\lean{UpperTheory.V.ZK.lemmaK_litN_alt}
+\leanok
+If \texttt{LiteratureRankNHypothesis} holds, then $\mathrm{LemmaK}(C_K)$ holds for some $C_K$.
+
+In outline, $\mathrm{LemmaK}(C_K)$ says: for every prime $\ell$, every totally complex number field $L$ containing a primitive $\ell$-th root of unity, or a primitive fourth root of unity if $\ell=2$ (\texttt{HasMuQ}), every algebraic closure, every local datum and every twist $e\ge1$, the group $H^2$ of $\mathbb{Z}_\ell(e+1)$ is finite and
+\[\log\bigl|H^2\bigr|\le\exp\Bigl((2e\,[L:\mathbb{Q}])^{C_K}\,\log\bigl(2\,|\mathrm{disc}\,L|\bigr)\Bigr).\]
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+A reduction of the code from the rank-$N$ package, applied with an estimate for the rank of odd-degree integral homology.
+\end{proof}
+
+\begin{proposition}[Counting case I]
+\label{counts-i}
+\lean{UpperTheory.V.Z.J.count_i_of_printed_bound_k_kato_automorphy}
+\leanok
+Assume \texttt{HypothesesH}$'$, $\mathrm{LemmaK}(C_K)$ for some $C_K$, Kato's statement \texttt{KatoTwoW}, and unramified automorphy of coefficients \texttt{AutomorphyUnramifiedCoefficientsAlt}. Then \texttt{CountI} holds.
+
+In outline (the atlas's description), case I bounds, away from the exceptional set and when $\ell-1$ does not divide twice the twist, the sum over any allowed finite set of coefficient primes by one polynomial bound.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{counts-common-integer}
+Combine a count of rank-three eigensystems (from the classical theorems of the package) with a rigidity bound for a single character (from Kato's statement, unramified automorphy and further cohomological inputs) into the common-integer statement \texttt{PropGK} by \ref{counts-common-integer}, and derive \texttt{CountI} from it.
+\end{proof}
+
+\begin{proposition}[Counting cases II and III]
+\label{counts-ii-iii}
+\lean{UpperTheory.V.HV.DescentVanishingReductions.countII_and_countIII_of_printsH_of_sp4In}
+\leanok
+Assume \texttt{HypothesesH}$'$, $\mathrm{LemmaK}(C_K)$ for some $C_K$, and the density of symplectic images \texttt{SymplecticFourImageDense}. Then \texttt{CountII} and \texttt{CountIII} hold.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+Both follow from one rank-four symplectic theorem of the code, given symplectic rigidity, an eigensystem count, a residual Bernoulli nonvanishing statement, and, for each coefficient prime, the bounds derived from \texttt{LemmaK}.
+\end{proof}
+
+\begin{proposition}[Counting case V]
+\label{counts-v}
+\lean{UpperTheory.V.Z.J.count_v_of_printed_bound_k_reduced_unitary_lift}
+\leanok
+Assume \texttt{HypothesesH}$'$, $\mathrm{LemmaK}(C_K)$ for some $C_K$, and the core statement \texttt{ThmS6Core\_s}. Then \texttt{CountV} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+A rank-three inertia argument of the code gives case V from a reduced unitary lift (obtained from the core statement), local and global finiteness, duality and Euler-characteristic statements of the package, and a vanishing bound for hosts derived from \texttt{LemmaK}.
+\end{proof}
+
+\begin{proposition}[A nonzero integer for one character orbit]
+\label{counts-common-integer}
+\lean{UpperTheory.V.Z.J.propGK_of_numberU3U_of_oneCharU}
+\leanok
+If the eigensystem count \texttt{NumberU3U\_s} and the single-character bound \texttt{OneCharU\_s} hold, then \texttt{PropGK} holds.
+
+In outline (the atlas's description), \texttt{PropGK} provides, for a field $K$, a twist, a level and an admissible auxiliary prime, a nonzero integer with a logarithmic size bound whose valuations bound the local lengths at the other eligible primes.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+Fix $K$. If $K$ is not an imaginary quadratic field, the conclusion holds vacuously (with constants $0$ and the integer $1$), since the relevant characters live on imaginary quadratic fields. Otherwise apply the eigensystem count to $K$, and for each admissible twist, level and prime (not dividing $30N$ or the discriminant) combine it with the single-character bound.
+\end{proof}
+
+\begin{lemma}[From counts to the window]
+\label{counts-window}
+\lean{UpperTheory.V.HV.vwin_of_counts}
+\leanok
+Assume global Poitou--Tate duality (\texttt{PoitouTateDuality}), local finiteness (\texttt{LocalFinitenessK}) and local Tate duality (\texttt{LocalTateDualityK}), $\mathrm{LemmaK}(C_K)$, $\mathrm{ThmBab}(K,401)$ for tower constants $K$, the freeness statement \texttt{ThmBcFree}, and \texttt{CountI}, \texttt{CountII}, \texttt{CountIII}, \texttt{CountV}, \texttt{CountZ}. Then \texttt{VWin} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{counts-joint}
+\ref{counts-joint} gives the joint window \texttt{JointWin} at exponent $401$; \texttt{ThmBcFree} is equivalent to the negative-part bound at that exponent; a lemma of the code combines the two into \texttt{VWin}.
+\end{proof}
+
+\begin{lemma}[One interval for both bounds]
+\label{counts-joint}
+\lean{UpperTheory.V.HV.jointWin_of_counts}
+\leanok
+Under the hypotheses of \ref{counts-window} except \texttt{ThmBcFree}, the joint window statement $\mathrm{JointWin}(401)$ holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{counts-height}
+Apply the height estimate \ref{counts-height} with the same tower constants on the interval chosen by $\mathrm{ThmBab}(K,401)$; a lemma of the code turns the two into the joint window.
+\end{proof}
+
+\begin{lemma}[The height estimate on windows]
+\label{counts-height}
+\lean{UpperTheory.V.HV.thmHV_of_counts}
+\leanok
+Assume global Poitou--Tate duality (\texttt{PoitouTateDuality}), local finiteness (\texttt{LocalFinitenessK}) and local Tate duality (\texttt{LocalTateDualityK}), $\mathrm{LemmaK}(C_K)$, and \texttt{CountI}, \texttt{CountII}, \texttt{CountIII}, \texttt{CountV}, \texttt{CountZ}. Then for all tower constants $K$ and every $C_t>0$, $\mathrm{ThmHV}(K,C_t)$ holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{counts-pointwise}
+A lemma of the code specialises the pointwise estimate \ref{counts-pointwise} to the windows.
+\end{proof}
+
+\begin{lemma}[The pointwise estimate]
+\label{counts-pointwise}
+\lean{UpperTheory.V.HV.pointHV_of_counts}
+\leanok
+Under the hypotheses of \ref{counts-height}, the pointwise estimate \texttt{PointHV} holds.
+
+In outline (the atlas's description), once the character and the layer index are fixed, one polynomial bound controls the positive cohomological sum on eligible hosts, up to a multiple of the layer budget.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{counts-inside, counts-outside}
+Split the sum into primes inside and outside the exceptional set. \ref{counts-inside} bounds the first part, using cases II and V, the strict-threshold case \texttt{CountVs} (derived from duality and \texttt{LemmaK}) and case IV (a theorem of the code); \ref{counts-outside} bounds the second, using cases I, Z, II and III. A lemma of the code adds them.
+\end{proof}
+
+\begin{lemma}[Inside the exceptional set]
+\label{counts-inside}
+\lean{UpperTheory.V.HV.sumIn}
+\leanok
+If \texttt{CountII}, \texttt{CountV}, \texttt{CountVs} and \texttt{CountIV} hold, then \texttt{SumIn} holds.
+
+In outline (the atlas's description), for a fixed character, exceptional coefficient prime and layer index, the positive-part sum at that prime is at most $(Nt)^C+C\,B$ when the fixed layer has budget $B$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+Take the constants $C_2,C_5,C_6$ of cases II, V and Vs for the character and $C_4$ of case IV for the prime and layer, and let $C_m=\max(C_2,C_5,C_6)$. The constant $C_4+2C_m+9+\ell N$ works: twist one is handled by cases V and Vs according to the threshold, higher twists by case II or, in the odd-order branch, by case IV with the layer bound.
+\end{proof}
+
+\begin{lemma}[Outside the exceptional set]
+\label{counts-outside}
+\lean{UpperTheory.V.HV.sumOut}
+\leanok
+If \texttt{CountI}, \texttt{CountZ}, \texttt{CountII} and \texttt{CountIII} hold, then \texttt{SumOut} holds.
+
+In outline (the atlas's description), with a common exponent and two auxiliary primes chosen before the host, the positive-part sum over any allowed finite set of non-exceptional odd primes is at most $(Nt)^C$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+Take the exponent and the auxiliary primes from case I and the constants of cases Z, II, III, and use $C_1+3\max(C_Z,C_2,C_3)+4$. Case I bounds the contribution of primes with $\ell-1\nmid 2t$; for the remaining primes, $\ell-1$ divides twice the twist, which bounds their number, and cases Z, II and III bound each contribution.
+\end{proof}

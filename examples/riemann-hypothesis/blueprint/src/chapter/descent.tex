@@ -1,0 +1,64 @@
+\chapter{Conductor descent}
+\label{chapter:descent}
+
+An imprimitive character differs from the primitive character inducing it by finitely many Euler factors $1-\chi^*(p)p^{-s}$, which do not vanish for $\operatorname{Re}s>0$ (\ref{factor}). So zeros pass from a character to its primitive version (\ref{prim-zero}), and nonvanishing for primitive characters gives it for all characters (\ref{imprimitive}). The chapter also contains \ref{every-green}, the point where the three large inputs of the argument (\texttt{Green}, the window property \texttt{VWin}, and a record of hypotheses) are turned into \texttt{EveryCharacter}.
+
+\begin{lemma}[A zero passes to the primitive character]
+\label{prim-zero}
+\lean{Claim.prim_zero}
+\leanok
+Let $\chi$ be a Dirichlet character modulo $N\ge1$, with primitive inducing character $\chi^*$ (of conductor $q\ge1$), and let $s$ satisfy $0<\operatorname{Re}(s)<1$ and $L(s,\chi)=0$. Then $L(s,\chi^*)=0$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{factor}
+Since $s\neq1$, Mathlib's change-of-level formula gives
+\[L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)\,p^{-s}\bigr).\]
+The left side is zero; no factor of the product vanishes by \ref{factor}; hence $L(s,\chi^*)=0$.
+\end{proof}
+
+\begin{lemma}[Euler factors do not vanish]
+\label{factor}
+\lean{Claim.factor_ne_zero}
+\leanok
+Let $\psi$ be a Dirichlet character (any modulus), $p$ a prime and $s$ with $\operatorname{Re}(s)>0$. Then $1-\psi(p)\,p^{-s}\neq0$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Inside a checked closure.}
+\end{lemma}
+\begin{proof}
+\leanok
+$|\psi(p)|\le1$ and $|p^{-s}|=p^{-\operatorname{Re}(s)}<1$, so $|\psi(p)p^{-s}|<1$ and the factor cannot vanish.
+\end{proof}
+
+\begin{lemma}[Every character from three inputs]
+\label{every-green}
+\lean{UpperTheory.Top.every_character_of_green_v_win}
+\leanok
+Assume:
+\begin{enumerate}
+\item the proposition \texttt{Green}, a statement about the cuspidal characters of $\mathrm{GL}_d(\mathbb{F}_g)$ for primes $g$: they are parametrised, injectively and exhaustively, by prime labels (monic irreducible polynomials over $\mathbb{F}_g$ of degree $d$ with nonzero constant term), with the classical degree $\prod_{i=1}^{d-1}(g^i-1)$;
+\item the window property \texttt{VWin} of \ref{vwin-def} for every primitive Dirichlet character;
+\item that the type of hypothesis records \texttt{HypsAlt}, for the family condition ``\texttt{Closed} $\mathcal{C}$ with the bound \texttt{LinkN}'' and the definite-side condition \texttt{DefiniteSideCondition}, is nonempty.
+\end{enumerate}
+Then \texttt{EveryCharacter} holds: for all $N\ge1$, all Dirichlet characters $\chi$ modulo $N$ and all $s$ with $\operatorname{Re}(s)>\tfrac12$, $L(s,\chi)\neq0$ unless $\chi=1$ and $s=1$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{imprimitive, zero-green}
+\ref{zero-green} turns the three inputs into \texttt{ZeroFreeAll}: $L(s,\psi)\neq0$ for every primitive $\psi$ and $\operatorname{Re}(s)>\tfrac12$. Then \ref{imprimitive} extends this to all characters.
+\end{proof}
+
+\begin{lemma}[From primitive to all characters]
+\label{imprimitive}
+\lean{UpperTheory.Top.imprimitive}
+\leanok
+Assume \texttt{ZeroFreeAll}: for every primitive Dirichlet character $\psi$ (of conductor $\ge1$) and every $s$ with $\operatorname{Re}(s)>\tfrac12$, $L(s,\psi)\neq0$. Then for every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s$ with $\operatorname{Re}(s)>\tfrac12$ and ($\chi\neq1$ or $s\neq1$), $L(s,\chi)\neq0$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+Let $\chi^*$ be the primitive character inducing $\chi$. If $\chi^*=1$ then $\chi=1$, so the side condition gives $\chi^*\neq1$ or $s\neq1$, and the change-of-level formula
+\[L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr)\]
+applies. The first factor is nonzero by the hypothesis; each Euler factor is nonzero because $|\chi^*(p)|\le1$ and $|p^{-s}|<1$ (the code repeats this estimate rather than citing it).
+\end{proof}

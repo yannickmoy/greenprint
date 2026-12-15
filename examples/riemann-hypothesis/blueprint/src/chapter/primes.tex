@@ -1,0 +1,17 @@
+\chapter{Auxiliary primes and Behrend towers}
+\label{chapter:primes}
+
+The arithmetic argument chooses auxiliary primes and a tower. One self-contained tool is recorded here: sets built from integer points on a sphere and encoded in a large base have no short linear relations (\ref{behrend}), the Behrend-type construction the author's note uses in the choice of a tower and calls probably unnecessary.
+
+\begin{lemma}[Behrend sets have no short relations]
+\label{behrend}
+\lean{Formalism.FrobeniusOrbits.ThickExists.noRel_image}
+\leanok
+Let $L,S,d,k\in\mathbb{N}$ with $L\ge1$. Let $T\subseteq\mathbb{N}$ be the image of the sphere $\{v\in\{0,\dots,d-1\}^S:\ \sum_m v_m^2=k\}$ under the base-$4Ld$ encoding $v\mapsto\sum_m v_m(4Ld)^m$. Then $T$ has no short relation: for pairwise distinct $s_1,s_2,s_3\in T$ and integers $i\neq j$ with $0<|i|,|j|\le L$,
+\[j\,(s_2-s_1)\neq i\,(s_3-s_1).\]
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Kernel-checked at the archive pin.}
+\end{lemma}
+\begin{proof}
+\leanok
+Suppose $j(s_2-s_1)=i(s_3-s_1)$ with $s_r$ the encodings of $v_r$. Each digit difference $j(v_{2,m}-v_{1,m})-i(v_{3,m}-v_{1,m})$ has absolute value less than $4Ld$, so, as there are no carries in base $4Ld$, the relation holds digit by digit: $j(v_2-v_1)=i(v_3-v_1)$ as vectors. Then $v_1,v_2,v_3$ lie on a line; since $i\neq j$ and the points are distinct, they are three distinct points of a sphere on one line, which is impossible since a line meets a sphere in at most two points.
+\end{proof}

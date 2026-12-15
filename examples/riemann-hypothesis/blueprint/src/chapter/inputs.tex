@@ -1,0 +1,212 @@
+\chapter{Seven inputs at the decisive call}
+\label{chapter:inputs}
+
+Below \texttt{EveryCharacter}, the proof splits into two parts: the Galois row of the previous chapter, and an arithmetic theorem with seven inputs (\ref{seven}): a unitary-group package, a local theta package, agreement of theta integrals, local matching, a covolume bound, local Langlands parameters and the window property. \ref{from-row} builds all of them from the Galois row and the local parameters of \ref{rec}. The packages are records of statements named after published results; each is derived inside the code from the record \ref{open-record}. Such a name is where verification of what the code proves should start, not evidence of it.
+
+\begin{proposition}[Every character]
+\label{every}
+\lean{UpperTheory.FinalTheorems.everyCharacter}
+\leanok
+\texttt{EveryCharacter} holds: for every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s$ with $\operatorname{Re}(s)>\tfrac12$, $L(s,\chi)\neq0$ unless $\chi=1$ and $s=1$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{from-row, row-prod}
+Apply \ref{from-row}, which derives \texttt{EveryCharacter} from the Galois row $\mathrm{Row0b}(\mathrm{IsRecT})$, to \ref{row-prod}, which proves that row. This is where the proof divides into its two large parts: the Galois row on one side, the analytic and cohomological argument on the other.
+\end{proof}
+
+\begin{lemma}[Every character from the Galois row]
+\label{from-row}
+\lean{UpperTheory.FinalTheorems.everyCharacter_of_row}
+\leanok
+\uses{row-def}
+If the Galois row $\mathrm{Row0b}$ of \ref{row-def} holds for the local compatibility notion \texttt{IsRecT}, then \texttt{EveryCharacter} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lit, rec, vwin-row}
+Let $h$ be the Galois row. Build a proof of \texttt{OpenLiteratureStatements} from $h$, the existence of local parameters \ref{rec}, and $h$ again (the record has two fields of the row's type, and one of local parameters). From $h$, \ref{vwin-row} gives the window property \texttt{VWin}. Then \ref{lit} gives \texttt{EveryCharacter}.
+\end{proof}
+
+\begin{proposition}[Local Langlands parameters exist]
+\label{rec}
+\lean{UpperTheory.Zero.LLC.recTExists}
+\leanok
+$\mathrm{RecTExists}$ holds: for every number field $E$, algebraic closure $\Omega$ of $E$, valuation subring $A$ of $\Omega$ and finite place $w$ of $E$ with $A$ lying over $w$, there is a map $rc$ from irreducible representations of the groups $\mathrm{GL}_n(E_w)$ to Weil--Deligne classes satisfying \texttt{IsRecT}: there is a local Artin map for which $rc$ satisfies the list of laws \texttt{LawsT} (dimension, compatibility with characters, twists, and the other properties of a local Langlands correspondence listed in the code).
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+Take a local Artin map $a$ (a lemma of the code). Define $rc$ first on cuspidal representations, using a lemma that provides a map with the required properties there, and extend it to all irreducible representations by the Langlands classification (another lemma: extension from cuspidal representations, using exhaustion and multisegments). The extension agrees with the cuspidal map on cuspidals; the laws are then checked one by one, the dimension and twist laws by lemmas of the code, the character law through the cuspidal map.
+\end{proof}
+
+\begin{lemma}[Every character from the literature record and windows]
+\label{lit}
+\lean{UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin}
+\leanok
+\uses{open-record}
+If \texttt{OpenLiteratureStatements} (\ref{open-record}) and the window property \texttt{VWin} (\ref{vwin-def} for every primitive character) hold, then \texttt{EveryCharacter} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{covol, eigen-package, hodge-package, local-rec, seven, theta-match, theta-package}
+Apply \ref{seven} to seven inputs, all built from the record $O$ except the last: the unitary-group package \ref{eigen-package}, the local theta package \ref{theta-package}, the two halves of \ref{theta-match}, the covolume bound \ref{covol} (whose geometric hypotheses are themselves derived from $O$ by lemmas of the code, the Hodge-bundle ones through \ref{hodge-package}), the local parameters \ref{local-rec}, and \texttt{VWin}.
+\end{proof}
+
+\begin{definition}[The literature record]
+\label{open-record}
+\lean{UpperTheory.LiteratureTheorems.OpenLiteratureStatements}
+\leanok
+\texttt{OpenLiteratureStatements} is the proposition, presented as a record with three fields, that:
+\begin{enumerate}
+\item the row statement \texttt{Row} holds (field \texttt{caraianiLocalGlobalDual});
+\item $\mathrm{RecTExists}$ holds (field \texttt{localLanglandsExists});
+\item the row statement \texttt{Row} holds again (field \texttt{galoisRepOfPolarizedPairLit}).
+\end{enumerate}
+As a proposition it is equivalent to $\texttt{Row}\wedge\mathrm{RecTExists}$; \texttt{Row} has the content of the Galois row $\mathrm{Row0b}(\mathrm{IsRecT})$ (\ref{from-row} fills both row fields with the same proof).
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{definition}
+
+\begin{proposition}[The unitary-group package]
+\label{eigen-package}
+\lean{UpperTheory.LiteratureTheorems.published_results_eigen}
+\leanok
+\uses{open-record}
+If \texttt{OpenLiteratureStatements} (\ref{open-record}) holds, then \texttt{UnitaryGroupThirdPlaceHypotheses} holds: a record of about sixty propositions, most of them statements named after published results on unitary groups and automorphic forms (cohomological representations after Clozel, Green's cuspidal characters, $\ell$-adic Hecke characters, a degree-one Chebotarev statement, Galois representations of polarized cuspidal representations, base change for definite unitary groups, crystalline lattices after Bhatt--Scholze, and others).
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+Each field is filled by a lemma of the code that derives the corresponding statement from the record.
+\end{proof}
+
+\begin{proposition}[The local theta package]
+\label{theta-package}
+\lean{UpperTheory.LiteratureTheorems.published_results_first}
+\leanok
+\uses{open-record}
+If \texttt{OpenLiteratureStatements} (\ref{open-record}) holds, then \texttt{ThetaLocalInputs} holds: a record of about fifty propositions named after published local results (Green series, Linnik's theorem, complex multiplication, cuspidal mirabolic restriction, Weyl branching, irreducibility of unitary products after Bernstein, Zelevinsky's polynomial ring, Flath factorisation, Weil--Siegel formulas, local zeta integrals of the doubling method, Stone--von Neumann, Casselman--Wallach, existence of the Weil representation, and others).
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+Each field is filled by a lemma of the code that derives the corresponding statement from the record.
+\end{proof}
+
+\begin{proposition}[The Hodge-bundle package]
+\label{hodge-package}
+\lean{UpperTheory.LiteratureTheorems.published_results_arithmetic}
+\leanok
+\uses{open-record}
+If \texttt{OpenLiteratureStatements} (\ref{open-record}) holds, then \texttt{PublishedHodgeBundleTheorems} holds: a record of about thirty propositions named after published results in arithmetic geometry (toroidal compactifications, volume inequalities, nef volumes, arithmetic intersection calculus, the de Rham theory of abelian schemes, ray class fields, semistable reduction, strong approximation, Green series, Chern--Weil, and others).
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+Each field is filled by a lemma of the code that derives the corresponding statement from the record.
+\end{proof}
+
+\begin{proposition}[Local parameters at the call site]
+\label{local-rec}
+\lean{UpperTheory.LiteratureTheorems.local_langlands_gl_recT_exists_of_literature}
+\leanok
+\uses{open-record}
+If \texttt{OpenLiteratureStatements} (\ref{open-record}) holds, then $\mathrm{RecTExists}$ holds (see \ref{rec}).
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{proposition}
+\begin{proof}
+\leanok
+\uses{local-rec-proj}
+A lemma of the code compares local correspondences: it produces $\mathrm{RecTExists}$ from the parameter field of the record (\ref{local-rec-proj}) together with statements derived from the record (local converse theorem for $\mathrm{GL}_n$, depth-zero induction, Brauer, Chevalley units, global Artin reciprocity, Langlands exhaustion, multisegments).
+\end{proof}
+
+\begin{lemma}[The parameter field of the record]
+\label{local-rec-proj}
+\lean{UpperTheory.LiteratureTheorems.local_langlands_recT_exists_of_literature}
+\leanok
+\uses{open-record}
+If \texttt{OpenLiteratureStatements} (\ref{open-record}) holds, then $\mathrm{RecTExists}$ holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+It is the second field of the record.
+\end{proof}
+
+\begin{lemma}[Green's parametrisation from regular characters]
+\label{green}
+\lean{GlobalTheory.GreenBridge.green_of_regular}
+\leanok
+Assume \texttt{GreenRegularCharacters}: for every prime $g$, every $d>0$ and the degree-$d$ extension $K$ of $\mathbb{F}_g$, there is a map $\theta\mapsto\tau_\theta$ from characters of $K^\times$ to class functions on $\mathrm{GL}_d(\mathbb{F}_g)$ such that $\tau_\theta$ is cuspidal of degree $\prod_{i=1}^{d-1}(g^i-1)$ (with its value formula) for regular $\theta$ (the conjugates $\theta^{g^i}$, $0\le i<d$, are distinct), with the injectivity and exhaustion properties of Green's theory. Then \texttt{Green} holds: for every prime $g$, label datum $L$ and $d>0$ there is a map $P\mapsto\tau_P$ from polynomials over $\mathbb{F}_g$ to functions on $\mathrm{GL}_d(\mathbb{F}_g)$ such that for every prime label $P$ (monic irreducible of degree $d$ with nonzero constant term) $\tau_P$ is a cuspidal character attached to $L$ and $P$ of degree $\prod_{i=1}^{d-1}(g^i-1)$, the map is injective on prime labels, and every cuspidal character is some $\tau_P$.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+Send a prime label $P$ to $\tau_\theta$ for $\theta$ the character attached by $L$ to a root of $P$. A root of a prime label generates $K$, so its character is regular; this gives cuspidality and the degree. The value formula of $\tau_\theta$ on elements with given characteristic polynomial gives the required values; injectivity on labels and exhaustion follow from those of $\theta\mapsto\tau_\theta$, since the Frobenius conjugates of a root give the same label.
+\end{proof}
+
+\begin{lemma}[The bounds at 2 and 3 on linked data]
+\label{linked-two-three}
+\lean{UpperTheory.N.boundAtTwoThree_linked_of_recT}
+\leanok
+Assume the hypothesis package \texttt{Hypotheses}$_2$ and $\mathrm{RecTExists}$, and let $p$ be a parameter of the type the code attaches to $\mathrm{RecTExists}$. Then the slot norm condition, for the family property ``\texttt{Closed} $\mathcal{C}$ \texttt{BoundAtTwoThreeFamilyFonAlt}'', holds on the data linked at $p$ (\texttt{LinkedAt}).
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+A lemma of the code links such a bound at every parameter once it holds for every family; the bound at $2$ and $3$ for each family is another lemma of the code, applied with \texttt{Hypotheses}$_2$.
+\end{proof}
+
+\begin{lemma}[Theta integrals agree and local data match]
+\label{theta-match}
+\lean{UpperTheory.LiteratureTheorems.theta_integrals_agree_and_local_matching_of_literature}
+\leanok
+\uses{open-record}
+If \texttt{OpenLiteratureStatements} (\ref{open-record}) holds, then \texttt{ThetaIntegralsAgree} and \texttt{LocalMatching} hold. In outline: \texttt{LocalMatching} provides, for each admissible configuration of a unitary dual pair over a CM extension, local data at every place whose Weil representations have matching quotients onto one irreducible representation; \texttt{ThetaIntegralsAgree} says that two matched global theta integrals into the same unitary group are proportional with a nonzero constant.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+A theorem of the code (``Theorem K'') derives both from an Eisenstein-series statement and a Siegel--Weil formula, which are derived from the record by lemmas of the code.
+\end{proof}
+
+\begin{lemma}[The covolume bound]
+\label{covol}
+\lean{SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt}
+\leanok
+Assume the following named statements: resolution of singularities and principalisation in characteristic zero, the Poincaré--Lelong formula (in the form \texttt{PoincareLelongInv}), the arithmetic Hilbert--Samuel statement \texttt{HSUse}, Moriwaki's bigness statement, an exactness statement after Fargues, Zarhin's statement, a nef Riemann--Roch statement, Siegel's toroidal integral, toroidal compactifications for fans, seminegativity of semi-abelian Lie algebras, point separation, the arithmetic degree statement, the package \texttt{PublishedHodgeBundleTheorems}, and Grothendieck's deformation statement. Then \texttt{CovolumeBoundOfX} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{green}
+Assemble the hypotheses into the two packages the covolume theorem needs: geometric hypotheses (toroidal data, Green's parametrisation, obtained from \ref{green} and the code's proof of the regular-character statement, point separation, and a Chow height formula) and height hypotheses (Siegel's integral, toroidal charts, the arithmetic degree). Then apply the code's covolume theorem, with a Chow form height comparison and an injectivity statement for small sections, and fields of the Hodge-bundle package.
+\end{proof}
+
+\begin{lemma}[Seven inputs for every character]
+\label{seven}
+\lean{UpperTheory.Lit.every_character_of_theta_integrals_local_matching}
+\leanok
+Assume: the unitary-group package \texttt{UnitaryGroupThirdPlaceHypotheses} ($P$), the local theta package \texttt{ThetaLocalInputs} ($F$), \texttt{ThetaIntegralsAgree}, \texttt{LocalMatching}, the covolume bound \texttt{CovolumeBoundOfX}, $\mathrm{RecTExists}$, and the window property \texttt{VWin}. Then \texttt{EveryCharacter} holds.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{definite, every-green, green, linked-two-three}
+Apply \ref{every-green}. Its first input, \texttt{Green}, comes from \ref{green} applied to the regular-character field of $P$; its second is \texttt{VWin}; its third, a nonempty type of hypothesis records, is \ref{definite} applied to the first six inputs and to the bounds at $2$ and $3$, which \ref{linked-two-three} provides at every parameter (using the field \texttt{nLink} of $P$).
+\end{proof}
+
+\begin{lemma}[A nonempty definite-side record]
+\label{definite}
+\lean{UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound}
+\leanok
+Assume \texttt{UnitaryGroupThirdPlaceHypotheses}, \texttt{ThetaLocalInputs}, \texttt{ThetaIntegralsAgree}, \texttt{LocalMatching}, \texttt{CovolumeBoundOfX} and $\mathrm{RecTExists}$, and assume that for every real $c$ the slot norm condition for ``\texttt{Closed} $\mathcal{C}$ \texttt{BoundAtTwoThreeFamilyFonAlt}'' holds on the data linked at the parameter of dependence $c$. Then the type of hypothesis records $\mathrm{HypsAlt}(\mathrm{S0.NL},\mathrm{DefiniteSideCondition})$ is nonempty.
+\provenance{the Lean code; riemann-rev atlas (a community write-up produced with an AI assistant); tamnd/riemann proof steps (a community write-up produced with an AI assistant). Machine-written; the statement was checked against the Lean statement. Verification recorded by the atlas: Source-read.}
+\end{lemma}
+\begin{proof}
+\leanok
+Build a record field by field. Separation of functionals comes from the unramified Howe duality and the convergence of the Siegel--Weil integral; rationality of the rows from the assembly of test vectors; the fit of constant functions from the Fourier-coefficient grid; then the evaluation grid, the linked bundles, and the remaining fields from the packages and the covolume bound, with a single threshold taken as the maximum of two thresholds.
+\end{proof}

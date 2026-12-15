@@ -40,6 +40,7 @@ mkdir flt-guide && cd flt-guide
 greenprint init https://leanprover-community.github.io/flt-regular/blueprint/
 greenprint check              # what it found: results, dependencies, chapters, Lean names, problems
 greenprint backends           # which models it can reach here, and which one it will use
+greenprint --version          # (or -v) which version of greenprint is installed
 greenprint explain            # drafts the layers; shows an estimate and asks first
 greenprint build              # writes greenprint/index.html
 ```

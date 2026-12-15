@@ -452,3 +452,12 @@ def test_main_result_can_be_chosen():
     other = bp.main_results()[-1]
     bp.main = other
     assert bp.main_results()[0] == other and default in bp.main_results()
+
+
+@pytest.mark.parametrize("flag", ["--version", "-v"])
+def test_version(flag, capsys):
+    from greenprint import __version__
+    from greenprint.cli import main
+    with pytest.raises(SystemExit) as e:
+        main([flag])
+    assert e.value.code == 0 and capsys.readouterr().out.strip() == f"greenprint {__version__}"

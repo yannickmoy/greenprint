@@ -24,6 +24,7 @@ from .llm import BackendError, NAMES, availability, choose, make_backend, DEFAUL
 from .lean import LeanIndex, git_head, web_url
 from .parse import parse_blueprint
 from .status import ORDER, SHORT, summary
+from . import __version__
 from .explain import PARTS, PURPOSE
 from .sites import SiteError, project_from_links, read_site
 from .render import build_page
@@ -424,6 +425,8 @@ def cmd_blueprint(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="greenprint", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("-v", "--version", action="version", version=f"greenprint {__version__}",
+                    help="print greenprint's version and exit")
     ap.add_argument("-c", "--config", default="greenprint.toml", help="config file (default: greenprint.toml)")
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("-c", "--config", default=argparse.SUPPRESS, help="config file (default: greenprint.toml)")

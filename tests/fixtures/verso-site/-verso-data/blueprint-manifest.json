@@ -1,0 +1,340 @@
+{
+ "frontier": {},
+ "graphs": [],
+ "groups": [],
+ "nodes": [
+  {
+   "label": "sq_def",
+   "assessment": {
+    "statement": "complete",
+    "implementation": "complete",
+    "proof": null,
+    "axiomLike": false
+   },
+   "realizations": {}
+  },
+  {
+   "label": "sq_nonneg",
+   "assessment": {
+    "statement": "complete",
+    "implementation": null,
+    "proof": "complete",
+    "axiomLike": false
+   },
+   "realizations": {}
+  },
+  {
+   "label": "mul_self",
+   "assessment": {
+    "statement": "complete",
+    "implementation": null,
+    "proof": "waiting",
+    "axiomLike": false
+   },
+   "realizations": {}
+  },
+  {
+   "label": "«lemma:pyth-triples»",
+   "assessment": {
+    "statement": "unfinished",
+    "implementation": null,
+    "proof": "missing",
+    "axiomLike": false
+   },
+   "realizations": {}
+  },
+  {
+   "label": "SquareStruct",
+   "assessment": {
+    "statement": "complete",
+    "implementation": "complete",
+    "proof": null,
+    "axiomLike": false
+   },
+   "realizations": {},
+   "bodyless": {
+    "label": "SquareStruct",
+    "authoredLabel": "SquareStruct",
+    "kind": "definition",
+    "title": "SquareStruct",
+    "href": "Squares/#SquareStruct",
+    "parentTitle": null,
+    "statementUses": [],
+    "proofUses": [],
+    "uses": [],
+    "usedBy": []
+   }
+  }
+ ],
+ "previews": [
+  {
+   "key": "sq_def--statement",
+   "targetKind": "block",
+   "label": "sq_def",
+   "authoredLabel": "sq_def",
+   "facet": "statement",
+   "kind": "definition",
+   "title": "Square",
+   "displayCaption": "Definition",
+   "displayLabel": "1.1",
+   "href": "Squares/#sq_def--statement",
+   "parent": null,
+   "parentTitle": null,
+   "statementUses": [
+    {
+     "label": "SquareStruct",
+     "origin": "manual",
+     "intent": "regular"
+    }
+   ],
+   "proofUses": [],
+   "codeData": {
+    "literateDeclarations": {
+     "definedDefs": [],
+     "definedTheorems": []
+    },
+    "externalDecls": [
+     {
+      "written": "Nat.pow",
+      "canonical": "Nat.pow",
+      "present": true,
+      "provedStatus": "proved"
+     }
+    ]
+   },
+   "uses": [],
+   "usedBy": [],
+   "tags": [],
+   "sources": [],
+   "externalMarkup": []
+  },
+  {
+   "key": "sq_nonneg--statement",
+   "targetKind": "block",
+   "label": "sq_nonneg",
+   "authoredLabel": "sq_nonneg",
+   "facet": "statement",
+   "kind": "lemma",
+   "title": "Lemma 1.2",
+   "displayCaption": "Lemma",
+   "displayLabel": "1.2",
+   "href": "Squares/#sq_nonneg--statement",
+   "parent": null,
+   "parentTitle": null,
+   "statementUses": [
+    {
+     "label": "sq_def",
+     "origin": "manual",
+     "intent": "regular"
+    }
+   ],
+   "proofUses": [],
+   "codeData": {
+    "literateDeclarations": {
+     "definedDefs": [],
+     "definedTheorems": []
+    },
+    "externalDecls": [
+     {
+      "written": "sq_nonneg",
+      "canonical": "sq_nonneg",
+      "present": true,
+      "provedStatus": "proved",
+      "sourceHref?": "https://github.com/example/squares/blob/abc123/Squares/Basic.lean#L12"
+     }
+    ]
+   },
+   "uses": [],
+   "usedBy": [],
+   "tags": [],
+   "sources": [],
+   "externalMarkup": []
+  },
+  {
+   "key": "sq_nonneg--proof",
+   "targetKind": "block",
+   "label": "sq_nonneg",
+   "authoredLabel": "sq_nonneg",
+   "facet": "proof",
+   "kind": "lemma",
+   "title": "Proof of Lemma 1.2",
+   "displayCaption": "Proof of Lemma",
+   "displayLabel": "1.2",
+   "href": "Squares/#sq_nonneg--proof",
+   "parent": null,
+   "parentTitle": null,
+   "statementUses": [],
+   "proofUses": [
+    {
+     "label": "mul_self",
+     "origin": "manual",
+     "intent": "regular"
+    },
+    {
+     "label": "Real.sqrt",
+     "origin": "manual",
+     "intent": "regular"
+    }
+   ],
+   "codeData": {
+    "literateDeclarations": {
+     "definedDefs": [],
+     "definedTheorems": []
+    },
+    "externalDecls": []
+   },
+   "uses": [],
+   "usedBy": [],
+   "tags": [],
+   "sources": [],
+   "externalMarkup": []
+  },
+  {
+   "key": "mul_self--statement",
+   "targetKind": "block",
+   "label": "mul_self",
+   "authoredLabel": "mul_self",
+   "facet": "statement",
+   "kind": "lemma",
+   "title": "Lemma 1.3",
+   "displayCaption": "Lemma",
+   "displayLabel": "1.3",
+   "href": "Squares/#mul_self--statement",
+   "parent": null,
+   "parentTitle": null,
+   "statementUses": [],
+   "proofUses": [],
+   "codeData": {
+    "literateDeclarations": {
+     "definedDefs": [],
+     "definedTheorems": []
+    },
+    "externalDecls": [
+     {
+      "written": "mul_self_nonneg",
+      "canonical": "mul_self_nonneg",
+      "present": true,
+      "provedStatus": {
+       "incomplete": {
+        "knownSorry": [],
+        "unverified": [
+         {}
+        ]
+       }
+      },
+      "sourceHref?": "https://github.com/example/squares/blob/abc123/Squares/Basic.lean#L20"
+     }
+    ]
+   },
+   "uses": [],
+   "usedBy": [],
+   "tags": [],
+   "sources": [],
+   "externalMarkup": []
+  },
+  {
+   "key": "lemma:pyth-triples--statement",
+   "targetKind": "block",
+   "label": "«lemma:pyth-triples»",
+   "authoredLabel": "lemma:pyth-triples",
+   "facet": "statement",
+   "kind": "theorem",
+   "title": "Pythagorean triples",
+   "displayCaption": "Theorem",
+   "displayLabel": "2.1",
+   "href": "Triples/#lemma:pyth-triples--statement",
+   "parent": null,
+   "parentTitle": null,
+   "statementUses": [
+    {
+     "label": "sq_def",
+     "origin": "manual",
+     "intent": "regular"
+    },
+    {
+     "label": "ghost_label",
+     "origin": "manual",
+     "intent": "regular"
+    },
+    {
+     "label": "SquareStruct",
+     "origin": "manual",
+     "intent": "regular"
+    }
+   ],
+   "proofUses": [],
+   "codeData": {
+    "literateDeclarations": {
+     "definedDefs": [],
+     "definedTheorems": []
+    },
+    "externalDecls": [
+     {
+      "written": "pyth_triples",
+      "canonical": "pyth_triples",
+      "present": false,
+      "provedStatus": "missing"
+     }
+    ]
+   },
+   "uses": [],
+   "usedBy": [],
+   "tags": [],
+   "sources": [],
+   "externalMarkup": []
+  },
+  {
+   "key": "lemma:pyth-triples--proof",
+   "targetKind": "block",
+   "label": "«lemma:pyth-triples»",
+   "authoredLabel": "lemma:pyth-triples",
+   "facet": "proof",
+   "kind": "theorem",
+   "title": "Proof of Theorem 2.1",
+   "displayCaption": "Proof of Theorem",
+   "displayLabel": "2.1",
+   "href": "Triples/#lemma:pyth-triples--proof",
+   "parent": null,
+   "parentTitle": null,
+   "statementUses": [],
+   "proofUses": [
+    {
+     "label": "sq_nonneg",
+     "origin": "manual",
+     "intent": "regular"
+    }
+   ],
+   "codeData": {
+    "literateDeclarations": {
+     "definedDefs": [],
+     "definedTheorems": []
+    },
+    "externalDecls": []
+   },
+   "uses": [],
+   "usedBy": [],
+   "tags": [],
+   "sources": [],
+   "externalMarkup": []
+  },
+  {
+   "key": "Informal.LeanCodePreview.sq_nonneg",
+   "targetKind": "leanDecl",
+   "label": "sq_nonneg",
+   "facet": "statement",
+   "title": "sq_nonneg",
+   "href": "Squares/#lean-sq_nonneg"
+  },
+  {
+   "key": "Informal.LeanCodePreview.Real.sqrt",
+   "targetKind": "leanDecl",
+   "label": "Real.sqrt",
+   "facet": "statement",
+   "title": "Real.sqrt",
+   "href": "Squares/#lean-Real.sqrt"
+  }
+ ],
+ "sourceDocuments": [],
+ "texPrelude": "\\newcommand{\\NN}{\\mathbb{N}}",
+ "vbpInternalSchemaVersion": 31
+}

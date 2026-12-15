@@ -1,0 +1,4 @@
+# Package metadata lives in setup.py so that old setuptools versions can install it too.
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"

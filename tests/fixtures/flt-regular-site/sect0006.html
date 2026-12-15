@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fermat’s Last Theorem for regular primes: Some Ramification results</title>
+<link rel="next" href="sect0007.html" title="Proof of Kummers Lemma" />
+<link rel="prev" href="sect0005.html" title="Kummer’s Lemma" />
+<link rel="up" href="sect0005.html" title="Kummer’s Lemma" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/style.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Fermat’s Last Theorem for regular primes</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Discriminants of number fields</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Cyclotomic fields</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Fermat’s Last Theorem for regular primes</span></a>
+ </li>
+<li class=" active">
+  <a href="sect0005.html"><span class="toc_ref">5</span> <span class="toc_entry">Kummer’s Lemma</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class=" active current">
+  <a href="sect0006.html"><span class="toc_ref">5.4</span> <span class="toc_entry">Some Ramification results</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">5.10</span> <span class="toc_entry">Proof of Kummers Lemma</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">6</span> <span class="toc_entry">Bibliography</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h2 id="a0000000007">5.4 Some Ramification results</h2>
+<p>We will need several results about ramification in degree \(p\) extensions of \(\mathbb {Q}(\zeta _p)\). Following <span class="cite">
+	[
+</span> we do this by using the relative different ideal of the extension. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:rel_different">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">5.5</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def:rel_different">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p> Let \(K, F\) be number fields with \(F \subseteq K\). Let \(A\) be an additive subgroup of \(K\). Let </p>
+<div class="displaymath" id="a0000000081">
+  \[ A^{-1}=\{  \alpha \in K | \alpha A \in \mathcal{O}_K\}  \]
+</div>
+<p> and </p>
+<div class="displaymath" id="a0000000082">
+  \[ A^* = \{  \alpha \in K | \operatorname {Tr}_{K/F} (\alpha A) \in \mathcal{O}_F\} . \]
+</div>
+<p> The relative different \(\mathfrak {d}_{K/F}\) of \(K/F\) is then defined as \(((\mathcal{O}_K)^*)^{-1}\) which one checks is an integral ideal in \(\mathcal{O}_K\). This is also the annihilator of \(\Omega ^1_{\mathcal{O}_K/\mathcal{O}_F}\) if we want to be fancy. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:diff_ideal_eqn">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.6</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:diff_ideal_eqn">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000083"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def:rel_different">Definition 5.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  Let \(K/F\) be an extension of number fields and let \(S\) denote the set of \(\alpha \in \mathcal{O}_K\) be such that \(K=F(\alpha )\). Then </p>
+<div class="displaymath" id="a0000000084">
+  \[  \mathfrak {d}_{K/F} = \left(m_{\alpha }'(\alpha ) : \alpha \in S \right) \]
+</div>
+<p> where \(m_\alpha \) is denotes the minimal polynomial of \(\alpha \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000083">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>This is <span class="cite">
+	[
+</span> </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:diff_ram">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.7</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:diff_ram">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000085"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> Let \(K/F\) be an extension of number fields with \(\mathfrak {p}_F, \mathfrak {p}_K\) prime ideas in \(K,F\) respectively, with \(\mathfrak {p}_K^e \parallel \mathfrak {p}_F\) for \(e {\gt}0\). Then \(\mathfrak {p}_K^{e-1} \mid \mathfrak {d}_{K/F}\) and \(\mathfrak {p}_K^{e} \mid \mathfrak {d}_{K/F}\) iff \(\mathfrak {p}_F \mid e\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000085">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p><span class="cite">
+	[
+</span> </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:loc_ramification">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.8</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:loc_ramification">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000086"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> Let \(K\) be a number field, \(p\) be a rational prime below \(\mathfrak {p}\) and let \(\alpha _0, \xi \) be in \(\mathcal{O}_\mathfrak {p}^\times \) (the units of the ring of integers of the completion of \(K\) at \(\mathfrak {p}\)) be such that </p>
+<div class="displaymath" id="a0000000087">
+  \[ \alpha _0^p \equiv \xi \mod \mathfrak {p}^{m+r} \]
+</div>
+<p> where \(\mathfrak {p}^m \parallel p\) and \(r(p-1){\gt}m\). Then there exists an \(\alpha \in \mathcal{O}_{\mathfrak {p}}^\times \) such that \(\alpha ^p =\xi \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000086">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>This is <span class="cite">
+	[
+</span> </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:ramification_lem">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">5.9</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#lem:ramification_lem">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000088"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#lem:loc_ramification">Lemma 5.8</a></li>
+          
+          <li><a href="sect0006.html#lem:diff_ideal_eqn">Lemma 5.6</a></li>
+          
+          <li><a href="sect0006.html#lem:diff_ram">Lemma 5.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>  Let \(F=\mathbb {Q}(\zeta _p)\) with \(\zeta _p\) a primitive \(p\)-th root of unity. If \(\xi \in \mathcal{O}_F\) and coprime to \(\lambda _p:=1-\zeta _p\) and if </p>
+<div class="displaymath" id="a0000000089">
+  \[ \xi \equiv \alpha _0^p \mod \lambda _p^p  \]
+</div>
+<p> for some \(\alpha _0 \in \mathcal{O}_{F_\mathfrak {p}}^\times \) (the ring of integers of the completion of \(F\) at \(\lambda _p\)), then the ideal \((\lambda _p)\) is unramified in \(K/F\) where \(K=F(\sqrt[p]{\xi })\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000088">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>Suppose that we have \(\xi = \alpha _0^p \mod \lambda _p^{p+1}\). The using <a href="sect0006.html#lem:loc_ramification">5.8</a> with \(m=p-1,r=2\) gives an \(\alpha \) such that \(\alpha ^p=\xi \) in \(\mathcal{O}_{F_\mathfrak {p}}^\times \). Meaning that \((\lambda _p)\) is split in the local extension and hence split in \(K/F\) (note: add this lemma explicitly somewhere). </p>
+<p>If we instead have \(\lambda _p^p \parallel (\xi -\alpha _0^p)\), then pick some element in \( K\) which agrees with \(\alpha _0\) up to \(\lambda _p^{p+1}\), which we again call \(\alpha _0\) and consider </p>
+<div class="displaymath" id="a0000000090">
+  \[ \eta = (\sqrt[p]{\xi }-\alpha _0)/\lambda _p \]
+</div>
+<p> so that \(K=F(\eta )\). Now, if \(m_\eta \) is the minimal monic polynomial for \(\eta \) then by definition it follows that </p>
+<div class="displaymath" id="a0000000091">
+  \[ m_\eta (x) \equiv x^p+\left(\alpha _0^{p-1}p/\lambda _p^{p-1} \right)x+ (\alpha _0^p-\xi )/\lambda _p^p \mod \lambda _p \]
+</div>
+<p>So in fact \(\eta \in \mathcal{O}_K\). Now, if we look at \(m_\eta '\) we see that \(m_\eta '(\eta )\) is coprime to \(\lambda _p\) and therefore coprime to \(\mathfrak {d}_{K/F}\) (by <a href="sect0006.html#lem:diff_ideal_eqn">5.6</a>) and therefore \(\lambda _p\) is unramified (by <a href="sect0006.html#lem:diff_ram">5.7</a>). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="sect0005.html" title="Kummer’s Lemma"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0005.html" title="Kummer’s Lemma"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0007.html" title="Proof of Kummers Lemma"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

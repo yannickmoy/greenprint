@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
+<meta name="generator" content="greenprint">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mute:light-dark(#5b6168,#9aa5a8);--rule:light-dark(#e2e5e8,#24302f);--teal:light-dark(#0b5d63,#5ec4c9);--tealbg:light-dark(#0b5d63,#0f2a2c);--acc:light-dark(#e0400f,#ff6a3d);--card:light-dark(#f5f7f7,#131d1f);--soft:light-dark(#d9eeee,#173638)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px)}
+a{color:var(--teal)}
+.mute{color:var(--mute)}
+code,.bpb a{overflow-wrap:anywhere}
+.bpb p,.bpb .katex-display,details.card,#story li{position:relative}
+.bpb p{overflow-x:auto;overflow-y:hidden}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+p{max-width:70ch}
+.scroll{overflow-x:auto}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--tealbg);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+header h1{font-size:clamp(34px,5vw,52px);color:#fff}
+header p{color:#d5ecec;font-size:17px}
+#mainthm{background:#ffffff14;border:1px solid #ffffff30;border-radius:14px;padding:clamp(18px,2.5vw,30px);font-size:clamp(16px,1.7vw,19px)}
+#mainthm .lbl{font-size:14px;color:#bfe3e3;margin-bottom:6px}
+#mainthm h3{color:#fff;font-size:clamp(20px,2.2vw,26px);margin-bottom:8px}
+#mainthm p{margin:6px 0;color:#fff}
+#mainthm a{color:#ffd0bd}
+#stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+#stats div{font-size:14px;color:#cfe8e8}
+#stats b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Libre Caslon Text",Georgia,serif;color:#fff}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1 id="title"></h1>
+   <p id="intro"></p>
+   <div id="stats"></div>
+  </div>
+  <div id="mainthm"></div>
+ </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+nav a:hover{background:var(--card)}
+</style>
+<nav><div class="scroll"><a href="#story" id="navstory">The story</a><a href="#map">The map</a><a href="#chapters">Chapters</a><a href="#glossary" id="navglossary">Glossary</a><a href="#about">About this page</a></div></nav>
+
+<style>
+#story ol{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:30px 40px;counter-reset:s}
+#story li{position:relative;padding-left:44px;counter-increment:s}
+#story li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:14px}
+#story li:last-child::before{background:var(--acc)}
+#story h3{font-size:21px;margin-bottom:6px}
+#story li p{margin:0}
+#story figure{margin:0 0 12px}
+@media(max-width:600px){#story figure{margin-left:-44px}}
+#story figure svg{display:block;width:100%;height:auto;background:var(--card);border-radius:12px}
+#story figure text{font-family:Inter,system-ui,sans-serif}
+.g{all:unset;cursor:help;border-bottom:1.5px dotted var(--teal);color:inherit}
+.g:hover,.g:focus-visible{color:var(--teal)}
+</style>
+<section id="story" class="band"><div class="wrap">
+ <h2 id="storyh">The proof in a few steps</h2>
+ <p>Dotted words have short definitions: hover over them or tap them.</p>
+ <ol id="steps"></ol>
+</div></section>
+
+<style>
+#map{background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);text-decoration:none;color:var(--ink);font-size:14.5px;min-height:40px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+#gwrap{background:var(--bg);border:1px solid var(--rule);border-radius:12px;margin-top:8px}
+#graph{display:block}
+#graph .e{fill:none;stroke:var(--mute);stroke-opacity:.45;stroke-width:1.2}
+#graph .e.up{stroke:var(--teal);stroke-opacity:1;stroke-width:2.2}
+#graph .e.down{stroke:var(--acc);stroke-opacity:1;stroke-width:2.2}
+#graph .n{cursor:pointer}
+#graph .n rect{fill:var(--bg);stroke:var(--c);stroke-width:2}
+#graph .n text{fill:var(--ink);font:500 12px Inter,sans-serif;text-anchor:middle}
+#graph.hl .n{opacity:.22}#graph.hl .e{stroke-opacity:.12}
+#graph.hl .n.on{opacity:1}
+#graph .n.self rect{stroke-width:4}
+#mapnote{min-height:3.4em;margin:12px 0 0;max-width:none}
+#focuswrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;margin:4px 0 6px}
+#focus{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);max-width:100%}
+#graph.fc .n{opacity:.15}#graph.fc .n.in{opacity:1}#graph.fc .e{stroke-opacity:.08}#graph.fc .e.in{stroke-opacity:.6}
+</style>
+<section id="map" class="band"><div class="wrap">
+ <h2 id="maph">The map</h2>
+ <p>Each box is one result from the blueprint, and each arrow points from a result to a result that uses it, so the final results are at the top. Hover over or focus a box to light up what it relies on (teal) and what relies on it (orange). Click a box to open it.</p>
+ <div class="chips" id="legend"></div>
+ <label id="focuswrap">Focus the map on <select id="focus"><option value="">all chapters</option></select></label>
+ <div id="gwrap" class="scroll"><svg id="graph" role="img" aria-label="Dependency graph of the blueprint"></svg></div>
+ <p id="mapnote" class="mute"></p>
+</div></section>
+
+<style>
+.chap{border-top:1px solid var(--rule)}
+.chap h2{display:flex;align-items:center;gap:14px}
+.chap h2 .dot{width:18px;height:18px}
+.cards{display:grid;gap:10px;margin-top:20px}
+details.card{overflow:clip;overflow-clip-margin:6px;background:var(--card);border-radius:12px;border-left:5px solid var(--c)}
+details.card>summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+details.card>summary::-webkit-details-marker{display:none}
+summary h3{font-size:20px}
+summary .lay{grid-column:1/-1;margin:2px 0 0;max-width:80ch}
+summary .tag{font-size:13px;color:var(--mute);white-space:nowrap;align-self:start;padding-top:4px}
+summary .tag::after{content:" ▸"}
+details[open]>summary .tag::after{content:" ▾"}
+.body{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 32px}
+.body h4{font:600 13.5px Inter,sans-serif;color:var(--mute);margin:12px 0 4px}
+.body p{margin:0}
+@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{font-size:14px;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--rule);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.links a .dot{width:9px;height:9px}
+.none{color:var(--mute);font-size:14px}
+details.bp{grid-column:1/-1;margin-top:14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+details.bp>summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:15px;min-height:44px}
+.bpb{padding:0 16px 14px}
+.bpb .lbl{font:600 13px Inter,sans-serif;color:var(--mute);margin:10px 0 2px}
+.bpb .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.lean{font-size:14.5px;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.lean code{font-size:13.5px}
+.ok{color:var(--teal);font-weight:600}.no{color:var(--acc);font-weight:600}
+a.ref{font-weight:500}
+</style>
+<section id="chapters"></section>
+
+<style>
+#glossary{background:var(--card)}
+#glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 30px;margin:22px 0 0}
+#glist div{border-top:1px solid var(--rule);padding-top:10px}
+#glist dt{font-weight:600}
+#glist dd{margin:2px 0 0}
+</style>
+<section id="glossary" class="band"><div class="wrap">
+ <h2>Glossary</h2>
+ <dl id="glist"></dl>
+</div></section>
+
+<style>
+#about ul{max-width:80ch;padding-left:1.2em}
+#about li{margin-bottom:8px}
+#about details{margin-top:6px}
+</style>
+<section id="about" class="band"><div class="wrap">
+ <h2>About this page</h2>
+ <ul id="aboutlist"></ul>
+</div></section>
+
+<div id="pop" role="tooltip" hidden></div>
+<style>
+#pop{position:absolute;z-index:20;max-width:320px;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;font-size:14.5px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#pop b{display:block;margin-bottom:2px}
+</style>
+
+<script>const DATA=/*DATA*/null;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const D=DATA, $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GL=D.glossary;
+// explanation text: escape everything, then allow <em>/<b>/<strong>/<i>, glossary markup and $math$
+const txt=s=>esc(s||'').replace(/&lt;(\/?)(em|b|strong|i)&gt;/g,'<$1$2>').replace(/\{\{(\w+)\|([^}]*)\}\}/g,(m,k,t)=>GL[k]?`<button class="g" data-k="${k}">${t}</button>`:t);
+const chap=Object.fromEntries(D.chapters.map(c=>[c.id,c]));
+const cvar=id=>{const c=chap[id].color;return `--c:light-dark(${c[0]},${c[1]})`};
+
+// header
+$('#title').textContent=D.title;
+$('#intro').innerHTML=txt(D.intro)||'A layered guide to this blueprint, from a short plain-language story down to the original statements and their Lean code.';
+const m=D.meta;
+$('#stats').innerHTML=[[m.total,'results'],[D.chapters.length,'chapters'],[m.formalised,'marked formalised']].filter(x=>x[0]!=null).map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
+if(D.main){const n=D.nodes[D.main];$('#mainthm').innerHTML=`<div class="lbl">Main result</div><h3>${esc(n.t)}</h3>${n.lay?`<p>${txt(n.lay)}</p>`:n.stmt}<p><a href="#${n.slug}">Open it →</a></p>`}else $('#mainthm').hidden=true;
+document.title=D.title+' for newcomers';
+
+// story
+if(D.steps.length){$('#steps').innerHTML=D.steps.map(([h,t],i)=>`<li>${D.figs[i]?`<figure>${D.figs[i]}</figure>`:''}<h3>${esc(h)}</h3><p>${txt(t)}</p></li>`).join('');$('#storyh').textContent=`The proof in ${D.steps.length} steps`}
+else{$('#story').hidden=true;$('#navstory').hidden=true}
+
+// legend + graph
+$('#maph').textContent=`The map: ${m.total} results`;
+$('#legend').innerHTML=D.chapters.map(c=>`<a class="chip" href="#ch-${c.id}" style="${cvar(c.id)}"><span class="dot"></span>${txt(c.title)}</a>`).join('');
+const svg=$('#graph');
+svg.setAttribute('viewBox',`-6 -6 ${D.gw+12} ${D.gh+12}`);
+if(D.gw>1500){svg.style.width=(D.gw*0.85)+'px'}else{svg.style.width='100%';svg.style.minWidth=Math.min(1000,D.gw)+'px'}
+svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>`+
+ D.edges.map((e,i)=>`<path class="e" id="e${i}" d="${e.d}" marker-end="url(#ar)"/>`).join('')+
+ Object.entries(D.nodes).map(([id,n])=>`<g class="n" tabindex="0" role="link" aria-label="${esc(n.t)}" data-id="${esc(id)}" style="${cvar(n.ch)}" transform="translate(${n.x-n.w/2},${n.y-n.h/2})"><rect width="${n.w}" height="${n.h}" rx="6"/>${n.lines.map((l,i)=>`<text x="${n.w/2}" y="${n.h/2+(i-(n.lines.length-1)/2)*14+4}">${esc(l)}</text>`).join('')}</g>`).join('');
+const fsel=$('#focus');fsel.innerHTML+=D.chapters.map(c=>`<option value="${c.id}">${esc(c.title.replace(/\{\{\w+\|([^}]*)\}\}/g,'$1'))}</option>`).join('');
+if(D.chapters.length<2)$('#focuswrap').hidden=true;
+fsel.addEventListener('change',()=>{const c=fsel.value;svg.classList.toggle('fc',!!c);
+ svg.querySelectorAll('.n').forEach(g=>g.classList.toggle('in',D.nodes[g.dataset.id].ch==c));
+ D.edges.forEach((e,i)=>edgeEls[i].classList.toggle('in',D.nodes[e.s].ch==c&&D.nodes[e.t].ch==c));
+ if(!c)return;const ins=[...svg.querySelectorAll('.n.in')].map(g=>g.getBoundingClientRect());const w=$('#gwrap'),r=w.getBoundingClientRect();
+ const x=Math.min(...ins.map(b=>b.left)),x2=Math.max(...ins.map(b=>b.right)),y=Math.min(...ins.map(b=>b.top));
+ w.scrollBy({left:(x+x2)/2-(r.left+r.width/2)});window.scrollBy({top:y-120});});
+const close=(id,key)=>{const seen=new Set(),st=[id];while(st.length){const x=st.pop();for(const y of D.nodes[x][key])if(!seen.has(y)){seen.add(y);st.push(y)}}return seen};
+const note=$('#mapnote'),dflt='Hover over or tap a box to see its plain-language summary here.';note.textContent=dflt;
+const edgeEls=D.edges.map((e,i)=>document.getElementById('e'+i));
+function hl(id){
+ if(!id){svg.classList.remove('hl');svg.querySelectorAll('.on,.self,.up,.down').forEach(x=>x.classList.remove('on','self','up','down'));note.textContent=dflt;return}
+ const up=close(id,'deps'),dn=close(id,'used_by');svg.classList.add('hl');
+ svg.querySelectorAll('.n').forEach(g=>{const k=g.dataset.id;g.classList.toggle('on',k==id||up.has(k)||dn.has(k));g.classList.toggle('self',k==id)});
+ D.edges.forEach((e,i)=>{edgeEls[i].classList.toggle('up',(e.t==id||up.has(e.t))&&up.has(e.s));edgeEls[i].classList.toggle('down',(e.s==id||dn.has(e.s))&&dn.has(e.t))});
+ const n=D.nodes[id];note.innerHTML=`<b>${esc(n.t)}.</b> ${n.lay?txt(n.lay):'Not explained yet.'} <span class="mute">Relies on ${up.size} result${up.size==1?'':'s'}; ${dn.size} rel${dn.size==1?'ies':'y'} on it.</span>`;math(note);
+}
+svg.querySelectorAll('.n').forEach(g=>{const id=g.dataset.id;
+ g.addEventListener('mouseenter',()=>hl(id));g.addEventListener('focus',()=>hl(id));
+ g.addEventListener('mouseleave',()=>hl(null));
+ g.addEventListener('click',()=>{location.hash=D.nodes[id].slug});
+ g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();location.hash=D.nodes[id].slug}})});
+
+// chapters and cards
+const link=k=>{const n=D.nodes[k];return `<a href="#${n.slug}" style="${cvar(n.ch)}"><span class="dot"></span>${esc(n.t)}</a>`};
+const st=(b,yes,no)=>b?`<span class="ok">${yes}</span>`:`<span class="no">${no}</span>`;
+function leanLine(n){
+ if(!n.lean.length)return 'The blueprint gives no Lean name for this one.';
+ return 'Lean: '+n.lean.map(l=>{const nm=`<code>${esc(l.name)}</code>`;const w=l.where&&l.where!='project'?` in ${esc(l.where)}`:'';
+  return (l.url?`<a href="${esc(l.url)}">${nm}</a>`:nm)+w+(l.note?` <span class="mute">(${esc(l.note)})</span>`:'')}).join(', ')+'.';
+}
+function card(id){const n=D.nodes[id];
+ const marks=n.mathlib_ok?'<span class="ok">already in Mathlib</span>':n.stmt_ok==null?'':`statement ${st(n.stmt_ok,'formalised','not marked')}${n.has_proof?`, proof ${st(n.proof_ok,'formalised','not marked')}`:''}${n.not_ready?', <span class="no">marked not ready</span>':''}`;
+ return `<details class="card" id="${n.slug}" style="${cvar(n.ch)}"><summary><h3>${esc(n.t)}</h3><span class="tag">${esc(n.kind)}</span><p class="lay">${n.lay?txt(n.lay):'<span class="none">Not explained yet: open the blueprint version below.</span>'}</p></summary>
+ <div class="body">
+  <div><h4>Why it's here</h4><p>${n.why?txt(n.why):'<span class="none">Not written yet.</span>'}</p></div>
+  <div><h4>How the proof goes</h4><p>${n.idea?txt(n.idea):`<span class="none">${n.lay?'Nothing to retell: a definition, a standard fact, or a proof the blueprint leaves to Lean.':'Not written yet.'}</span>`}</p></div>
+  <div><h4>Relies on</h4><div class="links">${n.deps.length?n.deps.map(link).join(''):'<span class="none">Nothing else in the blueprint.</span>'}</div></div>
+  <div><h4>Used by</h4><div class="links">${n.used_by.length?n.used_by.map(link).join(''):'<span class="none">Nothing: this is a final result.</span>'}</div></div>
+  <details class="bp"${n.lay?'':' open'}><summary>The mathematician's version, from the blueprint</summary><div class="bpb">
+   <div class="lbl">Statement <span class="mute">· label <code>${esc(n.label)}</code></span></div>${n.stmt}
+   ${n.has_proof?`<div class="lbl">Proof</div>${n.proof||'<p class="none">Empty in the blueprint.</p>'}`:'<p class="none">The blueprint gives no proof text.</p>'}
+   <div class="lean">${leanLine(n)}${n.lean_refs&&n.lean_refs.length?` It also relies directly on ${n.lean_refs.map(x=>`<code>${esc(x)}</code>`).join(', ')}.`:''}${marks?` Blueprint markers: ${marks}.`:''}</div>
+  </div></details>
+ </div></details>`}
+$('#chapters').innerHTML=D.chapters.map(c=>`<div class="band chap" id="ch-${c.id}" style="${cvar(c.id)}"><div class="wrap"><h2><span class="dot"></span>${txt(c.title)}</h2>${c.intro?`<p>${txt(c.intro)}</p>`:''}<div class="cards">${c.nodes.map(card).join('')}</div></div></div>`).join('');
+
+// glossary
+const gk=Object.keys(GL).sort((a,b)=>GL[a].name.localeCompare(GL[b].name));
+if(gk.length)$('#glist').innerHTML=gk.map(k=>`<div id="g-${esc(k)}"><dt>${esc(GL[k].name)}</dt><dd>${txt(GL[k].d)}</dd></div>`).join('');
+else{$('#glossary').hidden=true;$('#navglossary').hidden=true}
+
+// about
+const site=m.source_url&&/^https?:/.test(m.source_url)?`the published blueprint at <a href="${esc(m.source_url)}">${esc(m.source_url.replace(/^https?:\/\//,''))}</a>`:'';
+const src=site||(m.repo_url?`<a href="${esc(m.repo_url)}${m.commit?'/tree/'+esc(m.commit):''}">${esc(m.repo_url.replace(/^https?:\/\//,''))}</a>${m.commit?' at commit <code>'+esc(m.commit.slice(0,10))+'</code>':''}`:esc(m.source||'a local blueprint'));
+const plinks=[[m.home,'project home page'],[m.repo_url,'repository'],[m.dochome,'API documentation']].filter(x=>x[0]&&/^https?:/.test(x[0]));
+const ab=[
+ ...(plinks.length?[`<b>The project.</b> `+plinks.map(([u,l])=>`<a href="${esc(u)}">${l}</a>`).join(' · ')+'.']:[]),
+ `<b>Source.</b> Statements, proofs, dependencies and Lean names come from the blueprint in ${src}. The map's arrows combine each result's <code>\\uses</code> with the results its proof refers to.`,
+ `<b>Explanations.</b> ${m.explained} of ${m.total} results have plain-language layers${m.model&&m.model!='human'?`, drafted by ${esc(m.model)}${m.audience?' for '+esc(m.audience):''}`:''}${m.human?`; ${m.human} of them written or edited by people`:''}. ${m.explained>m.human?'Machine-drafted layers simplify on purpose and have not necessarily been checked by the project\'s authors: where they differ from the blueprint, the blueprint is the authority.':''}`,
+ `<b>Formalisation status</b> shows the blueprint's own <code>\\leanok</code> markers, which can lag behind the Lean code.`];
+if(D.problems.length)ab.push(`<b>Blueprint markup issues found (${D.problems.length}).</b><details><summary>Show them</summary><ul>${D.problems.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`);
+ab.push('Made with greenprint.');
+$('#aboutlist').innerHTML=ab.map(x=>`<li>${x}</li>`).join('');
+
+// glossary popover
+const pop=$('#pop');let pinned=null;
+function show(b){const g=GL[b.dataset.k];pop.innerHTML=`<b>${esc(g.name)}</b>${txt(g.d)}`;math(pop);pop.hidden=false;
+ const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);pop.style.maxWidth=w+'px';
+ pop.style.left=Math.max(12,Math.min(r.left+scrollX,scrollX+innerWidth-w-12))+'px';pop.style.top=(r.bottom+scrollY+8)+'px'}
+const hide=()=>{pop.hidden=true;pinned=null};
+document.addEventListener('mouseover',e=>{const b=e.target.closest('.g');if(b&&!pinned)show(b)});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.g')&&!pinned)pop.hidden=true});
+document.addEventListener('focusin',e=>{const b=e.target.closest('.g');if(b)show(b)});
+document.addEventListener('click',e=>{const b=e.target.closest('.g');if(b){e.preventDefault();e.stopPropagation();if(pinned===b)hide();else{show(b);pinned=b}}else if(!e.target.closest('#pop'))hide()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')hide()});
+
+// hash navigation
+function go(){const h=location.hash.slice(1);if(!h.startsWith('n-'))return;const el=document.getElementById(h);if(!el)return;
+ el.open=true;el.scrollIntoView({block:'start'})}
+addEventListener('hashchange',go);
+
+// math
+function math(el){if(window.renderMathInElement)renderMathInElement(el,{ignoredTags:['script','noscript','style','textarea','pre','code','option','svg'],delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}],macros:Object.assign({},D.macros),throwOnError:false})}
+math(document.body);go();
+}
+</script>
+</body>
+</html>

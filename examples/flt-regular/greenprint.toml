@@ -1,0 +1,17 @@
+# Example: the flt-regular blueprint, with explanations written by hand.
+# Run from this folder:  greenprint build
+[blueprint]
+entry = "../../tests/fixtures/flt-regular/blueprint/src/web.tex"
+
+[project]
+# repo_url: not needed, the blueprint declares \github{...} (and \home, \dochome)
+commit = "8c3c5a908a632759f3a72f76f5e5ec1249e3db0d"   # last commit that still had the blueprint
+lean_links = "lean-links.json"   # made with `greenprint links` from a checkout with Mathlib in .lake/packages
+# repo_dir = "/path/to/a/checkout/of/flt-regular"     # to search the sources yourself
+
+[explain]
+audience = "a curious reader with high-school mathematics and no university mathematics"
+
+[output]
+explanations = "explanations.json"
+page = "index.html"

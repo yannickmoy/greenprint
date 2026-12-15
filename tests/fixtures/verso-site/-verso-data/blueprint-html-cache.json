@@ -1,0 +1,32 @@
+{
+ "entries": [
+  {
+   "key": "sq_def--statement",
+   "html": "<p>The square of <code class=\"bp_math inline\">n \\in \\NN</code> is <code class=\"bp_math inline\">n^2 = n \\cdot n</code>.</p>"
+  },
+  {
+   "key": "sq_nonneg--statement",
+   "html": "<p>For every integer <code class=\"bp_math inline\">x</code>, <code class=\"bp_math inline\">x^2 \\ge 0</code> (see <a href=\"../Squares/#sq_def--statement\">Definition 1.1</a>).</p>"
+  },
+  {
+   "key": "sq_nonneg--proof",
+   "html": "<p onclick=\"alert(1)\">Use <a href=\"#mul_self--statement\">Lemma 1.3</a>.<script>alert(2)</script></p><code class=\"bp_math display\">x^2 = x \\cdot x</code>"
+  },
+  {
+   "key": "mul_self--statement",
+   "html": "<p>A product of two numbers of the same sign is nonnegative.</p>"
+  },
+  {
+   "key": "lemma:pyth-triples--statement",
+   "html": "<p>There are infinitely many triples with <code class=\"bp_math inline\">a^2+b^2=c^2</code>.<img src=\"https://evil.example/x.png\"></p>"
+  },
+  {
+   "key": "lemma:pyth-triples--proof",
+   "html": "<p>Take <code class=\"bp_math inline\">(m^2-n^2, 2mn, m^2+n^2)</code>; it uses <a href=\"../Squares/#sq_nonneg--statement\">Lemma 1.2</a> and <a href=\"https://en.wikipedia.org/wiki/Pythagorean_triple\">background</a>.</p>"
+  },
+  {
+   "key": "Informal.LeanCodePreview.sq_nonneg",
+   "html": "<pre>theorem sq_nonneg \u2026</pre>"
+  }
+ ]
+}

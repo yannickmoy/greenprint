@@ -1,0 +1,146 @@
+{
+ "Algebra.discr": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Discriminant.lean#L68",
+  "where": "mathlib"
+ },
+ "Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Discriminant.lean#L144",
+  "where": "mathlib"
+ },
+ "Algebra.discr_isIntegral": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Discriminant.lean#L247",
+  "where": "mathlib"
+ },
+ "Algebra.discr_mul_isIntegral_mem_adjoin": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Discriminant.lean#L255",
+  "where": "mathlib"
+ },
+ "Algebra.discr_not_zero_of_basis": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Discriminant.lean#L128",
+  "where": "mathlib"
+ },
+ "Algebra.discr_of_matrix_mulVec": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Discriminant.lean#L114",
+  "where": "mathlib"
+ },
+ "Algebra.discr_powerBasis_eq_norm": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Discriminant.lean#L200",
+  "where": "mathlib"
+ },
+ "Algebra.discr_powerBasis_eq_prod": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Discriminant.lean#L151",
+  "where": "mathlib"
+ },
+ "Algebra.isIntegral_norm": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Norm/Transitivity.lean#L214",
+  "where": "mathlib"
+ },
+ "Algebra.isIntegral_trace": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Trace/Basic.lean#L162",
+  "where": "mathlib"
+ },
+ "Algebra.norm_eq_prod_embeddings": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Norm/Transitivity.lean#L264",
+  "where": "mathlib"
+ },
+ "FltRegular.CaseI.exists_int_sum_eq_zero": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/NumberTheory/Cyclotomic/CaseI.lean#L72",
+  "where": "project"
+ },
+ "FltRegular.CaseI.may_assume": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/CaseI/Statement.lean#L32",
+  "where": "project"
+ },
+ "FltRegular.caseI": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/CaseI/Statement.lean#L261",
+  "where": "project"
+ },
+ "FltRegular.caseII": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/CaseII/Statement.lean#L83",
+  "where": "project"
+ },
+ "Hilbert90": {
+  "note": "not found in the code; the blueprint's name may be out of date",
+  "url": null
+ },
+ "Hilbert92": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/NumberTheory/Hilbert92.lean#L748",
+  "where": "project"
+ },
+ "IsCyclotomicExtension.Rat.discr_prime_pow'": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.lean#L64",
+  "where": "mathlib"
+ },
+ "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.lean#L81",
+  "where": "mathlib"
+ },
+ "IsRegularNumber": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/NumberTheory/RegularPrimes.lean#L28",
+  "where": "project"
+ },
+ "Polynomial.aeval_root_derivative_of_splits": {
+  "note": "not found in the code; the blueprint's name may be out of date",
+  "url": null
+ },
+ "Polynomial.cyclotomic.irreducible": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Polynomial/Cyclotomic/Roots.lean#L184",
+  "where": "mathlib"
+ },
+ "Polynomial.degree_cyclotomic": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Polynomial/Cyclotomic/Basic.lean#L305",
+  "where": "mathlib"
+ },
+ "dvd_coeff_cycl_integer": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/NumberTheory/Cyclotomic/CyclRat.lean#L213",
+  "where": "project"
+ },
+ "eq_pow_prime_of_unit_of_congruent": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/NumberTheory/KummersLemma/KummersLemma.lean#L50",
+  "where": "project"
+ },
+ "exists_alg_int": {
+  "note": "not found in the code; the blueprint's name may be out of date",
+  "url": null
+ },
+ "exists_int_sub_pow_prime_dvd": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/NumberTheory/Cyclotomic/CyclRat.lean#L18",
+  "where": "project"
+ },
+ "fltIdeals_coprime": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/NumberTheory/Cyclotomic/CyclRat.lean#L148",
+  "where": "project"
+ },
+ "flt_regular": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/FltRegular.lean#L14",
+  "where": "project"
+ },
+ "ideal.exists_eq_pow_of_mul_eq_pow": {
+  "note": "not found in the code; the blueprint's name may be out of date",
+  "url": null
+ },
+ "is_primitive_root.zeta_pow_sub_eq_unit_zeta_sub_one": {
+  "note": "not found in the code; the blueprint's name may be out of date",
+  "url": null
+ },
+ "mem_adjoin_of_smul_prime_pow_smul_of_minpoly_isEisensteinAt": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Polynomial/Eisenstein/IsIntegral.lean#L365",
+  "where": "mathlib"
+ },
+ "mem_roots_of_unity_of_abs_eq_one": {
+  "note": "not found in the code; the blueprint's name may be out of date",
+  "url": null
+ },
+ "roots_of_unity_in_cyclo": {
+  "url": "https://github.com/leanprover-community/flt-regular/blob/8c3c5a908a632759f3a72f76f5e5ec1249e3db0d/FltRegular/NumberTheory/Cyclotomic/UnitLemmas.lean#L53",
+  "where": "project"
+ },
+ "trace_eq_sum_embeddings": {
+  "url": "https://github.com/leanprover-community/mathlib4/blob/dbb8420388ea9f85c0469a3f77d7180ba624e50a/Mathlib/RingTheory/Trace/Basic.lean#L252",
+  "where": "mathlib"
+ },
+ "unit_lemma_gal_conj": {
+  "note": "not found in the code; the blueprint's name may be out of date",
+  "url": null
+ }
+}

@@ -1,2 +1,213 @@
 # greenprint
-Layered, plain-language guides to Lean blueprints, for readers who are green in the field.
+
+**Layered, plain-language guides to Lean blueprints, for readers who are green in the field.**
+
+A blueprint, made with [leanblueprint](https://github.com/PatrickMassot/leanblueprint) or [Verso Blueprint](https://github.com/leanprover/verso-blueprint), explains a formalisation to mathematicians. greenprint starts from a blueprint, usually just its web address, and produces one interactive page for everyone else:
+
+- **The story:** 5–9 short steps that explain the whole proof in plain words, each with a small illustration (a worked example, or the mechanism drawn out).
+- **The map:** the blueprint's dependency graph. Hovering over a result lights up what it relies on and what relies on it, and a chapter focus helps with large blueprints.
+- **Chapters**, in reading order. Each result opens layer by layer: *in plain words*, then *why it's here*, then *how the proof goes*, then *the mathematician's version* (the blueprint's own statement and proof, rendered with KaTeX), and finally its Lean name, linked to the source line.
+- **A glossary.** Technical words in the text are dotted, and hovering or tapping one shows its definition.
+
+The plain-language layers are drafted by a language model (Claude or Codex), **bottom-up through the dependency graph**, so each explanation can build on the summaries of what it uses. They're saved in a JSON file you can edit by hand. Anything a person has edited is never overwritten.
+
+## Install
+
+Requirements: Python 3.9 or later, and [Graphviz](https://graphviz.org) (the `dot` command, used to lay out the map).
+
+```sh
+pip install "greenprint[llm] @ git+https://github.com/<you>/greenprint"   # or: pip install -e '.[llm]' from a checkout
+```
+
+If an editable install (`pip install -e .`) fails with *"build backend is missing the 'build_editable' hook"*, pip is using an old setuptools, typically the system one on Debian or Ubuntu. Any of these fixes it:
+
+```sh
+pip install '.[llm]'                                   # a normal, non-editable install works with any setuptools
+python3 -m venv .venv && . .venv/bin/activate && pip install -U pip setuptools && pip install -e '.[llm]'
+pip install --user -U setuptools                       # then retry the editable install
+```
+
+The `[llm]` extra installs both API clients. Use `[claude]` or `[openai]` for just one, or no extra at all if you'll only use the Claude Code or Codex command-line tools.
+
+## Use
+
+Point greenprint at a blueprint. The simplest way is the address of a published one:
+
+```sh
+mkdir flt-guide && cd flt-guide
+greenprint init https://leanprover-community.github.io/flt-regular/blueprint/
+greenprint check              # what it found: results, dependencies, chapters, Lean names, problems
+greenprint backends           # which models it can reach here, and which one it will use
+greenprint explain            # drafts the layers; shows an estimate and asks first
+greenprint build              # writes greenprint/index.html
+```
+
+## What greenprint reads
+
+A blueprint exists in two forms: its **sources** in the project's repository, and the **website** built from them. greenprint accepts either.
+
+| `entry` (in `greenprint.toml`, or the argument of `greenprint init`) | What it is |
+|---|---|
+| `https://…/blueprint/`, or a folder holding the same files | A published **leanblueprint** site: the page with the table of contents, chapter pages such as `sect0001.html` or `chap-loops.html`, and `dep_graph_document.html`. |
+| `https://…/`, or a folder | A published **Verso Blueprint** site: its root, which contains `-verso-data/blueprint-manifest.json`. |
+| `blueprint/src/web.tex` | The **LaTeX sources** of a leanblueprint project, inside its repository. |
+
+greenprint tells the formats apart by itself. The LaTeX sources and the website are easily confused, because they're named alike:
+
+- `blueprint/src/web.tex` is a file in the project's **repository**. It is the LaTeX that `leanblueprint web` (through plasTeX) compiles into the website, which the project's CI then publishes, typically under `https://<owner>.github.io/<project>/blueprint/`. You won't find `web.tex` on the website itself: the address `…/Sphere-Packing-Lean/blueprint/index.html`, for example, is the generated HTML. That is exactly what greenprint reads when you give it that address.
+- Point at the blueprint's own page, not the project's home page. Many projects have a home page at `https://<owner>.github.io/<project>/` with a "Blueprint" button. If you give greenprint the home page, it says so and asks for the blueprint's address.
+
+**Which input to use.** A published site is the easiest: there's nothing to clone, and it's the blueprint exactly as its authors published it, dependency graph included. The LaTeX sources add a little: full bibliography entries for `\cite` (a site shows only the short key) and the repair of a few `\uses{}` typos. Either way, linking Lean names to their exact source lines needs a local checkout of the project (`repo_dir`); see "Links to the Lean code". Without one, greenprint uses the links the published blueprint gives, when there are any.
+
+**About Verso Blueprint sites.** greenprint reads the data files that Verso Blueprint publishes with every site: the manifest of nodes, dependencies and Lean declarations, and the HTML of each statement and proof. Verso Blueprint documents these files as private to each build, so greenprint checks their schema version. It was written against version 31, the one used by the current reference blueprints ([verso-flt](https://leanprover.github.io/verso-blueprint/reference-blueprints/v4.35.0/verso-flt/), [verso-sphere-packing](https://ejgallego.github.io/verso-sphere-packing/)), and `greenprint check` says when a site uses a version it hasn't seen. From a Verso site, greenprint also takes each result's formalisation status: the site's captured assessment of the statement, implementation and proof (a role counts as formalised once its local Lean checks pass, that is, standing `waiting`, `linked` or `complete`), falling back to the recorded proof status of its Lean declarations when no assessment was captured. It also takes the links Verso gives to the declarations' source, and the chapter titles from the site's contents list. Labels are shown as their authors wrote them (Lean's `«…»` quoting is removed), a dependency on a Lean declaration rather than on another result is listed as such instead of being reported as a problem, and results stated in Lean only (Verso's "bodyless" nodes) appear with a note that the blueprint gives no written statement.
+
+Everything taken from a website is cleaned before it goes on the page: scripts, event handlers, styles, images, embedded frames and outside resources are removed, and only plain text formatting, maths and links remain.
+
+## Choosing the model: Claude or Codex, API or CLI
+
+greenprint works with four backends. By default (`provider = "auto"`, `via = "auto"`) it uses the first one available, in this order:
+
+| order | backend | used when | model (configurable) |
+|---|---|---|---|
+| 1 | Claude API | `ANTHROPIC_API_KEY` is set | `claude-sonnet-5-5` |
+| 2 | OpenAI API | `OPENAI_API_KEY` is set | `gpt-6.3-astra` |
+| 3 | Claude Code CLI | `claude` is on your PATH | Claude Code's own default |
+| 4 | Codex CLI | `codex` is on your PATH | Codex's own default |
+
+So any API key wins over any CLI, and Claude is tried before Codex at each step. To narrow the choice:
+
+```sh
+greenprint explain --provider codex          # Codex only: the OpenAI API if OPENAI_API_KEY is set, else `codex exec`
+greenprint explain --provider claude --via cli    # force Claude Code even if an API key is set
+greenprint explain --via api --model claude-opus-5-5
+```
+
+The same settings can go in `greenprint.toml` (`provider`, `via`, and per-backend models under `[models]`).
+
+**Using the CLIs.** If you have no API key, greenprint calls the tool you already use and are signed in to. It does this as a plain question and answer: each prompt goes in on stdin, the run happens in an empty temporary folder, and no session is kept.
+- Claude Code runs as `claude -p --output-format json --system-prompt … --tools "" --no-session-persistence`, so all tools are off.
+- Codex runs as `codex exec - --sandbox read-only --ephemeral --skip-git-repo-check -o …`.
+
+CLI calls count against your Claude or ChatGPT plan's usage. They're also slower than API calls, so greenprint runs 2 in parallel instead of 4 (change this with `--workers`). If a CLI isn't signed in, greenprint stops at the first call with the CLI's own message. Progress is saved, so run the same command again once you've signed in.
+
+**Failures.** Temporary errors (overloaded servers, dropped connections) are retried, waiting a bit longer each time. Sign-in errors, unknown models and missing tools stop the run straight away.
+
+`greenprint explain --dry-run prompts/` writes the prompts to a folder instead of calling the model, so you can read exactly what would be sent.
+
+A full run makes about two model calls per result, plus one per chapter, a story call and a few glossary calls. For example, a 45-result blueprint takes about 100 calls and PFR's 219 results take about 470. Re-runs are incremental: only results whose blueprint text changed are redone.
+
+## Editing the text
+
+`greenprint/explanations.json` is the source of truth for the plain-language text, so commit it. You can edit any field directly:
+
+| field | where it appears |
+|---|---|
+| `nodes.<label>.t` | short plain title (map boxes, card headings) |
+| `nodes.<label>.lay` | "in plain words" |
+| `nodes.<label>.why` | "why it's here" |
+| `nodes.<label>.idea` | "how the proof goes" (`null` hides it) |
+| `chapters[]` | title, intro and the order of results; move labels between chapters freely |
+| `story` | `intro` (header paragraph) and `steps` (`[heading, text]` pairs) |
+| `story.figures` | one SVG per step (or `null`); see "Illustrations" below |
+| `glossary.<key>` | `name` and definition `d` |
+
+In the text, `$...$` is maths, `{{key|words}}` links words to a glossary entry, and `<em>` and `<b>` are allowed.
+
+### Illustrations
+
+After the story is written, greenprint asks the model to draw one small SVG per step (8 or so extra calls; turn this off with `figures = false` or `--no-figures`). The model is asked for a concrete picture, such as a small worked example or the mechanism at work, and to label any simplified example as one.
+
+You can also draw or replace figures yourself in `story.figures`. Use `viewBox="0 0 320 180"`, and give colours as palette names (`ink`, `mute`, `teal`, `acc` for the one accent, `soft`, `card`, `bg`, `none`) so the figure follows the page's light and dark themes. Write maths in labels as Unicode (ζ, x², √5), since KaTeX doesn't render inside SVG. A figure you edit is never redrawn, and it also keeps its story step from being rewritten.
+
+Every figure passes through a strict sanitizer before it reaches the page. Only plain drawing elements and attributes are kept, and scripts, event handlers, links, images, styles and outside references are removed. So a malformed or malicious figure can't run anything; at worst it shows without its offending parts, or not at all. The flt-regular example ships eight hand-drawn figures.
+
+**Edits are protected automatically.** Every machine-written field stores a fingerprint of its text. If the text no longer matches its fingerprint, greenprint treats it as written by a person and keeps it, even with `--force`. You can also set `"by": "human"` on a record to protect it explicitly.
+
+## Configuration (`greenprint.toml`)
+
+```toml
+[blueprint]
+entry = "https://leanprover-community.github.io/flt-regular/blueprint/"
+# or a folder with a published site, or LaTeX sources: "blueprint/src/web.tex" (\input files are followed)
+
+[project]
+repo_dir = "."                        # used to find Lean declarations and link to their source lines
+# repo_url = "https://github.com/owner/project"     # only to override the blueprint's \github{...}
+# lean_links = "greenprint/lean-links.json"        # saved links, see "Links to the Lean code"
+# title, intro, commit: optional overrides
+
+[explain]
+audience = "a curious reader with high-school mathematics and no university mathematics"
+language = "English"
+provider = "auto"                     # "claude", "codex" or "auto"
+via = "auto"                          # "api", "cli" or "auto" (an API when its key is set)
+chapters = "sections"                 # or "llm": regroup into a reading order chosen by the model
+
+[models]                              # leave a CLI model empty to use that tool's default
+claude_api = "claude-sonnet-5-5"
+openai_api = "gpt-6.3-astra"
+claude_cli = ""
+codex_cli = ""
+
+[cli]
+claude = "claude"                     # path or name of each command
+codex = "codex"
+timeout = 600                         # seconds per call
+
+[output]
+explanations = "greenprint/explanations.json"
+page = "greenprint/index.html"
+```
+
+Changing `audience` (for example to "an undergraduate who knows linear algebra") or `language` changes the register of everything greenprint writes. Run with `--force` afterwards to redo the machine-written text.
+
+## Project URLs
+
+For LaTeX sources, greenprint reads the URLs the blueprint itself declares with leanblueprint's configuration macros (normally in `web.tex`): `\github{...}` for the repository, `\home{...}` for the project's home page and `\dochome{...}` for its API documentation. The repository is used for the Lean source links, and all three are linked from the page. Set `repo_url`, `home` or `dochome` under `[project]` only to override them. If the blueprint has no `\github`, `greenprint init` falls back to the git remote. `greenprint check` shows which URL is used and where it came from. A published site doesn't state its repository in a form greenprint can rely on, so set `repo_url` for one if you want Lean names linked to their source lines.
+
+## Links to the Lean code
+
+Each Lean name in "the mathematician's version" links to the line where it's declared, at a fixed commit, so links don't go stale:
+
+- **Project declarations** link into your repository at the current commit (or `commit` in the config).
+- **Dependencies** such as Mathlib, Batteries or Aesop are searched in `.lake/packages/`, which any built Lean project has. They link to the source at the exact revision pinned in `lake-manifest.json`. Run `lake build` or `lake exe cache get` first if `.lake` is missing.
+- **Lean 3-style names** in the blueprint (`ideal.foo`, `is_primitive_root.bar`) are retried in their Lean 4 spelling.
+- **A name found nowhere** is shown without a link and marked "not found", rather than given a link that may lead to a 404. These are usually `\lean{}` tags in the blueprint that have fallen out of date, and `greenprint check` lists them.
+
+`greenprint links` saves all the resolved links to `greenprint/lean-links.json`. Commit that file, and pages built where there's no `.lake` (in CI, say) keep their links. You can also edit the file by hand to add a link or fix one.
+
+## Publishing with the blueprint
+
+The page is a single HTML file. It loads KaTeX and fonts from public CDNs. Copy it next to the blueprint in your docs build, for example in the GitHub Actions workflow that already builds the blueprint:
+
+```yaml
+- run: pip install greenprint && sudo apt-get install -y graphviz
+- run: greenprint build -o home_page/greenprint/index.html   # uses the committed explanations.json; no API key needed
+```
+
+## What the LaTeX reader understands
+
+Theorem-like environments (`theorem`, `lemma`, `proposition`, `corollary`, `definition`, `conjecture`, `claim`, `remark`, `example`), along with `\label`, `\lean{a, b}`, `\leanok`, `\mathlibok`, `\notready`, and `\uses{...}` in both statements and proofs. It also follows `\ref`/`\cref`/`\eqref` inside proofs, which count as dependencies too, and handles `\input`/`\include`, `\chapter`/`\section`, macros from the preamble (passed to KaTeX), and BibTeX entries for `\cite`.
+
+`greenprint check` reports markup problems such as unlabelled statements, `\uses` targets that don't exist, and duplicate labels. A `\uses` that names a Lean declaration instead of a label is resolved to the statement carrying that `\lean{}`.
+
+## Example
+
+`examples/flt-regular/` contains the blueprint of [flt-regular](https://github.com/leanprover-community/flt-regular) (Fermat's Last Theorem for regular primes), with explanations written and checked by hand. Run `greenprint build` there to produce the page. Its `entry` can also be set to the published blueprint, `https://leanprover-community.github.io/flt-regular/blueprint/`: the explanations are keyed by the blueprint's labels, so they work with either input.
+
+The test fixtures hold the same blueprint in both forms: its LaTeX sources (`tests/fixtures/flt-regular`, from that project, Apache 2.0, at the last commit before its blueprint folder was removed) and the website leanblueprint builds from them (`tests/fixtures/flt-regular-site`). A test checks that both give the same results, dependencies, Lean names and formalisation status.
+
+## Limitations
+
+- Machine-drafted text simplifies on purpose and can be wrong. The page says so, and the blueprint text sits right under each explanation so a reader can check it. For a public page, have someone who knows the proof read the story, the chapter introductions and the main results first.
+- When the blueprint gives no proof, the model is told to say so rather than reconstruct one. The quality of the layers follows the quality of the blueprint.
+- Very large blueprints (200+ results) give a large map. Use the chapter focus, and consider `chapters = "llm"` for a shorter reading path.
+- The Verso Blueprint reader follows that format's documentation and source code, and is tested on files written to that format. It hasn't been run against a full live Verso site yet, so please report anything that comes out wrong.
+- Reading a Verso Blueprint project from its Lean sources isn't supported. Point greenprint at the built site instead.
+
+## Development
+
+```sh
+pip install -e '.[test]'
+pytest                # stand-in model, fake `claude`/`codex` executables and mocked APIs: no key or sign-in needed
+```

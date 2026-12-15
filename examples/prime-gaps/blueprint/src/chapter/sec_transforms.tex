@@ -1,0 +1,542 @@
+\chapter{Relating the transformed weight systems}
+\label{chapter:sec_transforms}
+
+The sieve analysis uses four systems of variables: the profile $F$, the divisor weights $\lambda(d_{1},\ldots,d_{k})$, the $y$-variables $y(r_{1},\ldots,r_{k})$ (Definition~\ref{def_y_from_lambda}), and, for each $m\in\{1,\ldots,k\}$, the $m$-th marginal variables $y^{(m)}(r_{1},\ldots,r_{k})$ (Definition~\ref{def_ym_vars}). The $S_{1}(\lambda)$ analysis is carried out in
+the $y$-variables and the $S_{2}^{(m)}(\lambda)$ analysis in the $y^{(m)}$-variables; both are evaluated in
+terms of $F$. This section relates
+them: the $y$-variables of the $F$-derived sieve weight are evaluated in
+closed form, and $y^{(m)}$ is
+expressed in terms of $y$ up to an
+error of relative size $1/D_{0}$.
+
+Throughout, $k\ge2$ is fixed,
+$\lambda:\mathbb{N}^{k}\to\mathbb{R}$ is a function of finite support, $y$ denotes the $y$-transform of $\lambda$ (Definition~\ref{def_y_from_lambda}) and $y^{(m)}$ the $m$-th marginal transform (Definition~\ref{def_ym_vars}). The parameters $D_{0}$, $W$ and $R$ are those of Definitions~\ref{def_D_0}, \ref{def_W_trick} and~\ref{def_R},
+and “permissible support” always means Definition~\ref{def_adm_support}.
+
+\begin{lemma}[$y_{\max}^{(m)}$ is a finite maximum]
+\label{lem_ym_max_finite}
+\lean{PrimeGaps.ymMax_finite}
+\leanok
+\uses{def_y_max, def_ym_vars}
+Let $m\in\{1,\ldots,k\}$ and
+let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be a function of finite support. Then $y_{\max}^{(m)}<\infty$; in fact the
+supremum is attained as a maximum on a finite subset of $\mathbb{N}^{k}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: Lean only proves the set of values |y^(m)(r)| is bounded above (BddAbove); the blueprint additionally claims the supremum is attained as a maximum on a finite subset, which the Lean statement does not assert.}
+\end{lemma}
+\begin{proof}
+\leanok
+Suppose $y^{(m)}(r_{1},\ldots,r_{k})\not=0$. By Definition~\ref{def_ym_vars} the
+defining $\mathbf{d}$-sum has a
+nonzero summand, so there is a tuple $\mathbf{d}=(d_{1},\ldots,d_{k})\in\operatorname{supp}(\lambda)$ with $r_{i}\mid d_{i}$ for every $i$; in particular $r_{i}\le d_{i}$ for every $i$. Since $\lambda$ has finite support, the integer
+$M:=\max\{d_{i}:\mathbf{d}\in\operatorname{supp}(\lambda),1\le i\le k\}$ is well defined
+and finite, and every $\mathbf{r}$
+with $y^{(m)}(\mathbf{r})\not=0$ lies
+in the finite set $\{1,\ldots,M\}^{k}$. Hence $y_{\max}^{(m)}=\max\{|y^{(m)}(\mathbf{r})|:\mathbf{r}\in\{1,\ldots,M\}^{k}\}$ is a maximum over a finite set, and is finite.
+\end{proof}
+
+\begin{lemma}[The transform of the $F$-derived weight is exactly $y_{0}$]
+\label{lem_y_from_lambda_0}
+\lean{PrimeGaps.lem_y_from_lambda_0}
+\leanok
+\uses{def_lambda_from_F, def_y_0, def_y_from_lambda}
+Let $R>0$, let $W\ge1$, and let $F:\mathbb{R}^{k}\to\mathbb{R}$ be
+arbitrary. Let $y_{0}$ be the $F$-derived $y$-weight of Definition~\ref{def_y_0} and let $\lambda_{0}$ be the associated sieve weight
+of Definition~\ref{def_lambda_from_F}. Then the $y$-transform of $\lambda_{0}$ (Definition~\ref{def_y_from_lambda}) is $y_{0}$:
+\[y_{\lambda_{0}}(r_{1},\ldots,r_{k})=y_{0}(r_{1},\ldots,r_{k})\qquad \text{for every }(r_{1},\ldots,r_{k})\in\mathbb{N}^{k}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_adm_support, def_lambda_from_y, lem_y_from_lambda}
+By Definition~\ref{def_lambda_from_F} the
+weight $\lambda_{0}$ is the Möbius
+transform $\lambda_{y_{0}}$ of $y_{0}$ (Definition~\ref{def_lambda_from_y}). The round-trip identity
+Lemma~\ref{lem_y_from_lambda} therefore gives
+\[y_{\lambda_{0}}(\mathbf{r})=y_{\lambda_{y_{0}}}(\mathbf{r})=\left\{\begin{array}{ll}y_{0}(\mathbf{r}) & \text{if $r_{i}$ is squarefree for every $i$,} \\ 0 & \text{otherwise.}\end{array}\right.\]
+ It remains to check that $y_{0}(\mathbf{r})=0$ whenever some $r_{i}$ fails to be squarefree. In that case
+$\prod_{j}r_{j}$ is not squarefree, so
+$\mathbf{r}$ does not lie in the
+permissible support of Definition~\ref{def_adm_support}; since
+$y_{0}$ is by construction supported
+there (Definition~\ref{def_y_0}), $y_{0}(\mathbf{r})=0$. Both sides therefore
+agree at every $\mathbf{r}$.
+\end{proof}
+
+\begin{lemma}[Piecewise closed form of $y$ for the $F$-derived sieve weight]
+\label{lem_smooth_y}
+\lean{PrimeGaps.y_from_lambda}
+\leanok
+\uses{def_R, def_W_trick, def_lambda_from_F, def_simplex, def_y_from_lambda}
+\emph{Let $k\ge2$, let $R>0$, let $W\ge1$, and let $F:\mathbb{R}^{k}\to\mathbb{R}$ be a
+smooth function with $\operatorname{supp}F\subseteq\mathcal{R}_{k}$ (Definition~\ref{def_simplex}). Let $\lambda_{0}$ be the $F$-derived sieve weight of Definition~\ref{def_lambda_from_F} and let $y$ be its $y$-transform (Definition~\ref{def_y_from_lambda}). Then, for every $(r_{1},\ldots,r_{k})\in\mathbb{N}^{k}$,
+
+\[y(r_{1},\ldots,r_{k})=\left\{\begin{array}{ll}F(\frac{\log r_{1}}{\log R},\ldots,\frac{\log r_{k}}{\log R}) & \text{if $\prod\nolimits_{i=1}^{k} r_{i}$ is squarefree and $\gcd$($\prod\nolimits_{i=1}^{k} r_{i} , W$)$=$1,} \\ 0 & \text{otherwise.}\end{array}\right.\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_adm_support, def_y_0, lem_y_from_lambda_0}
+By Lemma~\ref{lem_y_from_lambda_0},
+$y=y_{0}$, and by Definition~\ref{def_y_0},
+\[y_{0}(\mathbf{r})=F(\frac{\log r_{1}}{\log R},\ldots,\frac{\log r_{k}}{\log R})\cdot\mathbf{1}[\mathbf{r}\text{ lies in the permissible support}].\]
+ The permissible support consists of the tuples
+satisfying the three conditions $\prod_{i}r_{i}\le R$, $\gcd(\prod_{i}r_{i},W)=1$, and $\prod_{i}r_{i}$
+squarefree (Definition~\ref{def_adm_support}). Two
+of these are exactly the conditions in the assertion, so it suffices to
+prove that the truncation condition is automatic: precisely, that
+\[F(\frac{\log r_{1}}{\log R},\ldots,\frac{\log r_{k}}{\log R})\not=0\quad \text{and}\quad \prod\nolimits_{i}r_{i}\text{ squarefree}\qquad \implies\qquad \prod\nolimits_{i}r_{i}\le R.\]
+
+Assume the left-hand side and write $x_{i}:=\log r_{i}/\log R$. Squarefreeness of $\prod_{i}r_{i}$ forces $r_{i}\ge1$ for every $i$, so $\log r_{i}\ge0$. Since $F$ is
+nonzero at $\mathbf{x}=(x_{1},\ldots,x_{k})$ and $\operatorname{supp}F\subseteq\mathcal{R}_{k}$, we have $\mathbf{x}\in\mathcal{R}_{k}$, i.e.~$x_{i}\ge0$ for every $i$ and $\sum_{i}x_{i}\le1$.
+
+If $\log R>0$, then $\sum_{i}x_{i}\le1$ reads $\sum_{i}\log r_{i}\le\log R$, that is,
+$\log(\prod_{i}r_{i})\le\log R$;
+exponentiating gives $\prod_{i}r_{i}\le R$, as required.
+
+If instead $\log R\le0$ (that
+is, $0<R\le1$), then each
+$x_{i}=\log r_{i}/\log R$ is a quotient
+of a non-negative number by a non-positive one, hence $x_{i}\le0$; combined with $x_{i}\ge0$ this gives $\mathbf{x}=\mathbf{0}$. But $F(\mathbf{0})=0$: since $k\ge1$, the origin is a limit of points
+outside $\mathcal{R}_{k}$ (move along a
+single coordinate ray into negative values), $F$ vanishes identically off $\mathcal{R}_{k}$, and $F$ is continuous, so $F(\mathbf{0})=0$ by continuity. This
+contradicts $F(\mathbf{x})\not=0$, so
+the case is vacuous. In either case the implication holds, and the
+piecewise formula follows.
+\end{proof}
+
+\begin{definition}[{$C^{1}$-norm $F_{\max}$ on $[0,1]^{k}$}]
+\label{def_F_smooth_max}
+\nolean
+For a $C^{1}$ function $F:\mathbb{R}^{k}\to\mathbb{R}$, set
+
+\[F_{\max}:=\sup\limits_{t\in[0,1]^{k}}(|F(t)|+\sum_{i=1}^{k}\Big|\frac{\partial F}{\partial t_{i}}(t)\Big|).\]
+ The supremum is over the compact unit
+cube, on which the displayed function is continuous, so it is finite; it
+is non-negative because the quantity inside the supremum is
+non-negative.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Substitute the inversion formula for $\lambda$ into $y^{(m)}$]
+\label{lem_ym_substitute_y}
+\lean{PrimeGaps.MaynardSubstitute.lem_ym_substitute_y}
+\leanok
+\uses{def_adm_support, def_g_func, def_mobius, def_totient, def_y_from_lambda, def_ym_vars}
+Let $\lambda$ have permissible support, let
+$m\in\{1,\ldots,k\}$, and let
+$\mathbf{r}\in\mathbb{N}^{k}$ satisfy
+$r_{m}=1$. Then
+\[y^{(m)}(r_{1},\ldots,r_{k})=(\prod_{i=1}^{k}\mu(r_{i})g(r_{i}))\sum_{\substack{\mathbf{d}\in\mathbb{N}^{k} \\ r_{i}\mid d_{i}\forall i,d_{m}=1}}(\prod_{i=1}^{k}\frac{\mu(d_{i})d_{i}}{\varphi(d_{i})})\sum_{\substack{\mathbf{a}\in\mathbb{N}^{k} \\ d_{i}\mid a_{i}\forall i}}\frac{y(a_{1},\ldots,a_{k})}{\prod\nolimits_{i=1}^{k}\varphi(a_{i})},\]
+ both
+sums running over tuples of \emph{positive} integers.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_lambda_from_y, lem_lambda_from_y, lem_ym_support}
+By Definition~\ref{def_ym_vars},
+\[y^{(m)}(r_{1},\ldots,r_{k})=(\prod_{i=1}^{k}\mu(r_{i})g(r_{i}))\sum_{\substack{\mathbf{d} \\ r_{i}\mid d_{i}\forall i,d_{m}=1}}\frac{\lambda(d_{1},\ldots,d_{k})}{\prod\nolimits_{i=1}^{k}\varphi(d_{i})},\]
+
+a finite sum because $\lambda$ has
+finite support; moreover every contributing $\mathbf{d}$ has $\prod_{i}d_{i}$ squarefree, hence positive
+squarefree coordinates, by Definition~\ref{def_adm_support}. On
+such tuples Lemma~\ref{lem_lambda_from_y} identifies $\lambda$ with the Möbius transform of its
+own $y$-variables (Definition~\ref{def_lambda_from_y}):
+\[\lambda(\mathbf{d})=(\prod_{i=1}^{k}\mu(d_{i})d_{i})\sum_{\substack{\mathbf{a} \\ d_{i}\mid a_{i}\forall i}}\frac{y(a_{1},\ldots,a_{k})}{\prod\nolimits_{i=1}^{k}\varphi(a_{i})}.\]
+ Dividing by $\prod_{i}\varphi(d_{i})$ gives
+\[\frac{\lambda(\mathbf{d})}{\prod\nolimits_{i=1}^{k}\varphi(d_{i})}=(\prod_{i=1}^{k}\frac{\mu(d_{i})d_{i}}{\varphi(d_{i})})\sum_{\substack{\mathbf{a} \\ d_{i}\mid a_{i}\forall i}}\frac{y(a_{1},\ldots,a_{k})}{\prod\nolimits_{i=1}^{k}\varphi(a_{i})},\]
+ and inserting this
+into the previous display yields the asserted formula. (The hypothesis
+$r_{m}=1$ is not used in the
+derivation; it is recorded because $y^{(m)}$ vanishes otherwise, by Lemma~\ref{lem_ym_support}.)
+\end{proof}
+
+\begin{lemma}[Interchange the $\mathbf{d}$- and $\mathbf{a}$-summations]
+\label{lem_ym_swap}
+\lean{PrimeGaps.lem_ym_swap}
+\leanok
+\uses{def_adm_support, def_g_func, def_mobius, def_totient, def_y_from_lambda, def_ym_vars}
+Let $\lambda$ have permissible support, let
+$m\in\{1,\ldots,k\}$, and let
+$\mathbf{r}\in\mathbb{N}^{k}$ satisfy
+$r_{i}\ge1$ for every $i$ and $r_{m}=1$. Then
+\[y^{(m)}(r_{1},\ldots,r_{k})=(\prod_{i=1}^{k}\mu(r_{i})g(r_{i}))\sum_{\substack{\mathbf{a}\in\mathbb{N}^{k} \\ r_{i}\mid a_{i}\forall i}}\frac{y(a_{1},\ldots,a_{k})}{\prod\nolimits_{i=1}^{k}\varphi(a_{i})}\sum_{\substack{\mathbf{d}\in\mathbb{N}^{k} \\ r_{i}\mid d_{i}\mid a_{i}\forall i,d_{m}=1}}\prod_{i=1}^{k}\frac{\mu(d_{i})d_{i}}{\varphi(d_{i})}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_ym_intermediate, lem_ym_substitute_y}
+The iterated sum of Lemma~\ref{lem_ym_substitute_y} is supported on the set of
+pairs $(\mathbf{d},\mathbf{a})$ with
+$r_{i}\mid d_{i}\mid a_{i}$ for every
+$i$ and $d_{m}=1$: the outer summation imposes
+$r_{i}\mid d_{i}$ and $d_{m}=1$, and the inner one imposes $d_{i}\mid a_{i}$, which together force $r_{i}\mid a_{i}$. Both summations are finite,
+since $y$ has finite support
+(Definition~\ref{def_y_from_lambda}) and, for fixed $\mathbf{a}$, only the finitely many
+divisor tuples $\mathbf{d}$ of $\mathbf{a}$ contribute. We may therefore
+interchange the order of summation: grouping first by $\mathbf{a}$, the inner $\mathbf{d}$-sum runs over $\{\mathbf{d}:r_{i}\mid d_{i}\mid a_{i}\forall i,d_{m}=1\}$. Multiplying by the outer prefactor $\prod_{i}\mu(r_{i})g(r_{i})$, which depends
+only on $\mathbf{r}$, gives the
+asserted identity.
+\end{proof}
+
+\begin{lemma}[Evaluation of the inner divisor sum]
+\label{lem_ym_eval_d_sum}
+\lean{PrimeGaps.lem_ym_eval_d_sum}
+\leanok
+\uses{def_mobius, def_totient}
+Let $a$ be a positive squarefree
+integer and let $r$ be a positive
+divisor of $a$. Then
+\[\sum_{\substack{d\mid a \\ r\mid d}}\frac{\mu(d)d}{\varphi(d)}=\frac{\mu(a)r}{\varphi(a)}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Write $a=re$
+with $e:=a/r$. Since $a$ is squarefree, so are $r$ and $e$, and $(r,e)=1$.
+
+Every $d$ with $r\mid d\mid a$ is uniquely of the form
+$d=rf$ with $f\mid e$, and then $(r,f)=1$, so by multiplicativity of
+$\mu$ and of $\varphi$ on coprime products, $\mu(d)=\mu(r)\mu(f)$ and $\varphi(d)=\varphi(r)\varphi(f)$.
+Substituting,
+\[\sum_{\substack{d\mid a \\ r\mid d}}\frac{\mu(d)d}{\varphi(d)}=\frac{\mu(r)r}{\varphi(r)}\sum_{f\mid e}\frac{\mu(f)f}{\varphi(f)}.\]
+ The summand $f\mapsto\mu(f)f/\varphi(f)$ is multiplicative, so for
+squarefree $e$ the divisor sum
+factors over the prime divisors of $e$:
+\[\sum_{f\mid e}\frac{\mu(f)f}{\varphi(f)}=\prod_{p\mid e}(1+\frac{\mu(p)p}{\varphi(p)})=\prod_{p\mid e}(1-\frac{p}{p-1})=\prod_{p\mid e}\frac{-1}{p-1}=\frac{(-1)^{\omega(e)}}{\prod\nolimits_{p\mid e}(p-1)}=\frac{\mu(e)}{\varphi(e)},\]
+ using $\mu(e)=(-1)^{\omega(e)}$ and $\varphi(e)=\prod_{p\mid e}(p-1)$ for
+squarefree $e$. Combining the two
+displays,
+\[\sum_{\substack{d\mid a \\ r\mid d}}\frac{\mu(d)d}{\varphi(d)}=\frac{\mu(r)\mu(e)r}{\varphi(r)\varphi(e)}=\frac{\mu(a)r}{\varphi(a)},\]
+ the last step again by
+multiplicativity of $\mu$ and $\varphi$ on the coprime product $a=re$.
+\end{proof}
+
+\begin{lemma}[$y^{(m)}$ in terms of $y$, intermediate form]
+\label{lem_ym_intermediate}
+\lean{PrimeGaps.lem_ym_intermediate}
+\leanok
+\uses{def_adm_support, def_g_func, def_mobius, def_totient, def_y_from_lambda, def_ym_vars}
+Let $\lambda$ have permissible support, let
+$m\in\{1,\ldots,k\}$, and let
+$\mathbf{r}\in\mathbb{N}^{k}$ satisfy
+$r_{i}\ge1$ for every $i$ and $r_{m}=1$. Then
+\[y^{(m)}(r_{1},\ldots,r_{k})=(\prod_{i=1}^{k}\mu(r_{i})g(r_{i}))\sum_{\substack{\mathbf{a}\in\mathbb{N}^{k} \\ r_{i}\mid a_{i}\forall i}}\frac{y(a_{1},\ldots,a_{k})}{\prod\nolimits_{i=1}^{k}\varphi(a_{i})}\prod_{i\not=m}\frac{\mu(a_{i})r_{i}}{\varphi(a_{i})}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_y_permissible_support, lem_ym_eval_d_sum, lem_ym_swap}
+Start from Lemma~\ref{lem_ym_swap} and
+evaluate, for each fixed $\mathbf{a}$, the inner sum
+\[\Sigma(\mathbf{a}):=\sum_{\substack{\mathbf{d} \\ r_{i}\mid d_{i}\mid a_{i}\forall i,d_{m}=1}}\prod_{i=1}^{k}\frac{\mu(d_{i})d_{i}}{\varphi(d_{i})}.\]
+ It suffices
+to treat those $\mathbf{a}$ with
+$y(\mathbf{a})\not=0$; by Lemma~\ref{lem_y_permissible_support} such an $\mathbf{a}$ has $\prod_{i}a_{i}$ squarefree, so every $a_{i}$ is positive and squarefree. The
+constraints on $\mathbf{d}$ are
+coordinatewise, so $\Sigma(\mathbf{a})$ factors as a product
+over $i$. The $m$-th factor is $1$: the constraint $d_{m}=1$ leaves the single term $\mu(1)\cdot1/\varphi(1)=1$, and $r_{m}=1$ is compatible with it. For $i\not=m$ the $i$-th factor is $\sum_{r_{i}\mid d_{i}\mid a_{i}}\mu(d_{i})d_{i}/\varphi(d_{i})$, which equals $\mu(a_{i})r_{i}/\varphi(a_{i})$ by Lemma~\ref{lem_ym_eval_d_sum} applied with $a=a_{i}$ and $r=r_{i}$ (legitimate since $a_{i}$ is squarefree and $r_{i}\mid a_{i}$). Hence $\Sigma(\mathbf{a})=\prod_{i\not=m}\mu(a_{i})r_{i}/\varphi(a_{i})$, and substituting this into Lemma~\ref{lem_ym_swap} gives the assertion.
+\end{proof}
+
+\begin{definition}[The $y^{(m)}$-summand $T_{m,\mathbf{r}}$]
+\label{def_ym_summand}
+\nolean
+\uses{def_g_func, def_mobius, def_totient, def_y_from_lambda}
+Let $m\in\{1,\ldots,k\}$ and $\mathbf{r}\in\mathbb{N}^{k}$. For $\mathbf{a}\in\mathbb{N}^{k}$ set
+\[T_{m,\mathbf{r}}(\mathbf{a}):=(\prod_{i=1}^{k}\mu(r_{i})g(r_{i}))\cdot\frac{y(a_{1},\ldots,a_{k})}{\prod\nolimits_{i=1}^{k}\varphi(a_{i})}\cdot\prod_{i\not=m}\frac{\mu(a_{i})r_{i}}{\varphi(a_{i})},\]
+
+with the convention that the whole expression is read as $0$ when some $a_{i}=0$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[The free-coordinate marginal $Y^{(m)}$]
+\label{def_ym_marginal}
+\nolean
+\uses{def_totient, def_y_from_lambda}
+Let $m\in\{1,\ldots,k\}$ and $\mathbf{r}\in\mathbb{N}^{k}$. Set
+\[Y^{(m)}(r_{1},\ldots,r_{k}):=\sum_{a\ge1}\frac{y(r_{1},\ldots,r_{m-1},a,r_{m+1},\ldots,r_{k})}{\varphi(a)},\]
+ the sum running over the single free
+coordinate in the $m$-th slot. Only
+finitely many terms are nonzero, because $y$ has finite support.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Diagonal and off-diagonal decomposition of
+$y^{(m)}$]
+\label{lem_ym_diag_offdiag}
+\nolean
+\uses{def_adm_support, def_g_func, def_totient, def_ym_marginal, def_ym_summand, def_ym_vars}
+Let $\lambda$ have permissible support, let
+$m\in\{1,\ldots,k\}$, and let
+$\mathbf{r}\in\mathbb{N}^{k}$ be such
+that every $r_{i}$ is positive and
+squarefree and $r_{m}=1$. Then
+\[y^{(m)}(r_{1},\ldots,r_{k})=(\prod_{i\not=m}\frac{g(r_{i})r_{i}}{\varphi(r_{i})^{2}})Y^{(m)}(r_{1},\ldots,r_{k})+\sum_{\substack{\mathbf{a}\in\mathbb{N}^{k}:r_{i}\mid a_{i}\forall i \\ \exists j\not=m,a_{j}\not=r_{j}}}T_{m,\mathbf{r}}(\mathbf{a}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{def_mobius, lem_ym_intermediate}
+By Lemma~\ref{lem_ym_intermediate} and
+Definition~\ref{def_ym_summand},
+\[y^{(m)}(\mathbf{r})=\sum_{\substack{\mathbf{a} \\ r_{i}\mid a_{i}\forall i}}T_{m,\mathbf{r}}(\mathbf{a}),\]
+ the sum being finite because $y$ has finite support and $T_{m,\mathbf{r}}$ vanishes wherever $y$ does. Split the index set $\{\mathbf{a}:r_{i}\mid a_{i}\forall i\}$
+into the \emph{diagonal} part $\mathcal{D}:=\{\mathbf{a}:r_{i}\mid a_{i}\forall i,a_{i}=r_{i}\forall i\not=m\}$ and its complement, the \emph{off-diagonal} part $\mathcal{O}:=\{\mathbf{a}:r_{i}\mid a_{i}\forall i,\exists j\not=m,a_{j}\not=r_{j}\}$. These are disjoint
+with union the whole index set, so the sum splits accordingly, and the
+second piece is the displayed off-diagonal sum.
+
+It remains to evaluate the diagonal piece. Since $r_{m}=1$ divides every integer, the tuples
+in $\mathcal{D}$ are exactly those
+obtained from $\mathbf{r}$ by
+replacing the $m$-th coordinate by an
+arbitrary $a\ge0$, and distinct
+$a$ give distinct tuples. For such a
+tuple, using $\varphi(a_{i})=\varphi(r_{i})$ and $\mu(a_{i})=\mu(r_{i})$ for $i\not=m$,
+
+\[T_{m,\mathbf{r}}(\mathbf{a})=(\mu(r_{m})g(r_{m})\prod_{i\not=m}\mu(r_{i})g(r_{i}))\cdot\frac{y(\mathbf{a})}{\varphi(a)\prod\nolimits_{i\not=m}\varphi(r_{i})}\cdot\prod_{i\not=m}\frac{\mu(r_{i})r_{i}}{\varphi(r_{i})}.\]
+ The
+factor $\mu(r_{m})g(r_{m})$ equals $1$ because $r_{m}=1$, and $\mu(r_{i})^{2}=1$
+for each $i\not=m$ because $r_{i}$ is squarefree. Collecting the $i\not=m$ factors,
+\[T_{m,\mathbf{r}}(\mathbf{a})=(\prod_{i\not=m}\frac{g(r_{i})r_{i}}{\varphi(r_{i})^{2}})\cdot\frac{y(\mathbf{a})}{\varphi(a)}.\]
+ Summing over $a\ge1$ — the term $a=0$ contributes $0$ by the convention of Definition~\ref{def_ym_summand} — and recognising Definition~\ref{def_ym_marginal} gives the diagonal contribution
+$(\prod_{i\not=m}g(r_{i})r_{i}/\varphi(r_{i})^{2})Y^{(m)}(\mathbf{r})$, as
+asserted.
+\end{proof}
+
+\begin{lemma}[Approximation of the diagonal prefactor]
+\label{lem_ym_prefactor}
+\lean{PrimeGaps.lem_ym_prefactor}
+\leanok
+\uses{def_D_0, def_g_func, def_totient}
+There is a constant $C=C(k)\ge0$ with the following property. Let $D_{0}\ge2$ be real and let $\mathbf{r}\in\mathbb{N}^{k}$ be such that
+every $r_{i}$ is positive and
+squarefree and every prime factor of every $r_{i}$ exceeds $D_{0}$. Then
+\[\Big|\prod_{i=1}^{k}\frac{g(r_{i})r_{i}}{\varphi(r_{i})^{2}}-1\Big|\le\frac{C}{D_{0}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_AM}
+Fix $i$. Since
+$r_{i}$ is squarefree, both $g$ and $\varphi$ factor over the distinct prime
+divisors of $r_{i}$, and
+\[\frac{g(r_{i})r_{i}}{\varphi(r_{i})^{2}}=\prod_{p\mid r_{i}}\frac{(p-2)p}{(p-1)^{2}}=\prod_{p\mid r_{i}}(1-\frac{1}{(p-1)^{2}}),\]
+
+because $(p-2)p=(p-1)^{2}-1$. Hence
+
+\[\begin{array}{rcl}\displaystyle \prod_{i=1}^{k}\frac{g(r_{i})r_{i}}{\varphi(r_{i})^{2}} & = & \displaystyle \prod_{j}(1-x_{j}), \\ x_{j} & := & \frac{1}{(p_{j}-1)^{2}},\end{array}\]
+ where $p_{1},p_{2},\ldots$ enumerates, with multiplicity, the prime divisors of
+$r_{1},\ldots,r_{k}$. Every such prime
+exceeds $D_{0}\ge2$, so $p_{j}\ge3$ and $0\le x_{j}\le1/4\le1$. For numbers
+$x_{j}\in[0,1]$ one has the
+elementary bound $\Big|\prod_{j}(1-x_{j})-1\Big|\le\sum_{j}x_{j}$, proved by induction on the number of
+factors: if $P$ is a partial product
+then $0\le P\le1$, so $|P(1-x)-1\mid\le|P-1\mid+Px\le|P-1\mid+x$.
+
+It therefore suffices to bound $\sum_{j}x_{j}$. For a single index $i$
+the primes $p\mid r_{i}$ are distinct
+and all exceed $D_{0}$, and $p-1\ge p/2$ for every prime $p$, so
+\[\sum_{p\mid r_{i}}\frac{1}{(p-1)^{2}}\le4\sum_{n>D_{0}}\frac{1}{n^{2}}\le\frac{4}{\lfloor D_{0}\rfloor}\le\frac{8}{D_{0}},\]
+
+using the integral comparison $\sum_{n>M}n^{-2}\le\int_{M}^{\infty}t^{-2}dt=1/M$ at the integer
+$M=\lfloor D_{0}\rfloor$, and $\lfloor D_{0}\rfloor\ge D_{0}/2$ for $D_{0}\ge1$. Summing over the $k$ coordinates gives $\sum_{j}x_{j}\le8k/D_{0}$, so the lemma holds
+with $C:=8k$.
+\end{proof}
+
+\begin{lemma}[Bound for the free-coordinate marginal]
+\label{lem_ym_marginal_bound}
+\nolean
+\uses{def_R, def_W_trick, def_adm_support, def_totient, def_y_max, def_ym_marginal}
+There is a constant $C=C(k)>0$ with the following property. Let $W\ge1$ and let $R\ge1$ be real with $p\le R$ for every prime $p\mid W$. Let $\lambda$ have permissible support, with
+$y$-variables $y$. Then, for every $m\in\{1,\ldots,k\}$ and every $\mathbf{r}\in\mathbb{N}^{k}$,
+\[\Big|Y^{(m)}(r_{1},\ldots,r_{k})\Big|\le C\frac{y_{\max}\varphi(W)(\log R+1)}{W}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{def_mobius, lem_mertens_reciprocal_W, lem_y_permissible_support}
+Write $\mathbf{r}^{(a)}$ for the tuple obtained
+from $\mathbf{r}$ by putting $a$ in the $m$-th slot. By Lemma~\ref{lem_y_permissible_support}, $y(\mathbf{r}^{(a)})=0$ unless $\prod_{i}r_{i}^{(a)}$ is squarefree, coprime
+to $W$, and at most $R$; in particular $a$ must lie in
+\[\mathcal{S}:=\{a\in\mathbb{N}:a\le R,a\text{ squarefree},(a,W)=1\}.\]
+ Hence, by the
+triangle inequality and $|y|\le y_{\max}$,
+\[\Big|Y^{(m)}(\mathbf{r})\Big|\le y_{\max}\sum_{a\in\mathcal{S}}\frac{1}{\varphi(a)}.\]
+ It remains to
+bound $A:=\sum_{a\in\mathcal{S}}1/\varphi(a)$. For squarefree $a$ one has the divisor-sum identity $a/\varphi(a)=\sum_{d\mid a}\mu(d)^{2}/\varphi(d)$, so $1/\varphi(a)=a^{-1}\sum_{d\mid a}\mu(d)^{2}/\varphi(d)$. Writing $a=de$ and dropping the constraints linking $d$ and $e$ (all terms being non-negative),
+\[A\le(\sum_{\substack{d\ge1 \\ d\text{squarefree},(d,W)=1}}\frac{\mu(d)^{2}}{\varphi(d)d})\cdot(\sum_{\substack{e\le R \\ (e,W)=1}}\frac{1}{e}).\]
+ The first factor is bounded by an absolute constant $K$: extending it to all squarefree $d\ge1$ and factoring the resulting Euler
+product gives $\prod_{p}(1+1/(p(p-1)))<\infty$. The second factor is the
+Mertens-type coprime harmonic sum, which by Lemma~\ref{lem_mertens_reciprocal_W} is $O((\varphi(W)/W)(\log R+1))$
+under the stated hypothesis that every prime factor of $W$ is at most $R$. Multiplying the two bounds gives $A\le C\varphi(W)(\log R+1)/W$ for a
+constant $C=C(k)>0$, and the
+lemma follows.
+\end{proof}
+
+\begin{lemma}[Off-diagonal contribution: $a_{j}\not=r_{j}$ for some $j\not=m$]
+\label{lem_ym_aj_ne_rj}
+\lean{PrimeGaps.MaynardOffDiagonal.offDiagonal_bound}
+\leanok
+\uses{def_D_0, def_R, def_W_trick, def_adm_support, def_totient, def_y_max, def_ym_summand}
+There is a constant $C=C(k)>0$ with the following
+property. Let $\vartheta\in(0,1)$
+and $\delta\in(0,\vartheta/2)$.
+Then there is $N_{0}$ such that for
+every $N\ge N_{0}$, every $y$ of permissible support, every $m\in\{1,\ldots,k\}$, and every $\mathbf{r}\in\mathbb{N}^{k}$ with $r_{i}\ge1$ for every $i$ and $r_{m}=1$,
+\[\Big|\sum_{\substack{\mathbf{a}\in\mathbb{N}^{k}:r_{i}\mid a_{i}\forall i \\ \exists j\not=m,a_{j}\not=r_{j}}}T_{m,\mathbf{r}}(\mathbf{a})\Big|\le C\frac{y_{\max}\varphi(W)\log R}{WD_{0}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_convergent_sum_phi, lem_mertens_reciprocal_W, lem_y_permissible_support, lem_ym_marginal_bound, lem_ym_prefactor}
+If $k\le1$ the
+off-diagonal index set is empty and there is nothing to prove, so assume
+$k\ge2$.
+
+\emph{Step 1: a $y$-free
+majorant.} On the permissible support every coordinate $a_{i}$ is positive, squarefree and coprime
+to $W$, and $\prod_{i}a_{i}\le R$. Since $|y(\mathbf{a})|\le y_{\max}$ and $|\mu|\le1$, Definition~\ref{def_ym_summand} gives, for every permissible $\mathbf{a}$,
+\[\Big|T_{m,\mathbf{r}}(\mathbf{a})\Big|\le y_{\max}\cdot\Big|\prod_{i=1}^{k}\mu(r_{i})g(r_{i})\Big|\cdot\frac{1}{\prod\nolimits_{i=1}^{k}\varphi(a_{i})}\cdot\prod_{i\not=m}\frac{r_{i}}{\varphi(a_{i})}.\]
+ Summing over
+the off-diagonal set, the whole off-diagonal sum is at most $y_{\max}K$, where $K$ denotes the sum of the right-hand
+majorant (without the factor $y_{\max}$) over all permissible
+off-diagonal $\mathbf{a}$.
+
+\emph{Step 2: reduction to one-dimensional sums.} Every
+contributing $\mathbf{a}$ has $r_{i}\mid a_{i}$; write $a_{i}=r_{i}b_{i}$ with $b_{i}\ge1$. On the permissible support
+each $a_{i}$ is squarefree, so $(r_{i},b_{i})=1$ and $\varphi(a_{i})=\varphi(r_{i})\varphi(b_{i})$;
+moreover each $b_{i}$ is itself
+squarefree, coprime to $W$, and at
+most $R$, that is, $b_{i}\in\mathcal{S}$, where $\mathcal{S}:=\{n\le R:n\text{ squarefree},(n,W)=1\}$. In these variables the majorant factors as
+\[\underbrace{\underbrace{\Big|\prod_{i}\mu(r_{i})g(r_{i})\Big|\cdot\frac{1}{\prod\nolimits_{i}\varphi(r_{i})}\cdot\prod_{i\not=m}\frac{r_{i}}{\varphi(r_{i})}}_{}}_{=:\Pi(\mathbf{r})}\cdot\frac{1}{\varphi(b_{m})}\prod_{i\not=m}\frac{1}{\varphi(b_{i})^{2}}.\]
+ Now $\Pi(\mathbf{r})\le1$: indeed $|\mu|\le1$, the
+$m$-th coordinate contributes $g(1)/\varphi(1)=1$ since $r_{m}=1$, and for each $i\not=m$ the squarefreeness of $r_{i}$ gives $g(r_{i})r_{i}\le\varphi(r_{i})^{2}$, this
+being the inequality $\prod_{p\mid r_{i}}(1-(p-1)^{-2})\le1$. Being off-diagonal means
+$a_{j}\not=r_{j}$, i.e.~$b_{j}\not=1$, for at least one $j\not=m$; bounding the number of such
+$j$ by $k-1$ and summing each coordinate independently,
+\[\begin{array}{rcl}K & \le & (k-1)A\cdot T\cdot B^{k-2}, \\ A & := & \displaystyle \sum_{n\in\mathcal{S}}\frac{1}{\varphi(n)}, \\ B & := & \displaystyle \sum_{n\in\mathcal{S}}\frac{1}{\varphi(n)^{2}}, \\ T & := & \displaystyle \sum_{\substack{n\in\mathcal{S} \\ n\not=1}}\frac{1}{\varphi(n)^{2}},\end{array}\]
+ where $A$
+accounts for the free $m$-th
+coordinate, $T$ for the distinguished
+offending coordinate $j$, and $B$ for each of the remaining $k-2$ coordinates.
+
+\emph{Step 3: the three sums.} First, $B\le\sum_{n\ge1}\mu(n)^{2}/\varphi(n)^{2}=:C_{B}$, which is finite
+by Lemma~\ref{lem_convergent_sum_phi} and absolute. Second,
+every $n\in\mathcal{S}$ with $n\not=1$ is squarefree and coprime to
+$W$, hence has all of its prime
+factors exceeding $D_{0}$
+(Definition~\ref{def_W_trick}); choosing one such prime factor
+$p$ and writing $n=pn'$ with $n'\in\mathcal{S}$ coprime to $p$, we have $\varphi(n)=(p-1)\varphi(n')$, so,
+over-counting each $n$ at most once
+per prime factor,
+\[T\le(\sum_{p>D_{0}}\frac{1}{(p-1)^{2}})\cdot B\le\frac{8}{D_{0}}\cdot C_{B},\]
+ the bound on the prime sum
+being the one established in the proof of Lemma~\ref{lem_ym_prefactor}. Third, $A\le C_{A}\varphi(W)(\log R+1)/W$
+exactly as in the proof of Lemma~\ref{lem_ym_marginal_bound},
+via Lemma~\ref{lem_mertens_reciprocal_W}.
+
+\emph{Step 4: assembly.} Combining,
+\[K\le(k-1)C_{A}C_{B}^{k-1}\cdot\frac{8}{D_{0}}\cdot\frac{\varphi(W)(\log R+1)}{W}.\]
+ Since $R=N^{\vartheta/2-\delta}$ with $\vartheta/2-\delta>0$, we have
+$\log R\ge1$ for all $N$ beyond a threshold $N_{0}$ depending only on $\vartheta$ and $\delta$; for such $N$, $\log R+1\le2\log R$. Multiplying by $y_{\max}$ from Step~1 gives the assertion
+with $C:=16(k-1)C_{A}C_{B}^{k-1}$.
+\end{proof}
+
+\begin{lemma}[$y^{(m)}$ from $y$]
+\label{lem_ym_from_y}
+\lean{PrimeGaps.maynard_ym_identity}
+\leanok
+\uses{def_D_0, def_R, def_W_trick, def_adm_support, def_admissible, def_totient, def_y_from_lambda, def_y_max, def_ym_marginal, def_ym_vars, lem_y_permissible_support}
+There is a constant $C=C(k)>0$ with the following
+property. Let $\vartheta\in(0,1)$
+and $\delta\in(0,\vartheta/2)$.
+Then there is $N_{0}$ such that for
+every $N\ge N_{0}$, every $\lambda$ of permissible support, every
+$m\in\{1,\ldots,k\}$, and every
+$\mathbf{r}\in\mathbb{N}^{k}$ with
+$r_{m}=1$ and every $r_{i}$ squarefree,
+\[\Big|y^{(m)}(r_{1},\ldots,r_{k})-Y^{(m)}(r_{1},\ldots,r_{k})\Big|\le C\frac{y_{\max}\varphi(W)\log R}{WD_{0}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_BM, def_g_func, def_ym_summand, lem_ym_aj_ne_rj, lem_ym_diag_offdiag, lem_ym_marginal_bound, lem_ym_prefactor}
+Squarefreeness of each $r_{i}$ gives $r_{i}\ge1$, so Lemma~\ref{lem_ym_diag_offdiag}
+applies and, writing $c(m,\mathbf{r}):=\prod_{i\not=m}g(r_{i})r_{i}/\varphi(r_{i})^{2}$,
+\[y^{(m)}(\mathbf{r})-Y^{(m)}(\mathbf{r})=(c(m,\mathbf{r})-1)Y^{(m)}(\mathbf{r})+\sum_{\substack{\mathbf{a}:r_{i}\mid a_{i}\forall i \\ \exists j\not=m,a_{j}\not=r_{j}}}T_{m,\mathbf{r}}(\mathbf{a}).\]
+ The second
+term is bounded by Lemma~\ref{lem_ym_aj_ne_rj},
+applied to the $y$-variables of $\lambda$, which have permissible support
+by Lemma~\ref{lem_y_permissible_support}; this gives $C_{1}y_{\max}\varphi(W)\log R/(WD_{0})$
+for all $N$ beyond a threshold. We
+bound the first term.
+
+If some $r_{j}$ with $j\not=m$ is \emph{not} coprime to $W$, then every tuple obtained from $\mathbf{r}$ by varying the $m$-th coordinate has coordinate product
+not coprime to $W$, so $y$ vanishes at all of them by Lemma~\ref{lem_y_permissible_support}; hence $Y^{(m)}(\mathbf{r})=0$ and the first
+term vanishes.
+
+Otherwise every $r_{i}$ is
+squarefree and coprime to $W$, so by
+Definition~\ref{def_W_trick} every prime factor of every $r_{i}$ exceeds $D_{0}$. Applying Lemma~\ref{lem_ym_prefactor} to the tuple $\mathbf{r}$ — whose $m$-th factor equals $1$, so that the full product and the
+product over $i\not=m$ agree — gives
+$|c(m,\mathbf{r})-1\mid\le C_{2}/D_{0}$
+once $D_{0}\ge2$, which holds for all
+large $N$. Combined with Lemma~\ref{lem_ym_marginal_bound},
+\[\Big|(c(m,\mathbf{r})-1)Y^{(m)}(\mathbf{r})\Big|\le\frac{C_{2}}{D_{0}}\cdot C_{3}\frac{y_{\max}\varphi(W)(\log R+1)}{W}\le2C_{2}C_{3}\frac{y_{\max}\varphi(W)\log R}{WD_{0}},\]
+
+using $\log R+1\le2\log R$, valid
+for all $N$ beyond a threshold
+depending only on $\vartheta$ and
+$\delta$. Adding the two
+contributions, and taking $N_{0}$ to be
+the largest of the finitely many thresholds used, gives the claim with
+$C:=C_{1}+2C_{2}C_{3}$.
+\end{proof}
+
+\begin{lemma}[Substitute smooth $y$ into Lemma~\ref{lem_ym_from_y}]
+\label{lem_ym_substitute_smooth}
+\lean{MaynardSmoothY.exists_abs_ym_sub_yInverseSum_le}
+\leanok
+\uses{def_D_0, def_F_smooth_max, def_R, def_W_trick, def_adm_support, def_admissible, def_simplex, def_y_from_lambda, def_y_max, def_ym_marginal, def_ym_vars, lem_ym_from_y}
+There is a constant $C=C(k)\ge0$ with the following property. Let $\vartheta\in(0,1)$, $\delta\in(0,\vartheta/2)$, and let
+$F:\mathbb{R}^{k}\to\mathbb{R}$ be
+smooth with $\operatorname{supp}F\subseteq\mathcal{R}_{k}$. Then there is $N_{0}$ such that for every $N\ge N_{0}$, every $\lambda$ of permissible support whose
+$y$-variables satisfy $y_{\max}\le F_{\max}$, every $m\in\{1,\ldots,k\}$, and every $\mathbf{r}\in\mathbb{N}^{k}$ with $r_{m}=1$ and every $r_{i}$ squarefree,
+\[\Big|y^{(m)}(r_{1},\ldots,r_{k})-Y^{(m)}(r_{1},\ldots,r_{k})\Big|\le C\frac{F_{\max}\varphi(W)\log R}{WD_{0}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_totient}
+Apply Lemma~\ref{lem_ym_from_y}, which
+bounds the left-hand side by $Cy_{\max}\varphi(W)\log R/(WD_{0})$ for all $N$ beyond a threshold. For all such $N$ we have $\log R>0$, and $\varphi(W)/W>0$ always, so that bound
+is a non-decreasing function of $y_{\max}$. Replacing $y_{\max}$ by the larger quantity $F_{\max}$ using the hypothesis $y_{\max}\le F_{\max}$ yields the stated
+bound with the same constant.
+\end{proof}
+
+\begin{lemma}[Maximal modulus of the transformed
+coefficients]
+\label{lem_lambda_max_bound}
+\lean{PrimeGaps.max_yToL_le_const_mul_max_y_mul_log_pow}
+\leanok
+\uses{def_adm_support, def_lambda_from_y, def_y_max}
+Let $k\ge1$, let
+$R\ge2$, and let $y:\mathbb{N}^{k}\to\mathbb{R}$ be
+finitely supported with permissible support at level $R$ and modulus $W$ (Definition~\ref{def_adm_support}). Then
+the transformed system $\lambda_{y}$ of
+Definition~\ref{def_lambda_from_y} satisfies
+\[\|\lambda_{y}\|_{\max}\le e^{1+3k}\|y\|_{\max}(\log R)^{k}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_restricted_reciprocal_sum}
+Fix $\mathbf{d}$.
+Expanding $\lambda_{y}(\mathbf{d})$ and
+bounding each summand by $\|y\|_{\max}$ leaves the divisor sum $\sum_{\mathbf{r}}\prod_{i}\mu(r_{i})^{2}/\varphi(r_{i})$ taken over those $\mathbf{r}$ with $d_{i}\mid r_{i}$ and $\prod_{i}r_{i}\le R$. Together with the
+prefactor $\prod_{i}\mu(d_{i})d_{i}$
+this is exactly the quantity bounded in Lemma~\ref{lem_restricted_reciprocal_sum}, taken at modulus
+$W$ and at the present $\mathbf{d}$. Each coordinate factor is at
+most $\sum_{r\le R}\mu(r)^{2}/\varphi(r)\le e(1+\log R)$, and the outer product over the $k$ coordinates contributes at most $e^{3k}$ after absorbing the prefactor
+$\prod_{i}\mu(d_{i})d_{i}$ against the
+coprimality constraints. Multiplying the $k$ coordinate bounds and using $1+\log R\le e\log R$ for $R\ge2$ gives the stated bound.
+\end{proof}

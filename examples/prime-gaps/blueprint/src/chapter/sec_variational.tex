@@ -1,0 +1,354 @@
+\chapter{The variational problem}
+\label{chapter:sec_variational}
+
+The sieve estimates of the preceding sections reduce the problem to
+one in the calculus of variations. A \emph{profile} $F$ supported on a simplex determines the
+sieve coefficients $\lambda$; the
+leading term of $S_{1}(\lambda)$ is the
+$L^{2}$ mass $I_{k}(F)$ of the profile, and the leading
+term of $S_{2}^{(m)}(\lambda)$ is the
+$L^{2}$ mass $J_{k,\varepsilon}^{(m)}(F)$ of its $m$-th marginal. The supremum of the ratio
+$(\sum_{m}J_{k,\varepsilon}^{(m)}(F))/I_{k}(F)$ over profiles $F$ is the constant $M_{k,\varepsilon}$.
+
+The construction is carried out for an enlargement parameter $\varepsilon\ge0$. The profile is
+supported on the enlarged simplex $\mathcal{T}_{\varepsilon}$ of total mass
+$1+\varepsilon$, while each
+marginal is taken over the shrunken slice $\mathcal{S}_{\varepsilon}$ of total mass
+$1-\varepsilon$; at $\varepsilon=0$ both reduce to the
+standard simplex and its faces, and every statement below specialises to
+the classical one. The denominator $I_{k}(F)=\int F^{2}$ does not depend on $\varepsilon$; the enlargement enters only
+through the wider class of admissible competitors.
+
+We introduce $\mathcal{T}_{\varepsilon}$, $F$, $I_{k}$, $J_{k,\varepsilon}^{(m)}$ and $M_{k,\varepsilon}$, and record the
+properties of $M_{k,\varepsilon}$
+used below: the $L^{2}$-continuity of
+the two functionals, and the density of smooth profiles. The remaining
+lemmas evaluate integrals of monomials over the scaled standard
+simplex.
+
+\paragraph{5.5 Smooth profiles and the variational criterion.} The sieve asymptotics for $S_{1}$
+and $S_{2}^{(m)}$ require a
+\emph{smooth} profile supported in $\mathcal{T}_{\varepsilon}$, whereas $M_{k,\varepsilon}$ is a supremum over all
+of $L^{2}(\mathcal{T}_{\varepsilon})$.
+Smooth functions supported in the simplex are $L^{2}$-dense there, hence (by the continuity
+of $I_{k}$ and $J_{k,\varepsilon}^{(m)}$) they realise the
+supremum to within any prescribed error, and the resulting
+near-maximiser satisfies the strict inequality required by the sieve
+estimates. The density statement is proved on the standard simplex and
+transported to $\mathcal{T}_{\varepsilon}$ by the dilation
+$t\mapsto(1+\varepsilon)^{-1}t$,
+which carries $\mathcal{T}_{\varepsilon}$ onto $\mathcal{R}_{k}$.
+
+\paragraph{5.6 Integration formulas on the simplex.} The two lemmas below evaluate integrals of monomials over $\mathcal{R}_{k}(s)$. They supply the closed
+forms used by the certificate pairings of Section~\ref{chapter:sec_cert}.
+
+The lower bound $M_{50,1/25}>4$ is established in Section~\ref{chapter:sec_cert} by exact
+computation with an explicit profile.
+
+\begin{definition}[Scaled standard simplex]
+\label{def_simplex}
+\lean{EuclideanSpace.mem_scaledStdSimplex_iff, PrimeGaps.term𝓡_}
+\leanok
+Let $k\in\mathbb{Z}_{\ge0}$ and $s\in\mathbb{R}$. The \emph{scaled standard
+simplex} of dimension $k$ and
+scale $s$ is
+\[\mathcal{R}_{k}(s):=\{t=(t_{1},\ldots,t_{k})\in\mathbb{R}^{k}:t_{i}\ge0\text{ for every }i,\sum_{i=1}^{k}t_{i}\le s\}.\]
+
+Three instances recur, and we abbreviate them. For $\varepsilon\ge0$:
+\[\begin{array}{rcl}\mathcal{R}_{k} & := & \mathcal{R}_{k}(1), \\ \mathcal{T}_{\varepsilon} & := & \mathcal{R}_{k}(1+\varepsilon), \\ \mathcal{S}_{\varepsilon} & := & \mathcal{R}_{k-1}(1-\varepsilon),\end{array}\]
+ called respectively the \emph{standard simplex},
+the \emph{$\varepsilon$-enlarged
+simplex} and the \emph{$\varepsilon$-shrunken slice}. Thus
+$\mathcal{T}_{0}=\mathcal{R}_{k}$ and
+$\mathcal{S}_{0}=\mathcal{R}_{k-1}$;
+we also write $\mathcal{R}_{k}^{(m)}$
+for the copy of $\mathcal{R}_{k-1}$
+obtained by deleting the $m$-th
+coordinate of $\mathbb{R}^{k}$, so that
+$\mathcal{S}_{0}=\mathcal{R}_{k}^{(m)}$
+under that identification.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The functional $I_{k}$]
+\label{def_I_k}
+\nolean
+\uses{def_simplex}
+For $k\in\mathbb{N}$ and $F\in L^{2}(\mathbb{R}^{k})$,
+\[I_{k}(F):=\int_{\mathbb{R}^{k}}F(t_{1},\ldots,t_{k})^{2}dt_{1}\cdots dt_{k}.\]
+
+If $F$ vanishes outside a measurable
+set $S$ then $I_{k}(F)=\int_{S}F^{2}=\|F\|_{L^{2}(S)}^{2}$; in particular $I_{k}(F)=\|F\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}$ for a profile supported
+in $\mathcal{T}_{\varepsilon}$. The
+functional carries no dependence on $\varepsilon$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[The marginal functional $J_{k,\varepsilon}^{(m)}$]
+\label{def_J_k}
+\lean{PrimeGaps.J, PrimeGaps.JBilinCLM}
+\leanok
+\uses{def_simplex}
+Let $k\ge1$, let $\varepsilon\ge0$, let $m\in\{1,\ldots,k\}$, and let $F:\mathbb{R}^{k}\to\mathbb{R}$ vanish outside $\mathcal{T}_{\varepsilon}$. Write $T_{m}$ for the \emph{$m$-th marginal operator}
+\[(T_{m}F)(t_{1},\ldots,\widehat{t_{m}},\ldots,t_{k}):=\int_{0}^{\infty}F(t_{1},\ldots,t_{k})dt_{m},\]
+ defined for
+almost every $(t_{i})_{i\not=m}\in\mathbb{R}^{k-1}$, and set
+\[J_{k,\varepsilon}^{(m)}(F):=\int_{\mathcal{S}_{\varepsilon}}(T_{m}F)^{2}\prod_{i\not=m}dt_{i}=\|T_{m}F\|_{L^{2}(\mathcal{S}_{\varepsilon})}^{2}.\]
+ We abbreviate $J_{k}^{(m)}:=J_{k,0}^{(m)}$, the marginal functional of the standard problem,
+whose outer domain $\mathcal{S}_{0}$ is
+$\mathcal{R}_{k}^{(m)}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The blueprint defines the whole family J\_\{k,eps\}^\{(m)\} for eps>=0 (functions on T\_eps, outer domain S\_eps), but J/JBilinCLM only formalise the eps=0 case on L^2(R\_k); the eps-version is the separate JEps/JEpsBilinCLM (tagged def\_j\_eps).}
+\end{definition}
+
+\begin{definition}[The variational constant $M_{k,\varepsilon}$]
+\label{def_M_k}
+\lean{PrimeGaps.M}
+\leanok
+\uses{def_I_k, def_J_k}
+For $k\ge1$ and $\varepsilon\ge0$,
+\[M_{k,\varepsilon}:=\sup\{\frac{\sum\nolimits_{m=1}^{k}J_{k,\varepsilon}^{(m)}(F)}{I_{k}(F)}\Big|F\in L^{2}(\mathcal{T}_{\varepsilon}),I_{k}(F)\not=0\}.\]
+ The supremum is taken over the whole of $L^{2}(\mathcal{T}_{\varepsilon})$, each
+competitor being extended by zero outside $\mathcal{T}_{\varepsilon}$: no smoothness,
+no symmetry and no sign condition is imposed on $F$. We abbreviate $M_{k}:=M_{k,0}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The blueprint defines M\_\{k,eps\} for all eps>=0, but PrimeGaps.M k is only the eps=0 supremum over L^2(R\_k) (with I\_k(F)=||f||^2); the eps-version is the separate MEps.}
+\end{definition}
+
+\begin{definition}[The $y$-variables attached to a profile]
+\label{def_y_0}
+\lean{PrimeGaps.y₀, PrimeGaps.y₀_apply}
+\leanok
+\uses{def_adm_support}
+Let
+$k\in\mathbb{N}$, let $R>1$ and $W\in\mathbb{N}$, and let $F:\mathbb{R}^{k}\to\mathbb{R}$. Define $y_{0}:\mathbb{N}^{k}\to\mathbb{R}$ by
+\[y_{0}(r_{1},\ldots,r_{k}):=\left\{\begin{array}{ll}F(\frac{\log r_{1}}{\log R},\ldots,\frac{\log r_{k}}{\log R}), & (r_{1},\ldots,r_{k})\text{ admissible for }(R,W), \\ 0, & \text{otherwise},\end{array}\right.\]
+ where a tuple is \emph{admissible for $(R,W)$} in the sense of Definition~\ref{def_adm_support}, i.e.~$\prod_{i}r_{i}\le R$, $\gcd(\prod_{i}r_{i},W)=1$ and $\prod_{i}r_{i}$ is squarefree.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The sieve coefficients attached to a
+profile]
+\label{def_lambda_from_F}
+\lean{PrimeGaps.l₀_apply}
+\leanok
+\uses{def_adm_support, def_lambda_from_y, def_simplex, def_y_0}
+With $k$, $R$, $W$
+and $F$ as in Definition~\ref{def_y_0}, the coefficients $\lambda_{0}:\mathbb{N}^{k}\to\mathbb{R}$
+attached to $F$ are the image of
+$y_{0}$ under the $y\mapsto\lambda$ correspondence of
+Definition~\ref{def_lambda_from_y}:
+\[\lambda_{0}(d_{1},\ldots,d_{k})=(\prod_{i=1}^{k}\mu(d_{i})d_{i})\sum_{\substack{(r_{1},\ldots,r_{k})\text{ admissible for }(R,W) \\ d_{i}\mid r_{i}\text{ for every }i}}\frac{y_{0}(r_{1},\ldots,r_{k})}{\prod\nolimits_{i=1}^{k}\varphi(r_{i})}.\]
+
+Taking $F$ supported in $\mathcal{T}_{\varepsilon}$ and truncation
+level $R^{1+\varepsilon}$ produces
+the enlarged weight; taking $F$
+supported in $\mathcal{R}_{k}$ and
+level $R$ produces the standard
+one.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Each marginal is dominated by the $L^{2}$ mass]
+\label{lem_J_le_I}
+\nolean
+\uses{def_I_k, def_J_k, def_simplex}
+\emph{Let $k\ge1$, let $\varepsilon\ge0$, let $F\in L^{2}(\mathcal{T}_{\varepsilon})$ and
+let $m\in\{1,\ldots,k\}$. Then
+
+\[J_{k,\varepsilon}^{(m)}(F)\le(1+\varepsilon)I_{k}(F).\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Fix $(t_{i})_{i\not=m}\in\mathcal{S}_{\varepsilon}$ and consider the fibre
+\[E:=\{s\ge0:(t_{1},\ldots,t_{m-1},s,t_{m+1},\ldots,t_{k})\in\mathcal{T}_{\varepsilon}\}.\]
+ Since every $t_{i}\ge0$, the fibre is the interval
+$[0,1+\varepsilon-\sum_{i\not=m}t_{i}]$ (empty if the right endpoint is negative), whose length is
+at most $1+\varepsilon$. Since
+$F$ vanishes off $\mathcal{T}_{\varepsilon}$, the
+Cauchy–Schwarz inequality on $E$
+gives
+\[\Big|(T_{m}F)((t_{i})_{i\not=m})\Big|^{2}=\Big|\int_{E}Fds\Big|^{2}\le|E|\int_{E}F^{2}ds\le(1+\varepsilon)\int_{E}F^{2}ds.\]
+ Integrating over
+$(t_{i})_{i\not=m}\in\mathcal{S}_{\varepsilon}$ and applying Tonelli’s theorem to the
+right-hand side, the iterated integral is bounded by the integral of
+$F^{2}$ over all of $\mathbb{R}^{k}$, which is $I_{k}(F)$. Hence $J_{k,\varepsilon}^{(m)}(F)\le(1+\varepsilon)I_{k}(F)$.
+
+Equivalently: $T_{m}$ is a bounded
+linear operator $L^{2}(\mathcal{T}_{\varepsilon})\to L^{2}(\mathcal{S}_{\varepsilon})$ whose norm is at most the square
+root of the essential supremum of the fibre lengths, and that essential
+supremum is at most $1+\varepsilon$.
+\end{proof}
+
+\begin{lemma}[$L^{2}$-continuity of $I_{k}$]
+\label{lem_Ik_L2_continuous}
+\lean{continuous_norm}
+\mathlibok
+\uses{def_I_k, def_simplex}
+For every $\varepsilon\ge0$ the functional $I_{k}:L^{2}(\mathcal{T}_{\varepsilon})\to\mathbb{R}$ is continuous.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+On $L^{2}(\mathcal{T}_{\varepsilon})$ we have
+$I_{k}(F)=\|F\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}$ by Definition~\ref{def_I_k}, so $I_{k}$ is the square of the norm, and the
+norm on a normed space is continuous. Quantitatively, for $F,G\in L^{2}(\mathcal{T}_{\varepsilon})$ the
+factorisation $F^{2}-G^{2}=(F-G)(F+G)$ together with Cauchy–Schwarz and the triangle inequality
+gives
+\[|I_{k}(F)-I_{k}(G)|\le\|F-G\|\|F+G\|\le(\|F\|+\|G\|)\|F-G\|,\]
+ all norms being
+those of $L^{2}(\mathcal{T}_{\varepsilon})$.
+\end{proof}
+
+\begin{lemma}[$L^{2}$-continuity of $J_{k,\varepsilon}^{(m)}$]
+\label{lem_Jk_m_L2_continuous}
+\lean{PrimeGaps.continuous_J, PrimeGaps.continuous_JEps}
+\leanok
+\uses{def_J_k, def_simplex}
+For every
+$k\ge1$, every $\varepsilon\ge0$ and every $m\in\{1,\ldots,k\}$, the functional
+$J_{k,\varepsilon}^{(m)}:L^{2}(\mathcal{T}_{\varepsilon})\to\mathbb{R}$ is
+continuous.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_Ik_L2_continuous, lem_J_le_I}
+The marginal operator $T_{m}$ is linear, and by the proof of
+Lemma~\ref{lem_J_le_I} it is bounded from $L^{2}(\mathcal{T}_{\varepsilon})$ to $L^{2}(\mathcal{S}_{\varepsilon})$, with norm
+at most $(1+\varepsilon)^{1/2}$;
+hence it is continuous. The map $H\mapsto\|H\|_{L^{2}(\mathcal{S}_{\varepsilon})}^{2}$ is continuous, being the
+square of a norm. By Definition~\ref{def_J_k}, $J_{k,\varepsilon}^{(m)}$ is the composite
+of these two continuous maps. Quantitatively, the argument of Lemma~\ref{lem_Ik_L2_continuous} applied in $L^{2}(\mathcal{S}_{\varepsilon})$ together
+with the operator bound gives
+\[\Big|J_{k,\varepsilon}^{(m)}(F)-J_{k,\varepsilon}^{(m)}(G)\Big|\le(1+\varepsilon)(\|F\|+\|G\|)\|F-G\|\]
+
+with the norms of $L^{2}(\mathcal{T}_{\varepsilon})$.
+\end{proof}
+
+\begin{lemma}[Smooth cut-off to an inset of $\mathcal{R}_{k}$]
+\label{lem_smooth_cutoff_simplex}
+\lean{PrimeGaps.exists_smooth_simplex_cutoff}
+\leanok
+\uses{def_M_k, def_simplex}
+Let $k\ge2$ and let $\eta$ satisfy $0<\eta<1/(2k)$. There exists a
+smooth function $\chi:\mathbb{R}^{k}\to[0,1]$ such that
+
+\begin{enumerate}
+\item \emph{$\chi(t)=1$ for every
+$t\in\mathcal{R}_{k}$ satisfying $t_{i}\ge\eta$ for all $i$ and $\sum_{i}t_{i}\le1-\eta$;}
+\item \emph{$\chi(t)=0$ for every
+$t\notin\mathcal{R}_{k}$;}
+\item \emph{for every measurable $G:\mathbb{R}^{k}\to\mathbb{R}$ and every $M\ge0$ with $|G|\le M$ on $\mathcal{R}_{k}$,
+\[\int_{\mathcal{R}_{k}}(G-G\chi)^{2}\le M^{2}\operatorname{vol}(\{t\in\mathcal{R}_{k}:t_{i}<\eta\text{ for some }i\text{ or }\sum_{i}t_{i}>1-\eta\})\le M^{2}\cdot2k\eta.\]
+}
+\end{enumerate}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Fix a smooth non-decreasing $\psi:\mathbb{R}\to[0,1]$ with $\psi(u)=0$ for $u\le0$ and $\psi(u)=1$ for $u\ge1$, and put $\psi_{\eta}(u):=\psi(u/\eta)$. Set
+\[\chi(t_{1},\ldots,t_{k}):=(\prod_{i=1}^{k}\psi_{\eta}(t_{i}))\cdot\psi_{\eta}(1-\sum_{i=1}^{k}t_{i}).\]
+ This is a finite
+product of smooth functions, hence smooth, with values in $[0,1]$.
+
+(i) If $t\in\mathcal{R}_{k}^{(\eta)}$ then $t_{i}\ge\eta$ for each $i$ and $\sum_{i}t_{i}\le1-\eta$, so every factor equals $1$.
+
+(ii) If $t\notin\mathcal{R}_{k}$
+then either $t_{i}<0$ for some
+$i$, or $\sum_{i}t_{i}>1$; in the first case
+$\psi_{\eta}(t_{i})=0$ and in the
+second $\psi_{\eta}(1-\sum_{i}t_{i})=0$.
+
+(iii) On $\mathcal{R}_{k}^{(\eta)}$
+we have $G-G\chi=0$ by (i), while
+on all of $\mathcal{R}_{k}$ we have
+$|G-G\chi|=|G|\mid1-\chi|\le M$. Hence
+\[\int_{\mathcal{R}_{k}}(G-G\chi)^{2}=\int_{\mathcal{R}_{k}\setminus\mathcal{R}_{k}^{(\eta)}}(G-G\chi)^{2}\le M^{2}\operatorname{vol}(\mathcal{R}_{k}\setminus\mathcal{R}_{k}^{(\eta)}).\]
+ For the second inequality, $\mathcal{R}_{k}\setminus\mathcal{R}_{k}^{(\eta)}$ is covered by the $k$ slabs $\{t\in\mathcal{R}_{k}:t_{i}<\eta\}$ together with the slab
+$\{t\in\mathcal{R}_{k}:\sum_{i}t_{i}>1-\eta\}$. Each of the first
+$k$ slabs has volume at most $\eta/(k-1)!$, since its cross-section at
+fixed $t_{i}$ lies in a $(k-1)$-dimensional simplex of volume $1/(k-1)!$; the last slab, being the
+difference of two simplices, has volume $(1-(1-\eta)^{k})/k!\le\eta/(k-1)!$. Summing gives $\operatorname{vol}(\mathcal{R}_{k}\setminus\mathcal{R}_{k}^{(\eta)})\le(k+1)\eta/(k-1)!\le2k\eta$ for $k\ge2$.
+\end{proof}
+
+\begin{lemma}[$L^{2}$-density of smooth functions supported
+in $\mathcal{R}_{k}$]
+\label{lem_L2_density_smooth_Rk}
+\lean{PrimeGaps.smooth_L2_approx_on_simplex}
+\leanok
+\uses{def_simplex}
+Let $k\ge2$, let $F_{0}\in L^{2}(\mathcal{R}_{k})$ and let $\delta>0$. Then there exists a smooth
+$F_{1}:\mathbb{R}^{k}\to\mathbb{R}$
+whose closed support is contained in $\mathcal{R}_{k}$ and which satisfies
+\[\|F_{0}-F_{1}\|_{L^{2}(\mathcal{R}_{k})}<\delta.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_M_k, lem_smooth_cutoff_simplex}
+Extend $F_{0}$ by
+zero to $\mathbb{R}^{k}$; the extension
+lies in $L^{2}(\mathbb{R}^{k})$ with the
+same norm. By the density of smooth compactly supported functions in
+$L^{2}(\mathbb{R}^{k})$ there is a smooth
+compactly supported $\widetilde{F}$
+with $\|F_{0}-\widetilde{F}\|_{L^{2}(\mathbb{R}^{k})}<\delta/3$; restricting the
+integration to $\mathcal{R}_{k}$ only
+decreases the left-hand side. Being continuous with compact support,
+$\widetilde{F}$ is bounded on $\mathcal{R}_{k}$; let $M\ge0$ be a bound for $|\widetilde{F}|$ there.
+
+Choose $\eta\in(0,1/(2k))$ so
+small that $M\sqrt{2k\eta}<\delta/3$, and let $\chi$ be
+the cut-off supplied by Lemma~\ref{lem_smooth_cutoff_simplex} for this $\eta$. Put $F_{1}:=\widetilde{F}\cdot\chi$. Then $F_{1}$ is smooth, and its closed support is
+contained in that of $\chi$, hence in
+the closed set $\mathcal{R}_{k}$. By
+part~(iii) of Lemma~\ref{lem_smooth_cutoff_simplex} applied with $G=\widetilde{F}$,
+\[\|\widetilde{F}-F_{1}\|_{L^{2}(\mathcal{R}_{k})}\le M\sqrt{2k\eta}<\delta/3,\]
+ and the triangle
+inequality gives $\|F_{0}-F_{1}\|_{L^{2}(\mathcal{R}_{k})}<2\delta/3<\delta$.
+\end{proof}
+
+\begin{lemma}[Dirichlet’s integral over the simplex]
+\label{lem_monomial_integration}
+\lean{EuclideanSpace.dirichlet_integral}
+\leanok
+\uses{def_simplex}
+For all $k\in\mathbb{N}$ and
+all $a,a_{1},\ldots,a_{k}\in\mathbb{Z}_{\ge0}$,
+\[\int_{\mathcal{R}_{k}}(1-\sum_{i=1}^{k}t_{i})^{a}\prod_{i=1}^{k}t_{i}^{a_{i}}dt_{1}\cdots dt_{k}=\frac{a!\prod\nolimits_{i=1}^{k}a_{i}!}{(k+a+\sum\nolimits_{i=1}^{k}a_{i})!}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+One proves the scaled form: for every real $s\ge0$,
+\[\int_{\mathcal{R}_{k}(s)}(s-\sum_{i}t_{i})^{a}\prod_{i}t_{i}^{a_{i}}dt=s^{k+a+\sum\nolimits_{i}a_{i}}\frac{a!\prod\nolimits_{i}a_{i}!}{(k+a+\sum\nolimits_{i}a_{i})!},\]
+ by
+induction on $k$; the statement of
+the lemma is the case $s=1$. (The
+scaled form is also what is needed to integrate over $\mathcal{T}_{\varepsilon}$ and $\mathcal{S}_{\varepsilon}$.)
+
+For $k=0$ both sides equal $s^{a}a!/a!=s^{a}$. For the inductive
+step, the integrand is continuous on the compact set $\mathcal{R}_{k+1}(s)$, hence integrable,
+and Fubini’s theorem lets us peel off the first coordinate:
+\[\int_{\mathcal{R}_{k+1}(s)}\cdots=\int_{0}^{s}t_{1}^{a_{1}}(\int_{\mathcal{R}_{k}(s-t_{1})}((s-t_{1})-\sum_{i\ge2}t_{i})^{a}\prod_{i\ge2}t_{i}^{a_{i}}dt_{2}\cdots dt_{k+1})dt_{1}.\]
+ By the inductive hypothesis applied with scale $s-t_{1}$, the inner integral equals $(s-t_{1})^{k+a+\sum_{i\ge2}a_{i}}a!\prod_{i\ge2}a_{i}!/(k+a+\sum_{i\ge2}a_{i})!$. The remaining one-dimensional integral is a Beta
+integral: for $A,e\in\mathbb{Z}_{\ge0}$ and $s\ge0$,
+\[\int_{0}^{s}(s-t)^{A}t^{e}dt=s^{A+e+1}\frac{A!e!}{(A+e+1)!},\]
+ which
+follows from $B(A+1,e+1)=A!e!/(A+e+1)!$ after the substitution $t=su$. Combining the two factorial expressions and simplifying
+gives the scaled formula in dimension $k+1$.
+\end{proof}
+
+\begin{lemma}[The Beta integral]
+\label{lem_beta_eval}
+\lean{Real.lem_beta_eval}
+\leanok
+Let $a,b\ge1$ be integers. Then
+\[\int_{0}^{1}t^{a-1}(1-t)^{b-1}dt=\frac{(a-1)!(b-1)!}{(a+b-1)!}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The integral is the Euler Beta function $B(a,b)$ evaluated at positive integer
+arguments. For integers it satisfies $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$, and $\Gamma(n)=(n-1)!$ for $n\ge1$; substituting gives the stated
+quotient of factorials.
+\end{proof}

@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The Lean conclusion gives some n in (N,2N] with at least floor(rho+1) primes among n+h_i, but not the congruence n ≡ v0 (mod W) asserted in the blueprint. The Lean also works with an arbitrary nonnegative weight summed over all n in (N,2N], not S(lambda,rho) restricted to the residue class."}

@@ -20,8 +20,17 @@ SKELETON (JSON):
             "url_prefix": "path of root inside the repository, e.g. lean/"},
    "sources": [{"id", "title", "author", "url", "licence", "authority": "author|community|machine",
                 "reuse": "paraphrase|quote"}],
-   "chapters": [{"id", "title", "part"}],
-   "nodes": [{"id", "decl", "file", "line", "chapter", "kind"?, "title"?}],
+   "chapters": [{"id", "title", "part", "intro"?, "title_tex"?}],   a given "intro" (LaTeX) is kept as it is
+   "nodes": [{"id", "decl", "file", "line", "end"?, "chapter", "kind"?, "title"?,
+              "also"?: [{"decl", "file", "line"}],     more declarations that formalise the same result
+              "mathlib"?: true,                         the declaration is in Mathlib (no "file" needed)
+              "url"?: "...",                            a link to the declaration when it is not read here
+              "given"?: {"source", "title", "statement", "proof"}}],
+              -- "given" text is kept as it is (no model writes it); it is still checked against the
+              -- Lean statement. A node with no "decl" is an informal step that the code does not state.
+   "graph"?: "lean" | "authors",     whose dependencies count: by default the ones the Lean code shows;
+                                     with "authors", the skeleton's edges are kept even where the code
+                                     does not show them (the differences are still reported)
    "edges": [{"from", "to", "kind": "statement|proof|related"}],
    "fragments": [{"source", "nodes": [ids], "chapters": [ids], "text", "url"?, "note"?}]}
 """
@@ -36,10 +45,10 @@ from pathlib import Path
 from .explain import PURPOSE, parse_json
 from .llm import BackendError, Pending
 
-AUTHORITY = {"author": "the author of the formalisation", "community": "a community write-up",
+AUTHORITY = {"author": "the authors of the proof or its formalisation", "community": "a community write-up",
              "community-ai": "a community write-up produced with an AI assistant",
              "machine": "a machine-written text"}
-DEF_KEYWORDS = ("def", "abbrev", "structure", "class", "inductive", "instance", "opaque")
+DEF_KEYWORDS = ("def", "abbrev", "structure", "class", "inductive", "instance", "opaque", "notation")
 DECL_START = re.compile(
     r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|unsafe|partial|nonrec)\s+)*"
     r"(theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom|example)\b")
@@ -94,18 +103,38 @@ def split_statement(text: str, keyword: str) -> tuple[str, str]:
     return text.rstrip(), ""
 
 
-def read_decl(root: Path, file: str, line: int, name: str) -> LeanDecl:
+NOTATION_START = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:scoped(?:\[[^\]]*\])?|local)\s+)?(notation|infixl|infixr|infix|prefix|postfix|"
+                            r"macro|syntax)\b")
+
+
+def read_decl(root: Path, file: str, line: int, name: str, end: int | None = None) -> LeanDecl:
+    """The declaration `name` at or near file:line. `end` is the last line of a range given for it
+    (a link to L10-L25, say, which may start at its docstring)."""
     p = root / file
     if not p.is_file():
         raise SkeletonError(f"{name}: no file {file}")
     lines = p.read_text(encoding="utf-8").split("\n")
     last = name.split(".")[-1]
-    cands = [i for i in range(max(0, line - 6), min(len(lines), line + 5))
+    hi = max(line, end or line)
+    cands = [i for i in range(max(0, line - 6), min(len(lines), hi + 5))
              if DECL_START.match(lines[i]) and re.search(r"(?<![\w.])(?:[\w.'₀-₉]*\.)?" + re.escape(last) +
                                                          r"(?![\w'₀-₉])", lines[i])]
+    if not cands and last.startswith("term"):
+        # `notation "τ_" => ...` declares a syntax node named after its symbol (`termτ_`)
+        sym = last[4:].rstrip("_")
+        cands = [i for i in range(max(0, line - 2), min(len(lines), hi + 2))
+                 if NOTATION_START.match(lines[i]) and (not sym or sym.lower() in lines[i].lower())]
+        if cands:
+            i = cands[0]
+            j = i + 1
+            while j < len(lines) and lines[j].startswith((" ", "\t")) and lines[j].strip():
+                j += 1
+            text = "\n".join(lines[i:j])
+            return LeanDecl(name, "notation", file, i + 1, j, text, text, "", [], full=name)
     if not cands:
         raise SkeletonError(f"{name}: no declaration of {last} near {file}:{line}")
-    start = min(cands, key=lambda i: abs(i - (line - 1)))
+    inside = [i for i in cands if line - 1 <= i <= hi]
+    start = inside[0] if inside else min(cands, key=lambda i: abs(i - (line - 1)))
     end = start + 1
     while end < len(lines) and not (lines[end] and not lines[end][0].isspace() and STOP.match(lines[end])):
         end += 1
@@ -186,6 +215,13 @@ def references(text: str, names: dict[str, str], where: str = "", opens=()) -> s
 
 
 # ------------------------------------------------------------------ skeleton
+def node_decls(n: dict) -> list[dict]:
+    """The Lean declarations of a node: the main one first, then "also"."""
+    out = [{"decl": n["decl"], "file": n.get("file"), "line": n.get("line"), "end": n.get("end"),
+            "url": n.get("url")}] if n.get("decl") else []
+    return out + [a for a in n.get("also", []) if a.get("decl")]
+
+
 def load_skeleton(path: Path) -> dict:
     sk = json.loads(Path(path).read_text(encoding="utf-8"))
     if sk.get("schema") != "greenprint-skeleton/1":
@@ -199,6 +235,11 @@ def load_skeleton(path: Path) -> dict:
             raise SkeletonError(f"node id {n['id']!r}: use letters, digits and : _ . - only")
         if chapters and n.get("chapter") not in chapters:
             raise SkeletonError(f"node {n['id']}: unknown chapter {n.get('chapter')!r}")
+        if not n.get("decl") and not (n.get("given") or {}).get("statement"):
+            raise SkeletonError(f"node {n['id']}: a node with no Lean declaration needs a given statement")
+        g = n.get("given")
+        if g and g.get("source") and g["source"] not in {s["id"] for s in sk.get("sources", [])}:
+            raise SkeletonError(f"node {n['id']}: given text of unknown source {g['source']!r}")
     sources = {s["id"] for s in sk.get("sources", [])}
     for f in sk.get("fragments", []):
         if f["source"] not in sources:
@@ -217,16 +258,26 @@ class Report:
     unseen_edges: list = field(default_factory=list)     # in the skeleton, not seen in the Lean text
     verdicts: dict = field(default_factory=dict)
     disagreements: dict = field(default_factory=dict)
+    scanned_edges: int = 0                               # from greenprint's project scan
+    informal: int = 0                                    # nodes with no Lean declaration
+    external: int = 0                                    # declarations in Mathlib or another dependency
+    graph: str = "lean"
 
     def lines(self) -> list[str]:
-        out = [f"{self.nodes} nodes; {self.lean_ok} Lean declarations found and read."]
+        out = [f"{self.nodes} nodes; {self.lean_ok} Lean declarations found and read"
+               + (f"; {self.external} in Mathlib (not read)" if self.external else "")
+               + (f"; {self.informal} informal nodes with no Lean declaration" if self.informal else "") + "."]
         if self.missing:
             out += [f"  not found: {m}" for m in self.missing]
         out.append("Escape hatches (sorry, admit, native_decide, axiom): " +
                    (", ".join(f"{k}: {v}" for k, v in self.escapes.items()) if self.escapes else "none."))
+        if self.scanned_edges:
+            out.append(f"Dependencies from the project scan (through declarations that are not nodes): "
+                       f"{self.scanned_edges}.")
+        kept = ("kept, as the skeleton says the authors' graph counts" if self.graph == "authors"
+                else "kept as related, not as uses")
         out.append(f"Dependencies added from the Lean text: {len(self.added_edges)}; "
-                   f"in the skeleton but not seen in the Lean text (kept as related, not as uses): "
-                   f"{len(self.unseen_edges)}.")
+                   f"in the skeleton but not seen in the Lean text ({kept}): {len(self.unseen_edges)}.")
         out += [f"  not seen: {a} -> {b}" for a, b in self.unseen_edges]
         if self.verdicts:
             from collections import Counter
@@ -242,26 +293,61 @@ class Report:
 
 def analyse(sk: dict) -> tuple[dict[str, LeanDecl], dict[str, dict], Report]:
     """Read every declaration; work out each node's statement and proof dependencies."""
-    rep = Report(nodes=len(sk["nodes"]))
+    rep = Report(nodes=len(sk["nodes"]), graph=sk.get("graph", "lean"))
     decls: dict[str, LeanDecl] = {}
+    extra: dict[str, list[LeanDecl]] = {}
+    names = {}
     for n in sk["nodes"]:
-        try:
-            decls[n["id"]] = read_decl(sk["root"], n["file"], int(n["line"]), n["decl"])
-            rep.lean_ok += 1
-        except SkeletonError as e:
-            rep.missing.append(str(e))
-    names = {n["decl"]: n["id"] for n in sk["nodes"] if n["id"] in decls}
-    names.update({decls[k].full: k for k in decls if decls[k].full})
+        if not n.get("decl"):
+            rep.informal += 1
+            continue
+        for i, x in enumerate(node_decls(n)):
+            names[x["decl"]] = n["id"]
+            if n.get("mathlib") or not x.get("file"):
+                rep.external += 1
+                continue
+            try:
+                d = read_decl(sk["root"], x["file"], int(x["line"]), x["decl"], x.get("end"))
+                rep.lean_ok += 1
+            except SkeletonError as e:
+                rep.missing.append(str(e))
+                continue
+            if i == 0:
+                decls[n["id"]] = d
+            else:
+                extra.setdefault(n["id"], []).append(d)
+            if d.full:
+                names[d.full] = n["id"]
+    sk["_extra"] = extra
     deps = {n["id"]: {"statement": set(), "proof": set(), "related": set()} for n in sk["nodes"]}
+    scanned = {n["id"]: {"statement": set(), "proof": set()} for n in sk["nodes"]}
     for e in sk.get("edges", []):
         if e["from"] in deps and e["to"] in deps and e["from"] != e["to"]:
-            deps[e["from"]][e.get("kind", "proof")].add(e["to"])
-    for nid, d in decls.items():
-        if d.escapes:
-            rep.escapes[nid] = ", ".join(d.escapes)
-        ns = d.full.rsplit(".", 1)[0] if "." in d.full else ""
-        in_stmt = references(d.statement, names, ns, d.opens) - {nid}
-        in_body = references(d.body, names, ns, d.opens) - {nid} - in_stmt
+            if e.get("from_lean"):
+                # found by greenprint's project scan (possibly through declarations that are not
+                # nodes): it comes from the code, so it is kept as it is
+                scanned[e["from"]][e.get("kind", "proof")].add(e["to"])
+                rep.scanned_edges += 1
+            else:
+                deps[e["from"]][e.get("kind", "proof")].add(e["to"])
+    # a skeleton made by greenprint's project scan already has every dependency, resolved name by
+    # name; the text matching below is only for skeletons made some other way
+    from_scan = any(e.get("from_lean") for e in sk.get("edges", []))
+    for nid in list(decls) + [k for k in extra if k not in decls]:
+        ds = ([decls[nid]] if nid in decls else []) + extra.get(nid, [])
+        esc = sorted({e for d in ds for e in d.escapes})
+        if esc:
+            rep.escapes[nid] = ", ".join(esc)
+        if from_scan:
+            in_stmt, in_body = set(), set()
+        else:
+            in_stmt, in_body = set(), set()
+            for d in ds:
+                ns = d.full.rsplit(".", 1)[0] if "." in d.full else ""
+                in_stmt |= references(d.statement, names, ns, d.opens) - {nid}
+                in_body |= references(d.body, names, ns, d.opens) - {nid}
+            in_body -= in_stmt
+        d = ds[0]
         claimed = deps[nid]["statement"] | deps[nid]["proof"]
         for t in sorted((in_stmt | in_body) - claimed):
             rep.added_edges.append((nid, t))
@@ -270,18 +356,21 @@ def analyse(sk: dict) -> tuple[dict[str, LeanDecl], dict[str, dict], Report]:
         for t in claimed - in_stmt - in_body:
             if t in decls:
                 last = re.escape(decls[t].full.split(".")[-1])
-                if re.search(r"\.(?:" + last + r")(?![\w'₀-₉])", d.statement):
+                if any(re.search(r"\.(?:" + last + r")(?![\w'₀-₉])", x.statement) for x in ds):
                     in_stmt.add(t)
-                elif re.search(r"\.(?:" + last + r")(?![\w'₀-₉])", d.body):
+                elif any(re.search(r"\.(?:" + last + r")(?![\w'₀-₉])", x.body) for x in ds):
                     in_body.add(t)
         unseen = claimed - in_stmt - in_body
         for t in sorted(unseen):
             if t in decls:
                 rep.unseen_edges.append((nid, t))
-        # the Lean code decides the graph: links it doesn't show are kept as "related", not as uses
+        # the Lean code decides the graph: links it doesn't show are kept as "related", not as uses,
+        # unless the skeleton says that the authors' graph counts
+        if rep.graph == "authors":
+            unseen = set()
         deps[nid]["related"] |= unseen
-        deps[nid]["statement"] = (deps[nid]["statement"] - unseen) | in_stmt
-        deps[nid]["proof"] = ((deps[nid]["proof"] - unseen) | in_body) - deps[nid]["statement"]
+        deps[nid]["statement"] = (deps[nid]["statement"] - unseen) | in_stmt | scanned[nid]["statement"]
+        deps[nid]["proof"] = ((deps[nid]["proof"] - unseen) | in_body | scanned[nid]["proof"]) - deps[nid]["statement"]
     return decls, deps, rep
 
 
@@ -306,7 +395,7 @@ NODE_FORMAT = """Answer with JSON: {"title": "a short descriptive title (2-6 wor
 def node_prompt(sk: dict, n: dict, d: LeanDecl, deps: dict, by_id: dict, frags: list[dict],
                 srcs: dict, chapter: str) -> str:
     def dep_lines(key):
-        return "\n".join(f"- \\ref{{{t}}}: {by_id[t]['decl']}" + (f" ({by_id[t]['title']})" if by_id[t].get("title") else "")
+        return "\n".join(f"- \\ref{{{t}}}: {by_id[t].get('decl') or '(no Lean declaration)'}" + (f" ({by_id[t]['title']})" if by_id[t].get("title") else "")
                          for t in sorted(deps[key])) or "- (none)"
     body = d.body if len(d.body) < 6000 else d.body[:6000] + "\n... (truncated)"
     texts = "\n\n".join(
@@ -343,21 +432,27 @@ Compare the informal statement with the Lean statement: hypotheses, quantifiers,
 Answer with JSON only: {"verdict": "match" | "mismatch" | "unclear", "note": "one or two sentences: what differs, or why it is unclear; empty if it matches"}"""
 
 
-def check_prompt(d: LeanDecl, statement: str) -> str:
+def check_prompt(d: LeanDecl, statement: str, also=()) -> str:
+    more = "".join(f"""
+LEAN STATEMENT ({x.name}, {x.keyword}), formalising the same result:
+{x.statement}
+""" for x in also)
+    together = ("\nThe informal statement is formalised by these declarations together; it matches when "
+                "they say together what it says.\n" if also else "")
     return f"""LEAN STATEMENT ({d.name}, {d.keyword}):
 {d.statement}
-
+{more}{together}
 INFORMAL STATEMENT IN THE BLUEPRINT:
 {statement}
 
-Does the informal statement say exactly what the Lean statement says?"""
+Does the informal statement say exactly what the Lean statement{'s say' if also else ' says'}?"""
 
 
 CHAPTER_FORMAT = """Answer with JSON: {"intro": "one or two paragraphs (LaTeX) introducing the chapter for a mathematician: what it does, how it fits the whole proof, and where its ideas come from; refer to nodes only as \\ref{id}"}"""
 
 
 def chapter_prompt(sk: dict, ch: dict, members: list[dict], frags: list[dict], srcs: dict, done: dict) -> str:
-    lines = "\n".join(f"- \\ref{{{m['id']}}} {done.get(m['id'], {}).get('title', m['decl'])}: "
+    lines = "\n".join(f"- \\ref{{{m['id']}}} {done.get(m['id'], {}).get('title', m.get('decl') or m['id'])}: "
                       f"{_plain(done.get(m['id'], {}).get('statement', ''))[:300]}" for m in members)
     texts = "\n\n".join(f"[{f['source']}: {srcs[f['source']]['title']}, {AUTHORITY.get(srcs[f['source']]['authority'], '')}]\n"
                         f"{f['text'].strip()}" for f in frags) or "(none)"
@@ -398,6 +493,7 @@ class Writer:
         self.chapters = {c["id"]: c for c in sk.get("chapters", [])}
         self.pending: list[str] = []
         self.refused: list[str] = []
+        self.unusable: list[str] = []
         # answers kept in files are the source of truth: reread them on every run, so edits count
         self.fresh = _takes_key(backend)
 
@@ -426,7 +522,9 @@ class Writer:
                 if _takes_key(backend):
                     raise SkeletonError(f"answer {key} is not usable: {e}")
                 prompt += f"\n\nYour previous answer could not be used ({e}). Answer again with valid JSON only."
-        raise SkeletonError(f"{key}: the model did not return usable JSON twice in a row")
+        self.unusable.append(key)          # skipped, like a declined request: a rerun tries again
+        self.log(f"  {key}: no usable JSON twice in a row; skipped")
+        return None
 
     def fragments(self, nid=None, chapter=None):
         return [f for f in self.sk.get("fragments", [])
@@ -434,16 +532,27 @@ class Writer:
 
     def run(self, decls, deps, rep: Report):
         recs, checks = self.store["nodes"], self.store["checks"]
+        extra = self.sk.get("_extra", {})
         for n in self.sk["nodes"]:
             nid = n["id"]
-            if nid not in decls:
-                continue
-            d = decls[nid]
-            ch = self.chapters.get(n.get("chapter"), {}).get("title", "")
-            prompt = node_prompt(self.sk, n, d, deps[nid], self.by_id, self.fragments(nid), self.srcs, ch)
-            src = digest(prompt)
-            r = recs.get(nid)
-            if not r or self.fresh or (r.get("_src") != src and not r.get("_human") and self.force):
+            g = n.get("given")
+            if g and g.get("statement"):
+                # the authors' text is kept as it is: nothing for the model to write
+                recs[nid] = r = {"title": g.get("title") or n.get("title") or nid, "statement": g["statement"],
+                                 "proof": g.get("proof", ""), "used_sources": [g["source"]] if g.get("source") else [],
+                                 "_given": True}
+                if nid not in decls:
+                    continue
+                d = decls[nid]
+            else:
+                if nid not in decls:
+                    continue
+                d = decls[nid]
+                ch = self.chapters.get(n.get("chapter"), {}).get("title", "")
+                prompt = node_prompt(self.sk, n, d, deps[nid], self.by_id, self.fragments(nid), self.srcs, ch)
+                src = digest(prompt)
+                r = recs.get(nid)
+            if not g and (not r or self.fresh or (r.get("_src") != src and not r.get("_human") and self.force)):
                 def ok(o, defn=d.is_definition):
                     assert isinstance(o["statement"], str) and o["statement"].strip() and isinstance(o["title"], str)
                     assert defn or (isinstance(o.get("proof"), str) and o["proof"].strip()), "the proof is missing"
@@ -454,11 +563,12 @@ class Writer:
                 recs[nid] = r = out
                 self.save()
             c = checks.get(nid)
-            csrc = digest(d.statement, r["statement"])
+            also = extra.get(nid, [])
+            csrc = digest(d.statement, r["statement"], [x.statement for x in also])
             if not c or c.get("_src") != csrc or _takes_key(self.checker):
                 def ok2(o):
                     assert o["verdict"] in ("match", "mismatch", "unclear")
-                out = self.ask(self.checker, self.check_system, check_prompt(d, r["statement"]), f"check-{nid}", ok2)
+                out = self.ask(self.checker, self.check_system, check_prompt(d, r["statement"], also), f"check-{nid}", ok2)
                 if out is None:
                     continue
                 out["_src"] = csrc
@@ -470,6 +580,9 @@ class Writer:
         if self.pending:
             return
         for ch in self.sk.get("chapters", []):
+            if ch.get("intro"):
+                self.store["chapters"][ch["id"]] = {"intro": ch["intro"], "_given": True}
+                continue
             members = [n for n in self.sk["nodes"] if n.get("chapter") == ch["id"] and n["id"] in recs]
             prompt = chapter_prompt(self.sk, ch, members, self.fragments(chapter=ch["id"]), self.srcs, recs)
             src = digest(prompt)
@@ -500,12 +613,13 @@ ENV = {"theorem": "theorem", "lemma": "lemma", "proposition": "proposition", "co
 
 MACROS = r"""% greenprint: provenance of each node's text, and a note about the whole blueprint
 \providecommand{\provenance}[1]{\par\smallskip{\footnotesize\textit{Written from:} #1}\par}
+\providecommand{\nolean}{}
 \providecommand{\blueprintnotice}[1]{\begin{center}\fbox{\parbox{0.9\linewidth}{\small #1}}\end{center}}
 """
 
 
-def env_of(n: dict, d: LeanDecl) -> str:
-    if d.is_definition:
+def env_of(n: dict, d: LeanDecl | None) -> str:
+    if d is not None and d.is_definition or n.get("kind") in ("definition", "notation"):
         return "definition"
     return ENV.get(n.get("kind", ""), "lemma")
 
@@ -516,12 +630,25 @@ def tex_escape(s: str) -> str:
 
 def provenance(n: dict, r: dict, c: dict | None, srcs: dict) -> str:
     used = [srcs[s] for s in r.get("used_sources", []) if s in srcs]
+    if r.get("_given"):
+        who = "; ".join(f"{tex_escape(s['title'])} ({AUTHORITY.get(s['authority'], s['authority'])})" for s in used) \
+            or "the skeleton"
+        text = who + ", kept as written"
+        if not n.get("decl"):
+            return text + "; no Lean declaration states this step."
+        if n.get("mathlib"):
+            return text + "; the result is in Mathlib."
+        if c:
+            text += {"match": "; the statement was checked against the Lean statement",
+                     "mismatch": "; the check against the Lean statement found a difference: " + tex_escape(c.get("note", "").rstrip(".")),
+                     "unclear": "; the check against the Lean statement was inconclusive: " + tex_escape(c.get("note", "").rstrip("."))}[c["verdict"]]
+        return text + "."
     parts = ["the Lean code"] + [f"{tex_escape(s['title'])} ({AUTHORITY.get(s['authority'], s['authority'])})" for s in used]
     text = "; ".join(parts) + ". Machine-written"
     if c:
         text += {"match": "; the statement was checked against the Lean statement",
-                 "mismatch": "; the check against the Lean statement found a difference: " + tex_escape(c.get("note", "")),
-                 "unclear": "; the check against the Lean statement was inconclusive: " + tex_escape(c.get("note", ""))}[c["verdict"]]
+                 "mismatch": "; the check against the Lean statement found a difference: " + tex_escape(c.get("note", "").rstrip(".")),
+                 "unclear": "; the check against the Lean statement was inconclusive: " + tex_escape(c.get("note", "").rstrip("."))}[c["verdict"]]
     if n.get("evidence"):
         text += ". " + tex_escape(n["evidence"])
     return text + "."
@@ -554,27 +681,43 @@ def write_latex(sk: dict, decls: dict, deps: dict, store: dict, out: Path) -> li
     if sk.get("preface"):
         content += [sk["preface"], ""]
     for ch in sk.get("chapters", []):
-        members = [n for n in sk["nodes"] if n.get("chapter") == ch["id"] and n["id"] in recs and n["id"] in decls]
+        members = [n for n in sk["nodes"] if n.get("chapter") == ch["id"] and n["id"] in recs and
+                   (n["id"] in decls or not n.get("decl") or n.get("mathlib") or n.get("given"))]
         if not members:
             continue
-        lines = [rf"\chapter{{{tex_escape(ch['title'])}}}", rf"\label{{chapter:{ch['id']}}}", ""]
+        lines = [rf"\chapter{{{ch.get('title_tex') or tex_escape(ch['title'])}}}", rf"\label{{chapter:{ch['id']}}}", ""]
         intro = store["chapters"].get(ch["id"], {}).get("intro")
         if intro:
             lines += [intro.strip(), ""]
+        extra = sk.get("_extra", {})
         for n in members:
-            nid, d, r = n["id"], decls[n["id"]], recs[n["id"]]
+            nid, d, r = n["id"], decls.get(n["id"]), recs[n["id"]]
             env = env_of(n, d)
-            st = sorted(deps[nid]["statement"] & set(recs))
+            # a definition's body is its content: what it uses counts for its statement
+            st = sorted((deps[nid]["statement"] | (deps[nid]["proof"] if env == "definition" else set())) & set(recs))
             pr = sorted(deps[nid]["proof"] & set(recs))
-            ok = not d.escapes
-            lines += [rf"\begin{{{env}}}[{tex_escape(r['title'])}]", rf"\label{{{nid}}}", rf"\lean{{{d.full or d.name}}}"]
-            if ok:
+            ds = ([d] if d else []) + extra.get(nid, [])
+            names = [x.full or x.name for x in ds] if ds else [x["decl"] for x in node_decls(n)]
+            if n.get("mathlib") and ds:
+                names = [x["decl"] for x in node_decls(n)]
+            read = d is not None and len(ds) == len([x for x in node_decls(n) if x.get("file")])
+            ok = bool(n.get("mathlib")) or (read and not any(x.escapes for x in ds))
+            title = r["title"] if r.get("_given") else tex_escape(r["title"])
+            title = "{" + title + "}" if "[" in title or "]" in title else title
+            lines += [rf"\begin{{{env}}}[{title}]", rf"\label{{{nid}}}"]
+            if names:
+                lines.append(rf"\lean{{{', '.join(names)}}}")
+            if not n.get("decl"):
+                lines.append(r"\nolean")
+            if n.get("mathlib"):
+                lines.append(r"\mathlibok")
+            elif ok and names:
                 lines.append(r"\leanok")
             if st:
                 lines.append(rf"\uses{{{', '.join(st)}}}")
             lines += [r["statement"].strip(), rf"\provenance{{{provenance(n, r, checks.get(nid), srcs)}}}", rf"\end{{{env}}}"]
-            if env != "definition":
-                lines += [r"\begin{proof}"] + ([r"\leanok"] if ok else []) + \
+            if env != "definition" and (r.get("proof", "").strip() or not r.get("_given")):
+                lines += [r"\begin{proof}"] + ([r"\leanok"] if ok and names and not n.get("mathlib") else []) + \
                          ([rf"\uses{{{', '.join(pr)}}}"] if pr else []) + [r.get("proof", "").strip(), r"\end{proof}"]
             lines.append("")
         p = out / "chapter" / f"{ch['id']}.tex"
@@ -585,8 +728,14 @@ def write_latex(sk: dict, decls: dict, deps: dict, store: dict, out: Path) -> li
     written = [out / "web.tex", out / "content.tex"] + written
     # every declaration's source line at the pinned commit, for greenprint's [project] lean_links
     if lean.get("repo_url") and lean.get("commit"):
+        every = list(decls.values()) + [x for xs in sk.get("_extra", {}).values() for x in xs]
         links = {d.full or d.name: f"{lean['repo_url'].rstrip('/')}/blob/{lean['commit']}/{lean.get('url_prefix', '')}"
-                                   f"{d.file}#L{d.line}" for d in decls.values()}
+                                   f"{d.file}#L{d.line}" for d in every}
+        # declarations that were not read here (in Mathlib, say) keep the link the skeleton gives
+        for n in sk["nodes"]:
+            for x in node_decls(n):
+                if x.get("url") and x["decl"] not in links:
+                    links[x["decl"]] = x["url"]
         p = out.parent / "lean-links.json"
         p.write_text(json.dumps(links, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
         written.append(p)

@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The Lean theorem takes as hypotheses a uniform bound |rho| <= C_rho on the permissible support and the bound lambda_max <= C_lam * y_max * (log R)^k, both of which the blueprint derives rather than assumes. It also sums over the whole permissible-support set Ssupp N rather than over the support of lambda, and it puts no validity condition on v0."}

@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "Lean's PairInSupport also requires the cross-coprimality (d_i, e_j) = 1 for all i != j, which the blueprint's 'pair in the support' does not state. Without it the claim fails, for example when p | d_1 and p | e_2."}

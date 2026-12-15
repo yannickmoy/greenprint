@@ -1,0 +1,389 @@
+\chapter{The numerical certificate}
+\label{chapter:sec_cert}
+
+The variational input to the $\varepsilon$-enlarged sieve is the single
+inequality $M_{k,\varepsilon}>4$. At $k=50$ this
+inequality is not established by an asymptotic estimate; one exhibits an
+explicit test function and computes its Rayleigh quotient exactly. The
+objects below reduce the inequality to an exact, finite computation with
+rational numbers.
+
+There are two forms of certificate. The \emph{abstract} form
+(Definition~\ref{def_abstract_certificate}) is the form the
+argument uses: a single element of $L^{2}(\mathcal{T}_{\varepsilon})$ the sum of
+whose enlarged marginal functionals exceeds four times its squared norm.
+The \emph{explicit} form (Definition~\ref{def_explicit_certificate}) is what is checked: a
+finite list of exponent data together with a finite list of rational
+coefficients, subject to one inequality between two explicitly
+computable rational numbers. Lemmas~\ref{lem_ik_form} and~\ref{lem_j_form} evaluate the two sides as exact
+rational quadratic forms. The analytic content lies in using the
+resulting test function; the certificate itself is arithmetic.
+
+\paragraph{12.4 Existence of a certificate at $k=50$.} Proposition~\ref{prop_certificate} gives an $\varepsilon\in\mathbb{Q}\cap[0,1]$ and
+an explicit polynomial $F\in L^{2}(\mathcal{T}_{\varepsilon})$ whose enlarged Rayleigh quotient
+exceeds $4$; the polynomial is then
+smoothed and used in the enlarged sieve estimates.
+
+\begin{definition}[Signature]
+\label{not_signature}
+\nolean
+A \emph{signature} is a
+finite multiset $\alpha$ of positive
+integers, written in non-increasing order as $\alpha=(\alpha_{1}\ge\alpha_{2}\ge\cdots\ge\alpha_{j}\ge1)$; the empty signature $j=0$ is admitted. Its \emph{size} is
+$|\alpha|:=\sum_{i=1}^{j}\alpha_{i}$,
+its \emph{parts} are the values $\alpha_{1},\ldots,\alpha_{j}$, and for $r\ge1$ the \emph{deletion} $\alpha\setminus r$ is the signature obtained by removing one copy of
+the part $r$ from $\alpha$. By convention $\alpha\setminus r:=\alpha$ when $r$ is not a part of $\alpha$; in particular $\alpha\setminus0=\alpha$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Monomial-symmetric polynomial]
+\label{def_monomial_symmetric}
+\nolean
+\uses{not_signature}
+Let
+$k\ge1$ and let $\alpha$ be a signature (Notation~\ref{not_signature}). Write
+\[E_{k}(\alpha):=\{A=(A_{1},\ldots,A_{k})\in\mathbb{Z}_{\ge0}^{k}:\text{the multiset of non-zero entries of $A$ equals $\alpha$}\},\]
+ a finite set, empty
+unless $\alpha$ has at most $k$ parts. The \emph{monomial-symmetric
+polynomial} of signature $\alpha$
+in $k$ variables is
+\[m_{\alpha}(t):=\sum_{A\in E_{k}(\alpha)}\prod_{i=1}^{k}t_{i}^{A_{i}}\in\mathbb{Z}[t_{1},\ldots,t_{k}].\]
+
+Each distinct way of distributing the parts of $\alpha$ among the $k$ variables contributes exactly one
+monomial, so $m_{\alpha}$ is symmetric,
+homogeneous of degree $|\alpha|$, and
+$m_{\emptyset}=1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Certificate basis element]
+\label{def_eps_basis}
+\nolean
+\uses{def_monomial_symmetric, not_signature}
+Let $k\ge1$, let $\varepsilon\in\mathbb{R}$, let $a\in\mathbb{Z}_{\ge0}$ and let $\alpha$ be a signature. The associated
+\emph{certificate basis element} is the symmetric polynomial
+\[\begin{array}{rcl}b_{a,\alpha}(t) & := & (1+\varepsilon-P_{(1)}(t))^{a}m_{\alpha}(t), \\ P_{(1)}(t) & = & t_{1}+\cdots+t_{k},\end{array}\]
+ with $m_{\alpha}$ as in Definition~\ref{def_monomial_symmetric}. Its total degree is $a+|\alpha|$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Parametric certificate polynomial]
+\label{def_cert_polynomial}
+\nolean
+\uses{def_eps_basis, def_simplex}
+Let $k\ge1$, $\varepsilon\in\mathbb{R}$, and let $n\in\mathbb{N}$. Fix basis indices $(a_{1},\alpha_{1}),\ldots,(a_{n},\alpha_{n})$,
+each consisting of an integer $a_{i}\ge0$ and a signature $\alpha_{i}$, and let $c=(c_{1},\ldots,c_{n})\in\mathbb{Q}^{n}$.
+The associated \emph{certificate polynomial} is
+\[F_{c}:=\sum_{i=1}^{n}c_{i}b_{a_{i},\alpha_{i}}\in\mathbb{Q}[t_{1},\ldots,t_{k}],\]
+ with $b_{a,\alpha}$ as in Definition~\ref{def_eps_basis}. It is a symmetric polynomial,
+hence continuous, hence bounded on the compact set $\mathcal{T}_{\varepsilon}$; we regard it
+also as an element of $L^{2}(\mathcal{T}_{\varepsilon})$, and where a
+value off $\mathcal{T}_{\varepsilon}$
+is needed we use the extension of $F_{c}$ by zero.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Abstract certificate]
+\label{def_abstract_certificate}
+\nolean
+\uses{def_I_k, def_J_k, def_M_k, def_simplex}
+Let $k\ge1$ and $\varepsilon\in\mathbb{R}$. An
+\emph{abstract certificate} for $(k,\varepsilon)$ is a function $F\in L^{2}(\mathcal{T}_{\varepsilon})$ such that
+\[4\|F\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}<\sum_{m=1}^{k}J_{\varepsilon}^{(m)}(F),\]
+ where $J_{\varepsilon}^{(m)}$ is the enlarged
+marginal functional of Definition~\ref{def_J_k}. Equivalently,
+since $\|F\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}=I_{k}(F)$ for $F$ extended by
+zero off $\mathcal{T}_{\varepsilon}$,
+an abstract certificate is an $F$
+with $\mathcal{Q}_{\varepsilon}(F)>4$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Factorial moment of two signatures]
+\label{def_fac_moment}
+\nolean
+\uses{def_monomial_symmetric, not_signature}
+Let $k\ge1$ and let $\alpha,\beta$ be signatures. Their
+\emph{factorial moment} in $k$
+variables is
+\[\Phi_{k}(\alpha,\beta):=\sum_{A\in E_{k}(\alpha)}\sum_{B\in E_{k}(\beta)}\prod_{i=1}^{k}(A_{i}+B_{i})!\in\mathbb{Z}_{\ge0},\]
+ the exponent sets $E_{k}(\cdot)$ being those of Definition~\ref{def_monomial_symmetric}. It is a finite sum of
+positive integers, and $\Phi_{k}(\emptyset,\emptyset)=1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Explicit enlarged-simplex pairing]
+\label{def_i_eps_explicit}
+\nolean
+\uses{def_fac_moment, not_signature}
+Let $k\ge1$, $\varepsilon\in\mathbb{Q}$, let $a_{1},a_{2}\in\mathbb{Z}_{\ge0}$ and let
+$\alpha_{1},\alpha_{2}$ be signatures.
+Put $e:=a_{1}+a_{2}$ and $S:=|\alpha_{1}|+|\alpha_{2}|$. The
+\emph{explicit enlarged-simplex pairing} is the rational number
+\[\mathcal{I}_{k}^{\varepsilon}(a_{1},\alpha_{1};a_{2},\alpha_{2}):=(1+\varepsilon)^{k+e+S}\frac{e!}{(k+e+S)!}\Phi_{k}(\alpha_{1},\alpha_{2}),\]
+ with $\Phi_{k}$ as in Definition~\ref{def_fac_moment}.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Radial factor]
+\label{def_radial_factor}
+\nolean
+For $q,e\in\mathbb{Z}_{\ge0}$ and $\varepsilon\in\mathbb{Q}$, set
+\[\varrho_{q}(\varepsilon,e):=(1-\varepsilon)^{q}\sum_{r=0}^{e}\binom{e}{r}(2\varepsilon)^{e-r}(1-\varepsilon)^{r}\frac{r!}{(r+q)!}\in\mathbb{Q}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Explicit shrunken-slice pairing]
+\label{def_j_eps_explicit}
+\nolean
+\uses{def_fac_moment, def_radial_factor, not_signature}
+Let
+$k\ge1$, $\varepsilon\in\mathbb{Q}$, let $a_{1},a_{2}\in\mathbb{Z}_{\ge0}$ and let
+$\alpha_{1},\alpha_{2}$ be signatures.
+For parts $r_{1},r_{2}\ge0$ write
+
+\[\begin{array}{rcl}q(r_{1},r_{2}) & := & (k-1)+(|\alpha_{1}|-r_{1})+(|\alpha_{2}|-r_{2}), \\ e(r_{1},r_{2}) & := & (a_{1}+r_{1}+1)+(a_{2}+r_{2}+1).\end{array}\]
+ The \emph{explicit shrunken-slice pairing} is
+the rational number
+\[\mathcal{J}_{k}^{\varepsilon}(a_{1},\alpha_{1};a_{2},\alpha_{2}):=\sum_{r_{1}}\sum_{r_{2}}\frac{r_{1}!a_{1}!}{(a_{1}+r_{1}+1)!}\frac{r_{2}!a_{2}!}{(a_{2}+r_{2}+1)!}\varrho_{q(r_{1},r_{2})}(\varepsilon,e(r_{1},r_{2}))\Phi_{k-1}(\alpha_{1}\setminus r_{1},\alpha_{2}\setminus r_{2}),\]
+ where $r_{1}$ runs
+over $0$ together with the distinct
+parts of $\alpha_{1}$, and $r_{2}$ over $0$ together with the distinct parts of
+$\alpha_{2}$; the deletions $\alpha\setminus r$ and the convention
+$\alpha\setminus0=\alpha$ are
+those of Notation~\ref{not_signature}, $\varrho$ is Definition~\ref{def_radial_factor} and $\Phi$ is Definition~\ref{def_fac_moment}.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Explicit certificate]
+\label{def_explicit_certificate}
+\nolean
+\uses{def_i_eps_explicit, def_j_eps_explicit, not_signature}
+Let $k\ge1$ and $\varepsilon\in\mathbb{Q}$. An
+\emph{explicit certificate} for $(k,\varepsilon)$ consists of
+
+\begin{itemize}
+\item an integer $n\ge0$;
+\item exponents $a_{1},\ldots,a_{n}\in\mathbb{Z}_{\ge0}$ and signatures $\alpha_{1},\ldots,\alpha_{n}$ (Notation~\ref{not_signature});
+\item coefficients $c_{1},\ldots,c_{n}\in\mathbb{Q}$;
+\end{itemize}
+
+subject to the single inequality
+\[4\sum_{i=1}^{n}\sum_{j=1}^{n}c_{i}c_{j}\mathcal{I}_{k}^{\varepsilon}(a_{i},\alpha_{i};a_{j},\alpha_{j})<k\sum_{i=1}^{n}\sum_{j=1}^{n}c_{i}c_{j}\mathcal{J}_{k}^{\varepsilon}(a_{i},\alpha_{i};a_{j},\alpha_{j}),\]
+ with
+$\mathcal{I}_{k}^{\varepsilon}$ as in
+Definition~\ref{def_i_eps_explicit} and $\mathcal{J}_{k}^{\varepsilon}$ as in
+Definition~\ref{def_j_eps_explicit}. Both sides are rational
+numbers determined by the data by finitely many additions and
+multiplications.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Closed form of the enlarged-simplex
+pairing]
+\label{lem_eps_basis_pairing}
+\nolean
+\uses{def_eps_basis, def_i_eps_explicit, def_simplex, not_signature}
+\emph{Let $k\ge1$, let
+$\varepsilon\in\mathbb{Q}$ with
+$1+\varepsilon\ge0$, let $a_{1},a_{2}\in\mathbb{Z}_{\ge0}$ and let
+$\alpha_{1},\alpha_{2}$ be signatures
+(Notation~\ref{not_signature}). Then
+\[\int_{\mathcal{T}_{\varepsilon}}b_{a_{1},\alpha_{1}}(t)b_{a_{2},\alpha_{2}}(t)dt=\mathcal{I}_{k}^{\varepsilon}(a_{1},\alpha_{1};a_{2},\alpha_{2}),\]
+
+with $b_{a,\alpha}$ as in
+Definition~\ref{def_eps_basis} and $\mathcal{I}_{k}^{\varepsilon}$ as in
+Definition~\ref{def_i_eps_explicit}. In particular the pairing is
+rational.}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{def_fac_moment, def_monomial_symmetric, lem_monomial_integration}
+Expanding both monomial-symmetric factors
+(Definition~\ref{def_monomial_symmetric}) and collecting the two
+slack powers,
+\[b_{a_{1},\alpha_{1}}(t)b_{a_{2},\alpha_{2}}(t)=\sum_{A\in E_{k}(\alpha_{1})}\sum_{B\in E_{k}(\alpha_{2})}(1+\varepsilon-\sum\nolimits_{i}t_{i})^{a_{1}+a_{2}}\prod\nolimits_{i=1}^{k}t_{i}^{A_{i}+B_{i}},\]
+ a finite sum of continuous
+functions, so the integral may be taken term by term. Here $A$ and $B$ denote exponent vectors, as in
+Definition~\ref{def_monomial_symmetric}. Fix $A,B$, put $C_{i}:=A_{i}+B_{i}$ and write $e:=a_{1}+a_{2}$. Every $A\in E_{k}(\alpha_{1})$ satisfies $\sum_{i}A_{i}=|\alpha_{1}|$ and likewise for $B$, so $\sum_{i}C_{i}=|\alpha_{1}|+|\alpha_{2}|=:S$. Substituting $t=(1+\varepsilon)u$, which maps $\mathcal{R}_{k}$ onto $\mathcal{T}_{\varepsilon}$ and has Jacobian
+$(1+\varepsilon)^{k}$, and using $1+\varepsilon-\sum_{i}t_{i}=(1+\varepsilon)(1-\sum_{i}u_{i})$,
+\[\int_{\mathcal{T}_{\varepsilon}}(1+\varepsilon-\sum\nolimits_{i}t_{i})^{e}\prod\nolimits_{i}t_{i}^{C_{i}}dt=(1+\varepsilon)^{k+e+S}\int_{\mathcal{R}_{k}}(1-\sum\nolimits_{i}u_{i})^{e}\prod\nolimits_{i}u_{i}^{C_{i}}du.\]
+
+Lemma~\ref{lem_monomial_integration} evaluates the remaining
+integral as $e!\prod_{i}C_{i}!/(k+e+S)!$. Summing over $A\in E_{k}(\alpha_{1})$ and $B\in E_{k}(\alpha_{2})$ turns $\prod_{i}(A_{i}+B_{i})!$ into $\Phi_{k}(\alpha_{1},\alpha_{2})$ (Definition~\ref{def_fac_moment}) and
+produces exactly $\mathcal{I}_{k}^{\varepsilon}(a_{1},\alpha_{1};a_{2},\alpha_{2})$.
+\end{proof}
+
+\begin{lemma}[Closed form of the shrunken-slice pairing]
+\label{lem_eps_basis_marginal_pairing}
+\nolean
+\uses{def_eps_basis, def_j_eps_explicit, def_simplex, not_signature}
+\emph{Let $k\ge1$, let $\varepsilon\in\mathbb{Q}$ with $0\le\varepsilon\le1$, let $m\in\{1,\ldots,k\}$, let $a_{1},a_{2}\in\mathbb{Z}_{\ge0}$ and let
+$\alpha_{1},\alpha_{2}$ be signatures
+(Notation~\ref{not_signature}). Extending the basis elements by
+zero off $\mathcal{T}_{\varepsilon}$,
+
+\[\int_{\mathcal{S}_{\varepsilon}}(\int_{0}^{\infty}b_{a_{1},\alpha_{1}}(t)dt_{m})(\int_{0}^{\infty}b_{a_{2},\alpha_{2}}(t)dt_{m})dt_{\hat{m}}=\mathcal{J}_{k}^{\varepsilon}(a_{1},\alpha_{1};a_{2},\alpha_{2}),\]
+
+with $b_{a,\alpha}$ as in
+Definition~\ref{def_eps_basis} and $\mathcal{J}_{k}^{\varepsilon}$ as in
+Definition~\ref{def_j_eps_explicit}. In particular the value is
+rational and independent of $m$.}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{def_fac_moment, def_monomial_symmetric, def_radial_factor, lem_beta_eval, lem_monomial_integration}
+Write $\hat{t}=(t_{i})_{i\not=m}$ for a point of $\mathcal{S}_{\varepsilon}$ and set $c(\hat{t}):=1+\varepsilon-\sum_{i\not=m}t_{i}$, the available length in the isolated coordinate. Since
+$\sum_{i\not=m}t_{i}\le1-\varepsilon$ on $\mathcal{S}_{\varepsilon}$, we have $c(\hat{t})\ge2\varepsilon\ge0$.
+
+\emph{Step 1: the marginal of one basis element.} A point with
+$m$-th coordinate $s$ and remaining coordinates $\hat{t}$ lies in $\mathcal{T}_{\varepsilon}$ if and only if
+$0\le s\le c(\hat{t})$, so the
+zero-extension makes $\int_{0}^{\infty}b_{a,\alpha}dt_{m}=\int_{0}^{c(\hat{t})}b_{a,\alpha}dt_{m}$.
+Expanding $m_{\alpha}$ (Definition~\ref{def_monomial_symmetric}) and separating the
+isolated coordinate,
+\[b_{a,\alpha}(s;\hat{t})=\sum_{A\in E_{k}(\alpha)}(c(\hat{t})-s)^{a}s^{A_{m}}\prod_{i\not=m}t_{i}^{A_{i}}.\]
+ By Lemma~\ref{lem_beta_eval}, after the substitution $s=c(\hat{t})v$,
+\[\int_{0}^{c}(c-s)^{a}s^{r}ds=\frac{a!r!}{(a+r+1)!}c^{a+r+1}\qquad (c\ge0,a,r\in\mathbb{Z}_{\ge0}),\]
+ so that
+\[(\int_{0}^{\infty}b_{a,\alpha}dt_{m})(\hat{t})=\sum_{A\in E_{k}(\alpha)}\frac{a!A_{m}!}{(a+A_{m}+1)!}c(\hat{t})^{a+A_{m}+1}\prod_{i\not=m}t_{i}^{A_{i}}.\]
+
+\emph{Step 2: a shifted monomial integral over the shrunken slice.}
+For $e\in\mathbb{Z}_{\ge0}$ and
+exponents $(C_{i})_{i\not=m}$ we claim
+
+\[\begin{array}{rcl}\displaystyle \int_{\mathcal{S}_{\varepsilon}}c(\hat{t})^{e}\prod_{i\not=m}t_{i}^{C_{i}}dt_{\hat{m}} & = & \displaystyle \varrho_{q}(\varepsilon,e)\prod_{i\not=m}C_{i}!, \\ q & := & \displaystyle (k-1)+\sum_{i\not=m}C_{i},\end{array}\]
+ with $\varrho$
+as in Definition~\ref{def_radial_factor}. Indeed $c(\hat{t})=2\varepsilon+((1-\varepsilon)-\sum_{i\not=m}t_{i})$, so the binomial theorem gives $c(\hat{t})^{e}=\sum_{r=0}^{e}\binom{e}{r}(2\varepsilon)^{e-r}((1-\varepsilon)-\sum_{i\not=m}t_{i})^{r}$. Each summand is integrated by the substitution
+$\hat{t}=(1-\varepsilon)u$, which
+maps $\mathcal{R}_{k-1}$ onto $\mathcal{S}_{\varepsilon}$ (here $0\le\varepsilon\le1$ is used),
+followed by Lemma~\ref{lem_monomial_integration}; this contributes $(1-\varepsilon)^{q+r}r!\prod_{i}C_{i}!/(r+q)!$, and summing over $r$
+gives the claim.
+
+\emph{Step 3: assembly.} Multiply the two marginals furnished by
+Step 1 and integrate over $\mathcal{S}_{\varepsilon}$. The result is
+the double sum over $A\in E_{k}(\alpha_{1})$, $B\in E_{k}(\alpha_{2})$ of
+\[\frac{a_{1}!A_{m}!}{(a_{1}+A_{m}+1)!}\frac{a_{2}!B_{m}!}{(a_{2}+B_{m}+1)!}\int_{\mathcal{S}_{\varepsilon}}c(\hat{t})^{(a_{1}+A_{m}+1)+(a_{2}+B_{m}+1)}\prod_{i\not=m}t_{i}^{A_{i}+B_{i}}dt_{\hat{m}},\]
+
+which Step 2 evaluates, since $\sum_{i\not=m}(A_{i}+B_{i})=(|\alpha_{1}|-A_{m})+(|\alpha_{2}|-B_{m})$.
+Finally group the double sum by the two isolated exponents $r_{1}:=A_{m}$ and $r_{2}:=B_{m}$: deleting the $m$-th coordinate is a bijection
+\[E_{k}(\alpha)\longleftrightarrow\coprod_{r}\{r\}\times E_{k-1}(\alpha\setminus r),\]
+ where $r$ runs over $0$ together with the distinct parts of
+$\alpha$ (Notation~\ref{not_signature}). Under this bijection the residual
+factorial products $\prod_{i\not=m}(A_{i}+B_{i})!$ sum to $\Phi_{k-1}(\alpha_{1}\setminus r_{1},\alpha_{2}\setminus r_{2})$ (Definition~\ref{def_fac_moment}), and the remaining factors are
+exactly those of Definition~\ref{def_j_eps_explicit}. No
+step depends on which coordinate was isolated, so the value is
+independent of $m$.
+\end{proof}
+
+\begin{lemma}[$I_{k}(F_{c})$ as a rational quadratic form]
+\label{lem_ik_form}
+\nolean
+\uses{def_I_k, def_cert_polynomial, def_i_eps_explicit, def_simplex}
+Let $k\ge1$, let $\varepsilon\in\mathbb{Q}$ with $1+\varepsilon\ge0$, and let $F_{c}$ be the certificate polynomial
+attached to basis indices $(a_{i},\alpha_{i})_{i\le n}$ and coefficients $c\in\mathbb{Q}^{n}$ (Definition~\ref{def_cert_polynomial}).
+Then
+\[I_{k}(F_{c})=\|F_{c}\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}=\sum_{i=1}^{n}\sum_{j=1}^{n}c_{i}c_{j}\mathcal{I}_{k}^{\varepsilon}(a_{i},\alpha_{i};a_{j},\alpha_{j})\in\mathbb{Q},\]
+ where $F_{c}$ is extended by zero off $\mathcal{T}_{\varepsilon}$ in the definition
+of $I_{k}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{def_eps_basis, lem_eps_basis_pairing}
+$F_{c}$ is
+continuous, hence square-integrable on the compact set $\mathcal{T}_{\varepsilon}$, and $\|F_{c}\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}=\int_{\mathcal{T}_{\varepsilon}}F_{c}^{2}$. Expanding the square of
+the finite sum,
+\[F_{c}^{2}=\sum_{i=1}^{n}\sum_{j=1}^{n}c_{i}c_{j}b_{a_{i},\alpha_{i}}b_{a_{j},\alpha_{j}},\]
+
+and integrating term by term (a finite sum of continuous functions on a
+compact set), Lemma~\ref{lem_eps_basis_pairing}
+evaluates each $\int_{\mathcal{T}_{\varepsilon}}b_{a_{i},\alpha_{i}}b_{a_{j},\alpha_{j}}$ as $\mathcal{I}_{k}^{\varepsilon}(a_{i},\alpha_{i};a_{j},\alpha_{j})$. Rationality follows since each pairing and each
+$c_{i}$ is rational.
+\end{proof}
+
+\begin{lemma}[$\sum_{m}J_{\varepsilon}^{(m)}(F_{c})$ as a rational quadratic form]
+\label{lem_j_form}
+\nolean
+\uses{def_J_k, def_cert_polynomial, def_j_eps_explicit, def_simplex}
+Let
+$k\ge1$, let $\varepsilon\in\mathbb{Q}$ with $0\le\varepsilon\le1$, and let $F_{c}$ be the certificate polynomial
+attached to basis indices $(a_{i},\alpha_{i})_{i\le n}$ and coefficients $c\in\mathbb{Q}^{n}$ (Definition~\ref{def_cert_polynomial}),
+extended by zero off $\mathcal{T}_{\varepsilon}$. Then
+\[\sum_{m=1}^{k}J_{\varepsilon}^{(m)}(F_{c})=k\sum_{i=1}^{n}\sum_{j=1}^{n}c_{i}c_{j}\mathcal{J}_{k}^{\varepsilon}(a_{i},\alpha_{i};a_{j},\alpha_{j})\in\mathbb{Q}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{def_eps_basis, lem_eps_basis_marginal_pairing}
+Fix $m$. The
+marginal $\hat{t}\mapsto\int_{0}^{\infty}F_{c}dt_{m}$, taken for the extension of $F_{c}$ by zero off $\mathcal{T}_{\varepsilon}$, is linear in the
+coefficient vector:
+\[\int_{0}^{\infty}F_{c}dt_{m}=\sum_{i=1}^{n}c_{i}\int_{0}^{\infty}b_{a_{i},\alpha_{i}}dt_{m}.\]
+ Squaring and integrating over $\mathcal{S}_{\varepsilon}$, and
+interchanging the finite sums with the integral,
+\[J_{\varepsilon}^{(m)}(F_{c})=\sum_{i=1}^{n}\sum_{j=1}^{n}c_{i}c_{j}\int_{\mathcal{S}_{\varepsilon}}(\int_{0}^{\infty}b_{a_{i},\alpha_{i}}dt_{m})(\int_{0}^{\infty}b_{a_{j},\alpha_{j}}dt_{m})d\hat{t}=\sum_{i=1}^{n}\sum_{j=1}^{n}c_{i}c_{j}\mathcal{J}_{k}^{\varepsilon}(a_{i},\alpha_{i};a_{j},\alpha_{j})\]
+ by
+Lemma~\ref{lem_eps_basis_marginal_pairing}. The right-hand
+side does not depend on $m$, so
+summing over the $k$ coordinates
+multiplies it by $k$.
+\end{proof}
+
+\begin{proposition}[Existence of an explicit certificate
+for $k=50$]
+\label{prop_certificate}
+\nolean
+\uses{def_explicit_certificate}
+There exist a
+rational number $\varepsilon$ with
+$0\le\varepsilon<1$ and an
+explicit certificate for $(50,\varepsilon)$ in the sense of Definition~\ref{def_explicit_certificate}.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{proposition}
+\begin{proof}
+\uses{def_cert_polynomial, def_eps_basis, def_i_eps_explicit, def_j_eps_explicit, lem_eps_basis_pairing, not_signature}
+Take $\varepsilon=1/25$, so that $0\le\varepsilon\le1$. Let the index set be
+\[\mathcal{B}:=\{(a,\alpha):a\in\mathbb{Z}_{\ge0},\alpha\text{ a signature all of whose parts are even and $\ge$2},a+|\alpha|\le27\},\]
+ a finite
+set; enumerate it in any fixed order as $(a_{1},\alpha_{1}),\ldots,(a_{n},\alpha_{n})$
+with $n=|\mathcal{B}|=2526$.
+Definitions~\ref{def_i_eps_explicit} and~\ref{def_j_eps_explicit} attach to this enumeration two
+explicit rational symmetric matrices,
+\[(A_{I})_{ij}:=\mathcal{I}_{50}^{\varepsilon}(a_{i},\alpha_{i};a_{j},\alpha_{j}),\qquad (A_{J})_{ij}:=50\mathcal{J}_{50}^{\varepsilon}(a_{i},\alpha_{i};a_{j},\alpha_{j}),\]
+ each entry being a finite sum of products of
+factorials, binomial coefficients and powers of $\varepsilon$. What has to be produced is a
+vector $c\in\mathbb{Q}^{n}$ with
+$4c^{\top}A_{I}c<c^{\top}A_{J}c$; once $c$ is written down,
+this is a comparison of two explicitly given rational numbers and is
+decided by exact integer arithmetic after clearing denominators.
+
+Such a vector is found as follows. By Lemma~\ref{lem_eps_basis_pairing}, $c^{\top}A_{I}c=\int_{\mathcal{T}_{\varepsilon}}F_{c}^{2}\ge0$, and it vanishes only for $c=0$ because the polynomials $b_{a,\alpha}$, $(a,\alpha)\in\mathcal{B}$, are linearly
+independent; so $A_{I}$ is positive
+definite and the generalised eigenvalue problem $A_{J}v=\lambda A_{I}v$ has real
+eigenvalues, the largest being $\lambda_{\max}=\sup_{v\not=0}(v^{\top}A_{J}v)/(v^{\top}A_{I}v)$. Computing a top eigenvector to sufficient
+precision and rounding it coordinatewise to a rational vector over a
+common denominator yields $c$. None
+of this is part of the verification: the precision analysis, the
+eigenvector and the rounding only serve to produce a candidate $c$, and once $c$ is fixed the sole assertion to be
+checked is the displayed rational inequality. Carrying this out at $(k,\varepsilon,d)=(50,1/25,27)$
+gives a $c$ with
+\[\frac{c^{\top}A_{J}c}{c^{\top}A_{I}c}>4.0043>4,\]
+ so the inequality of Definition~\ref{def_explicit_certificate} holds. The degree bound
+cannot be relaxed by much: the supremum of the quotient over the span of
+the degree-$d$ basis increases with
+$d$, and at $(k,\varepsilon)=(50,1/25)$ it is still
+below $4$ for $d\le24$, its value there being $3.9995\ldots$; the exhibited $c$ lives at $d=27$, where the exact quotient is $4.00430\ldots$. The restriction to
+signatures with even parts is likewise not cosmetic: it is what the test
+functions used here look like, and dropping the multi-part signatures
+(allowing only $\alpha$ with at most
+two parts, say) lowers the attainable quotient below $4$.
+
+It is equivalent, and closer to the classical formulation, to search
+in the power-sum monomials $P_{\alpha}=\prod_{j}P_{\alpha_{j}}$ with $P_{r}=\sum_{i}t_{i}^{r}$ instead of the monomial-symmetric polynomials
+$m_{\alpha}$: expanding a product of
+power sums groups the coordinates into blocks, so $P_{\alpha}$ is a non-negative integer
+combination of the $m_{\mu}$ with $\mu$ obtained by merging parts of $\alpha$; such $\mu$ again have even parts $\ge2$ and $|\mu|=|\alpha|$. Hence $(1+\varepsilon-P_{(1)})^{a}P_{\alpha}$
+lies in the span of $\{b_{a',\alpha'}:(a',\alpha')\in\mathcal{B}\}$ for
+every $(a,\alpha)\in\mathcal{B}$,
+and a rational coefficient vector in the power-sum family transforms, by
+a finite integer matrix, into one in the family $\mathcal{B}$.
+\end{proof}

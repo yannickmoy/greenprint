@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The Lean theorem takes Bombieri–Vinogradov as a hypothesis (hBV : BombieriVinogradov) and derives the level-of-distribution statement for Nat.Prime, so it is conditional, whereas the blueprint states it outright (its proof does call BV an external input). 'N' versus 'P' is harmless, since pi_S counts only primes in S."}

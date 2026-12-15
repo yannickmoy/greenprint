@@ -8,13 +8,14 @@ States, from most to least done:
   waiting      Verso only: the Lean proof passes its own checks, but some prerequisites are unfinished
   proof_open   statement formalised, proof still in progress (or its status not recorded)
   not_started  statement not formalised yet
+  informal     a step the formalisation does not state on its own (greenprint's \\nolean)
   unknown      the source records no status for this result
 """
 from __future__ import annotations
 
 from .parse import Blueprint, Node
 
-ORDER = ["mathlib", "formalised", "waiting", "proof_open", "not_started", "unknown"]
+ORDER = ["mathlib", "formalised", "waiting", "proof_open", "not_started", "informal", "unknown"]
 DONE = {"mathlib", "formalised"}
 LABEL = {
     "mathlib": "Already in Mathlib",
@@ -22,11 +23,13 @@ LABEL = {
     "waiting": "Proof done in Lean, waiting on prerequisites",
     "proof_open": "Statement formalised, proof not finished",
     "not_started": "Not yet formalised",
+    "informal": "No Lean statement of its own",
     "unknown": "Formalisation status not recorded",
 }
 SHORT = {  # for legends and the header bar
     "mathlib": "in Mathlib", "formalised": "formalised", "waiting": "proof done, prerequisites open",
-    "proof_open": "proof not finished", "not_started": "not started", "unknown": "status not recorded",
+    "proof_open": "proof not finished", "not_started": "not started",
+    "informal": "no Lean statement of their own", "unknown": "status not recorded",
 }
 VERSO_OK = {"waiting", "linked", "complete"}
 VERSO_WORDS = {
@@ -42,6 +45,9 @@ def state(n: Node, source_kind: str = "latex") -> tuple[str, str]:
     """(state, one plain sentence of detail)."""
     if n.mathlib_ok:
         return "mathlib", "This result is already in Mathlib, Lean's main library."
+    if getattr(n, "no_lean", False):
+        return "informal", ("The blueprint gives this step no Lean declaration: the formalisation does not "
+                            "state it on its own.")
     st = getattr(n, "standings", None) or {}
     if source_kind == "verso" and "graph_statement" in st:
         return _graph_state(n, st["graph_statement"], st.get("graph_proof"))
@@ -108,14 +114,14 @@ def summary(bp: Blueprint) -> dict:
     counts = {s: 0 for s in ORDER}
     for s, _ in states.values():
         counts[s] += 1
-    unfinished = {k for k, (s, _) in states.items() if s not in DONE and s != "unknown"}
+    unfinished = {k for k, (s, _) in states.items() if s not in DONE and s not in ("unknown", "informal")}
     per_node = {}
     for k, n in bp.nodes.items():
         direct = [d for d in n.deps if d in unfinished]
         below = [d for d in bp.closure(k, "deps") if d in unfinished]
         per_node[k] = dict(state=states[k][0], label=LABEL[states[k][0]], detail=states[k][1],
                            open_deps=direct, open_below=len(below))
-    known = sum(v for s, v in counts.items() if s != "unknown")
+    known = sum(v for s, v in counts.items() if s not in ("unknown", "informal"))
     return dict(nodes=per_node, counts=counts, known=known > 0, done=counts["mathlib"] + counts["formalised"],
                 total=len(bp.nodes))
 

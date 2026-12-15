@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "sieveModulus matches the primorial W, but the attached Finset.CompatibleWith (v0 + h coprime to W for all h in H) defines a compatibility predicate that this informal statement never mentions; it belongs to def_v0_compatible."}

@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "In the first sum the blueprint's summand is prod_i phi(u_i) * F(...)^2, but Lean's raTerm is F(...)^2 / prod_i phi(u_i). The phi product is in the denominator in Lean, and the blueprint's own proof assumes the reciprocal when it says that the two summands coincide."}

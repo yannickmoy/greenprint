@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The Lean statement is an exact majorization with constant 1, no N_0 and no theta or delta. Its right-hand side is a sum over squarefree r <= R^2 W of tau_{3k}(r) E(N,r), not tau_{3k}(q)^2 over q <= N^theta. The blueprint's version, with R and W arbitrary and the range N^theta, is a different statement."}

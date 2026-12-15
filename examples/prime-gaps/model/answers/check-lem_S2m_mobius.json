@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The blueprint states the Möbius-inversion identity for each fixed tuple u (with u_i | (d_i,e_i)), whereas the Lean statement only proves the identity summed over u in uDomain(d,e) with weight prod g(u_i). The Lean also needs no support hypothesis on lambda."}

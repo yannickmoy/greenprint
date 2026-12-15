@@ -116,6 +116,7 @@ nav a:hover{background:var(--card)}
 #graph .n.proof_open rect.box{stroke:var(--ok)}
 #graph .n.mathlib rect.box{stroke:var(--lib);fill:var(--libfill)}
 #graph .n.unknown rect.box{stroke-dasharray:2 3}
+#graph .n.informal rect.box{stroke:var(--mute);stroke-dasharray:1 3}
 #graph .n text{fill:var(--ink);font:500 12px Inter,sans-serif;text-anchor:middle}
 #graph.hl .n{opacity:.22}#graph.hl .e{stroke-opacity:.12}
 #graph.hl .n.on{opacity:1}
@@ -130,7 +131,7 @@ nav a:hover{background:var(--card)}
 #mapctl{display:flex;flex-wrap:wrap;gap:6px 24px}
 .lg rect{fill:var(--bg);stroke:var(--todo);stroke-width:2}
 .lg .lg-formalised{stroke:var(--ok);fill:var(--okfill)}.lg .lg-waiting{stroke:var(--ok);fill:var(--okpale);stroke-dasharray:4 2}
-.lg .lg-proof_open{stroke:var(--ok)}.lg .lg-mathlib{stroke:var(--lib);fill:var(--libfill)}.lg .lg-unknown{stroke-dasharray:2 2}
+.lg .lg-proof_open{stroke:var(--ok)}.lg .lg-mathlib{stroke:var(--lib);fill:var(--libfill)}.lg .lg-unknown{stroke-dasharray:2 2}.lg .lg-informal{stroke:var(--mute);stroke-dasharray:1 2}
 </style>
 <section id="map" class="band"><div class="wrap">
  <h2 id="maph">The map</h2>
@@ -159,6 +160,7 @@ summary .lay{grid-column:1/-1;margin:2px 0 0;max-width:80ch}
 .pill.waiting{border-color:var(--ok);background:var(--okpale);border-style:dashed}
 .pill.proof_open{border-color:var(--warn);color:var(--warn)}
 .pill.unknown{border-style:dashed;color:var(--mute);font-weight:500}
+.pill.informal{border-style:dotted;border-color:var(--mute);color:var(--mute);font-weight:500}
 .fstate{grid-column:1/-1}
 .fstate p{margin:0}
 summary .tag{font-size:13px;color:var(--mute);white-space:nowrap;align-self:start;padding-top:4px}
@@ -232,8 +234,8 @@ $('#intro').innerHTML=txt(D.intro)||'A layered guide to this blueprint, from a s
 const m=D.meta;
 
 // formalisation progress
-const P=D.progress, SORDER=['mathlib','formalised','waiting','proof_open','not_started','unknown'];
-const SCOL={mathlib:'#3fbf6a',formalised:'#7be495',waiting:'#c6f2d2',proof_open:'#ffb37a',not_started:'#ffffff55',unknown:'#ffffff26'};
+const P=D.progress, SORDER=['mathlib','formalised','waiting','proof_open','not_started','informal','unknown'];
+const SCOL={mathlib:'#3fbf6a',formalised:'#7be495',waiting:'#c6f2d2',proof_open:'#ffb37a',not_started:'#ffffff55',informal:'#9db4d6',unknown:'#ffffff26'};
 const SNAME=P.short, DONE=new Set(['mathlib','formalised']), LEFT=new Set(['proof_open','not_started']);
 if(P.known){
  const pr=$('#progress');pr.hidden=false;

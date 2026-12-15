@@ -1,0 +1,866 @@
+\chapter{The enlarged variational data, sieve weight, and sieve estimate}
+\label{chapter:sec_enlarged}
+
+This section deforms the variational data and the sieve estimates of
+the standard simplex by a parameter $\varepsilon$ with $0\le\varepsilon<1$. Every object
+below is defined for all such $\varepsilon$ and reduces to its standard
+counterpart at $\varepsilon=0$. At
+$\varepsilon=0$ the estimates are
+the standard ones; at $\varepsilon>0$ they give a strictly larger variational problem at the cost
+of one extra hypothesis on the level of distribution.
+
+The deformation applies two independent scalings to two different
+pieces of the data. The region on which the profile $F$ may live is \emph{enlarged} from
+$\{\sum_{i}t_{i}\le1\}$ to $\{\sum_{i}t_{i}\le1+\varepsilon\}$, which
+increases the numerator of the Rayleigh quotient by admitting more
+competitors. Simultaneously, the region over which the $m$-th marginal is integrated is
+\emph{shrunk} from $\{\sum_{i\not=m}t_{i}\le1\}$ to $\{\sum_{i\not=m}t_{i}\le1-\varepsilon\}$, which decreases it. The reason the two
+scalings are tied to the same $\varepsilon$ is arithmetic, not geometric,
+and is the content of Lemma~\ref{lem_bv_modulus} below:
+the enlargement pushes the sieve divisors out to $R^{1+\varepsilon}$, which by itself would
+carry the moduli of the second-moment bilinear form past the
+Bombieri–Vinogradov threshold, and the shrinking is exactly the
+compensating restriction that brings them back.
+
+\paragraph{11.1 The enlarged simplex and the shrunken slice.} Both regions are corner regions of the same shape as $\mathcal{R}_{k}$ (Definition~\ref{def_simplex}), with the total-mass bound $1$ replaced by $1+\varepsilon$ and $1-\varepsilon$ respectively; at $\varepsilon=0$ they are $\mathcal{R}_{k}$ and $\mathcal{R}_{k-1}$ exactly. Both are
+compact, hence Lebesgue measurable and of finite measure, so every
+integral written below over $\mathcal{T}_{\varepsilon}$ or $\mathcal{S}_{\varepsilon}$ of a continuous
+integrand converges absolutely.
+
+The same argument with $c:=1-\varepsilon>0$ gives $\mathcal{S}_{\varepsilon}=(1-\varepsilon)\cdot\mathcal{R}_{k-1}$, which is used without
+further comment below.
+
+Members of $\mathcal{F}_{\varepsilon}$ are automatically
+compactly supported, since $\mathcal{T}_{\varepsilon}$ is compact; and
+$\mathcal{F}_{0}$ is exactly the class
+of smooth profiles supported on $\mathcal{R}_{k}$ used for the standard
+sieve. No symmetry or sign condition is imposed on $F$.
+
+The operator $G_{\varepsilon}$
+reduces the enlarged development to the standard one. By Lemma~\ref{lem_enl_homothety}, $G_{\varepsilon}$ maps $\mathcal{F}_{\varepsilon}$ bijectively onto
+$\mathcal{F}_{0}$: if $\operatorname{supp}F\subseteq\mathcal{T}_{\varepsilon}$ and $(G_{\varepsilon}F)(u)\not=0$ then $(1+\varepsilon)u\in\mathcal{T}_{\varepsilon}=(1+\varepsilon)\cdot\mathcal{R}_{k}$, whence $u\in\mathcal{R}_{k}$; smoothness is
+preserved because $G_{\varepsilon}$ is
+precomposition with a linear map. On the arithmetic side $G_{\varepsilon}$ absorbs the change of the
+normalising truncation from $\log R$
+to $(1+\varepsilon)\log R$ (Lemma~\ref{lem_lambda_eps_rescale}); on the analytic side it
+turns integrals over $\mathcal{T}_{\varepsilon}$ into integrals
+over $\mathcal{R}_{k}$ at the price of
+an explicit Jacobian, as follows.
+
+\paragraph{11.2 The enlarged functionals.} The denominator of the variational problem is \emph{not} deformed.
+For $F\in\mathcal{F}_{\varepsilon}$
+the quantity $\int_{\mathcal{T}_{\varepsilon}}F^{2}$ equals
+$\int_{[0,\infty)^{k}}F^{2}=I_{k}(F)$,
+because $F$ vanishes off $\mathcal{T}_{\varepsilon}$; so $I_{k}$ of Definition~\ref{def_I_k} serves
+unchanged for every $\varepsilon$,
+and the deformation enters only through the widened class of
+competitors. The numerator, by contrast, is deformed: the outer
+integration is over the shrunken slice.
+
+Lemma~\ref{lem_j_eps_rescaled} exhibits the enlarged marginal
+as a \emph{restricted} standard marginal: after rescaling by $G_{\varepsilon}$ the profile lives on $\mathcal{R}_{k}$, and the only remaining
+trace of the enlargement is the sharp cutoff $\sum_{i\not=m}u_{i}\le(1-\varepsilon)/(1+\varepsilon)$ on the outer variables. That
+cutoff is the image under the $\lambda\mapsto y$ transform of the divisor restriction $\prod_{i\not=m}d_{i}\le R^{1-\varepsilon}$
+imposed in Definition~\ref{def_split}.
+
+Consequently, for such $F$ with
+$I_{k}(F)\not=0$ one has $\mathcal{Q}_{0}(F)=(\sum_{m}J_{k}^{(m)}(F))/I_{k}(F)$: at $\varepsilon=0$ the enlarged witness
+ratio is the standard Rayleigh quotient, and the variational problem
+introduced next is the standard one.
+
+The supremum is finite: an application of the Cauchy–Schwarz
+inequality in the variable $t_{m}$,
+whose range is contained in an interval of length $1+\varepsilon$, gives $J_{\varepsilon}^{(m)}(F)\le2(1+\varepsilon)\|F\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}$ for each
+$m$, whence $0\le M_{k,\varepsilon}\le2(1+\varepsilon)k$. Taking $\varepsilon=0$, Lemma~\ref{lem_eps_zero_recovers} identifies $M_{k,0}$ with $M_{k}$ of Definition~\ref{def_M_k}, and the bound
+with $M_{k}\le2k$. In this notation
+the criterion to be met is $M_{k,\varepsilon}>4$ for a single pair $(k,\varepsilon)$, met at $(50,\frac{1}{25})$.
+
+Throughout what follows, $M_{k,\varepsilon}$ plays a purely nominal
+role. Every estimate is stated and used in terms of the ratio $\mathcal{Q}_{\varepsilon}(F)$ of a concrete
+competitor $F$; the supremum is never
+evaluated, and appears only so that the criterion can be phrased as a
+property of $(k,\varepsilon)$
+alone.
+
+\paragraph{11.3 The certificate-admissible level.} Two of the estimates below — the aggregate Chinese remainder error of
+Lemma~\ref{lem_s1_error} and the Bombieri–Vinogradov modulus
+bound of Lemma~\ref{lem_bv_modulus} — require the enlarged divisor
+range $R^{1+\varepsilon}$ to stay
+within the ranges those estimates tolerate. Both requirements, together
+with the requirement that the resulting sieve criterion be satisfiable
+at all, are collected in the following single condition on the level
+$\vartheta$.
+
+Both $\varepsilon$ and the
+threshold $Q$ are parameters of the
+definition, not constants: nothing in the theory below depends on a
+particular numerical value of either.
+
+The three clauses are consumed in three different places.
+
+Clause~(iii), equivalently $(1+\varepsilon)\vartheta<1$, is the
+\emph{enlargement room}. It makes the enlarged truncation harmless in
+the first moment: with $R=N^{\vartheta/2-\delta}$ one has $R^{2(1+\varepsilon)}=N^{(1+\varepsilon)(\vartheta-2\delta)}$, and (iii) gives $(1+\varepsilon)(\vartheta-2\delta)<(1+\varepsilon)\vartheta<1$, so the aggregate error of
+Lemma~\ref{lem_s1_error} is $o(N)$ and Proposition~\ref{prop_s1} needs no
+equidistribution input at all. Clause~(iii) also guarantees $(1+\varepsilon)(\vartheta/2-\delta)<\frac{1}{2}$, i.e.~$R^{1+\varepsilon}<N^{1/2}$, which lets the enlarged weight be rewritten as a
+standard weight at a legitimate truncation level (Lemma~\ref{lem_lambda_eps_rescale}).
+
+Clause~(i) is the \emph{Bombieri–Vinogradov room}. The moduli
+occurring in the second-moment bilinear form are bounded by $R^{a+b}$ where $a,b$ are the exponents of the outer
+divisor products of the two weights; the support split of Definition~\ref{def_split} arranges $a+b\le2$, so the moduli are at most $R^{2}=N^{\vartheta-2\delta}$, and (i)
+puts this below $N^{1/2}$ (Lemma~\ref{lem_bv_modulus}). Note that without the split the
+bound would only be $R^{2(1+\varepsilon)}$, which (iii) keeps
+below $N$ but \emph{not} below
+$N^{1/2}$; the split is therefore the
+mechanism that makes the scaling compatible with
+Bombieri–Vinogradov.
+
+Clause~(ii) is the \emph{sieve criterion}. It makes the positivity
+window of Lemma~\ref{lem_positivity_window}
+non-empty, and hence gives the value a numerical $\mathcal{Q}_{\varepsilon}$ must exceed.
+Since $\vartheta$ may be taken as
+close to $\frac{1}{2}$ as one likes —
+but not equal to it — clause~(ii) is satisfiable for some $\vartheta$ exactly when $Q>4$, which is why the target of the
+enlarged variational problem is $M_{k,\varepsilon}>4$ and not $M_{k,\varepsilon}\ge4$.
+
+Clause~(iii) is implied by clause~(i) whenever $\varepsilon\le1$: then $1+\varepsilon\le2<1/\vartheta$. It
+is nevertheless stated separately because it is the clause the scaling
+consumes, and because it is the one that would bind first if $\varepsilon$ were pushed towards or beyond
+$1$.
+
+\paragraph{11.4 The enlarged sieve weight and its support.} This is Definition~\ref{def_adm_support} with
+the single bound $R$ relaxed to $R^{1+\varepsilon}$; at $\varepsilon=0$ the two conditions
+coincide.
+
+Two features of this definition are used below, and neither is forced
+by the shape of the formula. First, the $\mathbf{r}$-sum ranges over the enlarged
+region $\prod_{i}r_{i}\le R^{1+\varepsilon}$ rather than $\prod_{i}r_{i}\le R$: this is the only
+change relative to the standard $F$-derived weight of Definition~\ref{def_lambda_from_F}. Second, the argument of $F$ is normalised by $\log R$ with the \emph{original} $R=N^{\vartheta/2-\delta}$, not by $\log R^{1+\varepsilon}$. Consequently the
+point $(\frac{\log r_{1}}{\log R},\ldots,\frac{\log r_{k}}{\log R})$ lies in $\mathcal{T}_{\varepsilon}$ exactly when
+$\prod_{i}r_{i}\le R^{1+\varepsilon}$:
+the sieve range and the support of $F$ match, so that $\mathcal{T}_{\varepsilon}$ is the correct
+region.
+
+Lemma~\ref{lem_lambda_eps_rescale} shows the enlarged sieve
+weight is not a new object but the standard weight, evaluated at a
+different truncation level and applied to a rescaled profile. Every
+estimate of the standard development that is uniform in the level
+parameters therefore transfers to $\lambda_{\varepsilon}$ without new work, and
+the only new arguments are those where the enlargement meets a fixed
+threshold — the Bombieri–Vinogradov threshold in the second moment.
+
+\paragraph{11.5 The enlarged $S_{1}$ asymptotic.} The cancellation of $(1+\varepsilon)^{\pm k}$ makes the enlarged first moment identical in form to the
+standard one, with $I_{k}(F)$ now
+computed over the larger region. Since $I_{k}$ is the denominator of the variational
+problem, enlarging the simplex costs nothing in the denominator; the
+entire effect of the enlargement is in the numerator, treated next.
+
+\paragraph{11.6 The support split and the enlarged $S_{2}$ lower bound.} Explicitly, $\lambda_{2,m}(\mathbf{d})=\lambda_{\varepsilon}(\mathbf{d})$ when $\prod_{i\not=m}d_{i}>R^{1-\varepsilon}$
+and $0$ otherwise; in particular
+$\lambda_{2,m}$ inherits from $\lambda_{\varepsilon}$ the outer bound $\prod_{i\not=m}d_{i}\le\prod_{i}d_{i}\le R^{1+\varepsilon}$. The two outer exponents are therefore $1-\varepsilon$ for $\lambda_{1,m}$ and $1+\varepsilon$ for $\lambda_{2,m}$, and the point of the split
+is the identity $(1-\varepsilon)+(1+\varepsilon)=2$.
+
+Lemma~\ref{lem_pointwise} discards the one term, $A_{2,m}(n)^{2}$, that the scaling makes
+unavailable: it is a bilinear form in $(\lambda_{2,m},\lambda_{2,m})$, whose
+outer exponents sum to $2(1+\varepsilon)>2$, and whose moduli therefore exceed the Bombieri–Vinogradov
+threshold. The two terms that are kept have outer exponent sums $2(1-\varepsilon)\le2$ and $(1-\varepsilon)+(1+\varepsilon)=2$
+respectively, and are handled by the following bound.
+
+\paragraph{11.7 The criterion in enlarged form.} The window is non-empty for \emph{every} $\vartheta$ with $2/\vartheta<Q$, with no further
+constraint tying $\delta$ to $\varepsilon$. Had one insisted instead on
+the reparametrisation condition $(1+\varepsilon)(\vartheta/2-\delta)<\vartheta/2$, the window would have been empty in the decisive
+regime $\delta\to0$, $\vartheta\to\frac{1}{2}$, and the scaling
+would have yielded no improvement. It is the weak room $(1+\varepsilon)\vartheta<1$ of
+Definition~\ref{def_cert_adm}(iii), together with the support
+split, that keeps that regime available.
+
+Proposition~\ref{prop_witness} demands a \emph{smooth} witness,
+whereas the available certificates are polynomials cut off at the
+boundary of $\mathcal{T}_{\varepsilon}$, hence not
+smooth. The gap is closed by mollification, using the $L^{2}$-continuity of $\mathcal{Q}_{\varepsilon}$.
+
+The proof of Lemma~\ref{lem_theta_bv} chooses $\vartheta$ as a function of $Q$ alone, and the closer $Q$ is to $4$ the closer $\vartheta$ must be pushed to $\frac{1}{2}$; this is the only quantitative
+demand the enlarged theory makes on a witness. A witness attaining $\mathcal{Q}_{\varepsilon}(F_{0})>4.0043$
+permits $\vartheta=0.4995$, for
+which $2/\vartheta=4.00400\ldots$
+and $(1+\varepsilon)\vartheta<1$
+for every $\varepsilon\le1$.
+
+Proposition~\ref{prop_criterion_eps} is the criterion of the
+development, stated once in $(k,\varepsilon)$. At $\varepsilon=0$ it is verbatim the standard criterion — the demand $M_{k}>4$, witnessed by an explicit
+competitor rather than by the supremum — and the proof specialises to
+the standard proof, with the support split of Definition~\ref{def_split} becoming trivial ($\lambda_{2,m}=0$) and clause~(iii) of
+Definition~\ref{def_cert_adm} becoming vacuous. For $\varepsilon>0$ the competitor is
+allowed to live on a strictly larger region, at the cost of a strictly
+smaller marginal slice and of clause~(iii); whether that trade is
+profitable at a given $k$ is a
+question about the competitor, settled by exhibiting one. The case $(k,\varepsilon)=(50,\frac{1}{25})$
+settles it.
+
+\begin{lemma}[Enlarged simplex is a homothety of the
+standard one]
+\label{lem_enl_homothety}
+\nolean
+\uses{def_simplex}
+For every $k\ge2$ and every $\varepsilon\ge0$, $\mathcal{T}_{\varepsilon}=(1+\varepsilon)\cdot\mathcal{R}_{k}=\{(1+\varepsilon)u:u\in\mathcal{R}_{k}\}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Write $c:=1+\varepsilon>0$. If $u\in\mathcal{R}_{k}$ then $cu$ has
+non-negative coordinates and $\sum_{i}(cu)_{i}=c\sum_{i}u_{i}\le c\cdot1=1+\varepsilon$, so $cu\in\mathcal{T}_{\varepsilon}$.
+Conversely, if $t\in\mathcal{T}_{\varepsilon}$ put $u:=c^{-1}t$; then $u_{i}=c^{-1}t_{i}\ge0$ for each $i$ and $\sum_{i}u_{i}=c^{-1}\sum_{i}t_{i}\le c^{-1}(1+\varepsilon)=1$, so $u\in\mathcal{R}_{k}$ and $t=cu$.
+The two inclusions give the claimed equality.
+\end{proof}
+
+\begin{definition}[Enlarged profile class]
+\label{def_prof_eps}
+\nolean
+\uses{def_simplex}
+For $k\ge2$ and $0\le\varepsilon<1$, the \emph{enlarged profile class}
+$\mathcal{F}_{\varepsilon}$ is the set
+of $F\in C^{\infty}(\mathbb{R}^{k};\mathbb{R})$ with $\operatorname{supp}F\subseteq\mathcal{T}_{\varepsilon}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Rescaling operator]
+\label{def_rescale}
+\nolean
+For $\varepsilon\ge0$ and $F:\mathbb{R}^{k}\to\mathbb{R}$, define
+$G_{\varepsilon}F:\mathbb{R}^{k}\to\mathbb{R}$ by $(G_{\varepsilon}F)(u):=F((1+\varepsilon)u)$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Change of variables on the enlarged
+simplex]
+\label{lem_enl_integral_cov}
+\nolean
+\uses{def_rescale, def_simplex}
+For every $\varepsilon\ge0$ and every continuous $F:\mathbb{R}^{k}\to\mathbb{R}$,
+\[\int_{\mathcal{T}_{\varepsilon}}F(t)^{2}dt=(1+\varepsilon)^{k}\int_{\mathcal{R}_{k}}(G_{\varepsilon}F)(u)^{2}du.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_enl_homothety}
+By Lemma~\ref{lem_enl_homothety} the
+substitution $t=(1+\varepsilon)u$
+maps $\mathcal{R}_{k}$ bijectively onto
+$\mathcal{T}_{\varepsilon}$. It is the
+restriction of the linear map $u\mapsto(1+\varepsilon)u$ of $\mathbb{R}^{k}$, whose determinant is $(1+\varepsilon)^{k}$; the scaling law for
+Lebesgue measure on $\mathbb{R}^{k}$
+therefore gives, for any non-negative measurable $H$, $\int_{(1+\varepsilon)\cdot\mathcal{R}_{k}}H(t)dt=(1+\varepsilon)^{k}\int_{\mathcal{R}_{k}}H((1+\varepsilon)u)du$. Apply this with $H=F^{2}$ and use $F((1+\varepsilon)u)^{2}=(G_{\varepsilon}F)(u)^{2}$.
+\end{proof}
+
+\begin{lemma}[The enlarged marginal in rescaled
+coordinates]
+\label{lem_j_eps_rescaled}
+\nolean
+\uses{def_J_k, def_prof_eps, def_rescale, def_simplex}
+Let $0\le\varepsilon<1$, let $F\in\mathcal{F}_{\varepsilon}$, and let $m\in\{1,\ldots,k\}$. Then
+\[J_{\varepsilon}^{(m)}(F)=(1+\varepsilon)^{k+1}\int_{\mathcal{R}_{k-1}}\mathbf{1}[\sum\nolimits_{i\not=m}u_{i}\le\frac{1-\varepsilon}{1+\varepsilon}](\int_{0}^{\infty}(G_{\varepsilon}F)(u)du_{m})^{2}du_{1}\cdots du_{m-1}du_{m+1}\cdots du_{k}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Substitute $t=(1+\varepsilon)u$ in both the inner and the outer integral. In
+the inner integral over the single variable $t_{m}$ this contributes one factor $1+\varepsilon$, so $\int_{0}^{\infty}F(t)dt_{m}=(1+\varepsilon)\int_{0}^{\infty}(G_{\varepsilon}F)(u)du_{m}$;
+squaring gives $(1+\varepsilon)^{2}$.
+In the outer integral over the $k-1$
+variables $(t_{i})_{i\not=m}$ it
+contributes $(1+\varepsilon)^{k-1}$.
+Together these give the factor $(1+\varepsilon)^{k+1}$.
+
+It remains to identify the domain. Under $t=(1+\varepsilon)u$ the constraint $(t_{i})_{i\not=m}\in\mathcal{S}_{\varepsilon}$, that is $t_{i}\ge0$ for $i\not=m$ and $\sum_{i\not=m}t_{i}\le1-\varepsilon$,
+becomes $u_{i}\ge0$ for $i\not=m$ and $\sum_{i\not=m}u_{i}\le(1-\varepsilon)/(1+\varepsilon)$. Since $(1-\varepsilon)/(1+\varepsilon)\le1$,
+this domain is the subset of $\mathcal{R}_{k-1}$ cut out by the
+displayed indicator, which is the stated right-hand side.
+\end{proof}
+
+\begin{lemma}[Recovery of the standard data at $\varepsilon=0$]
+\label{lem_eps_zero_recovers}
+\nolean
+\uses{def_J_k, def_simplex}
+Let $F$ be compactly supported and
+Riemann-integrable with $\operatorname{supp}F\subseteq\mathcal{R}_{k}$. Then $J_{0}^{(m)}(F)=J_{k}^{(m)}(F)$ for every $m\in\{1,\ldots,k\}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+By Definition~\ref{def_simplex} with $\varepsilon=0$ we have $\mathcal{S}_{0}=\mathcal{R}_{k-1}=\mathcal{R}_{k}^{(m)}$, so the two outer domains agree. The two
+inner integrands also agree: the standard $J_{k}^{(m)}$ integrates $F$ in the variable $t_{m}$ over $[0,\infty)$, and so does $J_{0}^{(m)}$. (The hypothesis $\operatorname{supp}F\subseteq\mathcal{R}_{k}$ is what makes this identification legitimate: it
+forces $F$ to vanish for $t_{m}$ outside a bounded range, so both
+inner integrals converge and are computed by the same one-dimensional
+integral. Without a support hypothesis the value of $J_{0}^{(m)}$ genuinely depends on the values
+of $F$ off $\mathcal{R}_{k}$, which the standard
+marginal does not see.) The outer integrals therefore have equal
+integrands on equal domains.
+\end{proof}
+
+\begin{lemma}[A witness certifies the enlarged constant]
+\label{lem_M_eps_gt_four}
+\nolean
+\uses{def_J_k, def_M_k}
+Let $0\le\varepsilon<1$
+and suppose $F\in L^{2}(\mathcal{T}_{\varepsilon})$ satisfies
+\[4\|F\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}<\sum_{m=1}^{k}J_{\varepsilon}^{(m)}(F).\]
+ Then $M_{k,\varepsilon}>4$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Each $J_{\varepsilon}^{(m)}$ is non-negative,
+being an integral of a square; so the right-hand side is non-negative,
+and the strict inequality forces $\|F\|_{L^{2}(\mathcal{T}_{\varepsilon})}\not=0$ (otherwise the left side would be $0$ and the right side would be $0$ as well, since $J_{\varepsilon}^{(m)}$ vanishes on the zero
+element of $L^{2}$). Dividing the
+hypothesis by $\|F\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}>0$ gives $4<\sum_{m}J_{\varepsilon}^{(m)}(F)/\|F\|^{2}$, and the right-hand side is at
+most $M_{k,\varepsilon}$ because
+$F$ is one of the competitors in
+Definition~\ref{def_M_k}.
+\end{proof}
+
+\begin{lemma}[$L^{2}$-continuity of the enlarged witness
+ratio]
+\label{lem_q_eps_l2_continuous}
+\nolean
+\uses{def_M_k, def_simplex}
+Let $0\le\varepsilon<1$, let $F_{1}\in L^{2}(\mathcal{T}_{\varepsilon})$ with $I_{k}(F_{1})\not=0$, and let $\eta>0$. Then there is $\zeta>0$ such that every $F_{2}\in L^{2}(\mathcal{T}_{\varepsilon})$ with
+$\|F_{2}-F_{1}\|_{L^{2}(\mathcal{T}_{\varepsilon})}<\zeta$ satisfies $I_{k}(F_{2})\not=0$ and $\mathcal{Q}_{\varepsilon}(F_{2})>\mathcal{Q}_{\varepsilon}(F_{1})-\eta$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_Ik_L2_continuous, lem_Jk_m_L2_continuous}
+On $L^{2}(\mathcal{T}_{\varepsilon})$ the
+denominator of $\mathcal{Q}_{\varepsilon}$ is $F\mapsto\|F\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}$, which is continuous
+(Lemma~\ref{lem_Ik_L2_continuous}), and the numerator is $F\mapsto\sum_{m}J_{\varepsilon}^{(m)}(F)$,
+a finite sum of continuous functionals (Lemma~\ref{lem_Jk_m_L2_continuous} applied on $\mathcal{T}_{\varepsilon}$; each $J_{\varepsilon}^{(m)}$ is the squared norm
+of the composite of the partial-integration map $L^{2}(\mathcal{T}_{\varepsilon})\to L^{2}(\mathbb{R}^{k-1})$ with the restriction map onto $\mathcal{S}_{\varepsilon}$, both bounded
+linear). A quotient of continuous real functions is continuous at every
+point where the denominator is non-zero; since $\|F_{1}\|^{2}=I_{k}(F_{1})\not=0$, the map $\mathcal{Q}_{\varepsilon}$ is continuous at
+$F_{1}$. Continuity at $F_{1}$ furnishes $\zeta_{1}>0$ with $|\mathcal{Q}_{\varepsilon}(F_{2})-\mathcal{Q}_{\varepsilon}(F_{1})|<\eta$ whenever $\|F_{2}-F_{1}\|<\zeta_{1}$; shrinking
+$\zeta_{1}$ further so that $\|F_{2}-F_{1}\|<\zeta$ forces $\|F_{2}\|\ge\|F_{1}\|-\zeta>0$, hence
+$I_{k}(F_{2})\not=0$, yields the
+claim.
+\end{proof}
+
+\begin{definition}[Certificate-admissible level]
+\label{def_cert_adm}
+\nolean
+\uses{def_level_of_distribution}
+Let
+$\varepsilon\ge0$ and $Q\in\mathbb{R}$. A real number $\vartheta$ is \emph{$(\varepsilon,Q)$-certificate-admissible} if
+
+\begin{enumerate}
+\item $0<\vartheta<\frac{1}{2}$;
+\item $2/\vartheta<Q$;
+\item $1+\varepsilon<1/\vartheta$;
+\end{enumerate}
+
+and the primes have level of distribution $\vartheta$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[$\varepsilon$-permissible support]
+\label{def_eps_adm_support}
+\nolean
+\uses{def_R, def_W_trick, def_adm_support}
+Let
+$\varepsilon\ge0$. A function $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ has
+\emph{$\varepsilon$-permissible
+support} if $\lambda(d_{1},\ldots,d_{k})=0$ whenever one of the following fails:
+
+\begin{enumerate}
+\item $d_{i}\ge1$ for every $i$, and $\prod_{i=1}^{k}d_{i}\le R^{1+\varepsilon}$;
+\item $\gcd(\prod_{i=1}^{k}d_{i},W)=1$;
+\item $\prod_{i=1}^{k}d_{i}$ is
+squarefree.
+\end{enumerate}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Enlarged sieve weight]
+\label{def_lambda_eps}
+\nolean
+\uses{def_R, def_W_trick, def_lambda_from_F, def_prof_eps}
+Let $\varepsilon\ge0$ and $F\in\mathcal{F}_{\varepsilon}$. Define
+$\lambda_{\varepsilon}:\mathbb{N}^{k}\to\mathbb{R}$ by
+\[\lambda_{\varepsilon}(d_{1},\ldots,d_{k}):=(\prod_{i=1}^{k}\mu(d_{i})d_{i})\sum_{\substack{r_{1},\ldots,r_{k} \\ d_{i}\mid r_{i}\forall i \\ \prod\nolimits_{i}r_{i}\le R^{1+\varepsilon} \\ \gcd(\prod\nolimits_{i}r_{i},W)=1,\mu(\prod\nolimits_{i}r_{i})^{2}=1}}\frac{1}{\prod\nolimits_{i=1}^{k}\varphi(r_{i})}F(\frac{\log r_{1}}{\log R},\ldots,\frac{\log r_{k}}{\log R}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[The enlarged weight is $\varepsilon$-permissible]
+\label{lem_lambda_perm}
+\nolean
+\uses{def_eps_adm_support, def_lambda_eps}
+For every
+$\varepsilon\ge0$ and every $F\in\mathcal{F}_{\varepsilon}$, the weight
+$\lambda_{\varepsilon}$ has $\varepsilon$-permissible support.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Fix $\mathbf{d}$
+with $\lambda_{\varepsilon}(\mathbf{d})\not=0$. If some $d_{i}=0$ then
+the factor $\prod_{i}\mu(d_{i})d_{i}$
+vanishes, contradiction; so $d_{i}\ge1$ for all $i$. Since $\lambda_{\varepsilon}(\mathbf{d})\not=0$, the
+defining sum is non-empty, so there is at least one $\mathbf{r}$ with $d_{i}\mid r_{i}$ for every $i$ satisfying the three summation
+constraints. From $\prod_{i}r_{i}\le R^{1+\varepsilon}$ and $d_{i}\mid r_{i}$ (hence $d_{i}\le r_{i}$) we
+get $\prod_{i}d_{i}\le\prod_{i}r_{i}\le R^{1+\varepsilon}$, which is clause~(i). From $\gcd(\prod_{i}r_{i},W)=1$ and $\prod_{i}d_{i}\mid\prod_{i}r_{i}$ we get $\gcd(\prod_{i}d_{i},W)=1$, which is
+clause~(ii). From $\prod_{i}r_{i}$
+squarefree and $\prod_{i}d_{i}\mid\prod_{i}r_{i}$ we get $\prod_{i}d_{i}$
+squarefree, which is clause~(iii).
+\end{proof}
+
+\begin{lemma}[The enlarged weight is a standard weight at
+a shifted level]
+\label{lem_lambda_eps_rescale}
+\nolean
+\uses{def_R, def_lambda_eps, def_lambda_from_F, def_prof_eps, def_rescale}
+\emph{Let $\varepsilon\ge0$, let $F\in\mathcal{F}_{\varepsilon}$, and let $\vartheta,\delta$ satisfy $0<\vartheta<1$, $0<\delta<\vartheta/2$ and $1+\varepsilon<1/\vartheta$. Let $\Theta$ and $\Delta$ be the real numbers satisfying
+
+\[\begin{array}{rcl}\Theta & = & \frac{1}{2}+(1+\varepsilon)(\frac{\vartheta}{2}-\delta), \\ \Delta & = & \frac{1}{4}-\frac{1}{2}(1+\varepsilon)(\frac{\vartheta}{2}-\delta).\end{array}\]
+ Then $0<\Theta<1$, $0<\Delta<\Theta/2$, the truncation attached to $(\Theta,\Delta)$ is $N^{\Theta/2-\Delta}=R^{1+\varepsilon}$, and $\lambda_{\varepsilon}$ is the standard $F$-derived weight of Definition~\ref{def_lambda_from_F} at truncation $R^{1+\varepsilon}$ applied to the rescaled
+profile $G_{\varepsilon}F$.}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Write $\alpha:=(1+\varepsilon)(\vartheta/2-\delta)$, so $\Theta=\frac{1}{2}+\alpha$ and $\Delta=\frac{1}{4}-\frac{\alpha}{2}$,
+and hence $\Theta/2-\Delta=\alpha$ identically. We have $\alpha>0$ because $\delta<\vartheta/2$; and $\alpha<(1+\varepsilon)\vartheta/2<\frac{1}{2}$ by $1+\varepsilon<1/\vartheta$. From
+$0<\alpha<\frac{1}{2}$ the two
+parameter constraints $0<\Theta<1$ and $0<\Delta<\Theta/2$ follow by inspection. Also $N^{\Theta/2-\Delta}=N^{\alpha}=(N^{\vartheta/2-\delta})^{1+\varepsilon}=R^{1+\varepsilon}$.
+
+For the last assertion, compare Definition~\ref{def_lambda_eps} with
+Definition~\ref{def_lambda_from_F} at truncation $R':=R^{1+\varepsilon}$. The two
+Möbius prefactors and the two summation ranges agree verbatim, the
+latter because the standard weight at truncation $R'$ sums over $\prod_{i}r_{i}\le R'=R^{1+\varepsilon}$ subject to the same coprimality and
+squarefreeness conditions. Only the argument of the profile differs:
+Definition~\ref{def_lambda_from_F} at truncation $R'$ evaluates the profile at $(\frac{\log r_{i}}{\log R'})_{i}$, whereas Definition~\ref{def_lambda_eps}
+evaluates $F$ at $(\frac{\log r_{i}}{\log R})_{i}$.
+Since $\log R'=(1+\varepsilon)\log R$, we have $(\frac{\log r_{i}}{\log R})_{i}=(1+\varepsilon)(\frac{\log r_{i}}{\log R'})_{i}$, so by Definition~\ref{def_rescale}
+\[F(\frac{\log r_{1}}{\log R},\ldots,\frac{\log r_{k}}{\log R})=(G_{\varepsilon}F)(\frac{\log r_{1}}{\log R'},\ldots,\frac{\log r_{k}}{\log R'}),\]
+ which is exactly the profile value the standard weight
+at truncation $R'$ would use for
+$G_{\varepsilon}F$.
+\end{proof}
+
+\begin{lemma}[Aggregate CRT error for $\varepsilon$-permissible weights]
+\label{lem_s1_error}
+\nolean
+\uses{def_R, def_eps_adm_support}
+\emph{Let
+$\varepsilon\ge0$ and let $\lambda,\lambda'$ have $\varepsilon$-permissible support with
+$|\lambda|,|\lambda'|\le1$
+pointwise, and suppose $(1+\varepsilon)\vartheta<1$. Then
+
+\[\begin{gathered}\displaystyle \Big|\sum_{\mathbf{d},\mathbf{e}}\lambda(\mathbf{d})\lambda'(\mathbf{e})(\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W} \\ [d_{i},e_{i}]\mid n+h_{i}\forall i}}1-\frac{N}{W\prod\nolimits_{i}[d_{i},e_{i}]}\mathbf{1}[W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]\text{ pairwise coprime}])\Big| \\ \ll_{k}R^{2(1+\varepsilon)}(\log R)^{2(k-1)}=o(N).\end{gathered}\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_S1_CRT}
+Write $\rho(\mathbf{d},\mathbf{e})$ for the parenthesised difference. By Lemma~\ref{lem_S1_CRT} the inner counting sum equals $N/(W\prod_{i}[d_{i},e_{i}])+O(1)$ when $W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]$ are
+pairwise coprime and equals $0$
+otherwise, so in either branch $|\rho(\mathbf{d},\mathbf{e})|\le C_{k}$ for a constant depending only on $k$. With $|\lambda|,|\lambda'|\le1$ this
+gives
+\[\Big|\sum_{\mathbf{d},\mathbf{e}}\lambda(\mathbf{d})\lambda'(\mathbf{e})\rho(\mathbf{d},\mathbf{e})\Big|\le C_{k}\cdot\#\{(\mathbf{d},\mathbf{e}):\lambda(\mathbf{d})\lambda'(\mathbf{e})\not=0\}.\]
+ By
+$\varepsilon$-permissibility each
+factor is supported on tuples with $\prod_{i}d_{i}\le R^{1+\varepsilon}$ and $\prod_{i}d_{i}$ squarefree. Writing $D=\prod_{i}d_{i}$, the number of ordered
+$k$-tuples with $\prod_{i}d_{i}=D$ is $\tau_{k}(D)$, so the number of admissible
+$\mathbf{d}$ is at most $\sum_{D\le R^{1+\varepsilon}}\tau_{k}(D)\ll_{k}R^{1+\varepsilon}(\log R)^{k-1}$ by the standard divisor-sum
+bound; squaring gives the pair count.
+
+Finally $R=N^{\vartheta/2-\delta}$ gives $R^{2(1+\varepsilon)}=N^{(1+\varepsilon)(\vartheta-2\delta)}$, and $(1+\varepsilon)(\vartheta-2\delta)<(1+\varepsilon)\vartheta<1$; the logarithmic factor is
+$N^{o(1)}$, so the whole bound is
+$o(N)$.
+\end{proof}
+
+\begin{proposition}[Enlarged $S_{1}$ asymptotic]
+\label{prop_s1}
+\nolean
+\uses{def_R, def_S1, def_lambda_eps, def_prof_eps, def_simplex}
+Let $k\ge2$, let $\mathcal{H}$ be admissible, let $\varepsilon\ge0$, and let $F\in\mathcal{F}_{\varepsilon}$. Let $0<\vartheta<1$, $0<\delta<\vartheta/2$ and $1+\varepsilon<1/\vartheta$. Then,
+with $R=N^{\vartheta/2-\delta}$ the
+\emph{unenlarged} truncation,
+\[S_{1}(\lambda_{\varepsilon})=(1+O(D_{0}^{-1}))\frac{\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}}\int_{\mathcal{T}_{\varepsilon}}F(t)^{2}dt\]
+ as $N\to\infty$, the implied constant
+depending only on $k$, $\mathcal{H}$ and $F_{\max}(G_{\varepsilon}F)$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{proposition}
+\begin{proof}
+\uses{lem_S1_smooth, lem_enl_homothety, lem_enl_integral_cov, lem_lambda_eps_rescale, lem_lambda_perm, lem_s1_error}
+By Lemma~\ref{lem_lambda_eps_rescale}
+the parameters $(\Theta,\Delta)$ are
+legitimate level parameters and $\lambda_{\varepsilon}$ is the standard $F$-derived weight at truncation $R'=R^{1+\varepsilon}=N^{\Theta/2-\Delta}$ applied to $G_{\varepsilon}F$. The rescaled profile
+$G_{\varepsilon}F$ is smooth and, by
+Lemma~\ref{lem_enl_homothety}, supported on $\mathcal{R}_{k}$; it is therefore an
+admissible input to the standard smooth first-moment asymptotic Lemma~\ref{lem_S1_smooth}, whose hypotheses involve only
+$k$, $\mathcal{H}$ and the level parameters.
+That lemma gives
+\[S_{1}(\lambda_{\varepsilon})=(1+O(D_{0}^{-1}))\frac{\varphi(W)^{k}N(\log R')^{k}}{W^{k+1}}\int_{\mathcal{R}_{k}}(G_{\varepsilon}F)(u)^{2}du.\]
+ (The equidistribution input needed here is
+only the aggregate CRT error of Lemma~\ref{lem_s1_error}, which is
+$o(N)$ by $(1+\varepsilon)\vartheta<1$; no
+Bombieri–Vinogradov estimate is used in the first moment.)
+
+It remains to restore the original normalisation. Since $\log R'=(1+\varepsilon)\log R$ we
+have $(\log R')^{k}=(1+\varepsilon)^{k}(\log R)^{k}$, and by Lemma~\ref{lem_enl_integral_cov}
+$\int_{\mathcal{R}_{k}}(G_{\varepsilon}F)^{2}=(1+\varepsilon)^{-k}\int_{\mathcal{T}_{\varepsilon}}F^{2}$. The two
+factors $(1+\varepsilon)^{\pm k}$
+cancel, and the same cancellation applies to the error term, giving the
+stated form with the unenlarged $\log R$ and the integral over $\mathcal{T}_{\varepsilon}$.
+\end{proof}
+
+\begin{definition}[Support-split weight]
+\label{def_split}
+\nolean
+\uses{def_R, def_lambda_eps}
+Fix $m\in\{1,\ldots,k\}$ and $\varepsilon\ge0$. Set
+\[\lambda_{1,m}(\mathbf{d}):=\lambda_{\varepsilon}(\mathbf{d})\mathbf{1}[\prod\nolimits_{i\not=m}d_{i}\le R^{1-\varepsilon}].\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Complementary weight]
+\label{def_split2}
+\nolean
+\uses{def_lambda_eps, def_split}
+With the
+notation of Definition~\ref{def_split}, set $\lambda_{2,m}:=\lambda_{\varepsilon}-\lambda_{1,m}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Split divisor sums]
+\label{not_a}
+\nolean
+\uses{def_split, def_split2, def_weight}
+For $\ell\in\{1,2\}$ and $n$ in the sieve range, set
+\[A_{\ell,m}(n):=\sum_{\substack{\mathbf{d} \\ d_{i}\mid n+h_{i}\forall i}}\lambda_{\ell,m}(\mathbf{d}),\]
+ so
+that the inner divisor sum defining $w_{n}$ is $A_{1,m}(n)+A_{2,m}(n)$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Pointwise lower bound]
+\label{lem_pointwise}
+\nolean
+\uses{def_weight, not_a}
+For every $n$ in the sieve range, $w_{n}\ge A_{1,m}(n)^{2}+2A_{1,m}(n)A_{2,m}(n)$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Put $x_{1}:=A_{1,m}(n)$ and $x_{2}:=A_{2,m}(n)$. By Notation~\ref{not_a}, $w_{n}=(x_{1}+x_{2})^{2}=x_{1}^{2}+2x_{1}x_{2}+x_{2}^{2}\ge x_{1}^{2}+2x_{1}x_{2}$, since $x_{2}^{2}\ge0$.
+\end{proof}
+
+\begin{lemma}[Bombieri–Vinogradov modulus bound]
+\label{lem_bv_modulus}
+\nolean
+\uses{def_R, def_cert_adm, def_eps_adm_support}
+\emph{Fix
+$m\in\{1,\ldots,k\}$ and $A>0$. Let $\vartheta$ satisfy Definition~\ref{def_cert_adm}(i) and (iii) and have level of
+distribution $\vartheta$, and let
+$a,b\ge0$ with $a+b\le2$. Let $\lambda,\lambda'$ have $\varepsilon$-permissible support and be
+supported additionally on $\{\prod_{i\not=m}d_{i}\le R^{a}\}$ and $\{\prod_{i\not=m}d_{i}\le R^{b}\}$ respectively. Then
+\[\sum_{N<n\le2N}\chi_{\mathbb{P}}(n+h_{m})\sum_{\mathbf{d},\mathbf{e}}\lambda(\mathbf{d})\lambda'(\mathbf{e})\prod_{i=1}^{k}\mathbf{1}[[d_{i},e_{i}]\mid n+h_{i}]\]
+
+differs from its expected main term by $O_{A}(N/(\log N)^{A})$.}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_R2W_below_N_half_minus_eps, lem_S2m_error, lem_S2m_split_modulus}
+The factor $\chi_{\mathbb{P}}(n+h_{m})$ restricts $n$ to integers with $n+h_{m}$ prime, so any divisor $d_{m}$ of $n+h_{m}$ lies in $\{1,n+h_{m}\}$. By $\varepsilon$-permissibility, $d_{m}\le\prod_{i}d_{i}\le R^{1+\varepsilon}=N^{(1+\varepsilon)(\vartheta/2-\delta)}$, and clause~(iii) of
+Definition~\ref{def_cert_adm} gives $(1+\varepsilon)(\vartheta/2-\delta)<(1+\varepsilon)\vartheta/2<\frac{1}{2}$, so $d_{m}<N^{1/2}<N<n+h_{m}$ for
+large $N$; hence $d_{m}=1$, and likewise $e_{m}=1$. The $m$-th coordinate therefore contributes
+only the trivial divisor, and the effective modulus of the bilinear form
+is $q=\prod_{i\not=m}[d_{i},e_{i}]$.
+
+For $(\mathbf{d},\mathbf{e})$ in
+the joint support, $[d_{i},e_{i}]\le d_{i}e_{i}$ and the extra outer support hypotheses give $q\le\prod_{i\not=m}d_{i}\cdot\prod_{i\not=m}e_{i}\le R^{a}R^{b}=R^{a+b}\le R^{2}=N^{\vartheta-2\delta}$;
+this is Lemma~\ref{lem_S2m_split_modulus} with $B_{1}=R^{a}$ and $B_{2}=R^{b}$, whose point is precisely
+that the modulus depends on the two outer truncations only through their
+product, so that $a+b\le2$
+suffices even when one of $a$, $b$ exceeds $1$. By clause~(i) of Definition~\ref{def_cert_adm}, $\vartheta<\frac{1}{2}$, so $\vartheta-2\delta<\frac{1}{2}$, and
+Lemma~\ref{lem_R2W_below_N_half_minus_eps} supplies $\eta_{R}>0$ with $qW\le N^{1/2-\eta_{R}}$ for all large
+$N$. Every modulus occurring in the
+bilinear form thus lies below the Bombieri–Vinogradov threshold, and the
+Cauchy–Schwarz-plus-Bombieri–Vinogradov bilinear estimate of Lemma~\ref{lem_S2m_error} bounds the aggregate error by $O_{A}(N/(\log N)^{A})$ for every $A>0$. (The pointwise divisor-weight
+cost of size $(\log N)^{O(k)}$
+incurred in applying that estimate is absorbed by requesting the
+exponent $A+2k$ in place of $A$ from the same level-of-distribution
+hypothesis.)
+\end{proof}
+
+\begin{lemma}[Retained bilinear forms have negligible
+error]
+\label{lem_retained}
+\nolean
+\uses{def_cert_adm, def_split, def_split2, lem_bv_modulus, not_a}
+Fix $m\in\{1,\ldots,k\}$ and $A>0$, let $\vartheta$ satisfy
+Definition~\ref{def_cert_adm}(i) and (iii) and have level of
+distribution $\vartheta$, and let
+$F\in\mathcal{F}_{\varepsilon}$. Then
+for each $\lambda'\in\{\lambda_{1,m},\lambda_{2,m}\}$ the sum
+\[\begin{array}{rcl} & & \displaystyle \sum_{N<n\le2N}\chi_{\mathbb{P}}(n+h_{m})A_{1,m}(n)A_{m}'(n), \\ A_{m}'(n) & = & \displaystyle \sum_{d_{i}\mid n+h_{i}\forall i}\lambda'(\mathbf{d}),\end{array}\]
+ differs from its expected main term by $O_{A}(N/(\log N)^{A})$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{def_eps_adm_support, lem_lambda_perm}
+Expanding the product of the two divisor sums
+exhibits the displayed quantity as the bilinear form of Lemma~\ref{lem_bv_modulus} with the pair $(\lambda_{1,m},\lambda')$. Both
+weights are $\varepsilon$-permissible: $\lambda_{1,m}$ and $\lambda_{2,m}$ are obtained from $\lambda_{\varepsilon}$ by multiplying by an
+indicator, respectively by subtracting such a product, and $\varepsilon$-permissibility (Definition~\ref{def_eps_adm_support}) is preserved by both
+operations; $\lambda_{\varepsilon}$
+itself is $\varepsilon$-permissible
+by Lemma~\ref{lem_lambda_perm}.
+
+It remains to check the outer exponents. By Definition~\ref{def_split}, $\lambda_{1,m}$ is supported on $\prod_{i\not=m}d_{i}\le R^{1-\varepsilon}$,
+so $a=1-\varepsilon$. For $\lambda'=\lambda_{1,m}$ we may take
+$b=1-\varepsilon$, and $a+b=2(1-\varepsilon)\le2$. For $\lambda'=\lambda_{2,m}$ we may take
+$b=1+\varepsilon$: indeed $\lambda_{2,m}(\mathbf{d})\not=0$ implies
+$\lambda_{\varepsilon}(\mathbf{d})\not=0$, whence $\prod_{i\not=m}d_{i}\le\prod_{i}d_{i}\le R^{1+\varepsilon}$; and then $a+b=(1-\varepsilon)+(1+\varepsilon)=2$. In both cases $a+b\le2$ and Lemma~\ref{lem_bv_modulus} applies.
+\end{proof}
+
+\begin{lemma}[Main term of the retained square]
+\label{lem_s2_a1_main}
+\nolean
+\uses{def_J_k, def_cert_adm, def_split, lem_retained, not_a}
+Fix
+$m\in\{1,\ldots,k\}$, let $\varepsilon\ge0$, let $F\in\mathcal{F}_{\varepsilon}$, and let
+$\vartheta$ satisfy Definition~\ref{def_cert_adm}(i) and (iii) and have level of
+distribution $\vartheta$. Then, for
+every $A>0$,
+\[\sum_{N<n\le2N}\chi_{\mathbb{P}}(n+h_{m})A_{1,m}(n)^{2}=(1+o(1))\frac{\varphi(W)^{k}N(\log R)^{k+1}}{W^{k+1}\log N}J_{\varepsilon}^{(m)}(F)+O_{A}(\frac{N}{(\log N)^{A}}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_S2m_bilinear_CRT, lem_S2m_eval, lem_S2m_expand_drop, lem_S2m_from_ym, lem_S2m_second_moment, lem_bv_modulus, lem_j_eps_rescaled, lem_lambda_eps_rescale, lem_smooth_y}
+By Lemma~\ref{lem_retained} with $\lambda'=\lambda_{1,m}$, replacing
+the sum by its arithmetic main term commits an error $O_{A}(N/(\log N)^{A})$; here the level of
+distribution enters, through Lemma~\ref{lem_bv_modulus}. The
+identification of that arithmetic main term, for a bilinear expression
+in two weights rather than a square, is the two-weight Chinese remainder
+bound of Lemma~\ref{lem_S2m_bilinear_CRT}, applied to the pair $(\lambda_{1,m},\lambda_{1,m})$.
+
+The arithmetic main term is evaluated by the standard $S_{2}^{(m)}$ chain, applied to $\lambda_{1,m}$ regarded — via Lemma~\ref{lem_lambda_eps_rescale} — as a standard weight at
+truncation $R'=R^{1+\varepsilon}$ built from $G_{\varepsilon}F$, and carrying the
+additional outer restriction $\prod_{i\not=m}r_{i}\le R^{1-\varepsilon}$. The chain consists of the extraction
+of the diagonal form (Lemma~\ref{lem_S2m_from_ym}), the
+reduction to a second moment (Lemma~\ref{lem_S2m_second_moment}),
+the expansion and decoupling step (Lemma~\ref{lem_S2m_expand_drop}),
+and the evaluation of the resulting decoupled $(k+1)$-fold sum (Lemma~\ref{lem_S2m_eval}). Each of these uses the divisor
+range only through the coordinate-wise bound $\prod_{i}r_{i}\le R'$ and its logarithm,
+and so applies verbatim at the enlarged truncation.
+
+The sharp cutoff $\prod_{i\not=m}r_{i}\le R^{1-\varepsilon}$ is not directly admissible in the chain,
+which requires a smooth profile. It is therefore replaced by a smooth
+ramp of width $\eta>0$ in the
+logarithmic variables, i.e.~$\lambda_{1,m}$ is replaced by the weight
+built from the profile $u\mapsto\chi_{\eta}(\sum_{i\not=m}u_{i})(G_{\varepsilon}F)(u)$
+where $\chi_{\eta}$ is a smooth
+non-increasing transition equal to $1$ below $\frac{1-\varepsilon}{1+\varepsilon}-\eta$ and to $0$ above $\frac{1-\varepsilon}{1+\varepsilon}$. This
+is a legitimate smooth profile supported on $\mathcal{R}_{k}$, so the chain applies to it
+for each fixed $\eta$, and produces
+the prefactor $\varphi(W)^{k}N(\log R')^{k+1}/(W^{k+1}\log N)$ times the standard marginal
+$J_{k}^{(m)}$ of the ramped rescaled
+profile. Letting $\eta\to0$,
+dominated convergence in the outer $(k-1)$-fold integral replaces the ramp by
+the sharp indicator, so the marginal converges to
+\[\int_{\mathcal{R}_{k-1}}\mathbf{1}[\sum\nolimits_{i\not=m}u_{i}\le\frac{1-\varepsilon}{1+\varepsilon}](\int_{0}^{\infty}(G_{\varepsilon}F)(u)du_{m})^{2}du_{\hat{m}}=\frac{J_{\varepsilon}^{(m)}(F)}{(1+\varepsilon)^{k+1}},\]
+ the last equality being Lemma~\ref{lem_j_eps_rescaled}.
+Since $(\log R')^{k+1}=(1+\varepsilon)^{k+1}(\log R)^{k+1}$, the factors $(1+\varepsilon)^{\pm(k+1)}$ cancel and the
+main term takes the displayed form.
+\end{proof}
+
+\begin{lemma}[Smallness of the retained–complementary
+cross term]
+\label{lem_s2_cross}
+\nolean
+\uses{def_split, def_split2, lem_retained, lem_s2_a1_main, not_a}
+In the situation of Lemma~\ref{lem_s2_a1_main}, for
+every $\kappa>0$ there is a
+choice of the smoothing width for which
+\[\Big|\sum_{N<n\le2N}\chi_{\mathbb{P}}(n+h_{m})A_{1,m}(n)A_{2,m}(n)\Big|\le\kappa\cdot\frac{\varphi(W)^{k}N(\log R)^{k+1}}{W^{k+1}\log N}+O_{A}(\frac{N}{(\log N)^{A}})\]
+ for every $A>0$ and all sufficiently large $N$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_S2m_expand_drop, lem_smooth_y, lem_split_diagonal_additive}
+By Lemma~\ref{lem_retained} with $\lambda'=\lambda_{2,m}$, replacing
+the sum by its arithmetic main term commits an error $O_{A}(N/(\log N)^{A})$, and the main term is
+produced by the same $S_{2}^{(m)}$
+chain as in Lemma~\ref{lem_s2_a1_main}, now applied to the pair $(\lambda_{1,m},\lambda_{2,m})$; in
+particular it carries the same prefactor $\varphi(W)^{k}N(\log R)^{k+1}/(W^{k+1}\log N)$.
+
+What remains is to bound the resulting integral. In the rescaled
+logarithmic coordinates $u_{i}=\log r_{i}/\log R'$, the profile attached to $\lambda_{1,m}$ is supported where $\sum_{i\not=m}u_{i}\le\frac{1-\varepsilon}{1+\varepsilon}$ and the profile attached to
+$\lambda_{2,m}=\lambda_{\varepsilon}-\lambda_{1,m}$ is supported where $\sum_{i\not=m}u_{i}>\frac{1-\varepsilon}{1+\varepsilon}$. The two supports are
+disjoint — this is the same disjointness that makes the diagonal form
+additive along the split in Lemma~\ref{lem_split_diagonal_additive}, where it leaves no
+cross term at all — so with the sharp cutoff the product would vanish
+identically; with the smooth ramp of width $\eta$ used in Lemma~\ref{lem_s2_a1_main}, the product is supported on the
+boundary strip
+\[\mathcal{B}_{\eta}:=\{u\in\mathcal{R}_{k}:\frac{1-\varepsilon}{1+\varepsilon}-\eta\le\sum\nolimits_{i\not=m}u_{i}\le\frac{1-\varepsilon}{1+\varepsilon}\},\]
+ whose $(k-1)$-dimensional outer slice has
+Lebesgue measure at most $\eta/(k-2)!$. Since $G_{\varepsilon}F$ is bounded on the compact
+set $\mathcal{R}_{k}$ and the ramp
+takes values in $[0,1]$, the
+integrand is $O(1)$ on $\mathcal{B}_{\eta}$ and the integral is
+$O(\eta)$, with an implied constant
+depending only on $k$ and $\sup|G_{\varepsilon}F|$. Choosing $\eta$ so small that this is at most $\kappa$ gives the claim.
+\end{proof}
+
+\begin{proposition}[Enlarged $S_{2}^{(m)}$ lower bound]
+\label{prop_s2}
+\nolean
+\uses{def_J_k, def_S2m, def_cert_adm, def_lambda_eps, def_prof_eps}
+Let $k\ge2$, let $\mathcal{H}$ be admissible, let $\varepsilon\ge0$, let $F\in\mathcal{F}_{\varepsilon}$, and let
+$\vartheta$ satisfy Definition~\ref{def_cert_adm}(i) and (iii) and have level of
+distribution $\vartheta$. Then for
+each $m\in\{1,\ldots,k\}$,
+\[S_{2}^{(m)}(\lambda_{\varepsilon})\ge(1+o(1))\frac{\varphi(W)^{k}N(\log R)^{k+1}}{W^{k+1}\log N}J_{\varepsilon}^{(m)}(F)\]
+ as $N\to\infty$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{proposition}
+\begin{proof}
+\uses{lem_S2_decomp, lem_pointwise, lem_s2_a1_main, lem_s2_cross}
+Multiplying Lemma~\ref{lem_pointwise} by $\chi_{\mathbb{P}}(n+h_{m})\ge0$ and
+summing over $N<n\le2N$ with
+$n\equiv v_{0}\pmod{W}$ gives
+\[S_{2}^{(m)}(\lambda_{\varepsilon})\ge\sum_{n}\chi_{\mathbb{P}}(n+h_{m})A_{1,m}(n)^{2}+2\sum_{n}\chi_{\mathbb{P}}(n+h_{m})A_{1,m}(n)A_{2,m}(n).\]
+ Write $P:=\varphi(W)^{k}N(\log R)^{k+1}W^{-k-1}(\log N)^{-1}$ for the common prefactor. By Lemma~\ref{lem_s2_a1_main} the first sum is $(1+o(1))PJ_{\varepsilon}^{(m)}(F)+O_{A}(N/(\log N)^{A})$. By Lemma~\ref{lem_s2_cross}, for any
+$\kappa>0$ the second sum is at
+most $2\kappa P+O_{A}(N/(\log N)^{A})$
+in absolute value. Given $\eta>0$, if $J_{\varepsilon}^{(m)}(F)>0$ choose $\kappa<\eta J_{\varepsilon}^{(m)}(F)/2$; then
+\[S_{2}^{(m)}(\lambda_{\varepsilon})\ge(1-\eta+o(1))PJ_{\varepsilon}^{(m)}(F)+O_{A}(N/(\log N)^{A}).\]
+ As $\eta>0$ was arbitrary the claim follows. If $J_{\varepsilon}^{(m)}(F)=0$ the right-hand
+side of the claim is $0$ while the
+left-hand side is a sum of squares against a non-negative weight, hence
+non-negative, and the claim is trivial.
+\end{proof}
+
+\begin{lemma}[The positivity window is non-empty]
+\label{lem_positivity_window}
+\nolean
+Let $0<\vartheta<\frac{1}{2}$ and $Q\in\mathbb{R}$ with $2/\vartheta<Q$. Then there exist $\delta\in(0,\vartheta/2)$ and $\rho\in(1,2)$ with $(\frac{\vartheta}{2}-\delta)Q>\rho$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+From $2/\vartheta<Q$ and $\vartheta>0$ we
+get $2<Q\vartheta$, i.e.~$M:=\frac{\vartheta}{2}Q>1$. Put
+$u:=\min(2,M)\in(1,2]$ and
+$\rho:=\frac{1+u}{2}$; then $1<\rho<u\le2$ and $\rho<M$, so $\rho\in(1,2)$ and $\rho/Q<\vartheta/2$ (note $Q>2/\vartheta>0$). Finally set
+$\delta:=\frac{1}{2}(\frac{\vartheta}{2}-\frac{\rho}{Q})$, which lies in $(0,\vartheta/2)$ because $0<\rho/Q<\vartheta/2$. Then
+$\frac{\vartheta}{2}-\delta=\frac{1}{2}(\frac{\vartheta}{2}+\frac{\rho}{Q})$ and
+therefore $(\frac{\vartheta}{2}-\delta)Q=\frac{1}{2}(M+\rho)>\frac{1}{2}(\rho+\rho)=\rho$, using $M>\rho$.
+\end{proof}
+
+\begin{proposition}[Witness form of the enlarged
+criterion]
+\label{prop_witness}
+\nolean
+\uses{def_M_k, def_admissible, def_cert_adm, def_prof_eps, prop_s1, prop_s2}
+Let $k\ge2$, let
+$\mathcal{H}=\{h_{1},\ldots,h_{k}\}$
+be admissible, let $0\le\varepsilon<1$, let $F\in\mathcal{F}_{\varepsilon}$ with $I_{k}(F)\not=0$, and let $\vartheta$
+be $(\varepsilon,Q)$-certificate-admissible for some $Q$ with $\mathcal{Q}_{\varepsilon}(F)\ge Q$. Then
+$\mathrm{DHL}[k,2]$ holds: there are
+infinitely many $n$ for which at
+least two of $n+h_{1},\ldots,n+h_{k}$ are prime.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{proposition}
+\begin{proof}
+\uses{lem_S2_decomp, lem_infinitely_many, lem_positivity_window}
+By clauses~(i) and (ii) of Definition~\ref{def_cert_adm} we have $0<\vartheta<\frac{1}{2}$ and $2/\vartheta<Q\le\mathcal{Q}_{\varepsilon}(F)$, so Lemma~\ref{lem_positivity_window} supplies $\delta\in(0,\vartheta/2)$ and $\rho\in(1,2)$ with $(\frac{\vartheta}{2}-\delta)\mathcal{Q}_{\varepsilon}(F)>\rho$. Fix these and
+set $R:=N^{\vartheta/2-\delta}$, so
+$\log R/\log N=\vartheta/2-\delta$.
+
+Clause~(iii) gives $1+\varepsilon<1/\vartheta$, so Propositions~\ref{prop_s1} and~\ref{prop_s2}
+both apply. Summing Proposition~\ref{prop_s2} over $m\in\{1,\ldots,k\}$ and using $\sum_{m}S_{2}^{(m)}(\lambda)=S_{2}(\lambda)$
+(Lemma~\ref{lem_S2_decomp}) together with Definition~\ref{def_M_k},
+\[S_{2}(\lambda_{\varepsilon})\ge(1+o(1))\frac{\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}}(\frac{\vartheta}{2}-\delta)I_{k}(F)\mathcal{Q}_{\varepsilon}(F),\]
+ where the exchange of one power of
+$\log R$ for the factor $\vartheta/2-\delta$ uses $(\log R)^{k+1}/(\log N\cdot(\log R)^{k})=\vartheta/2-\delta$. Proposition~\ref{prop_s1} gives $S_{1}(\lambda_{\varepsilon})=(1+o(1))\varphi(W)^{k}N(\log R)^{k}W^{-k-1}I_{k}(F)$, using $\int_{\mathcal{T}_{\varepsilon}}F^{2}=I_{k}(F)$ for $F\in\mathcal{F}_{\varepsilon}$. Subtracting $\rho$ times the latter from the former,
+
+\[S_{2}(\lambda_{\varepsilon})-\rho S_{1}(\lambda_{\varepsilon})\ge(1+o(1))\frac{\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}}I_{k}(F)[(\frac{\vartheta}{2}-\delta)\mathcal{Q}_{\varepsilon}(F)-\rho].\]
+ The
+bracket is a fixed positive number by the choice of $\rho$, and the prefactor is positive since
+$I_{k}(F)\not=0$ forces $I_{k}(F)>0$. Hence $S(\lambda_{\varepsilon})=S_{2}(\lambda_{\varepsilon})-\rho S_{1}(\lambda_{\varepsilon})>0$ for every sufficiently
+large $N$.
+
+Finally, admissibility of $\mathcal{H}$ supplies for each $N$ a residue $v_{0}$ modulo $W$ with $\gcd(v_{0}+h_{i},W)=1$ for all $i$, so the sieve sums above are the ones
+attached to a legitimate residue class, and Lemma~\ref{lem_infinitely_many} converts eventual positivity
+of $S$ into infinitely many $n$ for which at least $\lfloor\rho+1\rfloor$ of the $n+h_{i}$ are prime. Since $\rho\in(1,2)$ we have $\lfloor\rho+1\rfloor=2$, which is $\mathrm{DHL}[k,2]$.
+\end{proof}
+
+\begin{lemma}[Mollification of an $L^{2}$ witness]
+\label{lem_mollify}
+\nolean
+\uses{def_M_k, def_prof_eps, lem_q_eps_l2_continuous}
+Let $0\le\varepsilon<1$, let $F_{0}\in L^{2}(\mathcal{T}_{\varepsilon})$ with
+$I_{k}(F_{0})\not=0$, and let $c<\mathcal{Q}_{\varepsilon}(F_{0})$. Then
+there exists $\widetilde{F}\in\mathcal{F}_{\varepsilon}$ with $I_{k}(\widetilde{F})\not=0$ and $\mathcal{Q}_{\varepsilon}(\widetilde{F})>c$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_L2_density_smooth_Rk, lem_enl_homothety, lem_enl_integral_cov, lem_smooth_cutoff_simplex}
+Set $\eta:=\mathcal{Q}_{\varepsilon}(F_{0})-c>0$ and let $\zeta>0$ be the radius supplied by
+Lemma~\ref{lem_q_eps_l2_continuous} for $F_{1}:=F_{0}$ and this $\eta$: every $F_{2}\in L^{2}(\mathcal{T}_{\varepsilon})$ with
+$\|F_{2}-F_{0}\|_{L^{2}(\mathcal{T}_{\varepsilon})}<\zeta$ has $I_{k}(F_{2})\not=0$ and $\mathcal{Q}_{\varepsilon}(F_{2})>\mathcal{Q}_{\varepsilon}(F_{0})-\eta=c$.
+
+It therefore suffices to produce $\widetilde{F}\in\mathcal{F}_{\varepsilon}$
+within $\zeta$ of $F_{0}$ in $L^{2}(\mathcal{T}_{\varepsilon})$. Transport
+the problem to the standard simplex by the homothety of Lemma~\ref{lem_enl_homothety}: the map $F\mapsto(1+\varepsilon)^{k/2}G_{\varepsilon}F$ is an isometry of $L^{2}(\mathcal{T}_{\varepsilon})$ onto $L^{2}(\mathcal{R}_{k})$, by Lemma~\ref{lem_enl_integral_cov} applied to differences, and
+it carries $\mathcal{F}_{\varepsilon}$
+onto the class of smooth functions supported on $\mathcal{R}_{k}$. On $L^{2}(\mathcal{R}_{k})$, Lemma~\ref{lem_L2_density_smooth_Rk} provides smooth
+approximants to any given element within any prescribed $L^{2}$ distance, and Lemma~\ref{lem_smooth_cutoff_simplex} lets one multiply such
+an approximant by a smooth cutoff supported on $\mathcal{R}_{k}$ without increasing the
+distance by more than an arbitrarily small amount; the resulting
+function is smooth and supported on $\mathcal{R}_{k}$. Pulling back through the
+isometry gives the required $\widetilde{F}\in\mathcal{F}_{\varepsilon}$.
+\end{proof}
+
+\begin{lemma}[Bombieri–Vinogradov supplies a
+certificate-admissible level]
+\label{lem_theta_bv}
+\nolean
+\uses{def_cert_adm, thm_BV}
+Let $0\le\varepsilon\le1$ and let $Q>4$. Then there is an $(\varepsilon,Q)$-certificate-admissible $\vartheta$; one may take $\vartheta=\frac{1}{2}(\frac{2}{Q}+\frac{1}{2})$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Since $Q>4$
+we have $2/Q<\frac{1}{2}$, so the
+interval $(2/Q,\frac{1}{2})$ is
+non-empty; let $\vartheta$ be its
+midpoint. Then $0<2/Q<\vartheta<\frac{1}{2}$, which is clause~(i). From $\vartheta>2/Q$ and $\vartheta,Q>0$ we get $2/\vartheta<Q$, clause~(ii). For
+clause~(iii), $\vartheta<\frac{1}{2}$ gives $1/\vartheta>2\ge1+\varepsilon$ whenever $\varepsilon\le1$; the inequality is
+strict because $\vartheta<\frac{1}{2}$ strictly. Finally $\vartheta<\frac{1}{2}$, so the primes
+have level of distribution $\vartheta$ by Bombieri–Vinogradov
+(Theorem~\ref{thm_BV}).
+\end{proof}
+
+\begin{proposition}[The enlarged criterion]
+\label{prop_criterion_eps}
+\nolean
+\uses{def_J_k, def_M_k, def_admissible, def_simplex, lem_M_eps_gt_four, prop_witness}
+Let
+$k\ge2$, let $0\le\varepsilon<1$, and let $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ be
+admissible. Suppose there exists $F_{0}\in L^{2}(\mathcal{T}_{\varepsilon})$ with
+\[4\|F_{0}\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}<\sum_{m=1}^{k}J_{\varepsilon}^{(m)}(F_{0}),\]
+ equivalently
+$\mathcal{Q}_{\varepsilon}(F_{0})>4$, which by Lemma~\ref{lem_M_eps_gt_four}
+certifies $M_{k,\varepsilon}>4$.
+Then $\mathrm{DHL}[k,2]$
+holds.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{proposition}
+\begin{proof}
+\uses{lem_eps_zero_recovers, lem_mollify, lem_theta_bv}
+As in the proof of Lemma~\ref{lem_M_eps_gt_four}, the
+hypothesis forces $\|F_{0}\|_{L^{2}(\mathcal{T}_{\varepsilon})}\not=0$, i.e.~$I_{k}(F_{0})\not=0$,
+and dividing gives $\mathcal{Q}_{\varepsilon}(F_{0})>4$.
+Choose $Q$ with $4<Q<\mathcal{Q}_{\varepsilon}(F_{0})$. By Lemma~\ref{lem_theta_bv} there is
+an $(\varepsilon,Q)$-certificate-admissible $\vartheta$. By Lemma~\ref{lem_mollify} applied with $c:=Q$ there is $\widetilde{F}\in\mathcal{F}_{\varepsilon}$
+with $I_{k}(\widetilde{F})\not=0$ and
+$\mathcal{Q}_{\varepsilon}(\widetilde{F})>Q$. Then $\vartheta$ is $(\varepsilon,Q)$-certificate-admissible
+and $\mathcal{Q}_{\varepsilon}(\widetilde{F})\ge Q$, so Proposition~\ref{prop_witness} applied to
+$\widetilde{F}$ and $\mathcal{H}$ gives $\mathrm{DHL}[k,2]$.
+
+At $\varepsilon=0$ every step
+above is the corresponding step of the standard development: by Lemma~\ref{lem_eps_zero_recovers} the hypothesis reads $4I_{k}(F_{0})<\sum_{m}J_{k}^{(m)}(F_{0})$,
+which is the standard criterion $M_{k}>4$ witnessed by $F_{0}$.
+\end{proof}

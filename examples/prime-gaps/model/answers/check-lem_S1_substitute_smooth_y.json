@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "In the blueprint the constant C depends only on k, theta and delta. In Lean, F and h are quantified before \u2203 C, so C (and N0) may depend on F and H, which is weaker than the uniformity the blueprint states."}

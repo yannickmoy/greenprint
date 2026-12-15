@@ -217,11 +217,45 @@ Reply with the SVG only."""
 
 
 # --------------------------------------------------------------- the pass
+BAD_ESCAPE = re.compile(r'(?<!\\)((?:\\\\)*)\\(?!["\\/bfnrtu])')
+TEX_ESCAPE = re.compile(r'(?<!\\)((?:\\\\)*)\\([bfnrt])(?=[a-zA-Z])')
+
+
 def parse_json(text: str):
+    """The JSON object in a model's answer, forgiving the usual slips: code fences, text after the
+    object, raw newlines inside strings, and LaTeX backslashes left unescaped (\\mathcal, \\frac)."""
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
     start = min([i for i in (text.find("{"), text.find("[")) if i != -1], default=0)
-    return json.loads(text[start:])
+    text = text[start:]
+    dec = json.JSONDecoder(strict=False)
+    try:
+        out, _ = dec.raw_decode(text)
+        if not _suspect(out):
+            return out
+    except ValueError as e:
+        first = e
+    else:
+        first = None
+    # \\frac would read as a form feed and "rac", \\nu as a newline and "u": a backslash before a
+    # letter is LaTeX, not a JSON escape, when more letters follow it
+    fixed = TEX_ESCAPE.sub(lambda m: m.group(1) + "\\\\" + m.group(2), text)
+    fixed = BAD_ESCAPE.sub(lambda m: m.group(1) + "\\\\", fixed)
+    try:
+        return dec.raw_decode(fixed)[0]
+    except ValueError:
+        if first is None:
+            return out
+        raise first
+
+
+def _suspect(o) -> bool:
+    """Control characters where LaTeX was meant: \\f, \\b, or a tab or newline glued to letters."""
+    if isinstance(o, dict):
+        return any(_suspect(v) for v in o.values())
+    if isinstance(o, list):
+        return any(_suspect(v) for v in o)
+    return isinstance(o, str) and bool(re.search(r"[\f\b]|\t[a-z]|\n(?:u|abla|eq|ot|i\b|ewline)", o))
 
 
 PARTS = ("nodes", "roles", "glossary", "chapters", "story", "figures")
@@ -237,6 +271,7 @@ class Explainer:
         self.workers, self.force, self.log, self.figures = workers, force, log, figures
         self.redo = set(redo)
         self.refused: list[str] = []
+        self.unusable: list[str] = []
         bad = self.redo - set(PARTS)
         if bad:
             raise ValueError(f"unknown part(s) to redo: {', '.join(sorted(bad))}; choose from {', '.join(PARTS)}")
@@ -309,7 +344,14 @@ class Explainer:
                 return out
             except (ValueError, KeyError, TypeError, AssertionError) as e:
                 prompt += f"\n\nYour previous answer could not be used ({e}). Answer again with valid JSON only."
-        raise RuntimeError("the model did not return usable JSON twice in a row")
+                last = (str(e) or type(e).__name__, (raw or "").strip())
+        # skip this one, as for a declined request, rather than stop the whole run
+        with self._lock:
+            self.unusable.append(what or prompt.split("\n", 1)[0][:80])
+        excerpt = last[1][:300].replace("\n", " ")
+        self.log(f"  skipped {what or 'one request'}: no usable JSON twice in a row ({last[0]}); "
+                 f"the answer began: {excerpt!r}")
+        return None
 
     # -- pass 1
     def nodes_pass(self):
@@ -567,4 +609,7 @@ class Explainer:
         if self.refused:
             self.log(f"The provider declined {len(self.refused)} request(s), skipped: " + "; ".join(self.refused) +
                      ". Run the same command again to retry them (perhaps with --model), or write them by hand.")
+        if self.unusable:
+            self.log(f"{len(self.unusable)} answer(s) could not be read, skipped: " + "; ".join(self.unusable) +
+                     ". Run the same command again to retry them.")
         self.log(f"Done: {self.calls} model calls.")

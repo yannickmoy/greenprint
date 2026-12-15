@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The blueprint also asserts that the series defining A(M) converges absolutely, but the Lean statement only bounds the tsum |A M| <= zetaTwo and says nothing about summability."}

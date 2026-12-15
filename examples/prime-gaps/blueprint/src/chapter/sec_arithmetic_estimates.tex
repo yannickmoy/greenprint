@@ -1,0 +1,1127 @@
+\chapter{Auxiliary arithmetic estimates}
+\label{chapter:sec_arithmetic_estimates}
+
+This section collects the arithmetic estimates used in the sieve
+analysis: the elementary totient and Möbius identities, the Mertens-type
+sums over integers coprime to a modulus, the evaluation of the truncated
+Mertens sum $\sum_{u\le R,(u,W)=1}\mu(u)^{2}/\varphi(u)$, the verification of the sieve-datum
+hypotheses for the two densities, the asymptotic for the summatory
+function $H(z)$ of the sieve weight,
+and the partial-summation lemma that converts $H$ into a $G$-weighted sum.
+
+Throughout, $\mathcal{W}$, $V$, $m$
+and $M$ denote generic moduli; $W$ and $R$ are the primorial and the truncation of
+Definitions~\ref{def_W_trick} and~\ref{def_R}, and $\mathrm{e}=\exp(1)$ denotes the base of
+the natural logarithm (never a summation variable).
+
+\paragraph{6.6 The two sieve densities.} Throughout this subsection $(\gamma,V)$ denotes a sieve datum in the sense of Definition~\ref{def_sieve_datum}, with parameters $A_{1},A_{2},A_{3},L$, and $g_{*}$ is the derived totally multiplicative
+function of Definition~\ref{def_g_star}. We write
+\[\Delta(\gamma;w,z):=\sum_{w\le p\le z}\frac{\gamma(p)\log p}{p}-\log(z/w)\qquad (2\le w\le z)\]
+ for the Mertens deviation of a density
+$\gamma$.
+
+A family of densities $(\gamma_{N})_{N\ge1}$ is called \emph{$W$-tricked} if each $\gamma_{N}$ is multiplicative and
+non-negative with $\gamma_{N}(1)=1$,
+if $\gamma_{N}(p)=0$ for every prime
+$p\mid W$, and if there is a single
+constant $c>0$, independent of
+$N$, with $|\gamma_{N}(p)-1\mid\le c/p$ for every prime
+$p\nmid W$. Both $\gamma_{g}$ and $\gamma^{(m)}$ are $W$-tricked, with $c$ absolute. The next two sublemmas supply
+the two Mertens-deviation constants that a sieve datum (Definition~\ref{def_sieve_datum}) requires.
+
+\begin{lemma}[Multiplicativity formula for $\varphi$ on a least common multiple]
+\label{lem_phi_lcm_product}
+\lean{PrimeGaps.lem_phi_lcm_product}
+\leanok
+\uses{def_totient}
+Let $d$ and $e$ be squarefree positive integers (each
+squarefree; the product $de$ need not
+be). Then
+\[\varphi([d,e])\varphi((d,e))=\varphi(d)\varphi(e).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: Lean assumes Squarefree (d*e), i.e. d and e squarefree and coprime, whereas the blueprint assumes only that d and e are each squarefree and explicitly says de need not be squarefree; the informal statement is strictly more general than what is proved.}
+\end{lemma}
+\begin{proof}
+\leanok
+Since $d$ and
+$e$ are squarefree, so are $[d,e]$ and $(d,e)$, and
+\[\varphi(n)=\prod_{p\mid n}(p-1)\]
+
+for every squarefree $n$. The prime
+divisors of $[d,e]$ are exactly those
+of $d$ together with those of $e$, while the prime divisors of $(d,e)$ are exactly those dividing both.
+Hence, counting each prime with the multiplicity with which it occurs on
+either side,
+\[\prod_{p\mid[d,e]}(p-1)\cdot\prod_{p\mid(d,e)}(p-1)=\prod_{p\mid d}(p-1)\cdot\prod_{p\mid e}(p-1),\]
+ which
+is the assertion.
+\end{proof}
+
+\begin{lemma}[Reciprocal LCM splitting for $\varphi$]
+\label{lem_lcm_phi_split}
+\lean{PrimeGaps.lem_lcm_phi_split}
+\leanok
+\uses{def_g_func, def_totient, lem_phi_g_convolution, lem_phi_lcm_product}
+\emph{Let $d$ and $e$ be squarefree positive integers. Then
+
+\[\frac{1}{\varphi([d,e])}=\frac{1}{\varphi(d)\varphi(e)}\sum_{u\mid(d,e)}g(u),\]
+ with
+$g$ as in Definition~\ref{def_g_func}.}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+By Lemma~\ref{lem_phi_lcm_product},
+$\varphi([d,e])=\varphi(d)\varphi(e)/\varphi((d,e))$, all the factors being
+positive. The integer $(d,e)$ is
+squarefree, so Lemma~\ref{lem_phi_g_convolution}
+applies to it and gives $\varphi((d,e))=\sum_{u\mid(d,e)}g(u)$. Substituting and inverting yields the
+claim.
+\end{proof}
+
+\begin{lemma}[Reciprocal LCM splitting]
+\label{lem_lcm_split}
+\lean{PrimeGaps.lem_lcm_split}
+\leanok
+\uses{def_totient}
+For all
+positive integers $d,e$ (no
+squarefreeness required),
+\[\frac{1}{[d,e]}=\frac{1}{de}\sum_{u\mid(d,e)}\varphi(u).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The classical identity $\sum_{u\mid n}\varphi(u)=n$, valid for
+every positive integer $n$, applied
+at $n=(d,e)$ turns the right-hand
+side into $(d,e)/(de)$. The claim is
+then the identity $[d,e](d,e)=de$.
+\end{proof}
+
+\begin{lemma}[Divisor-sum form of $1/\varphi$]
+\label{slem_mu_phi_divisor_sum}
+\lean{PrimeGaps.one_div_totient_eq_one_div_mul_sum_moebius_sq_div_totient}
+\leanok
+\uses{def_mobius, def_totient}
+For every squarefree
+integer $u\ge1$,
+\[\frac{1}{\varphi(u)}=\frac{1}{u}\sum_{d\mid u}\frac{\mu(d)^{2}}{\varphi(d)}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: Lean proves the identity for every u >= 1, without assuming squarefree. The blueprint states a weaker, squarefree-only version.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_n_over_phi_expansion}
+For squarefree $u$,
+\[\frac{u}{\varphi(u)}=\prod_{p\mid u}\frac{p}{p-1}=\prod_{p\mid u}(1+\frac{1}{p-1})=\sum_{d\mid u}\prod_{p\mid d}\frac{1}{p-1}=\sum_{d\mid u}\frac{\mu(d)^{2}}{\varphi(d)}.\]
+ The third
+equality expands the product over $p\mid u$ as a sum over the subsets of the prime divisors of $u$, i.e.~over the divisors $d\mid u$; the fourth uses $\prod_{p\mid d}1/(p-1)=\mu(d)^{2}/\varphi(d)$ on squarefree $d$. Dividing by $u$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Per-coordinate lcm-decomposition
+bijection]
+\label{slem_pair_lcm_bijection}
+\lean{PrimeGaps.phi_psi_id}
+\leanok
+Let $m$ be a
+squarefree positive integer, and let $\mathcal{D}_{m}$ and $\mathcal{C}_{m}$ be the sets
+\[\begin{array}{rcl}\mathcal{D}_{m} & = & \{(d,e):d,e\ge1\text{ squarefree},[d,e]=m\}, \\ \mathcal{C}_{m} & = & \{(c,a,b):c,a,b\ge1\text{ pairwise coprime},cab=m\}.\end{array}\]
+ Then $(d,e)\mapsto((d,e),d/(d,e),e/(d,e))$ maps $\mathcal{D}_{m}$ into $\mathcal{C}_{m}$ and is a bijection, with
+inverse $(c,a,b)\mapsto(ca,cb)$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The cited Lean declaration phi\_psi\_id only proves Phi(Psi(c,a,b)) = (c,a,b) on C\_m. It does not show that Phi maps D\_m into C\_m or that Psi∘Phi = id, so it does not establish the bijection (phi\_maps\_into\_codomain exists separately but is not cited).}
+\end{lemma}
+\begin{proof}
+\leanok
+Let $(d,e)\in\mathcal{D}_{m}$ and put $c:=(d,e)$, $a:=d/c$, $b:=e/c$. Then $cab=(d,e)[d,e]/(d,e)\cdot\cdots$;
+more directly, $ca=d$, $cb=e$ and $cab=db=de/(d,e)=[d,e]=m$. The
+integers $a$ and $b$ are coprime because any common prime
+divisor would divide both $d/c$ and
+$e/c$ and hence, $m$ being squarefree, already lie in $c$; the same squarefreeness of $m=cab$ forces $c$ to be coprime to both $a$ and $b$. So the map lands in $\mathcal{C}_{m}$.
+
+Conversely let $(c,a,b)\in\mathcal{C}_{m}$ and put $d:=ca$, $e:=cb$. Both are
+divisors of the squarefree $m$, hence
+squarefree, and $(d,e)=c$ and $[d,e]=cab=m$ by pairwise coprimality;
+so $(d,e)\in\mathcal{D}_{m}$. The two
+constructions are mutually inverse: starting from $(d,e)$ one recovers $((d,e))\cdot(d/(d,e))=d$ and likewise for $e$;
+starting from $(c,a,b)$ one recovers
+$(ca,cb)\mapsto(c,a,b)$ because
+$(ca,cb)=c$ when $(a,b)=1$.
+\end{proof}
+
+\begin{definition}[The von Mangoldt function $\Lambda$]
+\label{def_von_mangoldt}
+\nolean
+Define $\Lambda:\mathbb{N}\to\mathbb{R}_{\ge0}$ by
+\[\Lambda(n):=\left\{\begin{array}{ll}\log p, & n=p^{a}\text{ for some prime }p\text{ and some }a\ge1, \\ 0, & \text{otherwise.}\end{array}\right.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Mertens’ first theorem, von Mangoldt form]
+\label{lem_mertens_first}
+\nolean
+\uses{def_von_mangoldt}
+\emph{For every integer $N\ge1$,
+
+\[\Big|\sum_{d\le N}\frac{\Lambda(d)}{d}-\log N\Big|\le\log4+5.\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: a Chebyshev upper bound.} For every
+$N\ge0$,
+\[\sum_{d\le N}\Lambda(d)\le(\log4+4)N.\]
+ This is the classical elementary bound obtained from the
+central binomial coefficient: $\prod_{N<p\le2N}p$ divides $\binom{2N}{N}\le4^{N}$, so $\sum_{N<p\le2N}\log p\le N\log4$, and summing the resulting dyadic
+estimate together with the $O(\sqrt{N}\log N)$ contribution of the proper prime powers gives the stated
+linear bound with the explicit constant $\log4+4$.
+
+\emph{Step 2: the factorial identity.} Since every $n\ge1$ satisfies $\log n=\sum_{d\mid n}\Lambda(d)$,
+grouping by $d$ gives
+\[\sum_{n\le N}\log n=\sum_{d\le N}\Lambda(d)\lfloor\frac{N}{d}\rfloor.\]
+ Replacing
+$\lfloor N/d\rfloor$ by $N/d$ costs at most $\sum_{d\le N}\Lambda(d)$, which by Step~1
+is at most $(\log4+4)N$. Hence
+
+\[\Big|\sum_{n\le N}\log n-N\sum_{d\le N}\frac{\Lambda(d)}{d}\Big|\le(\log4+4)N.\]
+
+\emph{Step 3: Stirling-free evaluation of $\sum_{n\le N}\log n$.} Comparing the
+sum with $\int_{1}^{N}\log tdt=N\log N-N+1$ by monotonicity of $\log$
+gives $\Big|\sum_{n\le N}\log n-N\log N\Big|\le N$. Combining with Step~2 and dividing by $N$ yields
+\[\Big|\sum_{d\le N}\frac{\Lambda(d)}{d}-\log N\Big|\le\log4+5.\]
+\end{proof}
+
+\begin{lemma}[Mertens-type estimate for $\sum\mu(u)^{2}\tau_{k}(u)/\varphi(u)$]
+\label{lem_mertens_tau_k}
+\lean{ArithmeticFunction.sum_moebius_sq_mul_tau_div_totient_le, WeightedDivisorSum.weightedSum_le}
+\leanok
+\uses{def_mobius, def_tau_r, def_totient}
+For every integer $k\ge1$ there
+is a constant $C=C(k)>0$ such
+that, for every real $z\ge2$,
+\[\sum_{u\le z}\frac{\mu(u)^{2}\tau_{k}(u)}{\varphi(u)}\le C(\log z)^{k}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_mertens_first}
+\emph{Rankin majorisation.} For any non-negative
+$a:\mathbb{N}\to\mathbb{R}_{\ge0}$, any real $Z\ge1$ and
+any $\kappa\ge0$ one has $(Z/u)^{\kappa}\ge1$ for $u\le Z$, so $\sum_{u\le Z}a(u)\le Z^{\kappa}\sum_{u\ge1}a(u)u^{-\kappa}$. Apply this with $a(u):=\mu(u)^{2}\tau_{k}(u)/\varphi(u)$ and
+$\kappa:=1/\log(\mathrm{e}z)\in(0,1)$.
+
+\emph{Euler factorisation.} The majorant $u\mapsto\mu(u)^{2}\tau_{k}(u)/(\varphi(u)u^{\kappa})$ is non-negative,
+multiplicative and supported on squarefree integers; since $\tau_{k}(p)=k$ and $\varphi(p)=p-1$, and all prime-power
+terms with exponent $\ge2$ vanish,
+
+\[\sum_{u\ge1}\frac{\mu(u)^{2}\tau_{k}(u)}{\varphi(u)u^{\kappa}}=\prod_{p}(1+\frac{k}{(p-1)p^{\kappa}}).\]
+
+\emph{Logarithmic bound.} Using $\log(1+x)\le x$ and splitting $1/(p-1)=1/p+1/(p(p-1))$,
+\[\log\prod_{p}(1+\frac{k}{(p-1)p^{\kappa}})\le k\sum_{p}\frac{1}{p^{1+\kappa}}+k\sum_{p}\frac{1}{p(p-1)},\]
+ and the second sum converges
+absolutely. For the first, start from Lemma~\ref{lem_mertens_first}:
+discarding the proper prime powers (whose total contribution to $\sum_{d\le t}\Lambda(d)/d$ is $O(1)$, being bounded by $\sum_{p}\sum_{a\ge2}(\log p)/p^{a}\ll\sum_{p}(\log p)/p^{2}$) gives the one-sided prime form $\sum_{p\le t}(\log p)/p\le\log t+O(1)$ for $t\ge2$. Abel
+summation of this against the weight $1/\log t$ yields the elementary one-sided Mertens second bound $\sum_{p\le t}1/p\le\log\log t+B$ with
+$B$ absolute. A second Abel
+summation, now against the weight $t^{-\kappa}$, gives $\sum_{p}p^{-1-\kappa}=\log(1/\kappa)+O(1)$. With $\kappa=1/\log(\mathrm{e}z)$ this is $\log\log(\mathrm{e}z)+O(1)\le\log\log z+O(1)$ for $z\ge3$ (the
+range $2\le z<3$ being
+trivial). Only upper bounds on prime sums are used, so no Tauberian or
+Dirichlet-series input enters.
+
+\emph{Conclusion.} Exponentiating gives $\prod_{p}(1+k(p-1)^{-1}p^{-\kappa})\le C_{1}(k)(\log z)^{k}$, while $Z^{\kappa}=z^{1/\log(\mathrm{e}z)}\le\mathrm{e}$. Combining with the
+Rankin majorisation proves the lemma.
+\end{proof}
+
+\begin{lemma}[Truncated coprime divisor sum]
+\label{lem_truncated_divisor_sum}
+\lean{PrimeGaps.lem_truncated_divisor_sum}
+\leanok
+\uses{def_mobius, def_tau_r, def_totient, lem_mertens_tau_k}
+For
+every integer $k\ge1$ there is a
+constant $C=C(k)>0$ such that,
+for every positive integer $D$ and
+every real $Z\ge2$,
+\[\sum_{\substack{r\le Z \\ (r,D)=1}}\frac{\mu(r)^{2}\tau_{k}(r)}{\varphi(r)}\le C(\log Z)^{k}.\]
+ The constant is independent of $D$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The summand is non-negative, so discarding the
+coprimality condition only increases the sum; the claim is then Lemma~\ref{lem_mertens_tau_k}. (The point of the statement is
+the uniformity in $D$: the same
+constant serves for every modulus, which is what the downstream
+applications, where $D$ varies with
+the sieve variables, require.)
+\end{proof}
+
+\begin{lemma}[$k$-fold
+restricted reciprocal-totient sum]
+\label{lem_restricted_reciprocal_sum}
+\nolean
+\uses{def_mobius, def_totient, lem_mertens_tau_k}
+For every integer $k\ge1$ there is a constant $C=C(k)>0$ with the following
+property. For every real $R\ge2$,
+every modulus $W\ge1$ and every
+$\mathbf{d}=(d_{1},\ldots,d_{k})\in\mathbb{Z}_{\ge1}^{k}$,
+\[(\prod_{i=1}^{k}d_{i})\sum_{\substack{r_{1},\ldots,r_{k}\ge1 \\ d_{i}\mid r_{i}\forall i \\ \prod\nolimits_{i}r_{i}\le R,\mu(\prod\nolimits_{i}r_{i})^{2}=1,(\prod\nolimits_{i}r_{i},W)=1}}\prod_{i=1}^{k}\frac{1}{\varphi(r_{i})}\le C(\log R)^{k}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_n_over_phi_expansion, lem_truncated_divisor_sum}
+Write $r_{i}=d_{i}s_{i}$ and $s':=\prod_{i}s_{i}$. Because $\prod_{i}r_{i}$
+is squarefree, the $d_{i}$ are pairwise
+coprime and coprime to $s'$, and
+$\prod_{i}\varphi(r_{i})=\varphi(\prod_{i}d_{i})\varphi(s')$ by multiplicativity of $\varphi$ on coprime factors. Hence the
+left-hand side is at most
+\[\frac{\prod\nolimits_{i}d_{i}}{\varphi(\prod\nolimits_{i}d_{i})}\sum_{\substack{s'\le R/\prod\nolimits_{i}d_{i} \\ \mu(s')^{2}=1,(s',W\prod\nolimits_{i}d_{i})=1}}\frac{\tau_{k}(s')}{\varphi(s')},\]
+ since a squarefree
+$s'$ arises from at most $\tau_{k}(s')$ tuples $(s_{1},\ldots,s_{k})$ with $\prod_{i}s_{i}=s'$. For the prefactor,
+the Dirichlet expansion of Lemma~\ref{lem_n_over_phi_expansion} gives $\prod_{i}d_{i}/\varphi(\prod_{i}d_{i})=\sum_{D\mid\prod_{i}d_{i}}\mu(D)^{2}/\varphi(D)$, which is bounded by $\sum_{D\mid\prod_{i}d_{i}}\mu(D)^{2}\tau_{k}(D)/\varphi(D)$; and every prime dividing
+$\prod_{i}d_{i}$ is at most $R$. The remaining $s'$-sum is a truncated coprime divisor
+sum at modulus $(W\prod_{i}d_{i})$, so Lemma~\ref{lem_truncated_divisor_sum} bounds it by $C(k)(\log R)^{k}$ with a constant that does
+not depend on that modulus — the uniformity there is exactly what is
+needed, since the modulus varies with $\mathbf{d}$. Both factors are thus
+dominated by the truncated sum $\sum_{u\le R}\mu(u)^{2}\tau_{k}(u)/\varphi(u)$ of Lemma~\ref{lem_mertens_tau_k} — more precisely, the whole
+expression is bounded by the Euler product $\prod_{p\le R}(1+k/(p-1))$,
+and the argument of Lemma~\ref{lem_mertens_tau_k}
+bounds this by $C(k)(\log R)^{k}$ for
+$R\ge2$.
+\end{proof}
+
+\begin{lemma}[Convergent sum bound for $\varphi$]
+\label{lem_convergent_sum_phi}
+\lean{PrimeGaps.lem_convergent_sum_phi}
+\leanok
+\uses{def_mobius, def_totient}
+$\sum\limits_{s\ge1}\frac{\mu(s)^{2}}{\varphi(s)^{2}}<\infty.$
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_phi_lower_sf}
+The summand is non-negative, so it suffices to
+majorise it by a convergent series. The inequality $s\le\varphi(s)\tau(s)$ established in
+the proof of Lemma~\ref{lem_phi_lower_sf} gives $1/\varphi(s)\le\tau(s)/s$, whence
+\[\frac{\mu(s)^{2}}{\varphi(s)^{2}}\le\frac{\tau(s)^{2}}{s^{2}}=\frac{\tau(s)}{\sqrt{s}}\cdot\frac{\tau(s)}{s^{3/2}}\le\frac{2\tau(s)}{s^{3/2}},\]
+ the last step by the
+elementary bound $\tau(s)\le2\sqrt{s}$ (divisors pair up as $u\leftrightarrow s/u$ about $\sqrt{s}$). The Dirichlet series $\sum_{s\ge1}\tau(s)s^{-3/2}=(\sum_{s\ge1}s^{-3/2})^{2}$
+converges since $3/2>1$, so the
+partial sums of the original series are uniformly bounded, and a series
+of non-negative terms with bounded partial sums converges.
+\end{proof}
+
+\begin{lemma}[Convergent sum bound for $g$]
+\label{lem_convergent_sum_g}
+\lean{PrimeGaps.convergent_sum_g}
+\leanok
+\uses{def_g_func, def_mobius}
+With $g$ the multiplicative function of
+Definition~\ref{def_g_func} ($g(p)=p-2$),
+\[\sum_{\substack{s\ge1 \\ (s,2)=1}}\frac{\mu(s)^{2}}{g(s)^{2}}<\infty,\]
+ the
+summand being read as $0$ whenever
+$\mu(s)^{2}=0$; the sum is thus
+supported on odd squarefree $s$, for
+which $g(s)=\prod_{p\mid s}(p-2)>0$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_BM}
+The summand is non-negative and multiplicative,
+supported on odd squarefree integers. Its local factor at an odd prime
+$p$ is $1+(p-2)^{-2}$, and at $p=2$
+it is $1$. Since $(p-2)^{-2}\le9p^{-2}$ for every odd
+prime $p$ (indeed $p-2\ge p/3$ for $p\ge3$), the series $\sum_{p}(p-2)^{-2}$ converges, so $\prod_{p\text{ odd}}(1+(p-2)^{-2})<\infty$. Every partial sum over a finite set of integers is
+bounded by this Euler product, whence convergence.
+\end{proof}
+
+\begin{lemma}[Euler product for $\zeta(2)$]
+\label{slem_zeta_2_euler_product}
+\lean{PrimeGaps.eulerProduct_zetaTwo, PrimeGaps.multipliable_eulerProduct_zetaTwo, PrimeGaps.summable_zetaTwo}
+\leanok
+With $\zeta(2)=\sum_{n\ge1}n^{-2}$,
+\[\zeta(2)=\prod_{p}(1-\frac{1}{p^{2}})^{-1},\]
+ both the series and the product
+being convergent.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+By unique factorisation, every $n\ge1$ has a unique representation $n=\prod_{p}p^{a_{p}}$ with $a_{p}\ge0$ and only finitely many $a_{p}$ non-zero, so $n^{-2}=\prod_{p}p^{-2a_{p}}$. The series
+$\sum_{n}n^{-2}$ converges absolutely
+(it is bounded by $1+\int_{1}^{\infty}t^{-2}dt=2$), which licenses reorganising it as a product
+over primes of the geometric series $\sum_{a\ge0}p^{-2a}=(1-p^{-2})^{-1}$; the rearrangement is
+justified by letting $P\to\infty$
+in the partial product over $p\le P$, whose expansion exhausts all $n\ge1$ in the limit.
+\end{proof}
+
+\begin{definition}[The auxiliary Dirichlet sum $A(M)$]
+\label{def_AM}
+\lean{PrimeGaps.A}
+\leanok
+\uses{def_M_k, def_mobius}
+For every positive integer $M$, set
+\[A(M):=\sum_{\substack{e\ge1 \\ (e,M)=1}}\frac{\mu(e)}{e^{2}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Absolute convergence and the bound $|A(M)|\le\zeta(2)$]
+\label{slem_AM_bound_by_zeta2}
+\lean{PrimeGaps.A_abs_le_zetaTwo}
+\leanok
+\uses{def_AM, def_M_k}
+For every
+positive integer $M$ the series of
+Definition~\ref{def_AM} converges absolutely, and $|A(M)|\le\zeta(2)$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The blueprint also asserts that the series defining A(M) converges absolutely, but the Lean statement only bounds the tsum |A M| <= zetaTwo and says nothing about summability.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{slem_zeta_2_euler_product}
+Each summand satisfies $|\mu(e)/e^{2}|\le1/e^{2}$, so
+\[\sum_{\substack{e\ge1 \\ (e,M)=1}}\Big|\frac{\mu(e)}{e^{2}}\Big|\le\sum_{e\ge1}\frac{1}{e^{2}}=\zeta(2)<\infty.\]
+ This is absolute convergence, and the triangle inequality
+applied to the (absolutely convergent) sum gives $|A(M)|\le\zeta(2)$.
+\end{proof}
+
+\begin{lemma}[Closed form for $A(M)$ in terms of $\zeta(2)$]
+\label{slem_AM_value}
+\lean{PrimeGaps.A_closed_form}
+\leanok
+\uses{def_AM, def_M_k, slem_AM_bound_by_zeta2, slem_zeta_2_euler_product}
+\emph{For every positive integer
+$M$ (squarefreeness is not required),
+
+\[A(M)=\frac{1/\zeta(2)}{\prod\nolimits_{p\mid M}(1-1/p^{2})}.\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+By Sublemma~\ref{slem_AM_bound_by_zeta2}
+the defining series converges absolutely, so it may be expanded as an
+Euler product. Its local factor at a prime $p\mid M$ is $1$ (only $e=1$ contributes at that prime), and at
+a prime $p\nmid M$ it is $\sum_{a\ge0}\mu(p^{a})p^{-2a}=1-p^{-2}$, since $\mu(p^{a})=0$
+for $a\ge2$. Hence
+\[A(M)=\prod_{p\nmid M}(1-\frac{1}{p^{2}}).\]
+ Splitting the product over all primes as
+$\prod_{p}=\prod_{p\mid M}\cdot\prod_{p\nmid M}$ and invoking $\prod_{p}(1-p^{-2})=1/\zeta(2)$ (Sublemma~\ref{slem_zeta_2_euler_product}) gives the stated
+closed form. Note that only the set of prime divisors of $M$ enters, which is why no squarefreeness
+hypothesis is needed.
+\end{proof}
+
+\begin{definition}[The auxiliary Dirichlet sum $B(M)$]
+\label{def_BM}
+\lean{PrimeGaps.B}
+\leanok
+\uses{def_M_k, def_mobius}
+For every positive integer $M$, set
+\[B(M):=\sum_{\substack{e\ge1 \\ (e,M)=1}}\frac{\mu(e)\log e}{e^{2}}.\]
+ The series converges absolutely, since $|\mu(e)\log e/e^{2}|\le(\log e)/e^{2}$ and
+$\sum_{e\ge1}(\log e)/e^{2}<\infty$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The prime-cost quantity $\ell_{m}$]
+\label{def_ell_m}
+\lean{PrimeGaps.ellV}
+\leanok
+For a positive integer $m$, set
+\[\ell_{m}:=\sum_{p\mid m}\frac{\log p}{p-1},\]
+ the sum running over the distinct prime divisors of $m$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Coprime harmonic sum]
+\label{slem_coprime_harmonic}
+\lean{PrimeGaps.coprime_reciprocal_sum_asymptotic}
+\leanok
+\uses{def_ell_m, def_mobius, def_totient}
+\emph{There is an
+absolute constant $C>0$ such
+that, for every squarefree integer $m\ge1$ and every real $Z\ge1$,
+
+\[\Big|\sum_{\substack{n\le Z \\ (n,m)=1}}\frac{1}{n}-\frac{\varphi(m)}{m}(\log Z+\gamma_{0}+\ell_{m})\Big|\le C\frac{\tau(m)}{Z},\]
+ where $\gamma_{0}$ is the Euler–Mascheroni
+constant.}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_euler_product_mu_over_d}
+Detect the coprimality condition by $\mathbf{1}[(n,m)=1]=\sum_{d\mid(n,m)}\mu(d)$ and swap the two finite sums:
+\[\sum_{\substack{n\le Z \\ (n,m)=1}}\frac{1}{n}=\sum_{d\mid m}\mu(d)\sum_{\substack{n\le Z \\ d\mid n}}\frac{1}{n}=\sum_{d\mid m}\frac{\mu(d)}{d}\sum_{n'\le Z/d}\frac{1}{n'}.\]
+ The classical harmonic estimate $\sum_{n'\le Y}1/n'=\log Y+\gamma_{0}+O(1/Y)$ gives
+\[\sum_{\substack{n\le Z \\ (n,m)=1}}\frac{1}{n}=(\log Z+\gamma_{0})\sum_{d\mid m}\frac{\mu(d)}{d}-\sum_{d\mid m}\frac{\mu(d)\log d}{d}+O(\frac{\tau(m)}{Z}),\]
+ the error using $\sum_{d\mid m}|\mu(d)|=\tau(m)$ for
+squarefree $m$. Now $\sum_{d\mid m}\mu(d)/d=\prod_{p\mid m}(1-1/p)=\varphi(m)/m$, and differentiating the identity $\sum_{d\mid m}\mu(d)d^{-s}=\prod_{p\mid m}(1-p^{-s})$ at $s=1$ gives
+
+\[-\sum_{d\mid m}\frac{\mu(d)\log d}{d}=\prod_{p\mid m}(1-\frac{1}{p})\sum_{p\mid m}\frac{p^{-1}\log p}{1-p^{-1}}=\frac{\varphi(m)}{m}\ell_{m}.\]
+ Combining the three
+displays proves the claim, with an absolute implied constant.
+\end{proof}
+
+\begin{lemma}[Mertens sum $\sum1/n$ restricted to $(n,\mathcal{W})=1$]
+\label{lem_mertens_reciprocal_W}
+\lean{PrimeGaps.mertens_reciprocal_general}
+\leanok
+\uses{def_ell_m, def_mobius, def_totient, slem_coprime_harmonic}
+\emph{There is an
+absolute constant $C>0$ with the
+following property. Let $\mathcal{W}\ge1$ be a squarefree integer and let $x$ be a real number with
+\[x\ge\frac{\mathcal{W}\tau(\mathcal{W})}{\varphi(\mathcal{W})}.\]
+
+Then
+\[\Big|\sum_{\substack{n\le x \\ (n,\mathcal{W})=1}}\frac{1}{n}-\frac{\varphi(\mathcal{W})}{\mathcal{W}}\log x\Big|\le C\frac{\varphi(\mathcal{W})}{\mathcal{W}}(1+\log\log(\mathrm{e}\mathcal{W})).\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_mertens_first}
+Sublemma~\ref{slem_coprime_harmonic}
+applied with $m=\mathcal{W}$ and
+$Z=x$ gives
+\[\sum_{\substack{n\le x \\ (n,\mathcal{W})=1}}\frac{1}{n}=\frac{\varphi(\mathcal{W})}{\mathcal{W}}(\log x+\gamma_{0}+\ell_{\mathcal{W}})+O(\frac{\tau(\mathcal{W})}{x}).\]
+ The hypothesis
+on $x$ is exactly $\tau(\mathcal{W})/x\le\varphi(\mathcal{W})/\mathcal{W}$, so the error term is $O(\varphi(\mathcal{W})/\mathcal{W})$; the
+same bound covers the constant $\gamma_{0}\varphi(\mathcal{W})/\mathcal{W}$.
+It remains to bound $\ell_{\mathcal{W}}=\sum_{p\mid\mathcal{W}}(\log p)/(p-1)$. Split the prime
+divisors of $\mathcal{W}$ at $1+\log\mathcal{W}$. For $p>1+\log\mathcal{W}$, use $\sum_{p\mid\mathcal{W}}\log p=\log\mathcal{W}$ (valid since $\mathcal{W}$ is squarefree) and $p-1>\log\mathcal{W}$ to bound that
+part by $1$; more crudely, the
+contribution is $O(1)$. For $p\le1+\log\mathcal{W}$, use $(\log p)/(p-1)\le2(\log p)/p$ and the
+elementary Mertens bound $\sum_{p\le t}(\log p)/p\le\log t+O(1)$ of Lemma~\ref{lem_mertens_first} with
+$t=1+\log\mathcal{W}$, which
+gives $O(\log(1+\log\mathcal{W}))=O(1+\log\log(\mathrm{e}\mathcal{W}))$. Hence $\ell_{\mathcal{W}}\ll1+\log\log(\mathrm{e}\mathcal{W})$, and collecting all error
+contributions proves the lemma. The normalisation $1+\log\log(\mathrm{e}\mathcal{W})$
+rather than $\log\log\mathcal{W}$ is
+used so that the error term is defined and non-negative for every $\mathcal{W}\ge1$; for large $\mathcal{W}$ the two agree up to an
+additive constant.
+\end{proof}
+
+\begin{definition}[The coprime density partial sum $A_{m}(x)$]
+\label{def_A_m_x}
+\lean{PrimeGaps.MaynardOffDiagonal.sumA}
+\leanok
+\uses{def_mobius, def_totient}
+For a positive integer $m$ and a real number $x$, set
+\[A_{m}(x):=\sum_{\substack{f\le x \\ (f,m)=1}}\frac{\mu(f)^{2}}{\varphi(f)},\]
+ the sum running over the
+positive integers $f\le x$ coprime
+to $m$; thus $A_{m}(x)=0$ for $x<1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Coprime density sum]
+\label{slem_coprime_density}
+\lean{PrimeGaps.exists_abs_sumA_sub_le}
+\leanok
+\uses{def_A_m_x, def_ell_m, def_totient, slem_coprime_harmonic}
+\emph{There is an
+absolute constant $C>0$ such
+that, for every squarefree integer $m\ge1$ and every real $x\ge2$,
+
+\[\Big|A_{m}(x)-\frac{\varphi(m)}{m}(\log x+\ell_{m})\Big|\le C(\frac{\varphi(m)}{m}+\frac{\tau(m)\log(2mx)}{\sqrt{x}}).\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\emph{Step 1: a Dirichlet cofactor.} Let $\kappa$ be the multiplicative function
+defined by the Dirichlet convolution identity $\mu^{2}/\varphi=\kappa*(1/\mathrm{id})$, i.e.~
+\[\frac{\mu(f)^{2}}{\varphi(f)}=\sum_{de=f}\kappa(d)\frac{1}{e}.\]
+ Comparing local Euler factors shows
+$\kappa(1)=1$, $\kappa(p)=1/(p(p-1))$, $\kappa(p^{2})=-1/(p(p-1))$ and $\kappa(p^{j})=0$ for $j\ge3$; in particular $\kappa$ is supported on cube-free
+integers, its local factor $1+\kappa(p)+\kappa(p^{2})$ equals $1$ at
+every prime, and
+\[\begin{array}{rcl}\displaystyle \sum_{d\ge1}|\kappa(d)|\sqrt{d} & < & \infty, \\ \displaystyle \sum_{d\ge1}|\kappa(d)|\log(2d) & < & \infty.\end{array}\]
+ Both convergence statements follow from the
+Euler-product bound $\sum_{j\ge0}|\kappa(p^{j})|p^{j/2}\le\exp(2p^{-3/2})$, together
+with the elementary partial-summation bound $\sum_{d\le X}|\kappa(d)|d\ll\sqrt{X}\log(2X)$, which in turn comes from writing a cube-free $d$ uniquely as $b^{2}a$ with $a$ squarefree, $(a,b)=1$, and using $\sum_{b\le\sqrt{X}}1/\varphi(b)\ll1+\log X$. Consequently, for every $Y\ge1$,
+\[\begin{array}{rcl}\displaystyle \sum_{d\ge Y}|\kappa(d)| & \ll & \frac{\log(2Y)}{\sqrt{Y}}, \\ \displaystyle \sum_{d\ge Y}|\kappa(d)|\log(d/Y) & \ll & \frac{\log(2Y)}{\sqrt{Y}}\end{array}\]
+ (a dyadic decomposition of the range $d\ge Y$).
+
+\emph{Step 2: the hyperbola identity.} Summing $\mu^{2}/\varphi=\kappa*(1/\mathrm{id})$ over $f\le x$ with $(f,m)=1$ and
+noting that $(f,m)=1$ is
+equivalent to $(d,m)=(e,m)=1$
+for $f=de$,
+\[A_{m}(x)=\sum_{\substack{d\le x \\ (d,m)=1}}\kappa(d)\sum_{\substack{e\le x/d \\ (e,m)=1}}\frac{1}{e}.\]
+
+\emph{Step 3: insert the harmonic asymptotic.} Apply Sublemma~\ref{slem_coprime_harmonic} to the inner sum for each
+$d$, obtaining the main term $\frac{\varphi(m)}{m}(\log(x/d)+\gamma_{0}+\ell_{m})$ and an error $O(\tau(m)d/x)$; the errors sum, against
+$\sum_{d\le x}|\kappa(d)|d\ll\sqrt{x}\log(2x)$, to $O(\tau(m)\log(2x)/\sqrt{x})$. For
+the main term, complete the $d$-sum
+to all $d\ge1$ coprime to $m$; by Step~1 the discarded tail $d>x$ contributes $O(\tau(m)\log(2mx)/\sqrt{x})$
+(using $\ell_{m}\le\log m$ to absorb
+the $m$ into the logarithm). Since
+$\kappa$ has local mass $1$ at every prime, $\sum_{(d,m)=1}\kappa(d)=1$, and the
+completed main term is
+\[\frac{\varphi(m)}{m}(\log x+\gamma_{0}+\ell_{m})-\frac{\varphi(m)}{m}\sum_{\substack{d\ge1 \\ (d,m)=1}}\kappa(d)\log d.\]
+ The last sum is $O(1)$ by the second convergence statement
+of Step~1, and $\gamma_{0}\varphi(m)/m=O(\varphi(m)/m)$. Collecting all contributions gives the stated
+bound, with an absolute constant.
+\end{proof}
+
+\begin{definition}[The auxiliary sum $T_{d}$]
+\label{def_T_d}
+\lean{PrimeGaps.TInner}
+\leanok
+\uses{def_mobius}
+Let $R\ge1$ be real and let $W\ge1$ and $d\ge1$ be integers.
+Set
+\[T_{d}:=\sum_{\substack{v\le R/d \\ (v,dW)=1}}\frac{\mu(v)^{2}}{v}.\]
+ The sum is empty, and hence
+$T_{d}=0$, once $d>R$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Outer-sum decomposition for $\sum\mu^{2}/\varphi$]
+\label{slem_mertens_W_outer_decomp}
+\lean{PrimeGaps.sum_moebius_sq_div_totient_eq_sum_mul_TInner}
+\leanok
+\uses{def_T_d, def_mobius, def_totient}
+For every
+integer $R\ge1$ and every integer
+$W\ge1$,
+\[\sum_{\substack{u\le R \\ (u,W)=1}}\frac{\mu(u)^{2}}{\varphi(u)}=\sum_{\substack{d\le R \\ (d,W)=1}}\frac{\mu(d)^{2}}{d\varphi(d)}T_{d},\]
+ with $T_{d}$ as in Definition~\ref{def_T_d}.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{slem_mu_phi_divisor_sum}
+Substitute the identity $1/\varphi(u)=(1/u)\sum_{d\mid u}\mu(d)^{2}/\varphi(d)$ of Sublemma~\ref{slem_mu_phi_divisor_sum} — legitimate because
+$\mu(u)^{2}\not=0$ restricts the outer
+sum to squarefree $u$ — and swap the
+two finite summations:
+\[\sum_{\substack{u\le R \\ (u,W)=1}}\frac{\mu(u)^{2}}{\varphi(u)}=\sum_{\substack{d\le R \\ (d,W)=1}}\frac{\mu(d)^{2}}{\varphi(d)}\sum_{\substack{u\le R,d\mid u \\ (u,W)=1}}\frac{\mu(u)^{2}}{u}.\]
+ Fix a squarefree $d$ with
+$(d,W)=1$ and write $u=dv$ with $v\le R/d$. On the support of $\mu(u)^{2}$ the integer $u$ is squarefree, which for $u=dv$ is equivalent to $v$ squarefree with $(v,d)=1$; and $(u,W)=1$ together with $(d,W)=1$ is equivalent to $(v,W)=1$. So the conditions on $u$ become “$v$ squarefree and $(v,dW)=1$”. Since $\mu(u)^{2}/u=\mu(v)^{2}/(dv)$ on that
+support, the inner sum equals $T_{d}/d$, which is the claim.
+\end{proof}
+
+\begin{lemma}[Möbius squarefree-inversion step for
+$T_{d}$]
+\label{slem_T_d_mobius}
+\lean{PrimeGaps.T_decomposition}
+\leanok
+\uses{def_T_d, def_mobius}
+For every real $R\ge1$, every integer $W\ge1$ and every integer $d\ge1$ (no squarefreeness or coprimality
+is required),
+\[T_{d}=\sum_{\substack{e\le\sqrt{R/d} \\ (e,dW)=1}}\frac{\mu(e)}{e^{2}}\sum_{\substack{w\le R/(de^{2}) \\ (w,dW)=1}}\frac{1}{w}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Start from the squarefree-detection identity $\mu(v)^{2}=\sum_{e^{2}\mid v}\mu(e)$, valid
+for every positive integer $v$: both
+sides are multiplicative, and at a prime power $p^{a}$ the right-hand side is $1$ for $a\in\{0,1\}$ and $1+\mu(p)=0$ for $a\ge2$, matching
+$\mu(p^{a})^{2}$. Insert it into $T_{d}=\sum_{v\le R/d,(v,dW)=1}\mu(v)^{2}/v$ and swap the two finite sums. Writing $v=e^{2}w$ turns the constraint $e^{2}\mid v$ into a free $w$-sum with $w\le R/(de^{2})$, and the constraint $(v,dW)=1$ into $(e,dW)=(w,dW)=1$; the $e$-range is $e\le\sqrt{R/d}$ because $e^{2}\le v\le R/d$. Since $1/v=(1/e^{2})(1/w)$, the displayed identity follows. (When $(e,dW)>1$ the inner sum is empty, so
+restricting the $e$-sum to $(e,dW)=1$ changes nothing.)
+\end{proof}
+
+\begin{lemma}[Inner $w$-sum via Mertens for $e\le R^{1/8}$]
+\label{slem_T_d_inner_w_sum}
+\lean{PrimeGaps.slem_T_d_inner_w_sum}
+\leanok
+\uses{def_R, def_W_trick, lem_W_size, lem_mertens_reciprocal_W}
+There is a constant
+$C>0$ such that, for all
+sufficiently large $N$, the following
+holds for every squarefree $d$ with
+$(d,W)=1$ and $d\le R^{1/2}$ and every integer $e$ with $1\le e\le R^{1/8}$ and $(e,dW)=1$. Let $\mathcal{W}=dW$.
+Then
+\[\Big|\sum_{\substack{w\le R/(de^{2}) \\ (w,\mathcal{W})=1}}\frac{1}{w}-\frac{\varphi(\mathcal{W})}{\mathcal{W}}(\log R-\log d-2\log e)\Big|\le C\frac{\varphi(\mathcal{W})}{\mathcal{W}}(1+\log\log(\mathrm{e}\mathcal{W})).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_totient}
+Since $d$ is
+squarefree, $W$ is squarefree
+(Definition~\ref{def_W_trick}) and $(d,W)=1$, the modulus $\mathcal{W}=dW$ is a positive squarefree integer. We apply Lemma~\ref{lem_mertens_reciprocal_W} with this modulus and
+with $x:=R/(de^{2})$, and must verify
+$x\ge\mathcal{W}\tau(\mathcal{W})/\varphi(\mathcal{W})$.
+
+\emph{Lower bound on $x$.} From
+$d\le R^{1/2}$ and $e\le R^{1/8}$ we get $de^{2}\le R^{1/2}\cdot R^{1/4}=R^{3/4}$,
+hence $x=R/(de^{2})\ge R^{1/4}$.
+
+\emph{Upper bound on $\mathcal{W}\tau(\mathcal{W})/\varphi(\mathcal{W})$.}
+For squarefree $n$ the quantity $n\tau(n)/\varphi(n)$ factors over the
+primes dividing $n$, each
+contributing $2p/(p-1)\le4$; hence
+$\mathcal{W}\tau(\mathcal{W})/\varphi(\mathcal{W})\le4^{\omega(\mathcal{W})}$. Next, for any fixed integer $B\ge2$, splitting the prime divisors of
+$n$ at $B$ gives $\omega(n)\le\pi(B)+\log n/\log B$,
+hence $4^{\omega(n)}\le4^{\pi(B)}n^{\log4/\log B}$. Choose $B:=4^{8}=65536$, so that $\log4/\log B=1/8$ and, with $K:=4^{\pi(B)}$ an absolute constant,
+\[\frac{\mathcal{W}\tau(\mathcal{W})}{\varphi(\mathcal{W})}\le K\mathcal{W}^{1/8}.\]
+ By Lemma~\ref{lem_W_size} we have
+$W\ll(\log\log N)^{2}$, and $d\le R^{1/2}$, so $\mathcal{W}=dW\le R^{1/2}(\log\log N)^{2}$ and therefore
+\[\frac{\mathcal{W}\tau(\mathcal{W})}{\varphi(\mathcal{W})}\le KR^{1/16}(\log\log N)^{1/4}.\]
+ Since $R=N^{\vartheta/2-\delta}$ is a fixed
+positive power of $N$, the right-hand
+side is $\le R^{1/4}\le x$ for all
+sufficiently large $N$, the factor
+$(\log\log N)^{1/4}$ being of lower
+order than $R^{3/16}$. This verifies
+the hypothesis.
+
+With the hypothesis verified, Lemma~\ref{lem_mertens_reciprocal_W} gives
+\[\Big|\sum_{\substack{w\le R/(de^{2}) \\ (w,\mathcal{W})=1}}\frac{1}{w}-\frac{\varphi(\mathcal{W})}{\mathcal{W}}\log\frac{R}{de^{2}}\Big|\le C\frac{\varphi(\mathcal{W})}{\mathcal{W}}(1+\log\log(\mathrm{e}\mathcal{W})),\]
+ and $\log(R/(de^{2}))=\log R-\log d-2\log e$.
+\end{proof}
+
+\begin{lemma}[Evaluation of $T_{d}$]
+\label{slem_T_d_eval}
+\lean{PrimeGaps.slem_T_d_eval}
+\leanok
+\uses{def_AM, def_BM, def_R, def_T_d, def_W_trick}
+There is a constant $C>0$ such that, for all sufficiently
+large $N$ and every squarefree $d$ with $(d,W)=1$ and $d\le R^{1/2}$. Let
+$\mathcal{W}=dW$. Then
+\[\Big|T_{d}-\frac{\varphi(\mathcal{W})}{\mathcal{W}}[A(\mathcal{W})\log(R/d)-2B(\mathcal{W})]\Big|\le C\frac{\varphi(\mathcal{W})}{\mathcal{W}}(\log(2d)+\log\log W)+C\frac{\log R}{R^{1/8}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_totient, slem_T_d_inner_w_sum, slem_T_d_mobius}
+Sublemma~\ref{slem_T_d_mobius}
+rewrites $T_{d}$ as an $e$-sum weighted by $\mu(e)/e^{2}$ times an inner $w$-sum. Split the $e$-range at $e=R^{1/8}$.
+
+\emph{Range $e\le R^{1/8}$.}
+Sublemma~\ref{slem_T_d_inner_w_sum} evaluates the inner sum for
+each such $e$, with error $O(\frac{\varphi(\mathcal{W})}{\mathcal{W}}(1+\log\log(\mathrm{e}\mathcal{W})))$. Summing the main term
+against $\mu(e)/e^{2}$ over $e\le R^{1/8}$ coprime to $\mathcal{W}$ produces
+\[\frac{\varphi(\mathcal{W})}{\mathcal{W}}[\log(R/d)\sum_{\substack{e\le R^{1/8} \\ (e,\mathcal{W})=1}}\frac{\mu(e)}{e^{2}}-2\sum_{\substack{e\le R^{1/8} \\ (e,\mathcal{W})=1}}\frac{\mu(e)\log e}{e^{2}}].\]
+
+Completing both $e$-sums to infinity
+replaces them by $A(\mathcal{W})$ and
+$B(\mathcal{W})$ of Definitions~\ref{def_AM}
+and~\ref{def_BM}; by the tail bounds $\Big|A(M)-\sum_{e\le m}\Big|\le1/m$
+and $\Big|B(M)-\sum_{e\le m}\Big|\le(\log m+1)/m$ (each a comparison with $\sum_{e>m}e^{-2}$ and $\sum_{e>m}(\log e)e^{-2}$
+respectively), applied at $m=\lfloor R^{1/8}\rfloor$, the cost is $O(\log R\cdot R^{-1/8})$. The accumulated error terms contribute $O(\frac{\varphi(\mathcal{W})}{\mathcal{W}}(1+\log\log(\mathrm{e}\mathcal{W})))$ after summation
+against $\sum_{e}e^{-2}\le2$.
+
+\emph{Range $e>R^{1/8}$.}
+Here use the trivial bounds $|\mu(e)/e^{2}|\le1/e^{2}$ and $\sum_{w\le R/(de^{2})}1/w\le1+\log R$, so this part is
+\[\ll\log R\sum_{e>R^{1/8}}\frac{1}{e^{2}}\ll\frac{\log R}{R^{1/8}}.\]
+
+\emph{Normalising the error.} Finally $\log\log(\mathrm{e}\mathcal{W})=\log\log(\mathrm{e}dW)\ll\log(2d)+\log\log W$ for $W\ge\mathrm{e}$, which converts the
+middle error into the stated shape. Adding the three contributions gives
+the sublemma.
+\end{proof}
+
+\begin{lemma}[Tail bound for $d>R^{1/2}$]
+\label{slem_mertens_W_tail_d}
+\lean{PrimeGaps.tailSum_ll}
+\leanok
+\uses{def_R, def_T_d, def_W_trick}
+There is a constant
+$C>0$ such that, for all
+sufficiently large $N$,
+\[\Big|\sum_{\substack{d>\sqrt{R},d\text{ squarefree} \\ (d,W)=1}}\frac{\mu(d)^{2}}{d\varphi(d)}T_{d}\Big|\le C\frac{(\log R)^{3}}{\sqrt{R}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_mertens_tau_k, lem_phi_lower_sf}
+From $\mu(v)^{2}/v\le1/v$ and $\sum_{v\le R/d}1/v\le1+\log R$ we get $0\le T_{d}\le1+\log R\ll\log R$ for $R\ge2$, uniformly in $d$ and
+$W$. By Lemma~\ref{lem_phi_lower_sf}, $1/(d\varphi(d))\le\tau(d)/d^{2}$. Lemma~\ref{lem_mertens_tau_k} with $k=2$ gives $\sum_{d\le X}\mu(d)^{2}\tau(d)/\varphi(d)\ll(\log X)^{2}$, hence also $\sum_{d\le X}\mu(d)^{2}\tau(d)/d\ll(\log X)^{2}$; partial summation converts
+this into the tail estimate
+\[\sum_{d>Y}\frac{\mu(d)^{2}\tau(d)}{d^{2}}\ll\frac{(\log Y)^{2}+1}{Y}.\]
+
+Applying it with $Y=\sqrt{R}$ bounds
+$\sum_{d>\sqrt{R}}\mu(d)^{2}/(d\varphi(d))\ll(\log R)^{2}/\sqrt{R}$, and multiplying by the uniform bound
+$T_{d}\ll\log R$ gives the
+claim.
+\end{proof}
+
+\begin{lemma}[Leading-coefficient telescoping
+identity]
+\label{slem_mertens_W_leading_coeff}
+\lean{PrimeGaps.main_thm}
+\leanok
+\uses{def_AM, slem_AM_bound_by_zeta2, slem_AM_value, slem_zeta_2_euler_product}
+For every integer $W\ge1$,
+\[\sum_{\substack{d\ge1 \\ (d,W)=1}}\frac{\mu(d)^{2}}{d^{2}}A(dW)=1.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Write $f(d):=\mu(d)^{2}A(dW)/d^{2}$. By Sublemma~\ref{slem_AM_value}, $A(dW)=(1/\zeta(2))/\prod_{p\mid dW}(1-p^{-2})$, so for squarefree $d$ coprime to $W$
+\[f(d)=A(W)\prod_{p\mid d}\frac{1/p^{2}}{1-1/p^{2}}.\]
+ In particular
+$f(1)=A(W)$, and $f$ is multiplicative up to the normalising
+constant $A(W)$: for coprime
+squarefree $d_{1},d_{2}$ both coprime to
+$W$ one has $f(d_{1}d_{2})A(W)=f(d_{1})f(d_{2})$; and at a
+prime $p\nmid W$, $f(p)=p^{-2}A(W)/(1-p^{-2})$. Since the
+values of $f$ at distinct primes
+multiply in this normalised sense, and $\mu(d)^{2}$ restricts the sum to squarefree
+$d$, each prime $p\nmid W$ contributes independently
+either $1$ or $p^{-2}(1-p^{-2})^{-1}$, giving
+\[\sum_{\substack{d\ge1 \\ (d,W)=1}}\frac{\mu(d)^{2}}{d^{2}}A(dW)=A(W)\prod_{p\nmid W}(1+\frac{1}{p^{2}}\cdot\frac{1}{1-1/p^{2}}).\]
+ (The rearrangement is licensed by absolute
+convergence: $|A(dW)|\le\zeta(2)$
+by Sublemma~\ref{slem_AM_bound_by_zeta2} and $\sum_{d}d^{-2}<\infty$.) The
+elementary identity $1+x/(1-x)=1/(1-x)$ with $x=p^{-2}$
+turns the local factor into $(1-p^{-2})^{-1}$, so the product equals $\prod_{p\nmid W}(1-p^{-2})^{-1}$.
+Combining with $A(W)=(1/\zeta(2))/\prod_{p\mid W}(1-p^{-2})$,
+\[\sum_{\substack{d\ge1 \\ (d,W)=1}}\frac{\mu(d)^{2}}{d^{2}}A(dW)=\frac{1/\zeta(2)}{\prod\nolimits_{p\mid W}(1-p^{-2})\prod\nolimits_{p\nmid W}(1-p^{-2})}=\frac{1/\zeta(2)}{\prod\nolimits_{p}(1-p^{-2})}=1,\]
+ the last
+equality by Sublemma~\ref{slem_zeta_2_euler_product}.
+\end{proof}
+
+\begin{lemma}[Mertens sum over $u$ coprime to $W$]
+\label{lem_mertens_W}
+\lean{PrimeGaps.lem_mertens_W}
+\leanok
+\uses{def_R, def_W_trick, def_mobius, def_totient}
+Let $R$ and $W$ be as in Definitions~\ref{def_R} and~\ref{def_W_trick}. There is a constant $C>0$ such that, for all sufficiently
+large $N$,
+\[\Big|\sum_{\substack{u\le R \\ (u,W)=1}}\frac{\mu(u)^{2}}{\varphi(u)}-\frac{\varphi(W)}{W}\log R\Big|\le C\frac{\varphi(W)}{W}\log\log W.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_AM, def_BM, lem_W_size, slem_AM_bound_by_zeta2, slem_T_d_eval, slem_mertens_W_leading_coeff, slem_mertens_W_outer_decomp, slem_mertens_W_tail_d}
+By Sublemma~\ref{slem_mertens_W_outer_decomp} the left-hand sum
+equals $\sum_{d}\mu(d)^{2}T_{d}/(d\varphi(d))$. Sublemma~\ref{slem_mertens_W_tail_d}
+bounds the contribution of $d>\sqrt{R}$ by $O((\log R)^{3}/\sqrt{R})$, which is $o(\varphi(W)/W)$ for large $N$ since $\varphi(W)/W\gg1/\log\log N$ by Lemma~\ref{lem_W_size}. Restrict to $d\le\sqrt{R}$.
+
+Insert the expansion of Sublemma~\ref{slem_T_d_eval} and use
+$\varphi(dW)/(dW)=(\varphi(d)/d)(\varphi(W)/W)$, valid because $(d,W)=1$. This gives
+\[\sum_{\substack{u\le R \\ (u,W)=1}}\frac{\mu(u)^{2}}{\varphi(u)}=\frac{\varphi(W)}{W}[(\log R)\mathcal{S}_{1}-\mathcal{S}_{2}-2\mathcal{S}_{3}]+O(\frac{\varphi(W)}{W}\log\log W),\]
+ where, with
+all sums over squarefree $d$ coprime
+to $W$,
+\[\begin{array}{rcl}\mathcal{S}_{1} & := & \displaystyle \sum_{d}\frac{\mu(d)^{2}A(dW)}{d^{2}}, \\ \mathcal{S}_{2} & := & \displaystyle \sum_{d}\frac{\mu(d)^{2}(\log d)A(dW)}{d^{2}}, \\ \mathcal{S}_{3} & := & \displaystyle \sum_{d}\frac{\mu(d)^{2}B(dW)}{d^{2}},\end{array}\]
+ and the error term also absorbs the $\log(2d)$ contributions of Sublemma~\ref{slem_T_d_eval} (which sum, against $\mu(d)^{2}\varphi(d)/(d^{2}\varphi(d))\le d^{-2}$, to $O(1)$) and the
+$O(\log R/R^{1/8})$ terms. By
+Sublemma~\ref{slem_mertens_W_leading_coeff}, $\mathcal{S}_{1}=1$ once the $d$-sum is completed, and completing it
+costs $O(R^{-1/2})$ by Sublemma~\ref{slem_AM_bound_by_zeta2}. The sums $\mathcal{S}_{2}$ and $\mathcal{S}_{3}$ are $O(1)$ in absolute value: each is bounded
+by $\zeta(2)\sum_{d\ge1}(1+\log d)/d^{2}\ll1$, again using $|A(M)|,|B(M)|\ll1$ from Sublemma~\ref{slem_AM_bound_by_zeta2}
+and the corresponding trivial bound for $B$. Assembling and absorbing the $O(1)$ and $O(R^{-1/2}\log R)$ contributions into
+$O(\frac{\varphi(W)}{W}\log\log W)$ — legitimate since $\log\log W\ge1$ for $N$ large —
+gives the lemma.
+\end{proof}
+
+\begin{lemma}[$g_{*}$
+for the Maynard datum]
+\label{slem_gg_identification}
+\lean{PrimeGaps.maynardSieveDatum_gStar_not_coprime, PrimeGaps.maynardSieveDatum_gStar_squarefree_coprime}
+\leanok
+\uses{def_D_0, def_W_trick, def_g_func, def_g_star, def_maynard_sieve_datum}
+\emph{For the Maynard sieve datum (Definition~\ref{def_maynard_sieve_datum}) and every squarefree
+$r\ge1$,
+\[g_{*}(r)=\left\{\begin{array}{ll}\frac{\mu(r)^{2}}{g(r)}, & (r,W)=1, \\ 0, & (r,W)>1,\end{array}\right.\]
+
+with $g$ the multiplicative function
+of Definition~\ref{def_g_func}.}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_g_star_well_defined}
+Both sides are totally multiplicative in $r$, so it suffices to compare them at
+primes. If $p\mid W$ then $\gamma_{g}(p)=0$, so $g_{*}(p)=0$; total multiplicativity then
+forces $g_{*}(r)=0$ whenever some
+prime divisor of $r$ divides $W$, i.e.~whenever $(r,W)>1$. If $p\nmid W$ then $\gamma_{g}(p)=p/(p-1)$ and
+\[g_{*}(p)=\frac{\gamma_{g}(p)}{p-\gamma_{g}(p)}=\frac{p/(p-1)}{p-p/(p-1)}=\frac{1}{p-2}=\frac{1}{g(p)}.\]
+ For squarefree
+$r$ coprime to $W$ we have $\mu(r)^{2}=1$, and multiplying the
+prime-level identities over the (distinct) primes dividing $r$ gives $g_{*}(r)=1/g(r)$.
+\end{proof}
+
+\begin{lemma}[Singular product for $\gamma_{g}$]
+\label{slem_gg_singular_series}
+\lean{PrimeGaps.singularSeries_maynardSieveDatum_γ_asymptotic}
+\leanok
+\uses{def_D_0, def_W_trick, def_maynard_sieve_datum, not_singular_series}
+There are constants $C>0$ and $N_{0}$ such that, for every $N\ge N_{0}$ with $D_{0}\ge2$,
+\[\Big|\mathfrak{S}(\gamma_{g})-\frac{\varphi(W)}{W}\Big|\le C\frac{\varphi(W)}{W}\cdot\frac{1}{D_{0}},\]
+ with $\mathfrak{S}$ as in Notation~\ref{not_singular_series}. Equivalently, $\mathfrak{S}(\gamma_{g})=\frac{\varphi(W)}{W}(1+O(1/D_{0}))$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Split the defining product $\mathfrak{S}(\gamma_{g})=\prod_{p}(1-\gamma_{g}(p)/p)^{-1}(1-1/p)$ over $p\mid W$
+and $p\nmid W$. For $p\mid W$ one has $\gamma_{g}(p)=0$ and the local factor is
+$1-1/p$; the product of these over
+$p\mid W$ is $\varphi(W)/W$. For $p\nmid W$ one has $\gamma_{g}(p)=p/(p-1)$, so
+\[(1-\frac{\gamma_{g}(p)}{p})^{-1}(1-\frac{1}{p})=(1-\frac{1}{p-1})^{-1}\frac{p-1}{p}=\frac{(p-1)^{2}}{p(p-2)}=1+\frac{1}{p(p-2)}.\]
+ Every
+such $p$ exceeds $D_{0}$, so the tail product satisfies $1\le\prod_{p>D_{0}}(1+\frac{1}{p(p-2)})\le\exp(\sum_{p>D_{0}}\frac{1}{p(p-2)})\le\exp(2/D_{0})$, using $\sum_{n>t}n^{-2}\le2/t$ and $p(p-2)\ge p^{2}/3$ for $p\ge3$. Since
+$\mathrm{e}^{2/D_{0}}-1\le4/D_{0}$
+for $D_{0}\ge4$, the tail product is
+$1+O(1/D_{0})$, and multiplying by
+$\varphi(W)/W$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Size of the convolution defect]
+\label{slem_b_bound}
+\lean{PrimeGaps.SieveDatum.bDefect_bound}
+\leanok
+\uses{def_b_defect, def_g_star, def_sieve_datum}
+Let
+$b$ be the convolution defect of
+Definition~\ref{def_b_defect}. For every prime $p\nmid V$,
+\[|b(p)|\le\frac{2A_{3}}{A_{1}}\cdot\frac{1}{p^{2}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_g_star_well_defined}
+Fix a prime $p\nmid V$. The structural hypothesis of Definition~\ref{def_sieve_datum} gives $|\gamma(p)-1\mid\le A_{3}/p$, and Lemma~\ref{lem_g_star_well_defined} gives $p-\gamma(p)\ge A_{1}p$. Then
+\[b(p)=\frac{\gamma(p)}{p-\gamma(p)}-\frac{1}{p-1}=\frac{p(\gamma(p)-1)}{(p-\gamma(p))(p-1)},\]
+ so, using $p-1\ge p/2$,
+\[|b(p)|\le\frac{p\cdot A_{3}/p}{A_{1}p\cdot p/2}=\frac{2A_{3}}{A_{1}p^{2}}.\]
+\end{proof}
+
+\begin{definition}[The normalised defect $\tilde{b}$]
+\label{def_b_tilde}
+\nolean
+\uses{def_b_defect, def_totient}
+With $b$ as in Definition~\ref{def_b_defect}, set
+\[\tilde{b}(e):=b(e)\frac{\varphi(e)}{e}\qquad (e\ge1).\]
+ Like $b$,
+the function $\tilde{b}$ is
+multiplicative and supported on squarefree integers coprime to $V$, and $|\tilde{b}(e)|\le|b(e)|$ because $\varphi(e)/e\in[0,1]$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Uniform summability of the defect]
+\label{slem_b_defect_sum}
+\nolean
+\uses{def_b_defect, def_sieve_datum, slem_b_bound}
+There is a function $K=K(A_{1},A_{3})>0$, depending only on $A_{1}$
+and $A_{3}$, such that for every sieve
+datum with those parameters
+\[\sum_{e\ge1}|b(e)|\tau(e)\sqrt{e}\le K(A_{1},A_{3}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+The function $e\mapsto|b(e)|\tau(e)\sqrt{e}$ is non-negative, multiplicative, supported
+on squarefree $e$, and takes the
+value $1$ at $e=1$. Hence its sum over all $e$ equals the Euler product $\prod_{p}(1+|b(p)|\tau(p)\sqrt{p})$, the primes dividing $V$ contributing the factor $1$. For $p\nmid V$, Sublemma~\ref{slem_b_bound} and $\tau(p)=2$ give
+\[|b(p)|\tau(p)\sqrt{p}\le\frac{4A_{3}}{A_{1}}\cdot\frac{1}{p^{3/2}}.\]
+ Since $\sum_{p}p^{-3/2}$ converges, $\log\prod_{p}(1+\cdot)\le\sum_{p}|b(p)|\tau(p)\sqrt{p}\le(4A_{3}/A_{1})\sum_{p}p^{-3/2}$, and exponentiating gives a bound
+depending only on $A_{1}$ and $A_{3}$. (In particular the sum is finite, so
+the Euler factorisation used above is legitimate.)
+\end{proof}
+
+\begin{lemma}[Convolution identity for $h$]
+\label{slem_h_convolution}
+\lean{PrimeGaps.SieveDatum.h_eq_sum_bDefect_mul_a}
+\leanok
+\uses{def_b_defect, def_g_star, def_h_conv, def_mobius, def_totient}
+Let $h$ be as in Definition~\ref{def_h_conv}, and let $a:\mathbb{N}\to\mathbb{R}$ satisfy $a(n)=\mu(n)^{2}/\varphi(n)$ for every $n$. For every squarefree $d\ge1$ with $(d,V)=1$,
+\[h(d)=\sum_{e\mid d}b(e)a(d/e).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+For squarefree $d$, each divisor $e\mid d$ is squarefree and coprime to
+$d/e$, so the right-hand side is the
+value at $d$ of the Dirichlet
+convolution of two multiplicative functions restricted to squarefree
+arguments; it therefore factors as $\prod_{p\mid d}(b(p)+a(p))$, each prime going wholly into
+$e$ or into $d/e$. Since $(d,V)=1$, every $p\mid d$ satisfies $p\nmid V$, so $a(p)=1/(p-1)$ and $b(p)+a(p)=g_{*}(p)$ by Definition~\ref{def_b_defect}. Hence the product equals $\prod_{p\mid d}g_{*}(p)=g_{*}(d)=\mu(d)^{2}g_{*}(d)=h(d)$, using total multiplicativity of $g_{*}$ and $\mu(d)^{2}=1$.
+\end{proof}
+
+\begin{lemma}[Convolution form of $H$]
+\label{slem_H_convolution_form}
+\nolean
+\uses{def_A_m_x, def_H_z, def_b_defect, def_h_conv, slem_h_convolution}
+\emph{Let $H$ be as in Definition~\ref{def_H_z}. For every real
+$z$,
+\[H(z)=\sum_{e\ge1}b(e)\sum_{\substack{0<f<z/e \\ (f,Ve)=1}}\frac{\mu(f)^{2}}{\varphi(f)},\]
+
+the $e$-sum having only finitely many
+non-zero terms (those with $e<z$).}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{def_g_star, def_sieve_datum, lem_h_support}
+First, $h$ is
+supported on integers coprime to $V$:
+this is Lemma~\ref{lem_h_support}, whose proof is that for $p\mid V$ the structural hypothesis gives
+$\gamma(p)=0$, hence $g_{*}(p)=0$, and total multiplicativity of
+$g_{*}$ forces $h(d)=\mu(d)^{2}g_{*}(d)=0$ whenever $(d,V)>1$. Therefore $H(z)=\sum_{0<d<z,(d,V)=1}h(d)$, and only squarefree $d$ contribute.
+
+Now insert Sublemma~\ref{slem_h_convolution} and
+exchange the order of the two finite sums, grouping by the divisor $e$:
+\[H(z)=\sum_{\substack{0<d<z \\ (d,V)=1,d\text{ squarefree}}}\sum_{e\mid d}b(e)a(d/e)=\sum_{e\ge1}b(e)\sum_{\substack{0<f<z/e \\ (f,Ve)=1}}a(f),\]
+ where $f=d/e$:
+the constraints “$d<z$, $e\mid d$” become “$f<z/e$”, while “$d$ squarefree, $(d,V)=1$” becomes “$e$ squarefree coprime to $V$” (already enforced by the support of
+$b$) together with “$f$ squarefree, $(f,Ve)=1$” (the condition $(f,e)=1$ being enforced by $\mu(f)^{2}$ inside $a(f)$ when combined with the
+squarefreeness of $d=ef$). Terms
+with $e\ge z$ have empty inner
+sum.
+\end{proof}
+
+\begin{lemma}[Euler-product identification of $\mathfrak{S}(\gamma)$]
+\label{slem_singular_series_btilde}
+\nolean
+\uses{def_b_tilde, def_sieve_datum, not_singular_series, slem_b_defect_sum}
+For every
+sieve datum,
+\[\mathfrak{S}(\gamma)=\frac{\varphi(V)}{V}\sum_{e\ge1}\tilde{b}(e),\]
+ the series
+converging absolutely. In particular $\mathfrak{S}(\gamma)>0$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{def_g_star}
+Absolute convergence follows from $|\tilde{b}(e)|\le|b(e)|\le|b(e)|\tau(e)\sqrt{e}$ and Sublemma~\ref{slem_b_defect_sum}.
+Since $\tilde{b}$ is multiplicative,
+supported on squarefree integers coprime to $V$, the sum factors as $\sum_{e\ge1}\tilde{b}(e)=\prod_{p\nmid V}(1+\tilde{b}(p))$. For $p\nmid V$,
+\[1+\tilde{b}(p)=1+\frac{p-1}{p}(g_{*}(p)-\frac{1}{p-1})=\frac{p-1}{p}(1+g_{*}(p))=(1-\frac{1}{p})(1-\frac{\gamma(p)}{p})^{-1},\]
+ using $1+g_{*}(p)=1+\gamma(p)/(p-\gamma(p))=(1-\gamma(p)/p)^{-1}$. These are exactly the local factors of $\mathfrak{S}(\gamma)$ (Notation~\ref{not_singular_series}) at the primes $p\nmid V$. At the primes $p\mid V$ one has $\gamma(p)=0$, so the local factor of
+$\mathfrak{S}(\gamma)$ is $1-1/p$, and $\prod_{p\mid V}(1-1/p)=\varphi(V)/V$.
+Multiplying the two contributions gives the identity. Positivity holds
+because each local factor is positive and the product converges.
+\end{proof}
+
+\begin{lemma}[Asymptotic for $H$]
+\label{slem_H_asymptotic}
+\lean{PrimeGaps.slem_H_error_assembly}
+\leanok
+\uses{def_H_z, def_b_tilde, def_ell_m, def_sieve_datum, not_singular_series, slem_H_convolution_form, slem_b_defect_sum, slem_coprime_density, slem_singular_series_btilde}
+There are functions $C_{1}=C_{1}(A_{1},A_{3})>0$ and $C_{2}=C_{2}(A_{1},A_{3})>0$ such that, for
+every sieve datum with parameters $A_{1},A_{2},A_{3},L$ and every real $z\ge2$,
+\[\Big|H(z)-\mathfrak{S}(\gamma)\log z\Big|\le C_{1}\mathfrak{S}(\gamma)(1+\ell_{V})+C_{2}\tau(V)z^{-1/8}\log(2Vz).\]
+ Both constants depend
+on $A_{1}$ and $A_{3}$ only; neither depends on $A_{2}$, $L$, $\gamma$, $V$ or $z$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_A_m_x, slem_b_bound}
+Throughout, all implied constants depend on $A_{1},A_{3}$ only. Write $\mathcal{A}(x;m):=\sum_{0<f<x,(f,m)=1}\mu(f)^{2}/\varphi(f)$ for the strict truncation appearing
+in Sublemma~\ref{slem_H_convolution_form}; it differs from $A_{m}(x)$ of Definition~\ref{def_A_m_x} by at most
+one term $\mu(f)^{2}/\varphi(f)\ll x^{-1/2}$, so Sublemma~\ref{slem_coprime_density}
+applies to $\mathcal{A}$ with the
+same error shape.
+
+\emph{Preliminaries on $\tilde{b}$.} From $|\tilde{b}(e)|\le|b(e)|$ and Sublemma~\ref{slem_b_defect_sum},
+
+\[\begin{array}{rcl}\displaystyle \sum_{e}|\tilde{b}(e)|\tau(e)e^{1/2} & = & O(1), \\ \displaystyle \sum_{e}|\tilde{b}(e)|e^{1/4} & = & O(1), \\ \displaystyle \sum_{e}|\tilde{b}(e)|(1+\log e) & = & O(1),\end{array}\]
+ the second and third following from the first by
+$e^{1/4}\le\tau(e)e^{1/2}$ and
+$1+\log e\le3\tau(e)e^{1/2}$.
+
+\emph{Step 1: main range $e\le\sqrt{z}$.} For such $e$ we have
+$z/e\ge\sqrt{z}\ge2$, so
+Sublemma~\ref{slem_coprime_density} applies with $m=Ve$. Using $(e,V)=1$, so that $\varphi(Ve)/(Ve)=(\varphi(V)/V)(\varphi(e)/e)$ and $\ell_{Ve}=\ell_{V}+\ell_{e}$, and $b(e)\varphi(e)/e=\tilde{b}(e)$,
+\[\sum_{\substack{e\le\sqrt{z} \\ (e,V)=1}}b(e)\mathcal{A}(z/e;Ve)=\frac{\varphi(V)}{V}\sum_{\substack{e\le\sqrt{z} \\ (e,V)=1}}\tilde{b}(e)(\log z-\log e+\ell_{V}+\ell_{e})+O(\frac{\varphi(V)}{V})+\mathcal{R}(z),\]
+ where the
+$O(\varphi(V)/V)$ collects the $O(\varphi(Ve)/(Ve))$ errors against $\sum_{e}|\tilde{b}(e)|=O(1)$, and
+\[\mathcal{R}(z):=\sum_{\substack{e\le\sqrt{z} \\ (e,V)=1}}b(e)O(\frac{\tau(Ve)\log(2Vez)}{\sqrt{z/e}})=O(\tau(V)z^{-1/2}\log(2Vz)\sum_{e}|b(e)|\tau(e)e^{1/2}),\]
+ which is $O(\tau(V)z^{-1/2}\log(2Vz))$ by
+Sublemma~\ref{slem_b_defect_sum} (using $\tau(Ve)=\tau(V)\tau(e)$ for $(e,V)=1$).
+
+\emph{Step 2: complete the $e$-sum.} Extend the sum to all $e$ coprime to $V$. The discarded range $e>\sqrt{z}$ is controlled by $|\log z-\log e+\ell_{V}+\ell_{e}|\ll\log(2z)+\ell_{V}+\log e$ together with $\sum_{e>\sqrt{z}}|\tilde{b}(e)|\le z^{-1/8}\sum_{e}|\tilde{b}(e)|e^{1/4}=O(z^{-1/8})$ and the same
+estimate with an extra $\log e$; this
+gives an error $O(\frac{\varphi(V)}{V}z^{-1/8}(\log2z+\ell_{V}))$. Similarly the tail $e>\sqrt{z}$ of the true sum of Sublemma~\ref{slem_H_convolution_form} is $O(\frac{\varphi(V)}{V}z^{-1/8}\log2z)$, since $\mathcal{A}(z/e;Ve)\ll\frac{\varphi(V)}{V}\log(2z)$ trivially.
+
+For the completed sum, split $\log z-\log e+\ell_{V}+\ell_{e}$. By Sublemma~\ref{slem_singular_series_btilde}, $\frac{\varphi(V)}{V}\sum_{(e,V)=1}\tilde{b}(e)=\mathfrak{S}(\gamma)$, so the $\log z$ and $\ell_{V}$ parts produce
+$\mathfrak{S}(\gamma)(\log z+\ell_{V})$. The remaining part is
+\[\frac{\varphi(V)}{V}\Big|\sum_{(e,V)=1}\tilde{b}(e)(\ell_{e}-\log e)\Big|\ll\frac{\varphi(V)}{V}\sum_{e}|\tilde{b}(e)|(1+\log e)=O(\frac{\varphi(V)}{V}),\]
+ using $0\le\ell_{e}\le\log e$ for $e\ge1$.
+
+\emph{Step 3: comparison of $\varphi(V)/V$ with $\mathfrak{S}(\gamma)$.} By Sublemma~\ref{slem_singular_series_btilde} and $\sum_{e}|\tilde{b}(e)|=O(1)$ we get $\mathfrak{S}(\gamma)\ll\varphi(V)/V$;
+conversely, the local factors at $p\nmid V$ satisfy $\log(1+\tilde{b}(p))\ge-2A_{3}/p^{2}$ by Sublemma~\ref{slem_b_bound}, so $\prod_{p\nmid V}(1+\tilde{b}(p))\ge\exp(-2A_{3}\sum_{p}p^{-2})\gg1$ and hence $\varphi(V)/V\ll\mathfrak{S}(\gamma)$.
+The two quantities are therefore comparable, with constants depending on
+$A_{1},A_{3}$ only, and every $O(\varphi(V)/V)$ above may be rewritten as
+$O(\mathfrak{S}(\gamma))$, hence
+absorbed into $O(\mathfrak{S}(\gamma)(1+\ell_{V}))$.
+
+Collecting Steps~1–3 and noting $z^{-1/2}\le z^{-1/8}$ and $\log(2Vz)\ge1$ for $z\ge2$, $V\ge1$, the two error shapes of the
+statement are obtained.
+\end{proof}
+
+\begin{lemma}[Cost of the removed primes]
+\label{slem_removed_primes}
+\lean{PrimeGaps.ellV_le_two_L_add_const}
+\leanok
+\uses{def_ell_m, def_sieve_datum, lem_mertens_first}
+There
+is a function $C=C(A_{3})>0$
+such that, for every sieve datum with parameters $A_{1},A_{2},A_{3},L$,
+\[\ell_{V}=\sum_{p\mid V}\frac{\log p}{p-1}\le2L+C(A_{3}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Fix $z\ge\max\{p:p\mid V\}$ (and $z\ge2$).
+Since $\gamma(p)=0$ for $p\mid V$,
+\[\sum_{2\le p\le z}\frac{\gamma(p)\log p}{p}=\sum_{\substack{p\le z \\ p\nmid V}}\frac{\log p}{p}+\sum_{\substack{p\le z \\ p\nmid V}}\frac{(\gamma(p)-1)\log p}{p}.\]
+ By the structural hypothesis the second sum is at most
+$A_{3}\sum_{p}(\log p)/p^{2}=O_{A_{3}}(1)$
+in absolute value, the series converging. For the first, Mertens’ first
+theorem $\sum_{p\le z}(\log p)/p=\log z+O(1)$ (Lemma~\ref{lem_mertens_first},
+after discarding the proper prime powers) gives
+\[\sum_{2\le p\le z}\frac{\gamma(p)\log p}{p}=\log z-\sum_{p\mid V}\frac{\log p}{p}+O_{A_{3}}(1).\]
+ The lower half of the log-sum hypothesis at $w=2$ reads $\sum_{2\le p\le z}\gamma(p)(\log p)/p\ge\log(z/2)-L$. Subtracting yields $\sum_{p\mid V}(\log p)/p\le L+O_{A_{3}}(1)$. Finally $p/(p-1)\le2$ for every prime $p$, so
+$\ell_{V}\le2\sum_{p\mid V}(\log p)/p\le2L+O_{A_{3}}(1)$.
+\end{proof}
+
+\begin{lemma}[Partial summation]
+\label{lem_partial_sum}
+\lean{PrimeGaps.lem_partial_sum}
+\leanok
+\uses{def_H_z, def_g_star, def_h_conv, def_sieve_datum, not_singular_series, slem_H_asymptotic, slem_removed_primes}
+There are functions
+$C_{1}=C_{1}(A_{1},A_{2},A_{3})>0$ and
+$C_{2}=C_{2}(A_{1},A_{3})>0$ such
+that the following holds for every sieve datum with parameters $A_{1},A_{2},A_{3},L$, every continuously
+differentiable $G:\mathbb{R}\to\mathbb{R}$, and every real $z\ge2$:
+\[\Big|\sum_{0<d<z}\mu(d)^{2}g_{*}(d)G(\frac{\log d}{\log z})-\mathfrak{S}(\gamma)(\log z)\int_{0}^{1}G(x)dx\Big|\le C_{1}\mathfrak{S}(\gamma)LG_{\max}+C_{2}\frac{\tau(V)\log(2Vz)}{\log z}G_{\max},\]
+ where
+$G_{\max}=\sup_{t\in[0,1]}(|G(t)|+|G'(t)|)$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_ell_m}
+Write $S(z):=\sum_{0<d<z}h(d)G(\log d/\log z)$ with $h(d)=\mu(d)^{2}g_{*}(d)$.
+
+\emph{Step 1: Abel summation.} The function $H$ of Definition~\ref{def_H_z} is the
+summatory function of $h$; taking
+$\psi(t):=G(\log t/\log z)$, so
+that $\psi'(t)=G'(\log t/\log z)/(t\log z)$ and $\psi(z)=G(1)$, Abel summation gives the exact identity
+\[S(z)=G(1)H(z)-\int_{1}^{z}\frac{G'(\log t/\log z)}{t\log z}H(t)dt.\]
+ (The
+integrand is continuous off the integers and $H$ is a bounded monotone step function on
+$[1,z]$, so the integral
+exists.)
+
+\emph{Step 2: separate main term and error.} Write $H(t)=\mathfrak{S}(\gamma)\log t+r(t)$.
+For the main term, substitute $x:=\log t/\log z$, so $dx=dt/(t\log z)$ and $\log t=x\log z$:
+
+\[\mathfrak{S}(\gamma)\int_{1}^{z}\frac{G'(\log t/\log z)}{t\log z}\log tdt=\mathfrak{S}(\gamma)(\log z)\int_{0}^{1}xG'(x)dx.\]
+
+Integration by parts gives $\int_{0}^{1}xG'(x)dx=G(1)-\int_{0}^{1}G(x)dx$, so together with the
+boundary contribution $G(1)\mathfrak{S}(\gamma)\log z$ the main
+terms combine to exactly $\mathfrak{S}(\gamma)(\log z)\int_{0}^{1}G(x)dx$. Consequently
+\[\Big|S(z)-\mathfrak{S}(\gamma)(\log z)\int_{0}^{1}G\Big|\le G_{\max}(|r(z)|+\frac{1}{\log z}\int_{1}^{z}\frac{|r(t)|}{t}dt),\]
+ using $|G(1)|\le G_{\max}$ and $|G'|\le G_{\max}$ on $[0,1]$.
+
+\emph{Step 3: bound the error functional.} By Sublemma~\ref{slem_H_asymptotic},
+\[|r(t)|\le C_{1}'\mathfrak{S}(\gamma)(1+\ell_{V})+C_{2}'\tau(V)t^{-1/8}\log(2Vt)\qquad (2\le t\le z),\]
+ with $C_{1}',C_{2}'$ depending on $A_{1},A_{3}$; on $[1,2]$ one has $|H(t)|\le1$ and $\mathfrak{S}(\gamma)\log t\le\mathfrak{S}(\gamma)\log2$, so the same shape holds after
+enlarging the constants. The first piece integrates to $O(\mathfrak{S}(\gamma)(1+\ell_{V}))$ (since $\frac{1}{\log z}\int_{1}^{z}dt/t=1$), and the second to $O(\tau(V)\log(2V)/\log z)$,
+because $\int_{1}^{\infty}t^{-9/8}\log(2Vt)dt=O(\log2V)$ is a convergent integral. The boundary term $|r(z)|$ is dominated by the same two
+shapes, using $z^{-1/8}\le1/\log z$
+for $z\ge2$.
+
+\emph{Step 4: collapse $\ell_{V}$ to
+$L$.} By Sublemma~\ref{slem_removed_primes}, $1+\ell_{V}\le1+2L+C(A_{3})$. Absorbing
+the additive constants (the $A_{2}$-dependence entering through the
+parameter $L$ supplied by the log-sum
+hypothesis) turns $\mathfrak{S}(\gamma)(1+\ell_{V})$ into $C_{1}(A_{1},A_{2},A_{3})\mathfrak{S}(\gamma)L$ plus a term of the second shape.
+Multiplying through by $G_{\max}$
+gives the stated bound.
+\end{proof}

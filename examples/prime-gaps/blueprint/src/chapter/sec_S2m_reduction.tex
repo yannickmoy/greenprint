@@ -1,0 +1,1095 @@
+\chapter{Sieve manipulations: the reduction of $S_{2}^{(m)}$}
+\label{chapter:sec_S2m_reduction}
+
+For each $m\in\{1,\ldots,k\}$
+we carry out the passage from the sieve coefficients $\lambda$ to the smooth $y$-variables in the second moment $S_{2}^{(m)}(\lambda)$, ending in an
+asymptotic expressed through the functional $J_{k}^{(m)}$. The argument parallels the
+reduction of $S_{1}(\lambda)$ — expand
+the square, evaluate the inner sum by the Chinese remainder theorem,
+decouple the least common multiples, invert the residual coprimality
+conditions by Möbius, and substitute the transformed variables — but two
+features are new. First, the inner sum now carries the prime indicator
+$\chi_{\mathbb{P}}(n+h_{m})$, so the
+Chinese remainder step produces a main term $X_{N}/\varphi(q)$ and an error $E(N,q)$ rather than an exact count;
+controlling the aggregate of those errors over the whole support of
+$\lambda$ requires the hypothesis
+that the primes have a level of distribution $\vartheta$, and is the only place where
+Bombieri–Vinogradov (Theorem~\ref{thm_BV}) is used. Second, the transformed
+variables are the $y^{(m)}$ of
+Definition~\ref{def_ym_vars}, whose normalisation is $\prod_{i}\varphi(d_{i})$ rather than $\prod_{i}d_{i}$; this is the source of the
+multiplicative function $g$ of
+Definition~\ref{def_g_func} throughout.
+
+Throughout the section $k\ge2$
+is fixed, $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ is admissible, $m\in\{1,\ldots,k\}$ is a distinguished index, $D_{0}=\log\log\log N$, $W=\prod_{p\le D_{0}}p$, $v_{0}$ is a residue compatible with $\mathcal{H}$ modulo $W$, $\vartheta\in(0,1/2)$ is a level of distribution for the primes, $\delta\in(0,\vartheta/2)$ and $R=N^{\vartheta/2-\delta}$. The sieve
+coefficients $\lambda$ are always
+assumed to have permissible support (Definition~\ref{def_adm_support}) at the parameters $R$ and $W$. All implied constants depend only on
+$k$ and $\mathcal{H}$, never on $N$, on $\lambda$, on the profile $F$, or on $m$, unless explicitly stated
+otherwise.
+
+\paragraph{9.2 The aggregate error term and Bombieri–Vinogradov.} Lemma~\ref{lem_S2m_CRT} replaces the inner sum by a main term
+at the cost of one error $E(N,q(\mathbf{d},\mathbf{e}))$ per pair $(\mathbf{d},\mathbf{e})$. The aggregate of these errors, weighted by $|\lambda(\mathbf{d})\lambda(\mathbf{e})|$,
+is negligible. Three ingredients combine: the moduli $q(\mathbf{d},\mathbf{e})$ are squarefree
+and lie below $R^{2}W$, which is a
+power $N^{\vartheta-2\delta}\cdot N^{o(1)}$ strictly below $N^{1/2}$; each modulus is attained by at
+most $\tau_{3k}$ pairs; and a level
+of distribution $\vartheta$ controls
+the sum of $E(N,q)$ over all $q\le N^{\vartheta}$. Only the last of
+these uses anything beyond elementary arithmetic, and it is exactly
+Theorem~\ref{thm_BV}.
+
+\paragraph{9.3 Partial summation and the $g$-weighted Mertens sum.} The $s_{i,j}$-estimates of the
+next subsection and the evaluation of the smooth case both rest on one
+arithmetic input: the Mertens-type sum $\sum_{r<R,(r,W)=1}\mu(r)^{2}G(\log r/\log R)/g(r)$, and its multi-coordinate version. We record
+these here.
+
+Two refinements of the one-variable partial-summation estimate of
+Lemma~\ref{lem_partial_sum} are needed. First, iterating that
+estimate over several coordinates produces, at each intermediate stage,
+a profile obtained by integrating out the coordinates already processed;
+such a profile is bounded and Lipschitz, but there is no reason for it
+to be continuously differentiable, so a version of partial summation
+valid for Lipschitz profiles is required. Second, the accumulated error
+over $k$ coordinates is acceptable
+only if the residual of the one-variable estimate is split into a piece
+decaying like a power of $z$ and a
+piece of size $O(1/\log z)$; the
+crude bound $O(\log(2Vz)/\log z)$ of
+Lemma~\ref{lem_partial_sum} is not enough to produce a $\log D_{0}$ saving at each layer.
+
+\paragraph{9.5 The smooth case.} Lemma~\ref{lem_S2m_from_ym} reduces $S_{2}^{(m)}(\lambda)$ to the diagonal
+quadratic form $\sum_{\mathbf{r}}(y^{(m)}(\mathbf{r}))^{2}/\prod_{i\not=m}g(r_{i})$ — the $i=m$ factor being $g(1)=1$ because $y^{(m)}$ is supported on $r_{m}=1$. We now evaluate that form for
+the $F$-derived weight $\lambda_{0}$ of Definition~\ref{def_lambda_from_F}.
+
+The evaluation does \emph{not} go through a per-tuple asymptotic
+for $y^{(m)}(\mathbf{r})$. Up to a
+negligible error, $y^{(m)}(\mathbf{r})$ equals the inverse
+sum $Y^{(m)}(\mathbf{r})$ of
+Definition~\ref{def_ym_marginal}, whose defining coprimality
+condition carries the large modulus $W\prod_{i\not=m}r_{i}$; a per-tuple evaluation would need partial
+summation at that modulus, which is not available. Instead we square
+first and sum second: the large modulus then appears as a
+\emph{coupling} between the $k+1$
+summation coordinates $u,u',(r_{i})_{i\not=m}$, and every such coupling can be dropped at a relative
+cost $O(1/D_{0})$, exactly as in the
+$S_{1}$ analysis, because two
+coordinates coprime to $W$ can only
+share a prime $>D_{0}$. Once the
+couplings are dropped, each coordinate is coprime to $W$ alone, and the $(k+1)$-fold sum is evaluated coordinate by
+coordinate at modulus $W$.
+
+\paragraph{9.6 The two-weight form and the outer support split.} The preceding subsections treat $S_{2}^{(m)}(\lambda)$ as a quadratic form in
+a single weight. Two further pieces of the reduction are bilinear, and
+are recorded here in the two-weight form in which they are proved and
+used.
+
+The first is that $\lambda\mapsto S_{2}^{(m)}(\lambda)$ is a quadratic form, so its polarisation is
+a bilinear prime-weighted sum to which the Chinese remainder step of
+Lemma~\ref{lem_S2m_CRT} applies pair by pair, exactly as in
+Lemma~\ref{lem_S2m_main_CRT} but without requiring the two
+weights to coincide.
+
+The second is a device for controlling the size of the sieve moduli.
+The aggregate error bound of Lemma~\ref{lem_S2m_error} is
+available only because every modulus $q(\mathbf{d},\mathbf{e})$ occurring in
+the double sum is below $R^{2}W$,
+hence below $N^{1/2-\eta}$: this is
+what makes Bombieri–Vinogradov applicable across the whole range. The
+modulus $q(\mathbf{d},\mathbf{e})$
+is controlled by the \emph{product} of the two outer truncations, one
+from each weight, not by the individual truncations; so if one weight is
+truncated more severely in its outer coordinates, the other may be
+truncated correspondingly less without moving the moduli at all. To
+exploit this one needs to split a weight into a part supported below a
+prescribed outer cutoff and a complementary part. The split is performed
+on the $y$-side — cut off $y$, then transform back — rather than on
+the $\lambda$-side, because it is
+exactly the $y$-side cutoff that is
+transparent to the transforms and to the sup-norm $y_{\max}$.
+
+The bound depends on $B_{1}$ and
+$B_{2}$ only through their product. For
+weights of permissible support one may take $B_{1}=B_{2}=R$, recovering the range $R^{2}W$ of Sublemma~\ref{slem_S2m_triangle}; but the same range $R^{2}W$ — and hence the same appeal to
+Bombieri–Vinogradov — is available for any pair of outer truncations
+with $B_{1}B_{2}\le R^{2}$, even when one
+of them exceeds $R$. This is
+precisely what the split of Definitions~\ref{def_retained_weight}
+and~\ref{def_discarded_weight} makes possible: the modulus
+range is governed by $\vartheta<1/2$ together with the split, and no further hypothesis relating
+the truncation exponents is needed.
+
+\begin{lemma}[Expansion of $S_{2}^{(m)}(\lambda)$]
+\label{lem_S2m_expansion}
+\lean{PrimeGaps.lem_S2m_expansion}
+\leanok
+\uses{def_S2m, def_W_trick, def_weight, not_standard}
+For every
+finitely supported $\lambda$,
+\[S_{2}^{(m)}(\lambda)=\sum_{\mathbf{d},\mathbf{e}}\lambda(\mathbf{d})\lambda(\mathbf{e})\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W} \\ [d_{i},e_{i}]\mid n+h_{i}\forall i}}\chi_{\mathbb{P}}(n+h_{m}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_S1_expansion}
+This is the same three-step rearrangement that
+produced the expansion of $S_{1}(\lambda)$ (Lemma~\ref{lem_S1_expansion}), with the extra factor $\chi_{\mathbb{P}}(n+h_{m})$ carried
+inertly through every step; only the coordinatewise divisibility
+identity is used, so the argument applies verbatim to any weight
+attached to $n$.
+
+\emph{Step 1: expand the square.} By Definition~\ref{def_weight},
+\[w_{n}=(\sum_{d_{i}\mid n+h_{i}\forall i}\lambda(\mathbf{d}))^{2}=\sum_{d_{i}\mid n+h_{i}\forall i}\sum_{e_{i}\mid n+h_{i}\forall i}\lambda(\mathbf{d})\lambda(\mathbf{e}),\]
+ the two inner sums
+being finite because $\lambda$ has
+finite support.
+
+\emph{Step 2: substitute into $S_{2}^{(m)}$.} By Definition~\ref{def_S2m}, $S_{2}^{(m)}(\lambda)$ is the sum of $\chi_{\mathbb{P}}(n+h_{m})w_{n}$ over
+$N<n\le2N$ with $n\equiv v_{0}\pmod{W}$; inserting Step~1
+gives a triple sum.
+
+\emph{Step 3: interchange and merge the divisibilities.} All three
+sums are finite, so the $n$-summation
+may be moved inside. For each fixed $i$ the pair of conditions $d_{i}\mid n+h_{i}$ and $e_{i}\mid n+h_{i}$ holds if and only if
+$[d_{i},e_{i}]\mid n+h_{i}$. Merging
+them coordinatewise yields the displayed identity.
+\end{proof}
+
+\begin{lemma}[Primality forces $d_{m}=e_{m}=1$]
+\label{lem_S2m_dm_em_one}
+\lean{PrimeGaps.lem_S2m_dm_em_one}
+\leanok
+\uses{def_R, def_adm_support, lem_S2m_expansion}
+Let $x,c$ be positive integers with $2\le c<x$ and $c\mid x$. Then $x$ is not prime. Consequently, for all
+$N$ large enough that $R<N$, the inner sum of Lemma~\ref{lem_S2m_expansion} vanishes unless $d_{m}=e_{m}=1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The Lean theorem proves only the first sentence, that x is not prime when 2 ≤ m < x and m ∣ x. The 'Consequently' claim, that for N large enough that R < N the inner sum of lem\_S2m\_expansion vanishes unless d\_m = e\_m = 1, is not part of the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The first assertion is immediate: $c$ is a divisor of $x$ with $c\not=1$ and $c\not=x$, so $x$ has a non-trivial divisor and is
+composite.
+
+For the consequence, suppose $[d_{m},e_{m}]>1$ for a pair $(\mathbf{d},\mathbf{e})$ in the support of $\lambda$, and let $n$ contribute to the inner sum, so that
+$[d_{m},e_{m}]\mid n+h_{m}$. By
+Definition~\ref{def_adm_support} the support of $\lambda$ is contained in the tuples with
+$\prod_{i}d_{i}\le R$, whence $[d_{m},e_{m}]\le d_{m}e_{m}\le R^{2}$; more
+crudely, $[d_{m},e_{m}]\le R<N<n+h_{m}$ once $N$ exceeds a
+threshold depending only on $\vartheta$ and $\delta$. Applying the first assertion with
+$c=[d_{m},e_{m}]$ and $x=n+h_{m}$ shows $n+h_{m}$ is composite, so $\chi_{\mathbb{P}}(n+h_{m})=0$. Hence the
+entire inner sum vanishes.
+\end{proof}
+
+\begin{lemma}[Chinese remainder evaluation of the inner
+sum]
+\label{lem_S2m_CRT}
+\lean{PrimeGaps.lem_S2m_CRT}
+\leanok
+\uses{def_W_trick, def_q_lcm, def_totient, not_XN, not_error}
+There is a constant $C>0$, depending only on $k$,
+$\mathcal{H}$ and $m$, with the following property. Let $W\ge1$, let $v_{0}$ satisfy $(v_{0}+h_{i},W)=1$ for every $i$, and let $\mathbf{d},\mathbf{e}$ be tuples of
+positive integers such that
+
+\begin{enumerate}
+\item \emph{$d_{m}=e_{m}=1$;}
+\item \emph{$W$ is coprime to $[d_{i},e_{i}]$ for every $i$, and the $[d_{i},e_{i}]$ are pairwise
+coprime;}
+\item \emph{$(h_{m}-h_{i},[d_{i},e_{i}])=1$ for every $i\not=m$.}
+\end{enumerate}
+
+Put $q=q(\mathbf{d},\mathbf{e})=W\prod_{i=1}^{k}[d_{i},e_{i}]$. Then
+\[\Big|\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W} \\ [d_{i},e_{i}]\mid n+h_{i}\forall i}}\chi_{\mathbb{P}}(n+h_{m})-\frac{X_{N}}{\varphi(q)}\Big|\le CE(N,q).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Hypothesis (ii) makes $W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]$ a pairwise coprime family, so
+the Chinese remainder theorem identifies the system of congruences
+\[\begin{array}{rcl}n & \equiv & v_{0}\pmod{W}, \\ n & \equiv & -h_{i}\pmod{[d_{i},e_{i}]}\quad (1\le i\le k)\end{array}\]
+ with a single congruence $n\equiv a\pmod{q}$, for a residue $a$ determined by the data. The inner sum
+is therefore $\sum_{N<n\le2N,n\equiv a(q)}\chi_{\mathbb{P}}(n+h_{m})$, that is, the number
+of primes in $(N+h_{m},2N+h_{m}]$
+lying in the single residue class $a+h_{m}\pmod{q}$, up to at most $2h_{k}$ boundary terms; the boundary discrepancy is absorbed into
+the constant $C$, using $E(N,q)\ge1$.
+
+It remains to see that the class $a+h_{m}$ is coprime to $q$, so
+that the class is admissible for the definition of $E(N,q)$ (Notation~\ref{not_error}). Let $p\mid q$. If $p\mid W$ then $a+h_{m}\equiv v_{0}+h_{m}\pmod{p}$, which
+is coprime to $W$ by the choice of
+$v_{0}$. If $p\mid[d_{i},e_{i}]$ for some $i$, then by (ii) this $i$ is unique; when $i=m$ hypothesis (i) gives $[d_{m},e_{m}]=1$, so no such $p$ exists; when $i\not=m$ we have $a+h_{m}\equiv h_{m}-h_{i}\pmod{p}$, which
+is nonzero modulo $p$ by hypothesis
+(iii). Hence $(a+h_{m},q)=1$.
+
+By the very definition of $E(N,q)$ as the supremum, over classes coprime to $q$, of the discrepancy between the prime
+count in that class and $X_{N}/\varphi(q)$, the inner sum differs
+from $X_{N}/\varphi(q)$ by at most
+$E(N,q)$, and the claim follows with
+a constant absorbing the boundary terms.
+\end{proof}
+
+\begin{lemma}[Squarefreeness of the sieve modulus]
+\label{slem_S2m_q_squarefree}
+\lean{PrimeGaps.qMod_squarefree}
+\leanok
+\uses{def_W_trick, def_adm_support, def_q_lcm}
+Let $W$ be squarefree and let
+$(\mathbf{d},\mathbf{e})$ be a pair
+in the support of a weight $\lambda$
+with permissible support at $(R,W)$.
+Then $q(\mathbf{d},\mathbf{e})$ is
+squarefree.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: Lean's PairInSupport also requires the cross-coprimality (d\_i, e\_j) = 1 for all i != j, which the blueprint's 'pair in the support' does not state. Without it the claim fails, for example when p | d\_1 and p | e\_2.}
+\end{lemma}
+\begin{proof}
+\leanok
+By Definition~\ref{def_adm_support} the
+products $\prod_{i}d_{i}$ and $\prod_{i}e_{i}$ are squarefree and coprime to
+$W$. Squarefreeness of $\prod_{i}d_{i}$ forces each $d_{i}$ to be squarefree and $(d_{i},d_{j})=1$ for $i\not=j$: a prime dividing two distinct
+coordinates would divide the product twice. The same holds for the $e_{i}$.
+
+Fix $i$. Since $d_{i}$ and $e_{i}$ are squarefree, so is $[d_{i},e_{i}]$ — indeed $[d_{i},e_{i}]=(d_{i},e_{i})\cdot\frac{d_{i}}{(d_{i},e_{i})}\cdot\frac{e_{i}}{(d_{i},e_{i})}$ is a product of three
+pairwise coprime squarefree integers. For $i\not=j$, a prime dividing both $[d_{i},e_{i}]$ and $[d_{j},e_{j}]$ would
+divide one of $d_{i},e_{i}$ and one of
+$d_{j},e_{j}$; each of the four cases
+contradicts one of $(d_{i},d_{j})=1$,
+$(e_{i},e_{j})=1$, $(d_{i},e_{j})=1$, $(e_{i},d_{j})=1$, the last two being part
+of the permissible-support condition. Hence $\prod_{i}[d_{i},e_{i}]$ is a product of
+pairwise coprime squarefree integers, so is squarefree.
+
+Finally $W$ is squarefree (it is a
+product of distinct primes) and coprime to $\prod_{i}[d_{i},e_{i}]$, since every prime
+factor of the latter divides some $d_{i}$ or $e_{i}$. A product of two coprime squarefree
+integers is squarefree, so $q(\mathbf{d},\mathbf{e})=W\prod_{i}[d_{i},e_{i}]$ is squarefree.
+\end{proof}
+
+\begin{lemma}[Cardinality of the $q$-fibre]
+\label{slem_S2m_q_factor_bijection}
+\lean{PrimeGaps.card_Pr_le, PrimeGaps.phiTuple_injOn}
+\leanok
+\uses{def_adm_support, def_q_lcm, def_tau_r, slem_pair_lcm_bijection}
+Let $W\ge1$ and let $r\ge1$ be a multiple of $W$. Then the set of pairs $(\mathbf{d},\mathbf{e})$ with $q(\mathbf{d},\mathbf{e})=r$ has
+cardinality at most $\tau_{3k}(r/W)$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+We construct an injection from the fibre into the set
+of ordered factorisations of $r/W$
+into $3k$ factors, whose cardinality
+is $\tau_{3k}(r/W)$ by Definition~\ref{def_tau_r}.
+
+Given a pair in the fibre, apply the per-coordinate lcm decomposition
+of Sublemma~\ref{slem_pair_lcm_bijection} in each coordinate: it
+sends the pair $(d_{i},e_{i})$ to the
+triple $((d_{i},e_{i}),d_{i}/(d_{i},e_{i}),e_{i}/(d_{i},e_{i}))$, whose entries are pairwise coprime with
+product $[d_{i},e_{i}]$, and it is a
+bijection onto such triples, with inverse $(g,a,b)\mapsto(ga,gb)$.
+Concatenating the $k$ triples gives
+an ordered $3k$-tuple whose product
+is $\prod_{i}[d_{i},e_{i}]=q(\mathbf{d},\mathbf{e})/W=r/W$.
+
+The map is injective: from the $3k$-tuple one recovers each pair $(d_{i},e_{i})$ by the inverse of Sublemma~\ref{slem_pair_lcm_bijection}, coordinate by
+coordinate. Injectivity into a set of cardinality $\tau_{3k}(r/W)$ gives the bound.
+\end{proof}
+
+\begin{lemma}[Multiplicity of a squarefree modulus]
+\label{slem_S2m_q_factor_count}
+\lean{PrimeGaps.multiplicity_bound}
+\leanok
+\uses{def_adm_support, def_q_lcm, def_tau_r, slem_S2m_q_factor_bijection}
+Let $\lambda$ have permissible
+support at $(R,W)$ with $W\ge1$, and let $r\ge1$ be squarefree. Then
+\[\Big|\{(\mathbf{d},\mathbf{e})\text{ in the support of }\lambda:q(\mathbf{d},\mathbf{e})=r\}\Big|\le\tau_{3k}(r).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+If $W\nmid r$ the
+fibre is empty, since $W\mid q(\mathbf{d},\mathbf{e})$ always. Otherwise Sublemma~\ref{slem_S2m_q_factor_bijection} bounds the fibre by
+$\tau_{3k}(r/W)$. Since $r$ is squarefree and $W\mid r$, we have $r=W\cdot(r/W)$ with $(W,r/W)=1$; as $\tau_{3k}$ is multiplicative and takes
+values $\ge1$ on positive integers,
+$\tau_{3k}(r)=\tau_{3k}(W)\tau_{3k}(r/W)\ge\tau_{3k}(r/W)$.
+\end{proof}
+
+\begin{lemma}[Majorisation of the error sum by a sum
+over moduli]
+\label{slem_S2m_triangle}
+\lean{PrimeGaps.sieve_error_majorization}
+\leanok
+\uses{def_R, def_adm_support, def_q_lcm, not_error, slem_S2m_q_factor_count, slem_S2m_q_squarefree}
+Let $k\ge2$, let
+$\vartheta,\delta$ satisfy $0<\delta<\vartheta/2$, and let
+$\lambda$ have permissible support at
+level $\lfloor R\rfloor$ and modulus
+$W$. Then there are a constant $C>0$ and a threshold $N_{0}$, depending only on $k$, $\vartheta$ and $\delta$, such that for all $N\ge N_{0}$
+\[\sum_{\mathbf{d},\mathbf{e}}|\lambda(\mathbf{d})\lambda(\mathbf{e})|E(N,q(\mathbf{d},\mathbf{e}))\le C\lambda_{\max}^{2}\sum_{1\le q\le N^{\vartheta}}\tau_{3k}(q)^{2}E(N,q),\]
+ the outer sum being over pairs in the
+support of $\lambda$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The Lean statement is an exact majorization with constant 1, no N\_0 and no theta or delta. Its right-hand side is a sum over squarefree r <= R^2 W of tau\_\{3k\}(r) E(N,r), not tau\_\{3k\}(q)^2 over q <= N^theta. The blueprint's version, with R and W arbitrary and the range N^theta, is a different statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_y_max}
+Group the pairs according to the value $r=q(\mathbf{d},\mathbf{e})$. By
+Sublemma~\ref{slem_S2m_q_squarefree} every such $r$ is squarefree, so the grouped sum is
+supported on squarefree $r$,
+i.e.~carries the factor $\mu(r)^{2}$.
+By Sublemma~\ref{slem_S2m_q_factor_count} each value $r$ is attained by at most $\tau_{3k}(r)$ pairs, and $|\lambda(\mathbf{d})\lambda(\mathbf{e})|\le\lambda_{\max}^{2}$ throughout. For the range: on the support of
+$\lambda$ we have $\prod_{i}d_{i}\le R$ and $\prod_{i}e_{i}\le R$ (Definition~\ref{def_adm_support}), hence $\prod_{i}[d_{i},e_{i}]\le\prod_{i}d_{i}e_{i}\le R^{2}$ and $r=W\prod_{i}[d_{i},e_{i}]\le R^{2}W$.
+\end{proof}
+
+\begin{lemma}[Divisor-weighted sum of local errors]
+\label{slem_S2m_modulus_sum}
+\nolean
+\uses{def_level_of_distribution, def_tau_r, lem_BV_restated, not_error}
+Let $k\ge2$, let $\vartheta\in(0,1)$ be a level of
+distribution for the primes, and let $A>0$. Then there are $C>0$
+and $N_{0}$ such that for every $N\ge N_{0}$,
+\[\sum_{1\le q\le N^{\vartheta}}\tau_{3k}(q)^{2}E(N,q)\le C\frac{N}{(\log N)^{A}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_mertens_tau_k, lem_tau_squared}
+Write $E(N,q)=1+\mathcal{E}(N,q)$ with $\mathcal{E}\ge0$ the genuine discrepancy, and treat the two pieces
+separately.
+
+\emph{The constant piece.} A crude divisor bound suffices: for
+every $\alpha>0$ one has $\tau_{r}(n)\ll_{r,\alpha}n^{\alpha}$,
+proved by comparing, at each prime power $p^{a}\|n$, the polynomial factor $\binom{a+r-1}{r-1}$ with the
+geometric factor $p^{a\alpha}$, which
+dominates it for all $p$ beyond a
+threshold depending on $r$ and $\alpha$, the finitely many remaining
+primes contributing a bounded factor. Taking $\alpha$ so small that $\vartheta(1+2\alpha)<1$ gives $\sum_{q\le N^{\vartheta}}\tau_{3k}(q)^{2}\ll N^{\vartheta(1+2\alpha)}=o(N/(\log N)^{A})$.
+
+\emph{The discrepancy piece.} By Cauchy–Schwarz,
+\[\sum_{q\le N^{\vartheta}}\tau_{3k}(q)^{2}\mathcal{E}(N,q)\le(\sum_{q\le N^{\vartheta}}\frac{\tau_{3k}(q)^{4}}{\varphi(q)}N)^{1/2}(\sum_{q\le N^{\vartheta}}\frac{\varphi(q)\mathcal{E}(N,q)^{2}}{N})^{1/2}.\]
+ For the first factor, split each $q$ uniquely as a squarefree integer times
+a squarefull one: on squarefree $q$
+the sum $\sum_{q\le z}\tau_{3k}(q)^{4}/\varphi(q)\ll_{k}z(\log z)^{(3k)^{4}}$ by a
+Mertens-type estimate (Lemma~\ref{lem_mertens_tau_k}
+applied with the parameter $(3k)^{4}$,
+using $\tau_{3k}(q)^{4}=\tau_{(3k)^{4}}(q)$ on squarefree arguments, which is Lemma~\ref{lem_tau_squared} applied twice), while the
+squarefull part contributes a convergent factor because $\sum_{w\text{ squarefull}}\tau_{3k}(w)^{4}/\varphi(w)<\infty$. Hence the first factor
+is $\ll_{k}N^{(1+\vartheta)/2}(\log N)^{B}$ for some $B=B(k)$.
+For the second factor, the trivial bound $\mathcal{E}(N,q)\ll N/\varphi(q)$ — a
+residue class modulo $q$ meets $(N,2N]$ in at most $N/q+1$ integers, and $X_{N}\le N$ — gives $\varphi(q)\mathcal{E}(N,q)/N\ll1$, so
+the second factor is $\ll(\sum_{q\le N^{\vartheta}}\mathcal{E}(N,q))^{1/2}$. Finally the level
+of distribution $\vartheta$
+(Definition~\ref{def_level_of_distribution}), in the dyadic form of
+Lemma~\ref{lem_BV_restated}, bounds $\sum_{q\le N^{\vartheta}}\mathcal{E}(N,q)$ by $\ll_{A'}N/(\log N)^{A'}$ for any prescribed $A'>0$.
+
+Multiplying the two factors gives $\ll_{k,A'}N/(\log N)^{A'/2-B}$; choosing $A'\ge2A+2B$ makes this $\ll N/(\log N)^{A}$, and adding the
+constant piece completes the proof.
+\end{proof}
+
+\begin{lemma}[Aggregate error bound]
+\label{lem_S2m_error}
+\lean{MaynardS2Error.exists_totalErrorContribution_le}
+\leanok
+\uses{def_R, def_W_trick, def_adm_support, def_level_of_distribution, def_q_lcm, def_y_from_lambda, def_y_max, lem_lambda_max_bound, not_error, slem_S2m_modulus_sum, slem_S2m_triangle, thm_BV}
+Let $k\ge2$, let $A>0$, and let $\vartheta<1/2$ be a level of
+distribution for the primes, with $0<\delta<\vartheta/2$. Then there are $C>0$ and $N_{0}$ such that for every $N\ge N_{0}$ and every $\lambda$ with permissible support at $(R,W)$,
+\[\sum_{\mathbf{d},\mathbf{e}}|\lambda(\mathbf{d})\lambda(\mathbf{e})|E(N,q(\mathbf{d},\mathbf{e}))\le C\frac{y_{\max}^{2}N}{(\log N)^{A}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_R2W_below_N_half_minus_eps, lem_W_size}
+By Sublemma~\ref{slem_S2m_triangle} the
+left-hand side is at most $\lambda_{\max}^{2}\sum_{1\le r\le R^{2}W}\mu(r)^{2}\tau_{3k}(r)E(N,r)$.
+
+We first check that the range $R^{2}W$ lies inside the range $N^{\vartheta}$ covered by the level of
+distribution. Indeed $R^{2}=N^{\vartheta-2\delta}$ and $W\le e^{2D_{0}}=N^{o(1)}$ by Lemma~\ref{lem_W_size}, so $R^{2}W\le N^{\vartheta}$ for all $N$ large enough, $\delta>0$ being fixed; the same
+computation, with the sharper bound of Lemma~\ref{lem_R2W_below_N_half_minus_eps}, places $R^{2}W$ below $N^{1/2-\eta}$ for some $\eta>0$, which is what makes
+Bombieri–Vinogradov applicable at all.
+
+Bounding $\mu(r)^{2}\tau_{3k}(r)\le\tau_{3k}(r)^{2}$ and applying Sublemma~\ref{slem_S2m_modulus_sum} with the exponent $A+2k$ gives
+\[\sum_{1\le r\le R^{2}W}\mu(r)^{2}\tau_{3k}(r)E(N,r)\ll_{k,A}\frac{N}{(\log N)^{A+2k}}.\]
+ Finally Lemma~\ref{lem_lambda_max_bound} bounds the sieve
+coefficients in terms of the $y$-variables, $\lambda_{\max}\ll_{k}y_{\max}(\log N)^{k}$, so $\lambda_{\max}^{2}\ll_{k}y_{\max}^{2}(\log N)^{2k}$. Multiplying the two displays absorbs
+the $(\log N)^{2k}$ and leaves $Cy_{\max}^{2}N/(\log N)^{A}$.
+\end{proof}
+
+\begin{lemma}[Partial summation for a Lipschitz
+profile]
+\label{slem_partial_sum_lipschitz}
+\nolean
+\uses{def_ell_m, def_g_star, def_h_conv, def_sieve_datum, lem_partial_sum, slem_H_asymptotic}
+There are functions $C_{1}=C_{1}(A_{1},A_{3})>0$ and $C_{2}=C_{2}(A_{1},A_{3})>0$ such that the following holds for every
+sieve datum $(\gamma,V,A_{1},A_{2},A_{3},L)$, every real $z\ge2$,
+every $M\ge0$ and every $G:[0,1]\to\mathbb{R}$ that is bounded
+by $M$ and $M$-Lipschitz:
+\[\Big|\sum_{0<d<z}\mu(d)^{2}g_{*}(d)G(\frac{\log d}{\log z})-\mathfrak{S}(\gamma)(\log z)\int_{0}^{1}G\Big|\le2M\mathcal{L}(\gamma,V,z),\]
+ where $\mathcal{L}(\gamma,V,z)$ denotes the real
+number satisfying
+\[\mathcal{L}(\gamma,V,z)=2C_{1}\mathfrak{S}(\gamma)(1+\ell_{V})+C_{2}\tau(V)(z^{-1/8}\log(2Vz)+\frac{8\log(2V)+64}{\log z}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+For a $C^{1}$
+profile the estimate is the Abel-summation argument of Lemma~\ref{lem_partial_sum}, run without collapsing the two
+shapes of residual: writing $H(t):=\sum_{d<t}\mu(d)^{2}g_{*}(d)$ and $H(t)=\mathfrak{S}(\gamma)\log t+r(t)$, Abel summation bounds the
+left-hand side by $G_{\max}(|r(z)|+(\log z)^{-1}\int_{1}^{z}|r(t)|dt/t)$, and Sublemma~\ref{slem_H_asymptotic} gives $|r(t)|\le C_{1}\mathfrak{S}(\gamma)(1+\ell_{V})+C_{2}\tau(V)t^{-1/8}\log(2Vt)$. Integrating the first shape
+against $dt/t$ contributes $\mathfrak{S}(\gamma)(1+\ell_{V})$;
+integrating the second contributes $\tau(V)\log(2V)/\log z$ up to absolute
+constants, since $\int_{1}^{\infty}t^{-9/8}\log(2Vt)dt\ll\log(2V)+1$; and the boundary term
+$|r(z)|$ retains the shape $\tau(V)z^{-1/8}\log(2Vz)$. This is the
+displayed bound with $G_{\max}$ in
+place of $2M$.
+
+For a merely bounded Lipschitz $G$, approximate: for each $\eta>0$ there is a $C^{1}$ function $G_{\eta}$ on $[0,1]$ with $\sup|G-G_{\eta}|\le\eta$ and $C^{1}$-norm $G_{\eta,\max}\le2M$, obtained by
+convolving $G$ with a smooth bump of
+width $\eta/M$ (the Lipschitz bound
+controls the derivative of the mollification by $M$, and the sup-norm by $M$). Both the discrete sum and the
+integral change by at most $\eta$
+times the total mass, which is bounded uniformly in $\eta$; letting $\eta\to0$ transfers the $C^{1}$ estimate to $G$ with the constant $2M$ in place of $G_{\eta,\max}$.
+\end{proof}
+
+\begin{lemma}[$k$-fold
+partial summation against a smooth profile]
+\label{lem_kfold_partial_sum}
+\nolean
+\uses{def_F_smooth_max, def_g_star, def_sieve_datum, def_simplex, slem_partial_sum_lipschitz}
+There are positive
+functions $C=C(A_{1},A_{3})$, $C_{1}=C_{1}(A_{1},A_{3})$ and $C_{2}=C_{2}(A_{1},A_{3})$ such that the following
+holds for every sieve datum $(\gamma,V,A_{1},A_{2},A_{3},L)$, every $n\ge1$, every real $z\ge2$ and
+every smooth $F:\mathbb{R}^{n}\to\mathbb{R}$ supported in $\mathcal{R}_{n}$:
+\[\Big|\sum_{\mathbf{u}\in\mathbb{N}^{n}}(\prod_{i=1}^{n}\mu(u_{i})^{2}g_{*}(u_{i}))F(\frac{\log u_{1}}{\log z},\ldots,\frac{\log u_{n}}{\log z})^{2}-(\mathfrak{S}(\gamma)\log z)^{n}\int_{\mathcal{R}_{n}}F^{2}\Big|\le CnF_{\max}^{2}B^{n-1}\mathcal{L}(\gamma,V,z),\]
+ where $\mathcal{L}(\gamma,V,z)$ and $B$ are the real numbers satisfying
+\[\mathcal{L}(\gamma,V,z)=2C_{1}\mathfrak{S}(\gamma)(1+\ell_{V})+C_{2}\tau(V)(z^{-1/8}\log(2Vz)+\frac{8\log(2V)+64}{\log z})\]
+ and $B=2\mathfrak{S}(\gamma)\log z+\mathcal{L}(\gamma,V,z)$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+For each $0\le\ell\le n$, interpolate between the two sides through the $n+1$ \emph{layered evaluations}
+\[\begin{aligned}E_{\ell} & \displaystyle :=\sum_{\mathbf{u}\in\mathbb{N}^{\ell}}(\prod_{i\le\ell}\mu(u_{i})^{2}g_{*}(u_{i}))(\mathfrak{S}(\gamma)\log z)^{n-\ell} \\ & \displaystyle \qquad \qquad \times\int_{[0,1]^{n-\ell}}\mathbf{1}[\sum\nolimits_{i\le\ell}\frac{\log u_{i}}{\log z}+\sum\nolimits_{j>\ell}t_{j}\le1]F(\frac{\log u_{1}}{\log z},\ldots,\frac{\log u_{\ell}}{\log z},t_{\ell+1},\ldots,t_{n})^{2}d\mathbf{t}\end{aligned}\]
+ in which the first $\ell$ coordinates are summed discretely
+against the sieve weight and the remaining $n-\ell$ are integrated, each integrated coordinate paying the
+factor $\mathfrak{S}(\gamma)\log z$
+that partial summation would have produced. Since $F$ is supported in $\mathcal{R}_{n}$ the indicator may be
+dropped in $E_{0}$, so $E_{0}=(\mathfrak{S}(\gamma)\log z)^{n}\int_{\mathcal{R}_{n}}F^{2}$; and $E_{n}$ is the discrete sum on the left, the
+simplex indicator again being automatic from the support of $F$.
+
+\emph{One layer.} Fix $\ell$ and
+a prefix $\mathbf{u}\in\mathbb{N}^{\ell}$, and let $G_{\mathbf{u}}(s)$ denote the inner
+integral of $F^{2}$ with the first
+$\ell$ coordinates frozen at $\log u_{i}/\log z$, the $(\ell+1)$-st coordinate frozen at $s$, and the remaining ones integrated over
+$[0,1]$ subject to the simplex
+constraint. Then $|G_{\mathbf{u}}|\le F_{\max}^{2}$ pointwise, because the integrand is bounded by $F_{\max}^{2}$ on a set of volume at most
+$1$; and $G_{\mathbf{u}}$ is $2F_{\max}^{2}$-Lipschitz in $s$, because moving $s$ moves both the integrand (with
+derivative bounded by $2F_{\max}^{2}$,
+as $\partial_{s}F^{2}=2F\partial_{s}F$)
+and the simplex constraint (whose symmetric difference has measure at
+most $|s-s'|$, on which the
+integrand is bounded by $F_{\max}^{2}$). Applying Sublemma~\ref{slem_partial_sum_lipschitz} with $M=2F_{\max}^{2}$ replaces the discrete
+$(\ell+1)$-st sum by $\mathfrak{S}(\gamma)(\log z)\int_{0}^{1}G_{\mathbf{u}}$, at a cost $\le4F_{\max}^{2}\mathcal{L}(\gamma,V,z)$ per prefix. Consequently
+
+\[|E_{\ell+1}-E_{\ell}|\le(\mathfrak{S}(\gamma)\log z)^{n-\ell-1}(\sum_{\mathbf{u}\in\mathbb{N}^{\ell}}\prod_{i\le\ell}\mu(u_{i})^{2}g_{*}(u_{i}))\cdot4F_{\max}^{2}\mathcal{L}(\gamma,V,z),\]
+ the prefix sum
+being restricted, by the support of $F$, to $u_{i}<z$.
+
+\emph{The prefix mass.} The prefix sum factorises over the $\ell$ coordinates, and each
+single-coordinate sum $\sum_{0<d<z}\mu(d)^{2}g_{*}(d)$ is, by Sublemma~\ref{slem_partial_sum_lipschitz} with $G\equiv1$, at most $\mathfrak{S}(\gamma)\log z+2\mathcal{L}(\gamma,V,z)\le B$. Hence the prefix mass is at most $B^{\ell}$, and since also $\mathfrak{S}(\gamma)\log z\le B$ the
+whole bracket is at most $B^{n-1}$.
+
+\emph{Telescoping.} Summing $|E_{\ell+1}-E_{\ell}|$ over $0\le\ell<n$ gives $|E_{n}-E_{0}|\le4nF_{\max}^{2}B^{n-1}\mathcal{L}(\gamma,V,z)$, which is the
+claim.
+\end{proof}
+
+\begin{lemma}[The $r_{i}$-coordinate sum]
+\label{lem_S2m_g_coord}
+\lean{PrimeGaps.lem_S2m_g_coord}
+\leanok
+\uses{def_D_0, def_R, def_W_trick, def_g_func, def_g_star, def_gamma_g, lem_W_size, lem_maynard_sieve_datum, slem_gg_identification, slem_gg_singular_series, slem_partial_sum_lipschitz}
+Let $\vartheta\in(0,1)$ and $\delta\in(0,\vartheta/2)$. There are
+$C>0$ and $N_{0}$ such that for every $N\ge N_{0}$ with $D_{0}\ge2$ and every $G\in C^{1}([0,1])$,
+\[\Big|\sum_{\substack{r<R \\ (r,W)=1}}\frac{\mu(r)^{2}}{g(r)}G(\frac{\log r}{\log R})-\frac{\varphi(W)}{W}(\log R)\int_{0}^{1}G\Big|\le C\frac{\varphi(W)}{W}(\frac{\log R}{D_{0}}\Big|\int_{0}^{1}G\Big|+(\log D_{0})G_{\max}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_ell_m, def_maynard_sieve_datum, not_singular_series}
+Apply the sharp partial-summation estimate of
+Sublemma~\ref{slem_partial_sum_lipschitz} at $z=R$ to the Maynard sieve datum built on
+the $W$-tricked density $\gamma_{g}$ of Definition~\ref{def_gamma_g}, namely the totally multiplicative
+function with $\gamma_{g}(p)=0$ for
+$p\mid W$ and $\gamma_{g}(p)=p/(p-1)$ for $p\nmid W$. That this is a sieve datum,
+with $V=W$, $A_{1}=1/2$, $A_{3}=2$ and $L\ll\log D_{0}$, is Lemma~\ref{lem_maynard_sieve_datum}; and by Sublemma~\ref{slem_gg_identification} its derived multiplicative
+function is $g_{*}(r)=\mu(r)^{2}/g(r)$
+for $r$ coprime to $W$ and $0$ otherwise, so the sum in the statement
+is exactly the sum that estimate governs.
+
+By Sublemma~\ref{slem_gg_singular_series}, $\mathfrak{S}(\gamma_{g})=\frac{\varphi(W)}{W}(1+O(1/D_{0}))$. Substituting, the
+main term $\mathfrak{S}(\gamma_{g})(\log R)\int_{0}^{1}G$ becomes $\frac{\varphi(W)}{W}(\log R)\int_{0}^{1}G$
+together with an error $O(\frac{\varphi(W)}{W}\frac{\log R}{D_{0}}\Big|\int_{0}^{1}G\Big|)$ — the first of the two
+asserted error shapes, and the reason the statement carries $\int_{0}^{1}G$ rather than $G_{\max}$ in that term.
+
+For the residual $\mathcal{L}(\gamma_{g},W,R)$ of Sublemma~\ref{slem_partial_sum_lipschitz}: the term $\mathfrak{S}(\gamma_{g})(1+\ell_{W})$ is
+$O(\frac{\varphi(W)}{W}\log D_{0})$, since $\ell_{W}=\sum_{p\le D_{0}}\frac{\log p}{p-1}=\log D_{0}+O(1)$; and the term
+$\tau(W)(R^{-1/8}\log(2WR)+(\log(2W)+1)/\log R)$ is negligible in comparison, because
+$W=N^{o(1)}$ and $\tau(W)=N^{o(1)}$ by Lemma~\ref{lem_W_size} while $\log R$ is a fixed positive multiple of $\log N$. Multiplying by $G_{\max}$ gives the second asserted error
+shape $O(\frac{\varphi(W)}{W}(\log D_{0})G_{\max})$.
+\end{proof}
+
+\begin{definition}[The $y^{(m)}$-bilinear sum]
+\label{def_ym_weighted_sum}
+\nolean
+\uses{def_bold_a, def_bold_b, def_g_func, def_mobius, def_ym_vars, not_starsum}
+For a finitely
+supported $\lambda$ and an index
+$m$, set
+\[\mathcal{Y}_{m}(\lambda):=\sum_{\mathbf{u}}(\prod_{i=1}^{k}\frac{\mu(u_{i})^{2}}{g(u_{i})})\sum_{s_{1,2},\ldots,s_{k,k-1}}^{*}(\prod_{i\not=j}\frac{\mu(s_{i,j})}{g(s_{i,j})^{2}})y^{(m)}(\mathbf{a})y^{(m)}(\mathbf{b}),\]
+ where $\mathbf{a}$ and $\mathbf{b}$ are the exponent tuples $a_{j}=u_{j}\prod_{i\not=j}s_{j,i}$ and
+$b_{j}=u_{j}\prod_{i\not=j}s_{i,j}$
+of Definitions~\ref{def_bold_a} and~\ref{def_bold_b}, and $\sum^{*}$ is the restricted sum
+of Notation~\ref{not_starsum}.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Main term of $S_{2}^{(m)}(\lambda)$ after the Chinese
+remainder step]
+\label{lem_S2m_main_CRT}
+\lean{PrimeGaps.S₂m_CRT_main_term_BV_error}
+\leanok
+\uses{def_AM, def_D_0, def_S2m, def_W_trick, def_adm_support, def_level_of_distribution, def_totient, def_y_from_lambda, def_y_max, lem_S2m_CRT, lem_S2m_dm_em_one, lem_S2m_error, lem_S2m_expansion, not_XN, thm_BV}
+Let $k\ge2$,
+let $\mathcal{H}$ have distinct
+shifts, and let $\vartheta<1/2$
+be a level of distribution for the primes, with $0<\delta<\vartheta/2$. For every
+$A>0$ there are $C,N_{0}>0$ such that for every $N\ge N_{0}$, every compatible $v_{0}$ and every $\lambda$ with permissible support at $(R,W)$,
+\[\Big|S_{2}^{(m)}(\lambda)-\frac{X_{N}}{\varphi(W)}\sum_{\substack{\mathbf{d},\mathbf{e} \\ d_{m}=e_{m}=1}}^{\prime}\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i=1}^{k}\varphi([d_{i},e_{i}])}\Big|\le C\frac{y_{\max}^{2}N}{(\log N)^{A}},\]
+ where $\sum'$ restricts to pairs
+with $W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]$ pairwise coprime and, in addition, $(h_{m}-h_{i},[d_{i},e_{i}])=1$ for every
+$i\not=m$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+By Lemma~\ref{lem_S2m_expansion},
+$S_{2}^{(m)}(\lambda)=\sum_{\mathbf{d},\mathbf{e}}\lambda(\mathbf{d})\lambda(\mathbf{e})T_{m}(\mathbf{d},\mathbf{e})$ with $T_{m}(\mathbf{d},\mathbf{e})$ the inner prime-weighted count.
+
+\emph{Step 1: discard the pairs that cannot contribute.} By
+Lemma~\ref{lem_S2m_dm_em_one}, $T_{m}(\mathbf{d},\mathbf{e})=0$ for $N$ large unless $d_{m}=e_{m}=1$. If two of $W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]$ share a
+prime $p$, then the congruence system
+defining the inner sum is either inconsistent (so $T_{m}=0$) or forces $p\mid(h_{i}-h_{j})$ for some $i\not=j$; on the support of $\lambda$ every prime factor of $[d_{i},e_{i}]$ exceeds $D_{0}$, and $D_{0}\to\infty$, so for $N$ large
+this cannot happen for distinct shifts. The same argument shows the
+extra condition $(h_{m}-h_{i},[d_{i},e_{i}])=1$ is automatically satisfied for $N$ large: any common prime would exceed
+$D_{0}>\max_{i\not=j}|h_{i}-h_{j}|$
+and divide the nonzero integer $h_{m}-h_{i}$. Thus, for $N$ large,
+the outer sum may be restricted to $\sum'$ with $d_{m}=e_{m}=1$, without changing its
+value.
+
+\emph{Step 2: evaluate each retained inner sum.} For a retained
+pair, all three hypotheses of Lemma~\ref{lem_S2m_CRT} hold, so
+$T_{m}(\mathbf{d},\mathbf{e})=X_{N}/\varphi(q(\mathbf{d},\mathbf{e}))+O(E(N,q(\mathbf{d},\mathbf{e})))$. Since $W$ and
+the $[d_{i},e_{i}]$ are pairwise
+coprime, multiplicativity of $\varphi$ gives $\varphi(q(\mathbf{d},\mathbf{e}))=\varphi(W)\prod_{i}\varphi([d_{i},e_{i}])$.
+
+\emph{Step 3: split main and error.} Substituting Step~2 into
+Step~1 produces exactly the displayed main term, plus an error at most a
+constant multiple of $\sum_{\mathbf{d},\mathbf{e}}|\lambda(\mathbf{d})\lambda(\mathbf{e})|E(N,q(\mathbf{d},\mathbf{e}))$. Lemma~\ref{lem_S2m_error} bounds
+this by $Cy_{\max}^{2}N/(\log N)^{A}$.
+\end{proof}
+
+\begin{lemma}[$\varphi$-lcm decoupling]
+\label{lem_S2m_decouple_phi_lcm}
+\lean{PrimeGaps.lem_S2m_decouple_phi_lcm}
+\leanok
+\uses{def_adm_support, def_g_func, def_totient, lem_lcm_phi_split}
+Let $\lambda$ be supported on tuples whose
+coordinates are positive, squarefree and pairwise coprime. Then
+\[\sum_{\substack{\mathbf{d},\mathbf{e} \\ d_{m}=e_{m}=1}}^{\prime}\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i=1}^{k}\varphi([d_{i},e_{i}])}=\sum_{\mathbf{u}}(\prod_{i=1}^{k}g(u_{i}))\sum_{\substack{\mathbf{d},\mathbf{e} \\ u_{i}\mid(d_{i},e_{i})\forall i \\ d_{m}=e_{m}=1}}^{\prime}\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i=1}^{k}\varphi(d_{i})\varphi(e_{i})}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: In the blueprint both sides use the restricted sum ∑′, which requires W, [d\_1,e\_1], …, [d\_k,e\_k] to be pairwise coprime and (h\_m − h\_i, [d\_i,e\_i]) = 1. Lean's guard is only (d\_i, e\_j) = 1 for i ≠ j together with d\_m = e\_m = 1, so it proves a related identity, and the blueprint's version follows only by applying it to a suitably filtered D.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_phi_g_convolution}
+For squarefree $d,e$, Lemma~\ref{lem_lcm_phi_split} gives the divisor-sum identity
+
+\[\frac{1}{\varphi([d,e])}=\frac{1}{\varphi(d)\varphi(e)}\sum_{u\mid(d,e)}g(u),\]
+
+which is the multiplicative reformulation of $\varphi([d,e])\varphi((d,e))=\varphi(d)\varphi(e)$ together with $\varphi=g*1$ on squarefree arguments.
+Applying it in each of the $k$
+coordinates — legitimate, since the coordinates of tuples in the support
+of $\lambda$ are squarefree — and
+expanding the resulting product of $k$ finite divisor sums into a single sum
+over the tuple $\mathbf{u}=(u_{1},\ldots,u_{k})$ with $u_{i}\mid(d_{i},e_{i})$ gives
+\[\prod_{i=1}^{k}\frac{1}{\varphi([d_{i},e_{i}])}=\frac{1}{\prod\nolimits_{i=1}^{k}\varphi(d_{i})\varphi(e_{i})}\sum_{\substack{\mathbf{u} \\ u_{i}\mid(d_{i},e_{i})\forall i}}\prod_{i=1}^{k}g(u_{i}).\]
+ Multiplying by $\lambda(\mathbf{d})\lambda(\mathbf{e})$,
+summing over the restricted set of pairs and interchanging the two
+finite summations yields the claim; the restriction $\sum'$ and the pinning
+$d_{m}=e_{m}=1$ concern only the
+outer variables and are untouched.
+\end{proof}
+
+\begin{lemma}[Möbius inversion of the cross-coprimality
+conditions]
+\label{lem_S2m_mobius}
+\lean{PrimeGaps.lem_S2m_mobius}
+\leanok
+\uses{def_adm_support, def_mobius, lem_S2m_decouple_phi_lcm, lem_mobius_divisor_sum}
+Let $\lambda$ be
+supported on tuples whose coordinates are positive, squarefree and
+pairwise coprime. Then
+\[\sum_{\substack{\mathbf{d},\mathbf{e} \\ u_{i}\mid(d_{i},e_{i})\forall i \\ d_{m}=e_{m}=1}}^{\prime}\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i=1}^{k}\varphi(d_{i})\varphi(e_{i})}=\sum_{s_{1,2},\ldots,s_{k,k-1}}(\prod_{i\not=j}\mu(s_{i,j}))\sum_{\substack{\mathbf{d},\mathbf{e} \\ u_{i}\mid(d_{i},e_{i})\forall i \\ s_{i,j}\mid(d_{i},e_{j})\forall i\not=j \\ d_{m}=e_{m}=1}}\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i=1}^{k}\varphi(d_{i})\varphi(e_{i})}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The blueprint states the Möbius-inversion identity for each fixed tuple u (with u\_i | (d\_i,e\_i)), whereas the Lean statement only proves the identity summed over u in uDomain(d,e) with weight prod g(u\_i). The Lean also needs no support hypothesis on lambda.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_S1_remove_automatic, lem_S1_restrict_sij, lem_S1_sij_coprimality}
+By Lemma~\ref{lem_S1_remove_automatic}, which uses only the
+permissible-support hypothesis, the pairwise-coprimality restriction
+recorded by $\sum'$
+is, on the support of $\lambda$,
+equivalent to the family of conditions $(d_{i},e_{j})=1$ over ordered pairs $i\not=j$: the conditions involving $W$ and the same-index conditions hold
+automatically.
+
+For each such ordered pair, Lemma~\ref{lem_mobius_divisor_sum}
+gives the Möbius detection identity $\mathbf{1}[(d_{i},e_{j})=1]=\sum_{s_{i,j}\mid(d_{i},e_{j})}\mu(s_{i,j})$, and $s_{i,j}\mid(d_{i},e_{j})$ is the
+conjunction of $s_{i,j}\mid d_{i}$
+and $s_{i,j}\mid e_{j}$. Taking the
+product of these $k(k-1)$ identities
+and interchanging the resulting finite $(s_{i,j})$-summation with the $(\mathbf{d},\mathbf{e})$-summation gives
+the displayed formula.
+
+Moreover, exactly as in Lemma~\ref{lem_S1_sij_coprimality},
+every tuple $(s_{i,j})$ that
+contributes a nonzero term satisfies the coprimality restrictions
+recorded by $\sum^{*}$:
+$(s_{i,j},u_{i})=(s_{i,j},u_{j})=1$, $(s_{i,j},s_{i,a})=1$
+for $a\not=j$ and $(s_{i,j},s_{b,j})=1$ for $b\not=i$. Each is a two-line contradiction
+with $(d_{i},d_{j})=1$ or $(e_{i},e_{j})=1$, both of which follow from
+squarefreeness of $\prod_{i}d_{i}$ and
+of $\prod_{i}e_{i}$. By Lemma~\ref{lem_S1_restrict_sij} the restricted and
+unrestricted $s$-sums therefore
+agree.
+\end{proof}
+
+\begin{lemma}[Substitution $\lambda(\mathbf{d})\rightsquigarrow y^{(m)}(\mathbf{r})$]
+\label{lem_S2m_substitute_ym}
+\lean{PrimeGaps.lem_S2m_substitute_ym}
+\leanok
+\uses{def_AM, def_D_0, def_S2m, def_adm_support, def_g_func, def_level_of_distribution, def_totient, def_y_from_lambda, def_y_max, def_ym_vars, def_ym_weighted_sum, lem_S2m_decouple_phi_lcm, lem_S2m_main_CRT, lem_S2m_mobius, not_XN, thm_BV}
+Let $k\ge2$, let $\mathcal{H}$ have
+distinct shifts, and let $\vartheta<1/2$ be a level of distribution for the primes, with $0<\delta<\vartheta/2$. For every
+$A>0$ there are $C,N_{0}>0$ such that for every $N\ge N_{0}$, every compatible $v_{0}$ and every $\lambda$ with permissible support at $(R,W)$,
+\[\Big|S_{2}^{(m)}(\lambda)-\frac{X_{N}}{\varphi(W)}\mathcal{Y}_{m}(\lambda)\Big|\le C\frac{y_{\max}^{2}N}{(\log N)^{A}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_W_trick, def_bold_a, def_bold_b, lem_S1_sij_coprimality, lem_S1_substitute_y, lem_mobius_divisor_sum, lem_ym_support}
+By Lemma~\ref{lem_S2m_main_CRT} it
+suffices to identify the restricted double sum, after the
+transformations of Lemmas~\ref{lem_S2m_decouple_phi_lcm} and~\ref{lem_S2m_mobius}, with $\mathcal{Y}_{m}(\lambda)$; the error is
+carried unchanged. The identification is the $S_{2}^{(m)}$-analogue of the substitution
+performed for $S_{1}$ (Lemma~\ref{lem_S1_substitute_y}), the difference being that
+$\lambda(\mathbf{d})$ is here
+normalised by $\prod_{i}\varphi(d_{i})$
+rather than $\prod_{i}d_{i}$, so that
+$g$ replaces $\varphi$ throughout.
+
+\emph{Step 1: invert the definition of $y^{(m)}$.} Definition~\ref{def_ym_vars} reads $y^{(m)}(\mathbf{r})=(\prod_{i\not=m}\mu(r_{i})g(r_{i}))\sum_{\mathbf{d}:r_{i}\mid d_{i},d_{m}=1}\lambda(\mathbf{d})/\prod_{i\not=m}\varphi(d_{i})$. Möbius inversion, coordinate by
+coordinate, gives on the support of $\lambda$
+\[\frac{\lambda(\mathbf{d})}{\prod\nolimits_{i}\varphi(d_{i})}=(\prod_{i}\mu(d_{i}))\sum_{\substack{\mathbf{r} \\ d_{i}\mid r_{i}\forall i \\ r_{m}=1}}\frac{y^{(m)}(\mathbf{r})}{\prod\nolimits_{i}g(r_{i})}\qquad (d_{m}=1),\]
+ the support constraint $r_{m}=1$ coming from Lemma~\ref{lem_ym_support}.
+
+\emph{Step 2: collapse the $\mathbf{d}$- and $\mathbf{e}$-sums.} On the inner sum of
+Lemma~\ref{lem_S2m_mobius} the constraints on $\mathbf{d}$ are $u_{i}\mid d_{i}$ and $s_{i,j}\mid d_{i}$ for $j\not=i$; by the coprimality of $u_{i}$ with the $s_{i,j}$ recorded in Lemma~\ref{lem_S2m_mobius}, these are equivalent to the
+single divisibility $a_{i}\mid d_{i}$
+with $a_{i}=u_{i}\prod_{j\not=i}s_{i,j}$ (Definition~\ref{def_bold_a}). Inserting Step~1, swapping the
+finite $\mathbf{d}$- and $\mathbf{r}$-sums and applying Lemma~\ref{lem_mobius_divisor_sum} in the form $\sum_{a_{i}\mid d_{i}\mid r_{i}}\mu(d_{i})=\mu(a_{i})\mathbf{1}[r_{i}=a_{i}]$ collapses the $\mathbf{r}$-sum to the single tuple $\mathbf{r}=\mathbf{a}$, leaving $(\prod_{i}\mu(a_{i}))y^{(m)}(\mathbf{a})/\prod_{i}g(a_{i})$. The identical computation
+on the $\mathbf{e}$-side — where the
+constraints are $u_{i}\mid e_{i}$ and
+$s_{j,i}\mid e_{i}$, with the two
+indices of $s$ transposed — leaves
+$(\prod_{i}\mu(b_{i}))y^{(m)}(\mathbf{b})/\prod_{i}g(b_{i})$ with $b_{i}=u_{i}\prod_{j\not=i}s_{j,i}$
+(Definition~\ref{def_bold_b}). The pinning $d_{m}=e_{m}=1$ forces $u_{m}=1$ and $s_{m,j}=s_{j,m}=1$, hence $a_{m}=b_{m}=1$.
+
+\emph{Step 3: assemble the coefficient.} The tuples $\mathbf{a},\mathbf{b}$ have squarefree
+entries, and $\mu$ and $g$ are multiplicative on them, so $\mu(a_{i})=\mu(u_{i})\prod_{j\not=i}\mu(s_{i,j})$ and $g(a_{i})=g(u_{i})\prod_{j\not=i}g(s_{i,j})$, and similarly for $b_{i}$. Each $\mu(s_{i,j})$ occurs once through $\mu(a_{i})$, once through $\mu(b_{j})$, and once through the inversion
+factor $\prod_{i\not=j}\mu(s_{i,j})$
+already present; since $\mu^{3}=\mu$,
+the net exponent is one. The $g$-factors combine as $(\prod_{i}g(u_{i}))\prod_{i}(g(a_{i})g(b_{i}))^{-1}=\prod_{i}g(u_{i})^{-1}\prod_{i\not=j}g(s_{i,j})^{-2}$. The
+resulting coefficient is $(\prod_{i}\mu(u_{i})^{2}/g(u_{i}))\prod_{i\not=j}\mu(s_{i,j})/g(s_{i,j})^{2}$, which is exactly the summand of
+Definition~\ref{def_ym_weighted_sum}.
+\end{proof}
+
+\begin{lemma}[Contribution of the terms with some $s_{i,j}>D_{0}$]
+\label{lem_S2m_sij_D0}
+\lean{PrimeGaps.lem_S2m_sij_D0}
+\leanok
+\uses{def_D_0, def_R, def_W_trick, def_bold_a, def_bold_b, def_g_func, def_y_max, def_ym_vars, def_ym_weighted_sum, not_XN}
+Let $\vartheta\in(0,1)$ and $\delta\in(0,\vartheta/2)$. There are
+$C>0$ and $N_{0}$ such that for every $N\ge N_{0}$, every $\lambda$ with permissible support at $(R,W)$ and every pair of indices $i\not=j$, the absolute contribution to
+$\frac{X_{N}}{\varphi(W)}\mathcal{Y}_{m}(\lambda)$
+of the terms with $s_{i,j}>D_{0}$
+is at most
+\[C\frac{(y_{\max}^{(m)})^{2}\varphi(W)^{k-2}N(\log R)^{k-1}}{W^{k-1}D_{0}\log N}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_S1_sij_D0, lem_S1_sij_coprime_to_W, lem_S1_sij_dichotomy, lem_S2m_g_coord, lem_convergent_sum_g, lem_convergent_sum_phi, lem_mertens_W, lem_union_bound, lem_ym_max_finite, thm_PNT_XN}
+The argument is the $g$-analogue of Lemma~\ref{lem_S1_sij_D0}, with three substitutions: the
+prefactor $N/W$ becomes $X_{N}/\varphi(W)$, the multiplicative weight
+$\varphi$ becomes $g$, and the convergent series of Lemma~\ref{lem_convergent_sum_phi} becomes that of Lemma~\ref{lem_convergent_sum_g}.
+
+Fix the offending pair $(i,j)$.
+Bound $|y^{(m)}(\mathbf{a})y^{(m)}(\mathbf{b})|$ by $(y_{\max}^{(m)})^{2}$, which is finite by
+Lemma~\ref{lem_ym_max_finite}, and factor the remaining sum
+into independent coordinate sums. There are three kinds of factor.
+
+\emph{(a) The $k-1$ free $u$-coordinates.} Since $u_{m}=1$ on the support, the $u$-sum contributes $(\sum_{u\le R,(u,W)=1}\mu(u)^{2}/g(u))^{k-1}$. The $g$-analogue of the Mertens estimate of
+Lemma~\ref{lem_mertens_W} — available here as the $G\equiv1$ case of Lemma~\ref{lem_S2m_g_coord}, or directly by comparing $1/g(p)$ with $1/\varphi(p)$, whose difference $1/((p-1)(p-2))\ll p^{-2}$ sums to $O(1/D_{0})$ over $p>D_{0}$ — bounds this by $\ll_{k}\varphi(W)^{k-1}(\log R)^{k-1}/W^{k-1}$.
+
+\emph{(b) The distinguished big coordinate.} By Lemmas~\ref{lem_S1_sij_coprime_to_W} and~\ref{lem_S1_sij_dichotomy}, every contributing $s_{i,j}\not=1$ is coprime to $W$ and has all its prime factors $>D_{0}$. For squarefree $s$ with least prime factor $>D_{0}\ge9$ one has $g(p)=p-2\ge p/3$, hence $1/g(s)^{2}\le\prod_{p\mid s}9/p^{2}$, and
+summing the resulting multinomial series gives
+\[\sum_{\substack{s>1,\mu(s)^{2}=1 \\ p\mid s\Rightarrow p>D_{0}}}\frac{1}{g(s)^{2}}\le\exp(9/D_{0})-1\ll\frac{1}{D_{0}}.\]
+
+\emph{(c) The remaining $k^{2}-k-1$ coordinates $s_{a,b}$.} Each contributes $\sum_{s\ge1}\mu(s)^{2}/g(s)^{2}\ll1$, convergent by Lemma~\ref{lem_convergent_sum_g}.
+
+Multiplying (a), (b), (c) by the prefactor and using $X_{N}\ll N/\log N$ (a consequence of
+Theorem~\ref{thm_PNT_XN}, or of Chebyshev’s bound) gives the
+stated estimate.
+\end{proof}
+
+\begin{lemma}[Contribution of the diagonal $s_{i,j}=1$]
+\label{lem_S2m_sij_one}
+\lean{PrimeGaps.lem_S2m_sij_one}
+\leanok
+\uses{def_g_func, def_ym_vars, def_ym_weighted_sum, lem_ym_support, not_XN}
+For every $N$, $W$
+and every finitely supported $\lambda$, the contribution to $\frac{X_{N}}{\varphi(W)}\mathcal{Y}_{m}(\lambda)$ from the single tuple with $s_{i,j}=1$ for all $i\not=j$ is
+\[\frac{X_{N}}{\varphi(W)}\sum_{\mathbf{u}}\frac{(y^{(m)}(\mathbf{u}))^{2}}{\prod\nolimits_{i=1}^{k}g(u_{i})}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_S1_sij_one}
+Setting $s_{i,j}=1$ for all $i\not=j$ in $a_{j}=u_{j}\prod_{i\not=j}s_{j,i}$ and
+$b_{j}=u_{j}\prod_{i\not=j}s_{i,j}$
+gives $\mathbf{a}=\mathbf{b}=\mathbf{u}$, so the product $y^{(m)}(\mathbf{a})y^{(m)}(\mathbf{b})$
+becomes $(y^{(m)}(\mathbf{u}))^{2}$.
+The $s$-coefficient is $\prod_{i\not=j}\mu(1)/g(1)^{2}=1$ since
+$g(1)=1$. Finally $y^{(m)}(\mathbf{u})$ vanishes unless every
+$u_{i}$ is squarefree (Lemma~\ref{lem_ym_support}), so on the support $\mu(u_{i})^{2}=1$ and the $u$-coefficient $\prod_{i}\mu(u_{i})^{2}/g(u_{i})$ reduces to
+$1/\prod_{i}g(u_{i})$.
+\end{proof}
+
+\begin{lemma}[Absorption of the $X_{N}$ error]
+\label{lem_S2m_PNT}
+\lean{PrimeGaps.lem_S2m_PNT}
+\leanok
+\uses{def_D_0, def_R, def_W_trick, def_g_func, def_totient, def_y_max, def_ym_vars, not_XN, thm_PNT_XN}
+Let $k\ge2$, $\vartheta\in(0,1)$ and $\delta\in(0,\vartheta/2)$. There are
+$C>0$ and $N_{0}$ such that for every $N\ge N_{0}$ and every $\lambda$ with permissible support at $(R,W)$,
+\[\Big|(\frac{X_{N}}{\varphi(W)}-\frac{N}{\varphi(W)\log N})\sum_{\mathbf{u}}\frac{(y^{(m)}(\mathbf{u}))^{2}}{\prod\nolimits_{i=1}^{k}g(u_{i})}\Big|\le C\frac{(y_{\max}^{(m)})^{2}\varphi(W)^{k-2}N(\log N)^{k-2}}{W^{k-1}D_{0}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_M_k, lem_S2m_g_coord, lem_ym_max_finite, lem_ym_support}
+By Theorem~\ref{thm_PNT_XN}, $X_{N}=N/\log N+O(N/(\log N)^{2})$, so the
+prefactor difference is $O(N/(\varphi(W)(\log N)^{2}))$.
+
+It remains to bound the diagonal sum. Bounding $(y^{(m)}(\mathbf{u}))^{2}$ by $(y_{\max}^{(m)})^{2}$ and using $u_{m}=1$ together with the coordinate
+restrictions $u_{i}\le R$, $(u_{i},W)=1$ and $\mu(u_{i})^{2}=1$ from Lemma~\ref{lem_ym_support}, the sum factorises across the
+$k-1$ free coordinates:
+\[\sum_{\mathbf{u}}\frac{(y^{(m)}(\mathbf{u}))^{2}}{\prod\nolimits_{i}g(u_{i})}\le(y_{\max}^{(m)})^{2}(\sum_{\substack{u\le R \\ (u,W)=1}}\frac{\mu(u)^{2}}{g(u)})^{k-1}\ll_{k}\frac{(y_{\max}^{(m)})^{2}\varphi(W)^{k-1}(\log R)^{k-1}}{W^{k-1}},\]
+ the last step being the $G\equiv1$ case of Lemma~\ref{lem_S2m_g_coord}. Multiplying the two displays and
+using $\log R\le\log N$ gives a
+bound $\ll(y_{\max}^{(m)})^{2}\varphi(W)^{k-2}N(\log N)^{k-3}/W^{k-1}$, which is smaller
+than the asserted bound because $(\log N)^{k-3}D_{0}\le(\log N)^{k-2}$ for $N$ large: $D_{0}$ grows only
+triple-logarithmically.
+\end{proof}
+
+\begin{lemma}[The second moment in terms of $y^{(m)}$]
+\label{lem_S2m_from_ym}
+\lean{PrimeGaps.lem_S2m_from_ym}
+\leanok
+\uses{def_AM, def_D_0, def_S2m, def_W_trick, def_adm_support, def_g_func, def_level_of_distribution, def_totient, def_y_from_lambda, def_y_max, def_ym_vars, lem_S2m_PNT, lem_S2m_sij_D0, lem_S2m_sij_one, lem_S2m_substitute_ym, thm_BV, thm_PNT_XN}
+Let $k\ge2$, let $\mathcal{H}$ have distinct shifts, let
+$\vartheta<1/2$ be a level of
+distribution for the primes and $0<\delta<\vartheta/2$. For every $A>0$ there are $C>0$ and $N_{0}$ such that for every $N\ge N_{0}$, every compatible $v_{0}$ and every $\lambda$ with permissible support at $(R,W)$,
+\[\begin{gathered}\displaystyle \Big|S_{2}^{(m)}(\lambda)-\frac{N}{\varphi(W)\log N}\sum_{\mathbf{r}}\frac{(y^{(m)}(\mathbf{r}))^{2}}{\prod\nolimits_{i=1}^{k}g(r_{i})}\Big| \\ \le C\frac{(y_{\max}^{(m)})^{2}\varphi(W)^{k-2}N(\log N)^{k-2}}{W^{k-1}D_{0}}+C\frac{y_{\max}^{2}N}{(\log N)^{A}}.\end{gathered}\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_S1_sij_dichotomy, lem_union_bound, not_XN}
+By Lemma~\ref{lem_S2m_substitute_ym},
+$S_{2}^{(m)}(\lambda)$ agrees with
+$\frac{X_{N}}{\varphi(W)}\mathcal{Y}_{m}(\lambda)$
+up to $Cy_{\max}^{2}N/(\log N)^{A}$, which is the second error term of the claim.
+
+Split the $s$-summation in $\mathcal{Y}_{m}(\lambda)$ into the diagonal
+tuple, all $s_{i,j}=1$, and its
+complement. By Lemma~\ref{lem_S1_sij_dichotomy} —
+whose proof uses only that $\lambda$
+is supported on tuples $\mathbf{d}$
+with $\prod_{i}d_{i}$ squarefree and
+coprime to $W$, and that $s_{i,j}\mid d_{i}$, both of which hold
+here — every contributing $s_{i,j}$
+is either $1$ or has all prime
+factors $>D_{0}$; in particular any
+off-diagonal tuple has some $s_{i,j}>D_{0}$. Summing the bound of Lemma~\ref{lem_S2m_sij_D0} over the
+$k(k-1)$ ordered pairs (Lemma~\ref{lem_union_bound}) shows the off-diagonal
+contribution is
+\[\ll_{k}\frac{(y_{\max}^{(m)})^{2}\varphi(W)^{k-2}N(\log R)^{k-1}}{W^{k-1}D_{0}\log N}\le\frac{(y_{\max}^{(m)})^{2}\varphi(W)^{k-2}N(\log N)^{k-2}}{W^{k-1}D_{0}},\]
+ using $\log R\le\log N$.
+
+The diagonal contribution is evaluated by Lemma~\ref{lem_S2m_sij_one} as $\frac{X_{N}}{\varphi(W)}\sum_{\mathbf{r}}(y^{(m)}(\mathbf{r}))^{2}/\prod_{i}g(r_{i})$, and Lemma~\ref{lem_S2m_PNT} replaces $X_{N}$ by $N/\log N$ at a cost within the same first error term. Adding the three
+contributions gives the claim.
+\end{proof}
+
+\begin{definition}[The decoupled $(k+1)$-fold sum]
+\label{def_decoupled_sum}
+\nolean
+\uses{def_R, def_W_trick, def_g_func, def_mobius, def_totient}
+Let $F:[0,1]^{k}\to\mathbb{R}$. For an index
+$m$ set
+\[\mathcal{D}_{m}(F):=\sum_{\substack{u,u',(\rho_{i})_{i\not=m} \\ \text{all squarefree and coprime to }W}}\frac{\mu(u)^{2}\mu(u')^{2}}{\varphi(u)\varphi(u')}(\prod_{i\not=m}\frac{\mu(\rho_{i})^{2}}{g(\rho_{i})})\Phi((\frac{\log\rho_{i}}{\log R})_{i\not=m};\frac{\log u}{\log R},\frac{\log u'}{\log R}),\]
+ where $\Phi((t_{i})_{i\not=m};s,s'):=F(\ldots,s,\ldots)F(\ldots,s',\ldots)$ places $s$, respectively $s'$, in the $m$-th slot of two copies of $F$ and $t_{i}$ in the others. No coprimality is
+imposed between the summation variables.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Reduction of the diagonal form to a second
+moment of $Y$]
+\label{lem_S2m_second_moment}
+\lean{PrimeGaps.lem_S2m_second_moment}
+\leanok
+\uses{def_D_0, def_F_smooth_max, def_R, def_W_trick, def_adm_support, def_admissible, def_g_func, def_simplex, def_totient, def_y_from_lambda, def_y_max, def_ym_marginal, def_ym_vars, lem_S2m_g_coord, lem_ym_substitute_smooth}
+Let $k\ge2$ and let $F:[0,1]^{k}\to\mathbb{R}$ be smooth and
+supported in $\mathcal{R}_{k}$. There
+is a constant $C\ge0$, depending
+only on $k$, and a threshold $N_{0}$ depending on $F,\vartheta,\delta$, such that for every
+$N\ge N_{0}$, every $\lambda$ with permissible support at $(R,W)$ and $y_{\max}\le F_{\max}$, and every $m$,
+\[\Big|\sum_{\mathbf{r}}\frac{(y^{(m)}(\mathbf{r}))^{2}}{\prod\nolimits_{i\not=m}g(r_{i})}-\sum_{\mathbf{r}}\frac{Y^{(m)}(\mathbf{r})^{2}}{\prod\nolimits_{i\not=m}g(r_{i})}\Big|\le C\frac{F_{\max}^{2}\varphi(W)^{k+1}(\log R)^{k+1}}{W^{k+1}D_{0}},\]
+ both sums being over tuples $\mathbf{r}$ with $r_{m}=1$ and $r_{i}\ge1$ coprime to $W$ for $i\not=m$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_M_k, lem_mertens_W}
+By Lemma~\ref{lem_ym_substitute_smooth}, $y^{(m)}(\mathbf{r})=Y^{(m)}(\mathbf{r})+\delta_{\mathbf{r}}$ with a uniform bound $|\delta_{\mathbf{r}}|\le\eta:=cF_{\max}\varphi(W)(\log R)/(WD_{0})$: the passage from $y^{(m)}$ to the inverse sum costs only the
+terms in which the auxiliary tuple differs from $\mathbf{r}$ in some coordinate $j\not=m$, and those are controlled by a
+$1/D_{0}$ saving of the same shape as
+in the $S_{1}$ analysis.
+
+Next, $|Y^{(m)}(\mathbf{r})|\le F_{\max}\sum_{(a,W)=1}\mu(a)^{2}/\varphi(a)\ll F_{\max}\varphi(W)(\log R)/W$ by the Mertens estimate of
+Lemma~\ref{lem_mertens_W}, and hence also $|y^{(m)}(\mathbf{r})|\ll F_{\max}\varphi(W)(\log R)/W$. Therefore
+\[(y^{(m)}(\mathbf{r}))^{2}-Y^{(m)}(\mathbf{r})^{2}=2Y^{(m)}(\mathbf{r})\delta_{\mathbf{r}}+\delta_{\mathbf{r}}^{2}=O(\eta F_{\max}\varphi(W)(\log R)/W).\]
+ Summing this against $1/\prod_{i\not=m}g(r_{i})$ and using
+\[\sum_{\mathbf{r}}\prod_{i\not=m}\frac{\mu(r_{i})^{2}}{g(r_{i})}\le\prod_{i\not=m}\sum_{\substack{r<R \\ (r,W)=1}}\frac{\mu(r)^{2}}{g(r)}\ll_{k}(\frac{\varphi(W)\log R}{W})^{k-1}\]
+ — the
+case $G\equiv1$ of Lemma~\ref{lem_S2m_g_coord} — gives the total $\ll\eta F_{\max}\varphi(W)^{k}(\log R)^{k}/W^{k}=F_{\max}^{2}\varphi(W)^{k+1}(\log R)^{k+1}/(W^{k+1}D_{0})$, as
+claimed.
+\end{proof}
+
+\begin{lemma}[Expanding the square and dropping the
+couplings]
+\label{lem_S2m_expand_drop}
+\lean{PrimeGaps.lem_S2m_expand_drop}
+\leanok
+\uses{def_D_0, def_F_smooth_max, def_R, def_W_trick, def_admissible, def_decoupled_sum, def_g_func, def_lambda_from_F, def_simplex, def_ym_marginal, lem_S2m_g_coord, lem_smooth_y}
+Let $k\ge2$ and let
+$F:[0,1]^{k}\to\mathbb{R}$ be
+smooth and supported in $\mathcal{R}_{k}$, and let $\lambda_{0}$ be the associated $F$-derived weight. There is a constant
+$C\ge0$ depending only on $k$, and a threshold $N_{0}$ depending on $F,\vartheta,\delta$, such that for every
+$N\ge N_{0}$ and every $m$,
+\[\Big|\sum_{\mathbf{r}}\frac{Y^{(m)}(\mathbf{r})^{2}}{\prod\nolimits_{i\not=m}g(r_{i})}-\mathcal{D}_{m}(F)\Big|\le C\frac{F_{\max}^{2}\varphi(W)^{k+1}(\log R)^{k+1}}{W^{k+1}D_{0}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_S1_drop_uij, lem_mertens_W}
+For the $F$-derived weight, Lemma~\ref{lem_smooth_y} evaluates the $y$-variables in closed form, and $Y^{(m)}(\mathbf{r})$ becomes
+\[Y^{(m)}(\mathbf{r})=\sum_{\substack{u\ge1 \\ (u,W\prod\nolimits_{i\not=m}r_{i})=1}}\frac{\mu(u)^{2}}{\varphi(u)}F(\ldots,\frac{\log u}{\log R},\ldots).\]
+
+\emph{Step 1: square.} The condition $(u,W\prod_{i\not=m}r_{i})=1$ is the
+conjunction of $(u,W)=1$ and $(u,r_{i})=1$ for $i\not=m$. Since each $r_{i}$ is squarefree, $\mathbf{1}[(u,r_{i})=1]\mathbf{1}[(u',r_{i})=1]=\mathbf{1}[(uu',r_{i})=1]$, so
+\[Y^{(m)}(\mathbf{r})^{2}=\sum_{\substack{u,u' \\ (uu',W)=1}}\frac{\mu(u)^{2}\mu(u')^{2}}{\varphi(u)\varphi(u')}[\prod_{i\not=m}\mathbf{1}[(uu',r_{i})=1]]\Phi.\]
+ All variables are $\le R$ on the support of $F$, so summing over $\mathbf{r}$ and interchanging the finite
+sums is legitimate. The result is $\mathcal{D}_{m}(F)$ with the couplings $(uu',r_{i})=1$ ($i\not=m$) and $(r_{i},r_{j})=1$ ($i\not=j$) still imposed.
+
+\emph{Step 2: drop the couplings.} All of $u,u',r_{i}$ are coprime to $W$, so a prime $p$ shared by two of them satisfies $p>D_{0}$. On squarefree arguments the
+local weight at such a prime is $1/\varphi(p)=1/(p-1)$ for the $u$-coordinates and $1/g(p)=1/(p-2)$ for the $r$-coordinates, so restoring a forbidden
+pair costs a factor at most $1/((p-1)(p-2))$ or $1/(p-2)^{2}$, and $\sum_{p>D_{0}}(p-2)^{-2}\ll1/D_{0}$.
+Exactly as in Lemma~\ref{lem_S1_drop_uij}, summing over the $O(k^{2})$ pairs bounds the total cost of
+removing all couplings by $O(1/D_{0})$
+times the fully unrestricted sum with $\mid\Phi\mid$ in place of $\Phi$.
+
+\emph{Step 3: size of the unrestricted sum.} Using $\mid\Phi\mid\le F_{\max}^{2}$, the Mertens
+estimate of Lemma~\ref{lem_mertens_W} for the two $u$-coordinates and Lemma~\ref{lem_S2m_g_coord} with $G\equiv1$ for the $k-1$ coordinates $r_{i}$,
+\[\sum_{\substack{u,u',(r_{i})_{i\not=m} \\ \text{coprime to }W}}\frac{\mu(u)^{2}\mu(u')^{2}}{\varphi(u)\varphi(u')}(\prod_{i\not=m}\frac{\mu(r_{i})^{2}}{g(r_{i})})\mid\Phi\mid\ll_{k}F_{\max}^{2}(\frac{\varphi(W)\log R}{W})^{k+1}.\]
+ Combining with Step~2 gives the stated
+error.
+\end{proof}
+
+\begin{lemma}[Evaluation of the decoupled $(k+1)$-fold sum]
+\label{lem_S2m_eval}
+\lean{PrimeGaps.lem_S2m_eval}
+\leanok
+\uses{def_D_0, def_F_smooth_max, def_J_k, def_R, def_W_trick, def_admissible, def_decoupled_sum, def_simplex, lem_S2m_g_coord, lem_kfold_partial_sum, slem_gg_identification, slem_gg_singular_series, slem_partial_sum_lipschitz}
+Let $k\ge2$. There is a constant $C\ge0$, depending only on $k$, such that for every smooth $F:[0,1]^{k}\to\mathbb{R}$ supported in
+$\mathcal{R}_{k}$ there is a threshold
+$N_{0}$ with
+\[\Big|\mathcal{D}_{m}(F)-\frac{\varphi(W)^{k+1}(\log R)^{k+1}}{W^{k+1}}J_{k}^{(m)}(F)\Big|\le C\frac{F_{\max}^{2}\varphi(W)^{k+1}(\log R)^{k+1}}{W^{k+1}D_{0}}\]
+ for every $N\ge N_{0}$
+and every $m$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_maynard_sieve_datum, lem_W_size}
+Separate the two $m$-slot coordinates $u,u'$, whose weight is $\mu^{2}/\varphi$, from the $k-1$ outer coordinates $(\rho_{i})_{i\not=m}$, whose weight is $\mu^{2}/g$.
+
+\emph{Step 1: the two $m$-slot
+coordinates.} With the outer coordinates frozen, the $u$-sum is $\sum_{u<R,(u,W)=1}\frac{\mu(u)^{2}}{\varphi(u)}F(\ldots,\frac{\log u}{\log R},\ldots)$, a partial
+sum for the datum $\gamma_{W}$ with
+$\mathfrak{S}(\gamma_{W})=\varphi(W)/W$; the profile is $F$ with the $m$-th slot free, whose $C^{1}$-norm is at most $F_{\max}$. One application of Sublemma~\ref{slem_partial_sum_lipschitz} replaces it by $\frac{\varphi(W)}{W}(\log R)F^{(m)}((t_{i})_{i\not=m})$, where $F^{(m)}((t_{i})_{i\not=m})=\int_{0}^{1}F(\ldots,t_{m},\ldots)dt_{m}$ is the marginal of $F$ in the $m$-th coordinate, with error $O(\frac{\varphi(W)}{W}(\log D_{0})F_{\max})$; the residual of Sublemma~\ref{slem_partial_sum_lipschitz} is of that size
+because $V=W=N^{o(1)}$ while
+$\log R$ is a fixed positive multiple
+of $\log N$. Doing the same for $u'$ and multiplying, the two $m$-slot coordinates contribute the factor
+$(\frac{\varphi(W)}{W}\log R)^{2}$ and replace the coupling $\Phi$ by $(F^{(m)})^{2}$, with a relative
+error $O(\log D_{0}/\log R)=O(1/D_{0})$.
+
+\emph{Step 2: the $k-1$ outer
+coordinates.} What remains is the $(k-1)$-fold sum
+\[\sum_{(\rho_{i})_{i\not=m}}(\prod_{i\not=m}\mu(\rho_{i})^{2}g_{*}(\rho_{i}))F^{(m)}((\frac{\log\rho_{i}}{\log R})_{i\not=m})^{2},\]
+ where $g_{*}$
+is the derived function of the datum $\gamma_{g}$, equal to $\mu^{2}/g$ on integers coprime to $W$ and $0$ otherwise by Sublemma~\ref{slem_gg_identification}. The marginal $F^{(m)}$ is smooth and supported in $\mathcal{R}_{k}^{(m)}$, the $(k-1)$-dimensional simplex, so Lemma~\ref{lem_kfold_partial_sum} applies with $n=k-1$, $z=R$ and profile $F^{(m)}$,
+giving
+\[(\mathfrak{S}(\gamma_{g})\log R)^{k-1}\int_{\mathcal{R}_{k}^{(m)}}(F^{(m)})^{2}+O(F_{\max}^{2}(\frac{\varphi(W)\log R}{W})^{k-2}\frac{\varphi(W)}{W}\log D_{0}),\]
+ again using $V=W=N^{o(1)}$ to reduce the residual
+$\mathcal{L}(\gamma_{g},W,R)$ to
+$O(\frac{\varphi(W)}{W}\log D_{0})$ and $B$ to $O(\frac{\varphi(W)}{W}\log R)$.
+By Definition~\ref{def_J_k}, $\int_{\mathcal{R}_{k}^{(m)}}(F^{(m)})^{2}=J_{k}^{(m)}(F)$.
+
+\emph{Step 3: assembly.} By Sublemma~\ref{slem_gg_singular_series}, $\mathfrak{S}(\gamma_{g})=\frac{\varphi(W)}{W}(1+O(1/D_{0}))$, and for fixed
+$k$, $(1+O(1/D_{0}))^{k-1}=1+O(1/D_{0})$. Multiplying Steps~1 and~2
+therefore gives the main term $\frac{\varphi(W)^{k+1}(\log R)^{k+1}}{W^{k+1}}J_{k}^{(m)}(F)$. Since $J_{k}^{(m)}(F)\le F_{\max}^{2}$, the
+deviation of the singular-product factor from $1$ costs $O(F_{\max}^{2}\varphi(W)^{k+1}(\log R)^{k+1}/(W^{k+1}D_{0}))$. Each remaining error is a
+partial-summation residual at one coordinate multiplied by the leading
+factors at the other $k$, hence of
+size $O(F_{\max}^{2}\varphi(W)^{k+1}(\log D_{0})(\log R)^{k}/W^{k+1})$, whose ratio to the main term is
+$O(\log D_{0}/\log R)=O(1/D_{0})$.
+Collecting the errors gives the claim.
+\end{proof}
+
+\begin{definition}[Retained weight]
+\label{def_retained_weight}
+\nolean
+\uses{def_lambda_from_y, def_y_from_lambda}
+Let $\lambda$ be a finitely supported weight
+with $y$-transform $y$, let $m$ be an index and let $B>0$. The \emph{retained weight}
+$\lambda_{B,m}^{\mathrm{ret}}$ is
+the Möbius transform (Definition~\ref{def_lambda_from_y}) of
+the cut-off family
+\[y_{B,m}^{\mathrm{ret}}(\mathbf{r}):=\left\{\begin{array}{ll}y(\mathbf{r}), & \prod\nolimits_{i\not=m}r_{i}\le B, \\ 0, & \text{otherwise.}\end{array}\right.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Discarded weight]
+\label{def_discarded_weight}
+\nolean
+\uses{def_retained_weight}
+With $\lambda$, $m$ and $B$ as in Definition~\ref{def_retained_weight}, the \emph{discarded
+weight} is $\lambda_{B,m}^{\mathrm{disc}}:=\lambda-\lambda_{B,m}^{\mathrm{ret}}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[The split is transparent to the $y$-transform]
+\label{lem_retained_y_transform}
+\nolean
+\uses{def_adm_support, def_discarded_weight, def_retained_weight, def_y_max, lem_y_from_lambda, lem_y_permissible_support}
+\emph{Let $\lambda$ have permissible support at $(R,W)$, let $m$ be an index and let $B>0$. Then for every $\mathbf{r}$,
+\[\begin{array}{rcl}y_{\lambda_{B,m}^{\mathrm{ret}}}(\mathbf{r}) & = & \left\{\begin{array}{ll}y(\mathbf{r}), & \prod\nolimits_{i\not=m}r_{i}\le B, \\ 0, & \text{otherwise,}\end{array}\right.\quad \text{and} \\ y_{\lambda_{B,m}^{\mathrm{disc}}}(\mathbf{r}) & = & y(\mathbf{r})-y_{\lambda_{B,m}^{\mathrm{ret}}}(\mathbf{r}).\end{array}\]
+ In particular both pieces have permissible support
+at $(R,W)$ and their $y$-transforms have sup-norm at most $y_{\max}$.}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_lambda_from_y}
+The $y$- and $\lambda$-transforms are mutually inverse
+on weights supported on tuples with squarefree coordinates (Lemma~\ref{lem_y_from_lambda}); applying the $y$-transform to $\lambda_{B,m}^{\mathrm{ret}}$, which by
+Definition~\ref{def_retained_weight} is the $\lambda$-transform of $y_{B,m}^{\mathrm{ret}}$, returns $y_{B,m}^{\mathrm{ret}}$ on the relevant
+support. Linearity of the $y$-transform then gives the second
+identity. Since the cut-off family is pointwise dominated by $y$ in absolute value, its sup-norm is at
+most $y_{\max}$, and so is that of
+the difference after the triangle inequality is applied coordinatewise;
+and both transforms inherit permissible support from $y$ by Lemma~\ref{lem_y_permissible_support}.
+\end{proof}
+
+\begin{lemma}[Additivity of the diagonal form along the
+split]
+\label{lem_split_diagonal_additive}
+\nolean
+\uses{def_discarded_weight, def_g_func, def_retained_weight, def_ym_marginal, lem_retained_y_transform}
+With $\lambda$, $m$, $B$
+as above,
+\[\sum_{\mathbf{r}}\frac{Y^{(m)}(\mathbf{r})^{2}}{\prod\nolimits_{i\not=m}g(r_{i})}=\sum_{\mathbf{r}}\frac{(Y_{\mathrm{ret}}^{(m)}(\mathbf{r}))^{2}}{\prod\nolimits_{i\not=m}g(r_{i})}+\sum_{\mathbf{r}}\frac{(Y_{\mathrm{disc}}^{(m)}(\mathbf{r}))^{2}}{\prod\nolimits_{i\not=m}g(r_{i})},\]
+ where $Y_{\mathrm{ret}}^{(m)}$ and $Y_{\mathrm{disc}}^{(m)}$ are the
+free-coordinate marginals (Definition~\ref{def_ym_marginal}) of
+$\lambda_{B,m}^{\mathrm{ret}}$ and
+$\lambda_{B,m}^{\mathrm{disc}}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+The marginal $Y^{(m)}(\mathbf{r})$ sums $y(\mathbf{r}[m\mapsto a])/\varphi(a)$
+over the single free coordinate $a$,
+and the cutoff $\prod_{i\not=m}r_{i}\le B$ does not involve that coordinate. Hence by Lemma~\ref{lem_retained_y_transform}, for each fixed $\mathbf{r}$ either $Y_{\mathrm{ret}}^{(m)}(\mathbf{r})=Y^{(m)}(\mathbf{r})$ and $Y_{\mathrm{disc}}^{(m)}(\mathbf{r})=0$
+(when the cutoff holds), or the reverse (when it fails). In either case
+$Y^{(m)}(\mathbf{r})^{2}=Y_{\mathrm{ret}}^{(m)}(\mathbf{r})^{2}+Y_{\mathrm{disc}}^{(m)}(\mathbf{r})^{2}$ pointwise, and all three
+families are summable against $1/\prod_{i\not=m}g(r_{i})$, so the identity survives summation.
+\end{proof}
+
+\begin{lemma}[The modulus depends only on the product of
+the outer truncations]
+\label{lem_S2m_split_modulus}
+\nolean
+\uses{def_W_trick, def_q_lcm, def_retained_weight}
+Let $\lambda_{1}$ be supported on tuples with
+$\prod_{i\not=m}d_{i}\le B_{1}$ and
+$\lambda_{2}$ on tuples with $\prod_{i\not=m}e_{i}\le B_{2}$. Then every
+pair $(\mathbf{d},\mathbf{e})$ with
+$\lambda_{1}(\mathbf{d})\lambda_{2}(\mathbf{e})\not=0$ and $d_{m}=e_{m}=1$
+satisfies
+\[q(\mathbf{d},\mathbf{e})\le B_{1}B_{2}W.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Since $d_{m}=e_{m}=1$ we have $[d_{m},e_{m}]=1$,
+so $q(\mathbf{d},\mathbf{e})=W\prod_{i\not=m}[d_{i},e_{i}]\le W\prod_{i\not=m}d_{i}e_{i}\le B_{1}B_{2}W$.
+\end{proof}
+
+\begin{lemma}[Two-weight Chinese remainder bound]
+\label{lem_S2m_bilinear_CRT}
+\nolean
+\uses{def_S2m, def_W_trick, def_adm_support, def_q_lcm, lem_S2m_CRT, lem_S2m_dm_em_one, lem_S2m_expansion, lem_S2m_main_CRT, not_XN, not_error}
+There is a constant $C>0$,
+depending only on $k$, $\mathcal{H}$ and $m$, such that for all sufficiently large
+$N$, every compatible $v_{0}$ and all finitely supported weights
+$\lambda_{1},\lambda_{2}$ dominated by a
+common weight of permissible support at $(R,W)$,
+\[\begin{aligned} & \displaystyle \Big|\frac{1}{2}(S_{2}^{(m)}(\lambda_{1}+\lambda_{2})-S_{2}^{(m)}(\lambda_{1})-S_{2}^{(m)}(\lambda_{2}))-\frac{X_{N}}{\varphi(W)}\sum_{\substack{\mathbf{d},\mathbf{e} \\ d_{m}=e_{m}=1}}^{\prime}\frac{\lambda_{1}(\mathbf{d})\lambda_{2}(\mathbf{e})}{\prod\nolimits_{i=1}^{k}\varphi([d_{i},e_{i}])}\Big| \\ & \displaystyle \le C\sum_{\substack{\mathbf{d},\mathbf{e} \\ d_{m}=e_{m}=1}}|\lambda_{1}(\mathbf{d})||\lambda_{2}(\mathbf{e})|E(N,q(\mathbf{d},\mathbf{e})),\end{aligned}\]
+ where $\sum'$ restricts to pairs
+for which $W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]$ are pairwise
+coprime and $(h_{m}-h_{i},[d_{i},e_{i}])=1$
+for every $i\not=m$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+The map $\lambda\mapsto S_{2}^{(m)}(\lambda)$ is a quadratic form: by Lemma~\ref{lem_S2m_expansion} it is the double sum of $\lambda(\mathbf{d})\lambda(\mathbf{e})T_{m}(\mathbf{d},\mathbf{e})$ with a kernel $T_{m}$ not depending on $\lambda$. Its polarisation, the left-hand
+quantity, is therefore $\sum_{\mathbf{d},\mathbf{e}}\lambda_{1}(\mathbf{d})\lambda_{2}(\mathbf{e})T_{m}(\mathbf{d},\mathbf{e})$.
+
+From here the proof of Lemma~\ref{lem_S2m_main_CRT}
+applies verbatim, pair by pair, since it never used that the two weights
+coincide: Lemma~\ref{lem_S2m_dm_em_one} discards the pairs with $d_{m}\not=1$ or $e_{m}\not=1$; the pairs violating the
+pairwise-coprimality or shift-coprimality conditions contribute $0$ for $N$ large, because every prime factor of a
+$[d_{i},e_{i}]$ occurring on the common
+dominating support exceeds $D_{0}$; and
+Lemma~\ref{lem_S2m_CRT} evaluates each retained $T_{m}(\mathbf{d},\mathbf{e})$ as $X_{N}/\varphi(q(\mathbf{d},\mathbf{e}))$
+with an error at most $CE(N,q(\mathbf{d},\mathbf{e}))$. Multiplicativity of $\varphi$ across the pairwise coprime
+factorisation $q(\mathbf{d},\mathbf{e})=W\prod_{i}[d_{i},e_{i}]$ turns the main terms into the displayed
+restricted sum, and the triangle inequality collects the errors.
+\end{proof}

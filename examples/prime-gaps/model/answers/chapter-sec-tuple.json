@@ -1,0 +1,3 @@
+{
+ "intro": "This chapter supplies the set of shifts used in the final step: the explicit $50$-element set $\\mathcal{H}_{50}$ of \\ref{def_h50}, whose largest element is $246$ (\\ref{lem_h50_diam}), and the fact that it is admissible (\\ref{lem_h50_adm}): for every prime $p$, its elements miss at least one residue class modulo $p$. Admissibility is what allows all $n+h$ with $h\\in\\mathcal{H}_{50}$ to be prime at the same time, and the diameter is what turns ``two of them are prime'' into a gap of at most $246$. The checks are finite computations."
+}

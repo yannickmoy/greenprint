@@ -1,0 +1,50 @@
+\chapter{The admissible 50-tuple}
+\label{chapter:sec-tuple}
+
+This chapter supplies the set of shifts used in the final step: the explicit $50$-element set $\mathcal{H}_{50}$ of \ref{def_h50}, whose largest element is $246$ (\ref{lem_h50_diam}), and the fact that it is admissible (\ref{lem_h50_adm}): for every prime $p$, its elements miss at least one residue class modulo $p$. Admissibility is what allows all $n+h$ with $h\in\mathcal{H}_{50}$ to be prime at the same time, and the diameter is what turns ``two of them are prime'' into a gap of at most $246$. The checks are finite computations.
+
+\begin{definition}[The tuple $\mathcal{H}_{50}$]
+\label{def_h50}
+\nolean
+Let
+\[\begin{aligned}\mathcal{H}_{50}:=\{ & 0,4,6,16,30,34,36,46,48,58,60,64,70,78,84,88,90, \\ & 94,100,106,108,114,118,126,130,136,144,148,150,156,160, \\ & 168,174,178,184,190,196,198,204,210,214,216,220,226,228, \\ & 234,238,240,244,246\}\subset\mathbb{Z}_{\ge0},\end{aligned}\]
+ a set of $50$
+distinct non-negative integers with $\min\mathcal{H}_{50}=0$ and $\max\mathcal{H}_{50}=246$. It is the
+narrowest known admissible $50$-tuple, normalised so that its least
+element is $0$; see the
+Engelsma–Sutherland tables of admissible tuples, \href{https://math.mit.edu/~primegaps/tuples/admissible_50_246.txt}{https://math.mit.edu/\textasciitilde{}primegaps/tuples/admissible\_50\_246.txt}.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Diameter of $\mathcal{H}_{50}$]
+\label{lem_h50_diam}
+\nolean
+\uses{def_diam, def_h50}
+$\operatorname{diam}(\mathcal{H}_{50})=246$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_diam_max_min}
+The elements of $\mathcal{H}_{50}$ are listed in increasing
+order in Definition~\ref{def_h50}, so $\min\mathcal{H}_{50}=0$ and $\max\mathcal{H}_{50}=246$. By Lemma~\ref{lem_diam_max_min}, $\operatorname{diam}(\mathcal{H}_{50})=\max\mathcal{H}_{50}-\min\mathcal{H}_{50}=246-0=246$.
+\end{proof}
+
+\begin{lemma}[Admissibility of $\mathcal{H}_{50}$]
+\label{lem_h50_adm}
+\nolean
+\uses{def_admissible, def_h50}
+$\mathcal{H}_{50}$ is admissible.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_adm_small_primes, lem_admissible_cardinality_char}
+By Lemma~\ref{lem_admissible_cardinality_char} it suffices to
+show that $\#\{h\bmod p:h\in\mathcal{H}_{50}\}<p$ for every prime $p$. By Lemma~\ref{lem_adm_small_primes} only the primes $p\le\#\mathcal{H}_{50}=50$ require this
+check. Thus only the fifteen primes
+\[p\in\{2,3,5,7,11,13,17,19,23,29,31,37,41,43,47\}\]
+
+require checking, and for each of them the reduction of the explicit
+list of Definition~\ref{def_h50} is a finite computation. It omits a
+residue class in every case; for instance every element of $\mathcal{H}_{50}$ is even, so the image
+modulo $2$ is $\{0\}$, and modulo $3$ the image is $\{0,1\}$, missing $2$.
+\end{proof}

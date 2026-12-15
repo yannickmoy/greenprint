@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The blueprint defines M_{k,eps} for all eps>=0, but PrimeGaps.M k is only the eps=0 supremum over L^2(R_k) (with I_k(F)=||f||^2); the eps-version is the separate MEps."}

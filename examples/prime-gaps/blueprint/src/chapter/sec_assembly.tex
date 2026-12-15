@@ -1,0 +1,146 @@
+\chapter{Assembly}
+\label{chapter:sec_assembly}
+
+The bound below has two inputs: a lower bound for the variational
+supremum, and an admissible tuple. Taking the $\varepsilon$-enlarged simplex, $k=50$, a numerical certificate of $\mathcal{Q}_{\varepsilon}>4$, and the
+tuple $\mathcal{H}_{50}$ of diameter
+$246$ gives Theorem~\ref{thm_246}. The variational input is a finite, exact
+verification (Definition~\ref{def_cert_50}, Theorem~\ref{thm_cert_50}).
+
+Both sides of the displayed inequality are rational numbers
+determined by the finite datum $(\varepsilon,(b_{i})_{i\le n},a)$ through
+the closed-form pairings of Lemmas~\ref{lem_ik_form} and~\ref{lem_j_form}, so the condition defining a $50$-certificate is a single exact
+comparison of two rationals. The analytic argument uses only that a
+$50$-certificate exists, not the
+particular $\varepsilon$, basis, or
+coefficient vector.
+
+\begin{definition}[A certificate at $k=50$]
+\label{def_cert_50}
+\nolean
+\uses{def_I_k, def_J_k, def_cert_polynomial, def_eps_basis}
+A \emph{$50$-certificate} is a datum consisting
+of a rational number $\varepsilon$
+with $0\le\varepsilon<1$, finitely
+many elements $b_{1},\ldots,b_{n}$ of the
+certificate basis of Definition~\ref{def_eps_basis} in the
+$50$ variables $t_{1},\ldots,t_{50}$, and a rational vector
+$a=(a_{1},\ldots,a_{n})\in\mathbb{Q}^{n}$,
+such that the polynomial $F_{a}=\sum_{i=1}^{n}a_{i}b_{i}$ of Definition~\ref{def_cert_polynomial} satisfies the strict
+inequality
+\[4I_{50}(F_{a})<\sum_{\ell=1}^{50}J_{\varepsilon}^{(\ell)}(F_{a}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{theorem}[{$\mathrm{DHL}[50,2]$ from a
+certificate}]
+\label{thm_dhl_50}
+\nolean
+\uses{def_admissible, def_cert_50, thm_BV}
+Suppose the primes have level of distribution
+$\vartheta$ for every $\vartheta<\frac{1}{2}$ (Theorem~\ref{thm_BV}),
+and suppose a $50$-certificate exists
+(Definition~\ref{def_cert_50}). Then $\mathrm{DHL}[50,2]$ holds: for every
+admissible $50$-tuple $\mathcal{H}=\{h_{1}<\cdots<h_{50}\}$
+there are infinitely many $n\in\mathbb{N}$ such that at least two of
+$n+h_{1},\ldots,n+h_{50}$ are
+prime.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{theorem}
+\begin{proof}
+\uses{def_abstract_certificate, prop_criterion_eps}
+Fix a $50$-certificate $(\varepsilon,(b_{i})_{i\le n},a)$ and set
+$F_{0}:=F_{a}$, so that
+\[4I_{50}(F_{0})<\sum_{\ell=1}^{50}J_{\varepsilon}^{(\ell)}(F_{0}).\tag{14.2}\]
+ Since $I_{50}(F_{0})=\|F_{0}\|_{L^{2}(\mathcal{T}_{\varepsilon})}^{2}$,
+the inequality~(14.2) is the requirement of
+Definition~\ref{def_abstract_certificate}, so $F_{0}$ is an abstract certificate for $(50,\varepsilon)$.
+
+Let $\mathcal{H}=\{h_{1}<\cdots<h_{50}\}$
+be an arbitrary admissible $50$-tuple. Proposition~\ref{prop_criterion_eps} at $k=50$, applied to $F_{0}$ and $\mathcal{H}$, gives infinitely many $n$ with at least two of $n+h_{1},\ldots,n+h_{50}$ prime. As $\mathcal{H}$ was arbitrary, this is $\mathrm{DHL}[50,2]$.
+\end{proof}
+
+\begin{theorem}[$H_{1}\le246$, conditional on a certificate]
+\label{thm_246_cert}
+\nolean
+\uses{def_cert_50, thm_BV}
+Suppose the primes have level of distribution $\vartheta$ for every $\vartheta<\frac{1}{2}$ (Theorem~\ref{thm_BV}),
+and suppose a $50$-certificate exists
+(Definition~\ref{def_cert_50}). Then
+\[\liminf\limits_{m\to\infty}(p_{m+1}-p_{m})\le246.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{theorem}
+\begin{proof}
+\uses{lem_h50_adm, lem_h50_diam, lem_many_primes_implies_small_gaps, thm_dhl_50}
+The tuple $\mathcal{H}_{50}$ is admissible (Lemma~\ref{lem_h50_adm}) and has $\operatorname{diam}(\mathcal{H}_{50})=246$
+(Lemma~\ref{lem_h50_diam}). Both hypotheses of Theorem~\ref{thm_dhl_50} hold, so $\mathrm{DHL}[50,2]$ holds, and applying it
+to $\mathcal{H}_{50}$ shows that
+
+\[\mathcal{N}:=\{n\in\mathbb{N}:\text{at least two of the shifts }n+h,h\in\mathcal{H}_{50},\text{are prime}\}\]
+ is infinite.
+
+For $n\in\mathcal{N}$ every shift
+$n+h$ with $h\in\mathcal{H}_{50}$ lies in $[n+\min\mathcal{H}_{50},n+\max\mathcal{H}_{50}]$, an interval of length $\operatorname{diam}(\mathcal{H}_{50})=246$.
+Hence $\mathcal{N}':=\{n+\min\mathcal{H}_{50}:n\in\mathcal{N}\}$
+is an infinite set of natural numbers such that $[n',n'+246]$ contains at least two
+distinct primes for every $n'\in\mathcal{N}'$.
+
+Lemma~\ref{lem_many_primes_implies_small_gaps} applied to
+$\mathcal{N}'$ with $r=2$ and $L=246$ gives the conclusion.
+\end{proof}
+
+\begin{theorem}[Existence of a $50$-certificate]
+\label{thm_cert_50}
+\nolean
+\uses{def_cert_50}
+A $50$-certificate exists (Definition~\ref{def_cert_50}).
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{theorem}
+\begin{proof}
+\uses{def_M_k, def_eps_basis, def_i_eps_explicit, def_j_eps_explicit, lem_eps_basis_marginal_pairing, lem_eps_basis_pairing, lem_ik_form, lem_j_form, prop_certificate}
+Take $\varepsilon=\frac{1}{25}$, which is
+rational and lies in $[0,1]$, and
+take for $b_{1},\ldots,b_{n}$ the
+certificate basis of Definition~\ref{def_eps_basis} at $k=50$, $\varepsilon=\frac{1}{25}$ and total-degree
+bound $27$; here $n=2526$. Proposition~\ref{prop_certificate} supplies a vector $a^{*}\in\mathbb{Q}^{n}$ with $I_{50}(F_{a^{*}})>0$ and $\mathcal{Q}_{1/25}(F_{a^{*}})>4.0043$.
+By Definition~\ref{def_M_k} this reads
+\[\sum_{\ell=1}^{50}J_{1/25}^{(\ell)}(F_{a^{*}})>4.0043I_{50}(F_{a^{*}})>4I_{50}(F_{a^{*}}),\]
+
+the last step because $I_{50}(F_{a^{*}})>0$. Thus $(\frac{1}{25},(b_{i})_{i\le n},a^{*})$ is a
+$50$-certificate.
+
+The verification is finite and exact. By Lemmas~\ref{lem_ik_form} and~\ref{lem_j_form} the two
+sides are the rational quadratic forms $(a^{*})^{\top}A_{I}a^{*}$ and $(a^{*})^{\top}A_{J}a^{*}$ in the pairing
+matrices of Definitions~\ref{def_i_eps_explicit}
+and~\ref{def_j_eps_explicit}, whose entries are given in
+closed form by Lemmas~\ref{lem_eps_basis_pairing}
+and~\ref{lem_eps_basis_marginal_pairing}. With $a^{*}$ taken over a common denominator,
+clearing denominators turns the required inequality into a single
+comparison of two integers, namely $10^{4}\cdot(a^{*})^{\top}A_{J}a^{*}>40043\cdot(a^{*})^{\top}A_{I}a^{*}$; its exact
+value is $\mathcal{Q}_{1/25}(F_{a^{*}})=4.00430625\ldots$,
+which clears $4.0043$, and a fortiori
+$4$, strictly. No analytic input
+enters at this point: the statement is a finite assertion about rational
+numbers.
+\end{proof}
+
+\begin{theorem}[$H_{1}\le246$]
+\label{thm_246}
+\lean{bombieriVinogradov_implies_frequently_prime_gap_le_246, bombieriVinogradov_implies_prime_gap_le_246, bombieriVinogradov_implies_nth_prime_gap_le_246}
+\leanok
+\uses{thm_BV}
+Suppose the primes have
+level of distribution $\vartheta$ for
+every $\vartheta<\frac{1}{2}$
+(Theorem~\ref{thm_BV}). Then
+\[\liminf\limits_{m\to\infty}(p_{m+1}-p_{m})\le246.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{thm_246_cert, thm_cert_50}
+Theorem~\ref{thm_cert_50} provides a
+$50$-certificate, which is the second
+hypothesis of Theorem~\ref{thm_246_cert}; the first is the present
+hypothesis. Theorem~\ref{thm_246_cert} then gives the conclusion.
+\end{proof}

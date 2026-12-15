@@ -36,6 +36,13 @@ def tex2html(s: str | None, titles: dict, bib: dict, aliases: dict | None = None
     s = s.replace("$$", "\\[", 1) if s.count("$$") == 1 else re.sub(r"\$\$(.*?)\$\$", r"\\[\1\\]", s, flags=re.S)
 
     aliases = aliases or {}
+    # the text-mode rewrites below (\\# -> #, ~, quotes, \\textbf...) must not touch the formulas
+    maths: list[str] = []
+
+    def keep(m):
+        maths.append(m.group(0))
+        return f"\x00{len(maths) - 1}\x00"
+    s = re.sub(r"\\\[.*?\\\]|\\\(.*?\\\)|(?<!\\)\$(?:\\.|[^$\\])+?\$", keep, s, flags=re.S)
 
     def eqref(m):
         k = m.group(1).strip()
@@ -66,6 +73,7 @@ def tex2html(s: str | None, titles: dict, bib: dict, aliases: dict | None = None
     s = re.sub(r"\\(?:begin|end)\{(?:center|quote|quotation)\}", "", s)
     s = s.replace("~", "&nbsp;").replace("``", "“").replace("''", "”")
     s = re.sub(r"\\([%&#_])", r"\1", s)
+    s = re.sub(r"\x00(\d+)\x00", lambda m: maths[int(m.group(1))], s)
     paras = [p.strip() for p in re.split(r"\n\s*\n", s) if p.strip()]
     return "".join(p if p.startswith(("<ul>", "<ol>")) else f"<p>{p}</p>" for p in paras)
 
@@ -80,10 +88,39 @@ def site_html(fragment: str, titles: dict) -> str:
     return re.sub(r'<a class="ref" data-ref="([^"]*)">(.*?)</a>', ref, fragment, flags=re.S)
 
 
+SUP = str.maketrans("0123456789+-=()nikm", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵏᵐ")
+SUB = str.maketrans("0123456789+-=()aeijkmnoprstx", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑᵢⱼₖₘₙₒₚᵣₛₜₓ")
+BB = {"N": "ℕ", "Z": "ℤ", "Q": "ℚ", "R": "ℝ", "C": "ℂ", "P": "ℙ"}
+
+
+def tex_plain(s: str) -> str:
+    """A title with a little LaTeX in it, as plain text for places that can't typeset (the map)."""
+    if "$" not in s and "\\" not in s:
+        return s
+    from .katex2tex import SYM
+    names = {v.lstrip("\\"): k for k, v in SYM.items() if v.startswith("\\") and re.fullmatch(r"\\[A-Za-z]+", v)}
+    t = s.replace("$", "")
+    t = re.sub(r"\\mathbb\s*\{(\w)\}", lambda m: BB.get(m.group(1), m.group(1)), t)
+    t = re.sub(r"\\(?:mathcal|mathbf|mathrm|mathfrak|mathsf|boldsymbol|operatorname\*?|text|textbf|emph)\s*\{([^{}]*)\}", r"\1", t)
+    t = re.sub(r"\\(?:left|right|big|Big|bigl|bigr|Bigl|Bigr|displaystyle|limits|nolimits)\b", "", t)
+
+    def script(m, table):
+        body = m.group(1) if m.group(1) is not None else m.group(2)
+        conv = body.translate(table)
+        return conv if all(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ{}\\" for c in conv) \
+            else ("^" if table is SUP else "_") + body
+    for _ in range(2):
+        t = re.sub(r"\^\{([^{}]*)\}|\^(\w)", lambda m: script(m, SUP), t)
+        t = re.sub(r"_\{([^{}]*)\}|_(\w)", lambda m: script(m, SUB), t)
+    t = re.sub(r"\\([A-Za-z]+)", lambda m: names.get(m.group(1), m.group(1)), t)
+    t = t.replace("{", "").replace("}", "").replace("\\,", " ").replace("\\", "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def layout(bp: Blueprint, titles: dict, chap_of: dict | None = None, cluster: bool = False):
     """Graphviz layout: final results at the top, arrows from a result to its users."""
     def lines(t):
-        return textwrap.wrap(t, 19)[:4] or ["?"]
+        return textwrap.wrap(tex_plain(t), 19)[:4] or ["?"]
     dot = ['digraph G { rankdir=BT; nodesep=0.18; ranksep=0.42; '
            'node [shape=box, fontname="Helvetica", fontsize=12, margin="0.08,0.04"];']
     names = {k: f"n{i}" for i, k in enumerate(bp.nodes)}
@@ -174,7 +211,7 @@ def build_page(bp: Blueprint, store: dict, cfg: dict) -> str:
     for k, n in bp.nodes.items():
         r = recs.get(k, {})
         nodes[k] = dict(
-            slug=slug(k), ch=chap_of[k], kind=n.kind + (f" ({n.name})" if n.name else ""), label=k,
+            slug=slug(k), ch=chap_of[k], kind=n.kind + (f" ({n.name})" if n.name and n.name != titles[k] else ""), label=k,
             t=titles[k], lay=r.get("lay"), why=r.get("why"), idea=r.get("idea"),
             human=r.get("by") == "human",
             stmt=site_html(n.statement_html, titles) if n.statement_html is not None else tex2html(n.statement, titles, bp.bib, bp.aliases),

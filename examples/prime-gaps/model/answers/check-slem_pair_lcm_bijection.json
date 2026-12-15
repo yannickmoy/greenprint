@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The cited Lean declaration phi_psi_id only proves Phi(Psi(c,a,b)) = (c,a,b) on C_m. It does not show that Phi maps D_m into C_m or that Psi∘Phi = id, so it does not establish the bijection (phi_maps_into_codomain exists separately but is not cited)."}

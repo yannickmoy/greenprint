@@ -1,0 +1,677 @@
+\chapter{The sieve datum, the sieve weights, and the auxiliary $y$-variables}
+\label{chapter:sec_sieve_foundations}
+
+\paragraph{4.1 The sieve datum.} The sieve estimates below — the Mertens-type partial summations, the
+evaluation of the local densities, the singular products — depend on the
+arithmetic function $\gamma_{g}$ only
+through a short list of properties: multiplicativity, a uniform gap
+between $\gamma(p)$ and $p$, closeness of $\gamma(p)$ to $1$ away from a fixed squarefree modulus,
+and a two-sided Mertens bound on the weighted prime log-sums. We collect
+this list as a single object, the \emph{sieve datum}, consisting of
+the density $\gamma$, the modulus
+$V$, and the four constants $A_{1},A_{2},A_{3},L$. Every statement below
+is proved for an arbitrary sieve datum and applied twice: once to the
+$W$-tricked density $\gamma_{g}$, and once, through the same
+lemmas with a different modulus, in the $r_{i}$-coordinate analysis of $S_{2}^{(m)}$.
+
+Axiom (D1) is stated separately from the sieve datum because the same
+notion of density is also imposed level by level on the $N$-indexed family of $W$-tricked densities from which the
+constants $A_{2}$ and $L$ are extracted; the two uses share one
+definition rather than duplicating four axioms. Note also that (D2)
+forces $\gamma(p)\le(1-A_{1})p$
+\emph{uniformly} in $p$, which is
+strictly stronger than the pointwise inequality $\gamma(p)<p$ of (D1)(iv); both are
+recorded because the weaker one is what the construction of $g_{*}$ needs, and the stronger one is what
+the analytic estimates need.
+
+Because $g_{*}$ is totally
+multiplicative and non-negative at every prime, $g_{*}(n)\ge0$ for every $n$, and on a squarefree $n$ one has $g_{*}(n)=\prod_{p\mid n}g_{*}(p)$. We use
+both facts freely below.
+
+Thus $h$ is a non-negative
+arithmetic function supported on the squarefree integers coprime to
+$V$, and its partial sums are the
+input to the partial-summation lemma below. The next function records
+the deviation of $g_{*}$ from the model
+density $1/(p-1)$ at each prime not
+dividing the modulus.
+
+By construction $b$ is
+multiplicative, vanishes off the squarefree integers coprime to $V$, and takes the value
+\[b(p)=g_{*}(p)-\frac{1}{p-1}=\frac{\gamma(p)}{p-\gamma(p)}-\frac{1}{p-1}=\frac{p(\gamma(p)-1)}{(p-\gamma(p))(p-1)}\]
+ at a
+prime $p\nmid V$; axiom (D4)
+therefore makes $b(p)$ of size $O(1/p^{2})$.
+
+We now record the density to which the construction is applied.
+
+In the application $V$ is the
+primorial modulus $W$ of the $W$-trick (Definition~\ref{def_W_trick}), which is squarefree and even as
+soon as $D_{0}(N)\ge2$; the constants
+$A_{2}$ and $L$ are then supplied, uniformly in $N$, by the Mertens estimates for the
+family $\gamma_{g}$.
+
+\paragraph{4.2 Tensor sieve coefficients.} The sieve coefficients are indexed by $k$-tuples of divisors, one per shift $h_{i}$, subject to three conditions: a
+truncation on the product of the divisors, coprimality to the $W$-trick modulus, and squarefreeness of
+the product. The truncation level is carried as a parameter rather than
+fixed to $R^{1+\varepsilon}$, and
+every lemma below is stated once, at an arbitrary level.
+
+Two consequences of (iii) are used constantly and without comment:
+each individual $d_{i}$ is squarefree
+(being a divisor of the squarefree $\prod_{i}d_{i}$), and the $d_{i}$ are
+pairwise coprime. Throughout, $\lambda$ has permissible support at level
+$T=\lfloor R^{1+\varepsilon}\rfloor$.
+
+\paragraph{4.3 The sieve weights and the sums $S_{1}(\lambda)$, $S_{2}(\lambda)$.} Non-negativity of $w_{n}$ is the
+only property of the weight used in the passage from positivity of the
+sieve sums to primes; everything else about $w_{n}$ enters through the asymptotic
+evaluation of $S_{1}$ and $S_{2}$.
+
+Unwinding Definitions~\ref{def_S1} and~\ref{def_S2}, the sieve
+difference is the single sum
+\[S(\lambda,\rho)=\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W}}}(\sum_{i=1}^{k}\chi_{\mathbb{P}}(n+h_{i})-\rho)w_{n},\]
+ whose summands are the weights $w_{n}\ge0$ multiplied by the excess of the
+prime count over $\rho$. Positivity
+of $S(\lambda,\rho)$ therefore cannot
+come from the weights alone; it forces the excess to be positive
+somewhere. This is the GPY reduction, and it is the sole point at which
+the sieve produces primes.
+
+\paragraph{4.4 The auxiliary $y$-variables.} The coefficients $\lambda(\mathbf{d})$ are natural for the
+divisor-sum manipulations of $S_{1}$
+and $S_{2}$, but ill-suited as
+variational unknowns: the divisibility relations couple them, and the
+diagonal form of the sieve sums is not visible in them. The change of
+variables $\lambda\leftrightarrow y$
+below is a linear, involutive Möbius-type substitution which
+diagonalises $S_{1}$ and, after a
+further substitution $y\rightsquigarrow y^{(m)}$, also $S_{2}^{(m)}$.
+We give here the definitions and the inversion identities; the
+asymptotic evaluation of $S_{1}$ and
+$S_{2}^{(m)}$ in terms of $y$ and $y^{(m)}$ is carried out later.
+
+The squarefreeness restriction on the summation variables is vacuous
+in every application: if $\lambda$
+has permissible support at some level, then each $d_{i}$ in its support is squarefree by
+Definition~\ref{def_adm_support}(iii), and the sum reduces to the
+unrestricted $\sum_{r_{i}\mid d_{i}\forall i}$. Carrying the restriction in the definition lets the
+inversion identities below hold for arbitrary finitely supported $\lambda$, with no support hypothesis; the
+map $\lambda\mapsto y_{\lambda}$ is
+$\mathbb{R}$-linear.
+
+The transform $y\mapsto\lambda_{y}$ is $\mathbb{R}$-linear, and the argument of
+Lemma~\ref{lem_y_permissible_support} applies verbatim (with
+the roles of $\mathbf{d}$ and $\mathbf{r}$ exchanged) to show that it too
+preserves permissible support at any level $T$. The next two lemmas identify the two
+transforms as inverses.
+
+Together, Lemmas~\ref{lem_lambda_from_y}
+and~\ref{lem_y_from_lambda} say that the two transforms are
+mutually inverse $\mathbb{R}$-linear
+isomorphisms of the space of finitely supported functions $\mathbb{N}^{k}\to\mathbb{R}$ that vanish
+at every tuple with some non-squarefree entry. In particular one may
+specify a sieve either by giving $\lambda$ or by giving $y$; the second is the form used in the
+variational problem.
+
+The analysis of $S_{2}^{(m)}$
+requires a second, closely related transform, in which the $m$-th coordinate is frozen at $1$ and the totient $\varphi$ is replaced by the function $g$ defined next.
+
+On squarefree arguments — the only ones at which $g$ is ever evaluated below, since it
+always occurs multiplied by $\mu$ —
+one has $g(n)=\prod_{p\mid n}(p-2)$.
+
+Because $\mu(1)=g(1)=\varphi(1)=1$, the factors carrying the index $m$ contribute trivially: the prefactor may
+equally be written $\prod_{i\not=m}\mu(r_{i})g(r_{i})$ and the denominator $\prod_{i\not=m}\varphi(d_{i})$, which is the
+shape in which $y^{(m)}$ appears in
+the evaluation of $S_{2}^{(m)}$.
+
+Finally we record the coefficient function that the two
+instantiations use in $S_{1}$ and $S_{2}$. It is specified in the $y$-variables — a rescaled sample of a
+fixed function $F$ on the truncation
+scale — and the corresponding $\lambda$ is produced by the Möbius
+transform of Definition~\ref{def_lambda_from_y}. The
+analytic input is $F$, and $\lambda$ is the derived object.
+
+By construction $y_{0}$ has
+permissible support at level $T$,
+hence is finitely supported, so Definition~\ref{def_lambda_from_y}
+applies to it.
+
+Since the Möbius transform preserves permissible support, $\lambda_{0}$ has permissible support at
+level $T$, so all of Definitions~\ref{def_weight}–\ref{def_S_sum} apply to it.
+We take $T=\lfloor R^{1+\varepsilon}\rfloor$ with $F$ supported in the enlarged simplex $\mathcal{T}_{\varepsilon}$.
+
+\begin{definition}[Mertens deviation of a weight]
+\label{def_mertens_deviation}
+\nolean
+Let
+$f:\mathbb{N}\to\mathbb{R}$ and
+let $2\le w\le z$ be real. The
+\emph{Mertens deviation} of $f$ on
+$[w,z]$ is
+\[\Delta(f;w,z):=\sum_{\substack{w\le p\le z \\ p\in\mathbb{P}}}\frac{f(p)\log p}{p}-\log(z/w).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Density]
+\label{def_gamma_density}
+\nolean
+A \emph{density} is a
+function $\gamma:\mathbb{N}\to\mathbb{R}$ such that
+
+\begin{enumerate}
+\item $\gamma(n)\ge0$ for every
+$n$;
+\item $\gamma(1)=1$;
+\item $\gamma(mn)=\gamma(m)\gamma(n)$ whenever $(m,n)=1$;
+\item $\gamma(p)<p$ for every
+prime $p$.
+\end{enumerate}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Sieve datum]
+\label{def_sieve_datum}
+\nolean
+\uses{def_gamma_density, def_mertens_deviation}
+A \emph{sieve datum}
+is a tuple $\mathcal{S}=(\gamma,V,A_{1},A_{2},A_{3},L)$ consisting of a function $\gamma:\mathbb{N}\to\mathbb{R}$, an
+integer $V\ge1$, and real numbers
+$A_{1},A_{2},A_{3},L$, subject to the
+following axioms.
+
+\begin{enumerate}
+\item \emph{Density.} $\gamma$ is
+a density in the sense of Definition~\ref{def_gamma_density}.
+\item \emph{Growth.} $0<A_{1}<1$ and $\gamma(p)/p\le1-A_{1}$ for every prime $p$.
+\item \emph{Modulus.} $V$ is
+squarefree, and $\gamma(p)=0$ for
+every prime $p\mid V$.
+\item \emph{Unit density off the modulus.} $A_{3}\ge0$ and $|\gamma(p)-1\mid\le A_{3}/p$ for every prime
+$p\nmid V$.
+\item \emph{Mertens.} $A_{2}>0$, $L\ge0$, and $-L\le\Delta(\gamma;w,z)\le A_{2}$ for
+all real $2\le w\le z$, with $\Delta$ as in Definition~\ref{def_mertens_deviation}.
+\end{enumerate}
+
+We call $\gamma$ the
+\emph{density}, $V$ the
+\emph{modulus}, and $A_{1},A_{2},A_{3},L$ the \emph{constants} of $\mathcal{S}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[The derived multiplicative function
+$g_{*}$]
+\label{def_g_star}
+\lean{PrimeGaps.SieveDatum.gStar}
+\leanok
+\uses{def_sieve_datum}
+Let $\mathcal{S}=(\gamma,V,A_{1},A_{2},A_{3},L)$ be a sieve datum (Definition~\ref{def_sieve_datum}). The
+\emph{derived function} $g_{*}:\mathbb{N}\to\mathbb{R}$ is the totally multiplicative function
+determined by its prime values
+\[g_{*}(p):=\frac{\gamma(p)}{p-\gamma(p)};\]
+ explicitly, $g_{*}(n):=\prod_{p}g_{*}(p)^{v_{p}(n)}$,
+where $v_{p}(n)$ is the exponent of
+$p$ in $n$, so that $g_{*}(1)=1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[$g_{*}$ is
+well defined and non-negative]
+\label{lem_g_star_well_defined}
+\lean{PrimeGaps.lem_g_star_well_defined}
+\leanok
+\uses{def_g_star, def_sieve_datum}
+Let $\mathcal{S}$ be a sieve datum and $p$ a prime. Then $p-\gamma(p)>0$, and $g_{*}(p)\ge0$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Axiom (D1)(iv) of Definition~\ref{def_sieve_datum} gives $\gamma(p)<p$, i.e.~$p-\gamma(p)>0$; hence the quotient
+defining $g_{*}(p)$ makes sense. (Axiom
+(D2) sharpens this to $p-\gamma(p)\ge A_{1}p$, a bound uniform in $p$,
+which is what the analytic applications use.) Since $\gamma(p)\ge0$ by (D1)(i) and the
+denominator is positive, $g_{*}(p)=\gamma(p)/(p-\gamma(p))\ge0$.
+\end{proof}
+
+\begin{definition}[The convolution summand $h$]
+\label{def_h_conv}
+\lean{PrimeGaps.SieveDatum.h}
+\leanok
+\uses{def_g_star, def_mobius}
+Let $\mathcal{S}$ be a sieve datum with derived
+function $g_{*}$ (Definition~\ref{def_g_star}). Define $h:\mathbb{N}\to\mathbb{R}$ by
+\[h(d):=\mu(d)^{2}g_{*}(d).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[$h$ is
+supported on integers coprime to the modulus]
+\label{lem_h_support}
+\nolean
+\uses{def_g_star, def_h_conv, def_sieve_datum}
+Let $\mathcal{S}=(\gamma,V,A_{1},A_{2},A_{3},L)$ be a sieve datum. If $d\ge1$ satisfies $(d,V)>1$,
+then $h(d)=0$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_g_star_well_defined}
+Since $(d,V)>1$, the integer $(d,V)$ has
+a prime divisor $p$; then $p\mid d$ and $p\mid V$. By axiom (D3) of Definition~\ref{def_sieve_datum}, $\gamma(p)=0$; by Lemma~\ref{lem_g_star_well_defined} the denominator $p-\gamma(p)$ is strictly positive, so
+Definition~\ref{def_g_star} gives $g_{*}(p)=0/(p-\gamma(p))=0$. Write
+$d=pc$ with $c\ge1$. Total multiplicativity of $g_{*}$ gives $g_{*}(d)=g_{*}(p)g_{*}(c)=0$, whence
+$h(d)=\mu(d)^{2}g_{*}(d)=0$.
+\end{proof}
+
+\begin{definition}[The convolution defect $b$]
+\label{def_b_defect}
+\lean{PrimeGaps.SieveDatum.bDefect}
+\leanok
+\uses{def_g_star, def_sieve_datum}
+Let $\mathcal{S}=(\gamma,V,A_{1},A_{2},A_{3},L)$ be a sieve datum with derived function $g_{*}$. Define $b:\mathbb{N}\to\mathbb{R}$ by
+\[b(n):=\left\{\begin{array}{ll}\displaystyle \prod_{p\mid n}(g_{*}(p)-\frac{1}{p-1}), & \text{if $n$ is squarefree and ($n , V$)$=$1}, \\ 0, & \text{otherwise},\end{array}\right.\]
+ the product being over the distinct primes dividing
+$n$ (so $b(1)=1$).
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The $W$-tricked density $\gamma_{g}$]
+\label{def_gamma_g}
+\nolean
+Let $V\ge1$. Define $\gamma_{g}^{(V)}:\mathbb{N}\to\mathbb{R}$ to be the totally multiplicative function with prime
+values
+\[\gamma_{g}^{(V)}(p):=\left\{\begin{array}{ll}0, & p\mid V, \\ \frac{p}{p-1}, & p\nmid V,\end{array}\right.\]
+ that is, $\gamma_{g}^{(V)}(n):=\prod_{p}\gamma_{g}^{(V)}(p)^{v_{p}(n)}$, with $v_{p}(n)$ the exponent of $p$ in $n$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[The Maynard sieve datum]
+\label{lem_maynard_sieve_datum}
+\nolean
+\uses{def_gamma_g, def_mertens_deviation, def_sieve_datum}
+Let $V\ge1$ be squarefree with $2\mid V$, and suppose $A_{2}>0$ and $L\ge0$ are such that $-L\le\Delta(\gamma_{g}^{(V)};w,z)\le A_{2}$ for all real $2\le w\le z$. Let $\mathcal{S}_{V}$ be
+the six-tuple
+\[\mathcal{S}_{V}=(\gamma_{g}^{(V)},V,A_{1}=\frac{1}{2},A_{2},A_{3}=2,L).\]
+ Then $\mathcal{S}_{V}$ is a sieve datum in the
+sense of Definition~\ref{def_sieve_datum}.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Write $\gamma:=\gamma_{g}^{(V)}$. Axiom (D5) is the hypothesis, and the
+squarefreeness of $V$ together with
+$\gamma(p)=0$ for $p\mid V$ (immediate from Definition~\ref{def_gamma_g}) is axiom (D3). We check the
+remaining axioms.
+
+\emph{(D1) Density.} Every prime value $\gamma(p)$ is non-negative — it is either
+$0$ or $p/(p-1)>0$ — so the product over the
+prime factorisation defining $\gamma(n)$ is non-negative, and $\gamma(1)=1$ as an empty product. Total
+multiplicativity of $\gamma$ over
+prime factorisations gives $\gamma(mn)=\gamma(m)\gamma(n)$ for all coprime $m,n$ (indeed for all nonzero $m,n$). For (iv), if $p\mid V$ then $\gamma(p)=0<p$. If $p\nmid V$, then $p\not=2$ because $2\mid V$, so $p\ge3$; and $p/(p-1)<p$ is equivalent to $1<p-1$, i.e.~to $p>2$, which holds.
+
+\emph{(D2) Growth with $A_{1}=1/2$.} Certainly $0<1/2<1$. If $p\mid V$ then $\gamma(p)/p=0\le1/2$. If $p\nmid V$ then $p\ge3$ as above, and $\gamma(p)/p=1/(p-1)\le1/2$.
+
+\emph{(D4) Unit density with $A_{3}=2$.} Clearly $2\ge0$.
+Let $p\nmid V$. Then
+\[|\gamma(p)-1\mid=\Big|\frac{p}{p-1}-1\Big|=\frac{1}{p-1},\]
+ and $1/(p-1)\le2/p$ is equivalent to $p\le2(p-1)$, i.e.~to $p\ge2$, which holds for every
+prime.
+\end{proof}
+
+\begin{definition}[Boldface $k$-tuple convention]
+\label{not_bold_tuple}
+\nolean
+A boldface symbol
+such as $\mathbf{d}$ denotes the
+$k$-tuple of positive integers $(d_{1},\ldots,d_{k})$, and we use the
+following conventions throughout.
+
+\begin{itemize}
+\item $\lambda(\mathbf{d})$ denotes
+the value $\lambda(d_{1},\ldots,d_{k})$. The bare symbol $\lambda$ denotes the function $\mathbb{N}^{k}\to\mathbb{R}$ itself (as
+when it is passed as an argument to $w_{n}$, $S_{1}$, $S_{2}$ or $S_{2}^{(m)}$); we never write a subscripted
+form such as $\lambda_{\mathbf{d}}$.
+\item $\sum_{\mathbf{d}}$ denotes
+the iterated sum $\sum_{d_{1}}\sum_{d_{2}}\cdots\sum_{d_{k}}$,
+each variable ranging over $\mathbb{N}$, and $\prod_{i}d_{i}$ the product $d_{1}d_{2}\cdots d_{k}$.
+\item $\sum_{d_{i}\mid n+h_{i}\forall i}$ abbreviates $\sum_{d_{1}\mid n+h_{1}}\sum_{d_{2}\mid n+h_{2}}\cdots\sum_{d_{k}\mid n+h_{k}}$.
+\item Analogous conventions apply to $\mathbf{e}$, $\mathbf{r}$, $\mathbf{u}$, $\mathbf{a}$, $\mathbf{b}$.
+\end{itemize}
+
+All the sieve coefficient functions occurring below are \emph{finitely
+supported}: the set $\{\mathbf{d}:\lambda(\mathbf{d})\not=0\}$ is finite. Every $\mathbf{d}$-sum written without further
+qualification is therefore a finite sum, and no convergence question
+arises.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Sieve weight]
+\label{def_weight}
+\lean{PrimeGaps.termW, PrimeGaps.weight}
+\leanok
+\uses{not_bold_tuple}
+Let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be
+finitely supported and let $n\ge1$
+be an integer. The \emph{sieve weight} at $n$ is
+\[w_{n}:=(\sum_{d_{i}\mid n+h_{i}\forall i}\lambda(d_{1},\ldots,d_{k}))^{2}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Non-negativity of $w_{n}$]
+\label{lem_wn_nonneg}
+\lean{PrimeGaps.w_nonneg}
+\leanok
+\uses{def_weight}
+For every finitely supported
+$\lambda:\mathbb{N}^{k}\to\mathbb{R}$ and every integer $n\ge1$, we have $w_{n}\ge0$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+By Definition~\ref{def_weight}, $w_{n}$ is the square of the real number
+$\sum_{d_{i}\mid n+h_{i}\forall i}\lambda(\mathbf{d})$, and squares of real numbers are
+non-negative.
+\end{proof}
+
+\begin{definition}[The sum $S_{1}(\lambda)$]
+\label{def_S1}
+\lean{PrimeGaps.S₁}
+\leanok
+\uses{def_W_trick, def_v0_compatible, def_weight}
+Let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be
+finitely supported, with sieve weight $w_{n}$ as in Definition~\ref{def_weight}. Set
+\[S_{1}(\lambda):=\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W}}}w_{n}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The sum $S_{2}(\lambda)$]
+\label{def_S2}
+\lean{PrimeGaps.S₂}
+\leanok
+\uses{def_W_trick, def_v0_compatible, def_weight}
+Let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be
+finitely supported, with sieve weight $w_{n}$ as in Definition~\ref{def_weight}. Set
+\[S_{2}(\lambda):=\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W}}}(\sum_{i=1}^{k}\chi_{\mathbb{P}}(n+h_{i}))w_{n},\]
+ so
+that each $n$ is weighted by the
+number of indices $i$ for which $n+h_{i}$ is prime.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The sum $S_{2}^{(m)}(\lambda)$]
+\label{def_S2m}
+\lean{PrimeGaps.S₂m}
+\leanok
+\uses{def_W_trick, def_v0_compatible, def_weight}
+Let $m\in\{1,\ldots,k\}$ and let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be
+finitely supported, with sieve weight $w_{n}$ as in Definition~\ref{def_weight}. Set
+\[S_{2}^{(m)}(\lambda):=\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W}}}\chi_{\mathbb{P}}(n+h_{m})w_{n}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Decomposition of $S_{2}(\lambda)$]
+\label{lem_S2_decomp}
+\lean{PrimeGaps.sum_S₂m_eq_S₂}
+\leanok
+\uses{def_S2, def_S2m}
+For every finitely
+supported $\lambda:\mathbb{N}^{k}\to\mathbb{R}$,
+\[S_{2}(\lambda)=\sum_{m=1}^{k}S_{2}^{(m)}(\lambda).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Fix $n$ in the
+index set of Definition~\ref{def_S2}. Distributing the finite inner sum across
+the product with $w_{n}$ gives
+\[(\sum_{i=1}^{k}\chi_{\mathbb{P}}(n+h_{i}))w_{n}=\sum_{i=1}^{k}\chi_{\mathbb{P}}(n+h_{i})w_{n}.\]
+ Substituting this into Definition~\ref{def_S2} and
+interchanging the two finite summations — over $n\in(N,2N]$ with $n\equiv v_{0}\pmod{W}$, and over $i\in\{1,\ldots,k\}$ — yields
+\[S_{2}(\lambda)=\sum_{i=1}^{k}\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W}}}\chi_{\mathbb{P}}(n+h_{i})w_{n}.\]
+ By Definition~\ref{def_S2m}
+the inner sum is exactly $S_{2}^{(i)}(\lambda)$; renaming the index
+$i$ to $m$ gives the claim.
+\end{proof}
+
+\begin{definition}[The sieve difference $S(\lambda,\rho)$]
+\label{def_S_sum}
+\nolean
+\uses{def_S1, def_S2}
+Let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be
+finitely supported and let $\rho>0$ be real. Set
+\[S(\lambda,\rho):=S_{2}(\lambda)-\rho S_{1}(\lambda).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Lemma 4.19]
+\label{lem_S_positive_implies_primes}
+\lean{PrimeGaps.lem_S_positive_implies_primes}
+\leanok
+\uses{def_S1, def_S2, def_S_sum, def_W_trick, def_weight, lem_exists_v0}
+Let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be finitely supported and let
+$\rho>0$. If $S(\lambda,\rho)>0$, then there
+exists an integer $n$ with $N<n\le2N$ and $n\equiv v_{0}\pmod{W}$ such that at least
+$\lfloor\rho+1\rfloor$ of $n+h_{1},\ldots,n+h_{k}$ are
+prime.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The Lean conclusion gives some n in (N,2N] with at least floor(rho+1) primes among n+h\_i, but not the congruence n ≡ v0 (mod W) asserted in the blueprint. The Lean also works with an arbitrary nonnegative weight summed over all n in (N,2N], not S(lambda,rho) restricted to the residue class.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_wn_nonneg}
+Write $c(n):=\#\{i\in\{1,\ldots,k\}:n+h_{i}\in\mathbb{P}\}=\sum_{i=1}^{k}\chi_{\mathbb{P}}(n+h_{i})$, so that, as computed above,
+\[S(\lambda,\rho)=\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W}}}(c(n)-\rho)w_{n}.\]
+ Suppose, for contradiction, that $c(n)\le\rho$ for every $n$ in the index set. By Lemma~\ref{lem_wn_nonneg} each $w_{n}\ge0$, so each summand $(c(n)-\rho)w_{n}$ is non-positive, and
+therefore $S(\lambda,\rho)\le0$,
+contradicting the hypothesis. Hence there is an $n$ in the index set with $c(n)>\rho$.
+
+It remains to convert $c(n)>\rho$ into $c(n)\ge\lfloor\rho+1\rfloor$. Since $c(n)$ is an
+integer and $c(n)>\rho$, we have
+$c(n)\ge\lfloor\rho\rfloor+1$
+when $\rho\notin\mathbb{Z}$, and
+$c(n)\ge\rho+1$ when $\rho\in\mathbb{Z}$; in either case $c(n)\ge\lfloor\rho+1\rfloor$,
+because $\lfloor\rho+1\rfloor=\lfloor\rho\rfloor+1$.
+\end{proof}
+
+\begin{definition}[The $y$-transform $y_{\lambda}$ of $\lambda$]
+\label{def_y_from_lambda}
+\lean{PrimeGaps.lToY, PrimeGaps.lToY_apply, PrimeGaps.lToY_apply'}
+\leanok
+\uses{def_adm_support, def_mobius, def_totient, not_bold_tuple}
+Let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be
+finitely supported. Define $y_{\lambda}:\mathbb{N}^{k}\to\mathbb{R}$ by
+\[y_{\lambda}(r_{1},\ldots,r_{k}):=(\prod_{i=1}^{k}\mu(r_{i})\varphi(r_{i}))\sum_{\substack{\mathbf{d}\in\mathbb{N}^{k} \\ r_{i}\mid d_{i}\text{ and }d_{i}\text{ squarefree }\forall i}}\frac{\lambda(d_{1},\ldots,d_{k})}{\prod\nolimits_{i=1}^{k}d_{i}}.\]
+ The
+$\mathbf{d}$-sum is finite because
+$\lambda$ is finitely supported, and
+$y_{\lambda}$ is again finitely
+supported. We write $y:=y_{\lambda}$
+and call its values the \emph{$y$-variables} of $\lambda$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[The $y$-variables inherit permissible support]
+\label{lem_y_permissible_support}
+\lean{Finsupp.HasPermissibleSupport.lToY}
+\leanok
+\uses{def_adm_support, def_y_from_lambda}
+Let $T\ge1$ and let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$
+have permissible support at level $T$
+(Definition~\ref{def_adm_support}). Then $y_{\lambda}$ has permissible support at
+level $T$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_adm_support_dvd_closed}
+Suppose $y_{\lambda}(\mathbf{r})\not=0$. Then some
+summand of the defining sum in Definition~\ref{def_y_from_lambda} is
+nonzero, so there is a $\mathbf{d}$
+with $\lambda(\mathbf{d})\not=0$ and
+$r_{i}\mid d_{i}$ for every $i$. It therefore suffices to show that the
+three conditions of Definition~\ref{def_adm_support} are
+inherited from $\mathbf{d}$ to any
+coordinatewise divisor $\mathbf{r}$
+of $\mathbf{d}$. That is exactly
+Lemma~\ref{lem_adm_support_dvd_closed}, applied at level
+$T$.
+
+In detail: since $r_{i}\mid d_{i}$
+for each $i$, we have $\prod_{i}r_{i}\mid\prod_{i}d_{i}$. As all
+$d_{i}$ are nonzero, $\prod_{i}d_{i}\ge1$ and hence $\prod_{i}r_{i}\le\prod_{i}d_{i}\le T$, which
+is (i). A divisor of an integer coprime to $W$ is coprime to $W$, giving (ii); and a divisor of a
+squarefree integer is squarefree, giving (iii).
+\end{proof}
+
+\begin{definition}[The Möbius transform $\lambda_{y}$ of $y$]
+\label{def_lambda_from_y}
+\lean{PrimeGaps.yToL, PrimeGaps.yToL_apply, PrimeGaps.yToL_apply'}
+\leanok
+\uses{def_adm_support, def_mobius, def_totient, not_bold_tuple}
+Let $y:\mathbb{N}^{k}\to\mathbb{R}$ be finitely supported. Define $\lambda_{y}:\mathbb{N}^{k}\to\mathbb{R}$
+by
+\[\lambda_{y}(d_{1},\ldots,d_{k}):=(\prod_{i=1}^{k}\mu(d_{i})d_{i})\sum_{\substack{\mathbf{r}\in\mathbb{N}^{k} \\ d_{i}\mid r_{i}\text{ and }r_{i}\text{ squarefree }\forall i}}\frac{y(r_{1},\ldots,r_{k})}{\prod\nolimits_{i=1}^{k}\varphi(r_{i})}.\]
+ The
+$\mathbf{r}$-sum is finite because
+$y$ is finitely supported, and $\lambda_{y}$ is again finitely
+supported.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Möbius inversion: $\lambda$ from $y$]
+\label{lem_lambda_from_y}
+\lean{PrimeGaps.yToL_lToY}
+\leanok
+\uses{def_lambda_from_y, def_mobius, def_totient, def_y_from_lambda}
+\emph{Let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be
+finitely supported, and let $y:\mathbb{N}^{k}\to\mathbb{R}$ satisfy $y=y_{\lambda}$ (Definition~\ref{def_y_from_lambda}).
+Then for every $\mathbf{d}\in\mathbb{N}^{k}$,
+\[\lambda_{y}(d_{1},\ldots,d_{k})=\left\{\begin{array}{ll}\lambda(d_{1},\ldots,d_{k}), & \text{if every $d_{i}$ is squarefree}, \\ 0, & \text{otherwise}.\end{array}\right.\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+If some $d_{i}$ is
+not squarefree, then every $\mathbf{r}$ contributing to Definition~\ref{def_lambda_from_y} has $d_{i}\mid r_{i}$ with $r_{i}$ squarefree, forcing $d_{i}$ squarefree — a contradiction. So the
+sum is empty and $\lambda_{y}(\mathbf{d})=0$. Assume henceforth that every $d_{i}$ is squarefree.
+
+Both transforms are $\mathbb{R}$-linear in their argument, and
+every finitely supported function is a finite linear combination of
+point masses; so it suffices to prove the identity when $\lambda=c\cdot\mathbf{1}_{\mathbf{d}^{(0)}}$ is a point mass at some $\mathbf{d}^{(0)}$ with weight $c$. For such $\lambda$,
+\[y(\mathbf{r})=(\prod_{i}\mu(r_{i})\varphi(r_{i}))\frac{c}{\prod\nolimits_{i}d_{i}^{(0)}}\quad \text{if $r_{i} \mid d_{i}^{(0)}$ and $d_{i}^{(0)}$ is squarefree for all $i$,}\]
+ and $y(\mathbf{r})=0$ otherwise; in particular $y$ is supported on the coordinatewise
+divisors of $\mathbf{d}^{(0)}$. If
+some $d_{i}^{(0)}$ fails to be
+squarefree, or if $d_{i}\nmid d_{i}^{(0)}$ for some $i$, then
+no $\mathbf{r}$ contributes to $\lambda_{y}(\mathbf{d})$ and both sides
+vanish (on the right, $\lambda(\mathbf{d})=0$ unless $\mathbf{d}=\mathbf{d}^{(0)}$, and the excluded cases exclude that).
+Otherwise substitute the displayed formula for $y$ into Definition~\ref{def_lambda_from_y}: the factors $\varphi(r_{i})$ cancel, and
+\[\lambda_{y}(\mathbf{d})=\frac{c\prod\nolimits_{i}\mu(d_{i})d_{i}}{\prod\nolimits_{i}d_{i}^{(0)}}\sum_{\substack{\mathbf{r} \\ d_{i}\mid r_{i}\mid d_{i}^{(0)}\forall i}}\prod_{i=1}^{k}\mu(r_{i})=\frac{c\prod\nolimits_{i}\mu(d_{i})d_{i}}{\prod\nolimits_{i}d_{i}^{(0)}}\prod_{i=1}^{k}(\sum_{d_{i}\mid r_{i}\mid d_{i}^{(0)}}\mu(r_{i})),\]
+ the sum having factorised across coordinates.
+For squarefree $d_{i}^{(0)}$ the inner
+sum is $\mu(d_{i})\mathbf{1}[d_{i}=d_{i}^{(0)}]$, by Möbius inversion applied to the divisor chain
+$d_{i}\mid r_{i}\mid d_{i}^{(0)}$
+(writing $r_{i}=d_{i}s_{i}$ with $s_{i}\mid d_{i}^{(0)}/d_{i}$ and using $\mu(d_{i}s_{i})=\mu(d_{i})\mu(s_{i})$, valid
+since $d_{i}^{(0)}$ is squarefree,
+together with $\sum_{s\mid t}\mu(s)=\mathbf{1}[t=1]$). Hence the whole expression vanishes unless
+$\mathbf{d}=\mathbf{d}^{(0)}$, in
+which case it equals
+\[\frac{c\prod\nolimits_{i}\mu(d_{i})d_{i}}{\prod\nolimits_{i}d_{i}}\prod_{i}\mu(d_{i})=c\prod_{i}\mu(d_{i})^{2}=c,\]
+ because each $d_{i}$
+is squarefree. This is $\lambda(\mathbf{d})$, as required.
+\end{proof}
+
+\begin{lemma}[Möbius inversion: $y$ from $\lambda$]
+\label{lem_y_from_lambda}
+\lean{PrimeGaps.lToY_yToL}
+\leanok
+\uses{def_lambda_from_y, def_mobius, def_totient, def_y_from_lambda}
+\emph{Let $y:\mathbb{N}^{k}\to\mathbb{R}$ be
+finitely supported and let $\lambda_{y}$ be as in Definition~\ref{def_lambda_from_y}. Then for every $\mathbf{r}\in\mathbb{N}^{k}$,
+\[y_{\lambda_{y}}(r_{1},\ldots,r_{k})=\left\{\begin{array}{ll}y(r_{1},\ldots,r_{k}), & \text{if every $r_{i}$ is squarefree}, \\ 0, & \text{otherwise}.\end{array}\right.\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_lambda_from_y}
+The argument is that of Lemma~\ref{lem_lambda_from_y} with the roles of the two
+transforms exchanged. If some $r_{i}$
+is not squarefree, every $\mathbf{d}$
+contributing to Definition~\ref{def_y_from_lambda} at
+$\mathbf{r}$ has $r_{i}\mid d_{i}$ with $d_{i}$ squarefree, which is impossible; so
+$y_{\lambda_{y}}(\mathbf{r})=0$.
+Assume every $r_{i}$ squarefree. By
+linearity reduce to $y=c\cdot\mathbf{1}_{\mathbf{r}^{(0)}}$ a point mass. Then $\lambda_{y}$ is supported on the
+coordinatewise divisors of $\mathbf{r}^{(0)}$, and substituting
+Definition~\ref{def_lambda_from_y} into Definition~\ref{def_y_from_lambda} the factors $d_{i}$ cancel against $1/\prod_{i}d_{i}$, leaving
+\[y_{\lambda_{y}}(\mathbf{r})=\frac{c\prod\nolimits_{i}\mu(r_{i})\varphi(r_{i})}{\prod\nolimits_{i}\varphi(r_{i}^{(0)})}\prod_{i=1}^{k}(\sum_{r_{i}\mid d_{i}\mid r_{i}^{(0)}}\mu(d_{i})).\]
+ As before each inner sum equals $\mu(r_{i})\mathbf{1}[r_{i}=r_{i}^{(0)}]$, so
+the expression vanishes unless $\mathbf{r}=\mathbf{r}^{(0)}$, and then equals $c\prod_{i}\mu(r_{i})^{2}=c=y(\mathbf{r})$.
+\end{proof}
+
+\begin{definition}[The $y^{(m)}$-variables]
+\label{def_ym_vars}
+\lean{PrimeGaps.ym, PrimeGaps.ym_apply, PrimeGaps.ym_apply'}
+\leanok
+\uses{def_adm_support, def_g_func, def_mobius, def_totient, not_bold_tuple}
+Let $m\in\{1,\ldots,k\}$ and let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be
+finitely supported. Define $y^{(m)}:\mathbb{N}^{k}\to\mathbb{R}$ by
+\[y^{(m)}(r_{1},\ldots,r_{k}):=(\prod_{i=1}^{k}\mu(r_{i})g(r_{i}))\sum_{\substack{\mathbf{d}\in\mathbb{N}^{k},d_{m}=1 \\ r_{i}\mid d_{i}\text{ and }d_{i}\text{ squarefree }\forall i}}\frac{\lambda(d_{1},\ldots,d_{k})}{\prod\nolimits_{i=1}^{k}\varphi(d_{i})}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Support of $y^{(m)}$]
+\label{lem_ym_support}
+\lean{PrimeGaps.eq_one_of_ym_ne_zero}
+\leanok
+\uses{def_ym_vars}
+Let $m\in\{1,\ldots,k\}$ and $\lambda:\mathbb{N}^{k}\to\mathbb{R}$
+finitely supported. If $y^{(m)}(r_{1},\ldots,r_{k})\not=0$, then $r_{m}=1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+If $y^{(m)}(\mathbf{r})\not=0$ then the defining sum of Definition~\ref{def_ym_vars} has a nonzero summand, so there is a
+$\mathbf{d}$ with $d_{m}=1$ and $r_{i}\mid d_{i}$ for every $i$. Taking $i=m$ gives $r_{m}\mid1$, hence
+$r_{m}=1$.
+\end{proof}
+
+\begin{definition}[Maximal modulus of a finitely
+supported system]
+\label{def_y_max}
+\lean{Finsupp.le_maxRealAbs, Finsupp.maxRealAbs, Finsupp.maxRealAbs_le_iff}
+\leanok
+Let $A$ be a set
+and let $f:A\to\mathbb{R}$ be
+finitely supported. Its \emph{maximal modulus} is
+\[\|f\|_{\max}:=\max\limits_{a\in\operatorname{supp}f}|f(a)|,\]
+ with the convention $\|f\|_{\max}:=0$ when $f$ vanishes identically.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The truncated weight sum $H(z)$]
+\label{def_H_z}
+\lean{PrimeGaps.SieveDatum.H}
+\leanok
+\uses{def_h_conv}
+Let $S$ be a sieve datum with associated weight
+$h$ (Definition~\ref{def_h_conv}). For a real
+$z>0$ set
+\[H(z):=\sum_{0<d<z}h(d),\]
+
+the sum taken over positive integers $d$ strictly below $z$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The Maynard sieve datum]
+\label{def_maynard_sieve_datum}
+\lean{PrimeGaps.maynardSieveDatum}
+\leanok
+\uses{def_D_0, def_W_trick, def_gamma_g, def_sieve_datum}
+Let $N$ be a positive integer with $2\le D_{0}(N)$. The \emph{Maynard sieve
+datum} at $N$ is the sieve datum
+(Definition~\ref{def_sieve_datum}) whose density is the $W$-tricked density $\gamma_{g}$ of Definition~\ref{def_gamma_g}, whose modulus is $V:=W$, and whose growth and structure
+constants are $A_{1}:=1/2$ and $A_{3}:=2$. Its remaining constants $A_{2}$ and $L$ are the deviation bounds carried by the
+datum; that they may be taken uniformly in $N$ is established in Section~\ref{chapter:sec_arithmetic_estimates}.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}

@@ -1,0 +1,99 @@
+\chapter{From positivity to primes}
+\label{chapter:sec_gpy_reduction}
+
+We pass from positivity of the sieve difference to a bound on prime
+gaps.
+
+The sieve difference $S(\lambda)=S_{2}(\lambda)-\rho S_{1}(\lambda)$ counts, over the sieve
+window, the excess over $\rho$ of the
+number of primes among $n+h_{1},\ldots,n+h_{k}$. If it is positive then some $n$ in the window has more than $\rho$ of the shifts prime, and, this
+number being an integer, at least $\lfloor\rho+1\rfloor$ of them. Carrying this out for each large $N$ yields infinitely many such $n$; since the shifts $n+h_{i}$ lie in an interval of length
+$\operatorname{diam}(\mathcal{H})$,
+infinitely many intervals of that length contain $\lfloor\rho+1\rfloor$ primes, bounding the
+gap between consecutive primes. Lemma~\ref{lem_infinitely_many}
+records the first step, Lemma~\ref{lem_many_primes_implies_small_gaps} the
+second.
+
+The companion mean-square infrastructure — $L^{2}$-continuity of $I_{k}$ and $J_{k,\varepsilon}^{(m)}$ and the $L^{2}$-density of smooth simplex-supported
+profiles, used to compare the variational supremum with the
+smooth-profile asymptotics — lives with the variational problem in
+Section~\ref{chapter:sec_variational} (Lemmas~\ref{lem_Ik_L2_continuous}, \ref{lem_Jk_m_L2_continuous} and~\ref{lem_L2_density_smooth_Rk}); its enlarged-simplex
+counterpart is Lemma~\ref{lem_q_eps_l2_continuous}.
+
+\begin{lemma}[$S>0$ for all large $N$ gives
+infinitely many prime-rich translates]
+\label{lem_infinitely_many}
+\lean{PrimeGaps.maynardTao_endgame}
+\leanok
+\uses{def_S1, def_S2}
+Let $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ and
+$\rho>0$. Suppose that for every
+sufficiently large $N$ there exists a
+finitely supported $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ (depending on $N$) with $S_{2}(\lambda)-\rho S_{1}(\lambda)>0$. Then the set
+\[\{n\in\mathbb{N}:\#\{i:n+h_{i}\in\mathbb{P}\}\ge\lfloor\rho+1\rfloor\}\]
+ is infinite.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_M_k, lem_S_positive_implies_primes}
+Write $\mathcal{A}$ for the displayed set. It
+suffices to show that $\mathcal{A}$
+is unbounded above, since an unbounded subset of $\mathbb{N}$ is infinite.
+
+Let $M\in\mathbb{N}$ be
+arbitrary. Choose $N\ge M$ large
+enough that the hypothesis supplies a finitely supported $\lambda$ with $S_{2}(\lambda)-\rho S_{1}(\lambda)>0$
+for that $N$. Lemma~\ref{lem_S_positive_implies_primes} then produces an
+integer $n$ with $N<n\le2N$ (and $n\equiv v_{0}\pmod{W}$, which we discard)
+such that at least $\lfloor\rho+1\rfloor$ of the $n+h_{i}$
+are prime. Thus $n\in\mathcal{A}$
+and $n>N\ge M$. As $M$ was arbitrary, $\mathcal{A}$ is unbounded.
+\end{proof}
+
+\begin{definition}[Prime-rich interval]
+\label{def_contains_at_least_primes}
+\nolean
+For $n,L,r\in\mathbb{N}$, say that the
+closed interval $[n,n+L]$ is
+\emph{$r$-prime-rich} if it
+contains at least $r$ distinct
+primes, that is, if
+\[\#([n,n+L]\cap\mathbb{P})\ge r.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Prime-rich intervals imply small prime
+gaps]
+\label{lem_many_primes_implies_small_gaps}
+\lean{PrimeGaps.frequently_prime_gap_le_of_frequently_interval}
+\leanok
+\uses{def_contains_at_least_primes}
+Let $r\ge1$ and $L\ge0$ be integers. If the interval
+$[n,n+L]$ is $r$-prime-rich for arbitrarily large $n$, then
+\[p_{m+r-1}-p_{m}\le L\]
+ for infinitely many $m$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_M_k}
+For $n\ge1$ let
+$\mu(n):=\min\{j\ge1:p_{j}\ge n\}$ be the index of the least prime that is at least $n$; this is well defined because there are
+infinitely many primes. Since exactly $\pi(n-1)$ primes are smaller than $n$, we have $\mu(n)=\pi(n-1)+1$, so $\mu$ is non-decreasing and $\mu(n)\to\infty$ as $n\to\infty$.
+
+Let $M$ be arbitrary; we produce
+$m\ge M$ with $p_{m+r-1}-p_{m}\le L$. Choose $n_{0}$ with $\mu(n_{0})\ge M$, and then, by hypothesis,
+some $n\ge n_{0}$ for which $[n,n+L]$ is $r$-prime-rich. Put $m:=\mu(n)$, so that $m\ge\mu(n_{0})\ge M$.
+
+By construction $p_{m}\ge n$, and
+every prime in $[n,n+L]$ has index
+at least $m$. Since the primes in
+$[n,n+L]$ are consecutive in the
+enumeration, they are $p_{m},p_{m+1},\ldots,p_{\pi(n+L)}$, and there are at least $r$ of them, so $\pi(n+L)\ge m+r-1$ and therefore
+$p_{m+r-1}\le n+L$.
+Subtracting,
+\[p_{m+r-1}-p_{m}\le(n+L)-n=L.\]
+ As $M$
+was arbitrary, this holds for infinitely many $m$.
+\end{proof}

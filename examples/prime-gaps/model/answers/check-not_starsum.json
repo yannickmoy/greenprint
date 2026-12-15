@@ -1,0 +1,1 @@
+{"verdict": "unclear", "note": "The four coprimality restrictions (*1)-(*4) match RestrictedCoprime exactly, but the Lean SigmaRestr is not a general starred-sum operator: it is the specific sum over d,e in D, u in uDomain and s in the finite sDomain of the summand T, so it is an instance of the notation rather than the notation itself."}

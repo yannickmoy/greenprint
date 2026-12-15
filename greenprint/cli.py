@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import re
 import json
+import os
 import sys
 try:
     import tomllib
@@ -420,7 +421,33 @@ def cmd_blueprint(a):
     if w.refused:
         print(f"The provider declined {len(w.refused)} request(s), left out of the blueprint: {', '.join(w.refused)}. "
               "Run again to retry them (perhaps with --model), or answer them by hand with --answers.")
+    if w.unusable:
+        print(f"{len(w.unusable)} answer(s) could not be read, left out: {', '.join(w.unusable)}. Run again to retry them.")
     print(f"Wrote {len(files)} files under {out}. Next: greenprint init {out / 'web.tex'}")
+
+
+def cmd_skeleton(a):
+    import json as _json
+    from .leanscan import Project
+    from .skeleton import build as build_skeleton
+    root = Path(a.lean_root)
+    if not root.is_dir():
+        raise SystemExit(f"No Lean project folder at {root}")
+    print(f"Scanning the Lean files under {root} ...")
+    project = Project(root, a.folder or None)
+    try:
+        sk = build_skeleton(project, a.main, size=a.size, pins=a.pin or (), title=a.title or "",
+                            doc_source="docstrings", undocumented=a.undocumented,
+                            lean={"root": os.path.relpath(root.resolve(), Path(a.output).resolve().parent),
+                                  "repo_url": a.repo_url or "", "commit": a.commit or ""})
+    except ValueError as e:
+        raise SystemExit(str(e))
+    sk["sources"] = [{"id": "docstrings", "title": "docstrings of the Lean code", "authority": "author",
+                      "licence": a.licence or "", "reuse": "quote" if a.licence else "paraphrase"}]
+    Path(a.output).write_text(_json.dumps(sk, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{len(project.decls)} declarations, {sk['stats']['closure']} below the main theorem(s); "
+          f"chose {len(sk['nodes'])} nodes in {len(sk['chapters'])} chapter(s), {len(sk['edges'])} edges.")
+    print(f"Wrote {a.output}. Edit chapters, titles and sources if you like, then: greenprint blueprint {a.output}")
 
 
 def main(argv=None):
@@ -460,6 +487,21 @@ def main(argv=None):
     p.add_argument("-o", "--output")
     p.add_argument("--refresh", action="store_true", help="ignore the existing links file and search again")
     p.set_defaults(f=cmd_links)
+    p = sub.add_parser("skeleton", help="choose the milestones of a Lean project and write a skeleton for 'blueprint'")
+    p.add_argument("lean_root", help="the Lean project's folder")
+    p.add_argument("--main", action="append", required=True, metavar="NAME",
+                   help="full name of a main theorem (repeat for several)")
+    p.add_argument("--folder", action="append", help="only scan this subfolder (repeat for several)")
+    p.add_argument("--size", type=int, default=60, help="about how many nodes (default 60)")
+    p.add_argument("--pin", action="append", metavar="NAME", help="always include this declaration")
+    p.add_argument("--undocumented", type=int, default=400,
+                   help="an undocumented declaration needs this many declarations below it to be chosen")
+    p.add_argument("--title")
+    p.add_argument("--repo-url")
+    p.add_argument("--commit")
+    p.add_argument("--licence", help="licence of the code (its docstrings are quoted only if one is given)")
+    p.add_argument("-o", "--output", default="skeleton.json")
+    p.set_defaults(f=cmd_skeleton)
     p = sub.add_parser("blueprint", help="write a leanblueprint blueprint for a Lean project, from a skeleton")
     p.add_argument("skeleton", help="skeleton JSON: nodes tied to Lean declarations, edges, texts (see README)")
     p.add_argument("-o", "--output", default="blueprint/src", help="folder for the LaTeX (default blueprint/src)")

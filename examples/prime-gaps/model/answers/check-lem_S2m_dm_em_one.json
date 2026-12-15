@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The Lean theorem proves only the first sentence, that x is not prime when 2 \u2264 m < x and m \u2223 x. The 'Consequently' claim, that for N large enough that R < N the inner sum of lem_S2m_expansion vanishes unless d_m = e_m = 1, is not part of the Lean statement."}

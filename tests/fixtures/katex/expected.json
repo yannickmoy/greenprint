@@ -1,0 +1,14 @@
+[
+ "\\liminf\\limits_{n\\to\\infty}(p_{n+1}-p_{n})=2.",
+ "\\liminf\\limits_{n\\to\\infty}\\frac{p_{n+1}-p_{n}}{\\log p_{n}}=0.",
+ "v_{0}\\pmod{W}",
+ "[a,b]=\\operatorname{lcm}(a,b)",
+ "\\sum_{t\\mid s}\\mu(t)=\\sum_{j=0}^{r}\\binom{r}{j}(-1)^{j}=(1-1)^{r}=0",
+ "\\min(v_{p}(d_{i}),\\text{remaining exponent of }p\\text{ in }m)",
+ "S_{p}\\not=\\mathbb{Z}/p\\mathbb{Z}",
+ "\\sum_{\\substack{1\\le q\\le x^{\\vartheta} \\\\ (q,\\Xi)=1}}\\max\\limits_{\\substack{a\\bmod q \\\\ (a,q)=1}}\\Big|\\pi_{S}(x;q,a)-\\frac{\\pi_{S}(x)}{\\varphi(q)}\\Big|\\le\\frac{cx}{(\\log x)^{A}}.",
+ "b(n):=\\left\\{\\begin{array}{ll}\\displaystyle \\prod_{p\\mid n}(g_{*}(p)-\\frac{1}{p-1}), & \\text{if $n$ is squarefree and ($n , V$)$=$1}, \\\\ 0, & \\text{otherwise},\\end{array}\\right.",
+ "M\\sqrt{2k\\eta}<\\delta/3",
+ "(d_{i},d_{j})=1,\\qquad (e_{i},e_{j})=1\\qquad (i\\not=j).\\tag{∗}",
+ "\\int_{\\mathcal{S}_{\\varepsilon}}(\\int_{0}^{\\infty}b_{a_{1},\\alpha_{1}}(t)dt_{m})(\\int_{0}^{\\infty}b_{a_{2},\\alpha_{2}}(t)dt_{m})dt_{\\hat{m}}=\\mathcal{J}_{k}^{\\varepsilon}(a_{1},\\alpha_{1};a_{2},\\alpha_{2}),"
+]

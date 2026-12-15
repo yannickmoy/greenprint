@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "Lean assumes Squarefree (d*e), i.e. d and e squarefree and coprime, whereas the blueprint assumes only that d and e are each squarefree and explicitly says de need not be squarefree; the informal statement is strictly more general than what is proved."}

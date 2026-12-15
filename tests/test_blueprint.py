@@ -209,3 +209,75 @@ def test_explain_skips_a_declined_node(tmp_path):
     out = ex.ask(f"Node id: {victim}\n...", lambda o: True, what=f"the explanation of {victim}")
     assert out is None and ex.refused == [f"the explanation of {victim}"]
     assert not ex._stop.is_set()          # a declined request does not stop the run
+
+
+def given_skeleton(tmp_path, graph="authors"):
+    """A skeleton in the style of an existing blueprint: the authors' text is kept as it is."""
+    raw = json.loads((MINI / "skeleton.json").read_text())
+    raw["lean"]["root"] = str(MINI)
+    raw["graph"] = graph
+    raw["sources"].append({"id": "bp", "title": "The authors' blueprint", "authority": "author",
+                           "licence": "Apache-2.0", "reuse": "quote"})
+    raw["chapters"][0]["intro"] = "The authors' introduction, kept."
+    by = {n["id"]: n for n in raw["nodes"]}
+    by["both"]["given"] = {"source": "bp", "title": "Both squares $[0,\\infty)$",
+                           "statement": "Both $2^2$ and $3^2$ are nonnegative.", "proof": "By \\ref{sq-nonneg}."}
+    by["both"]["also"] = [{"decl": "first_part", "file": "Mini/Use.lean", "line": 11}]
+    raw["nodes"] = [n for n in raw["nodes"] if n["id"] != "first"]
+    raw["nodes"].append({"id": "idea", "chapter": "uses", "kind": "lemma",
+                         "given": {"source": "bp", "title": "An informal step", "statement": "Squares grow.",
+                                   "proof": "Clear."}})
+    raw["nodes"].append({"id": "nat-le", "decl": "Nat.le_refl", "mathlib": True, "chapter": "basics",
+                         "kind": "lemma", "given": {"source": "bp", "title": "Reflexivity", "statement": "$n\\le n$."}})
+    raw["edges"] = raw.get("edges", []) + [{"from": "idea", "to": "both", "kind": "proof"},
+                                           {"from": "two-sq", "to": "sq-nonneg", "kind": "proof"}]
+    p = tmp_path / "given.json"
+    p.write_text(json.dumps(raw))
+    return load_skeleton(p)
+
+
+def test_given_text_is_kept_and_checked(tmp_path):
+    s = given_skeleton(tmp_path)
+    decls, deps, rep = analyse(s)
+    assert rep.informal == 1 and rep.external == 1
+    assert "both" in decls and [x.full for x in s["_extra"]["both"]] == ["first_part"]
+    # with the authors' graph, a link the code does not show is kept as a use (and still reported)
+    assert ("two-sq", "sq-nonneg") in rep.unseen_edges and "sq-nonneg" in deps["two-sq"]["proof"]
+    assert deps["idea"]["proof"] == {"both"}
+    folder = tmp_path / "work"
+    while True:
+        w = Writer(s, tmp_path / "store.json", FolderBackend(folder), log=lambda *a: None)
+        w.run(decls, deps, rep)
+        if not w.pending:
+            break
+        assert not any(k in ("node-both", "node-idea", "node-nat-le", "chapter-basics") for k in w.pending)
+        if not (folder / "answers" / "check-both.json").exists():
+            assert "check-both" in w.pending
+            prompt = (folder / "prompts" / "check-both.md").read_text()
+            assert "first_part" in prompt and "together" in prompt
+        answer_all(folder)
+    store = json.loads((tmp_path / "store.json").read_text())
+    assert store["nodes"]["both"]["statement"] == "Both $2^2$ and $3^2$ are nonnegative."
+    assert store["chapters"]["basics"]["intro"] == "The authors' introduction, kept."
+    write_latex(s, decls, deps, store, tmp_path / "src")
+    tex = (tmp_path / "src" / "chapter" / "basics.tex").read_text() + (tmp_path / "src" / "chapter" / "uses.tex").read_text()
+    assert r"\begin{lemma}[{Both squares $[0,\infty)$}]" in tex or r"\begin{theorem}[{Both squares $[0,\infty)$}]" in tex
+    assert r"\lean{both, first_part}" in tex
+    assert r"\lean{Nat.le_refl}" in tex and r"\mathlibok" in tex
+    assert "kept as written; no Lean declaration states this step" in tex
+    assert "The authors' introduction, kept." in tex
+    # the informal node has no \lean and no \leanok
+    idea = tex[tex.index(r"\label{idea}"):tex.index(r"\end{lemma}", tex.index(r"\label{idea}"))]
+    assert r"\lean" not in idea
+    bp = parse_blueprint(tmp_path / "src" / "web.tex")
+    assert bp.nodes["both"].name == "Both squares $[0,\\infty)$"
+    assert bp.nodes["nat-le"].mathlib_ok and not bp.nodes["idea"].lean
+
+
+def test_a_node_without_lean_needs_given_text(tmp_path):
+    raw = json.loads((MINI / "skeleton.json").read_text())
+    raw["nodes"].append({"id": "loose", "chapter": "basics"})
+    p = tmp_path / "s.json"
+    p.write_text(json.dumps(raw))
+    with pytest.raises(Exception, match="needs a given statement"):
+        load_skeleton(p)

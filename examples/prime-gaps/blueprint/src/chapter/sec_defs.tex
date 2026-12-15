@@ -1,0 +1,873 @@
+\chapter{Definitions and preliminaries}
+\label{chapter:sec_defs}
+
+This section collects the objects and standard facts used throughout:
+the classical arithmetic functions, admissible sets, the level of
+distribution and the two external inputs (Bombieri–Vinogradov and the
+prime number theorem), the $W$-trick,
+and the truncation parameter $R$ with
+the support condition it imposes on the sieve weights.
+
+\paragraph{3.1 Arithmetic functions and standard notation.} Throughout the blueprint, Lemma~\ref{lem_union_bound} is
+applied in the following form. Given a sum $\Sigma=\sum_{t\in\mathcal{T}}c(t)$ of
+non-negative terms and a covering $\mathcal{T}=\bigcup_{x\in X}\mathcal{T}_{x}$ by finitely many sub-events, multiplying the
+displayed indicator inequality by $c(t)\ge0$ and summing yields
+\[\Sigma\le\sum_{x\in X}\sum_{t\in\mathcal{T}_{x}}c(t).\]
+ The
+phrase “apply the union bound over the choices of $x$” denotes this passage.
+
+\paragraph{3.2 Admissible sets.} Lemma~\ref{lem_adm_small_primes} reduces admissibility — a
+condition on all primes — to a finite verification, so the admissibility
+of an explicit tuple is decidable.
+
+\paragraph{3.3 Prime counting and the level of distribution.} By Definition~\ref{def_level_of_distribution}, the level of
+distribution depends on $S$ only
+through its primes, so the hypothesis may be stated for a set $S$ that is not itself a set of primes.
+
+\paragraph{3.4 External analytic inputs.} Two analytic results are quoted from the literature:
+Bombieri–Vinogradov (Theorem~\ref{thm_BV}, above) and the prime number theorem,
+stated below. Bombieri–Vinogradov is a hypothesis of both main theorems
+and is never discharged. The prime number theorem is used once, to count
+the primes in the dyadic interval, and is quoted with a secondary term.
+The size bound for the primorial $W$
+uses Chebyshev-type bounds.
+
+In a proof, “external input” means that the assertion is quoted from
+the literature and no proof is given here.
+
+\paragraph{3.5 Prime counts in a dyadic interval.} The sieve runs over the dyadic interval $N<n\le2N$. The two quantities below count the primes in
+this window and record their discrepancy in arithmetic progressions.
+
+\paragraph{3.6 The $W$-trick.} The primes are not equidistributed among the residue classes of a
+small modulus, and a sieve over $N<n\le2N$ inherits this defect in every local factor. The $W$-trick removes the obstruction by
+restricting $n$ to a single residue
+class $v_{0}$ modulo the product $W$ of all small primes, chosen so that
+each shifted value $n+h_{i}$ is
+coprime to $W$. The cutoff defining
+“small” is a triple logarithm, large enough for the local factors to
+converge and small enough that $W$ is
+negligible against any power of $N$.
+
+\paragraph{3.7 The truncation parameter $R$ and the sieve support.} The support condition below is imposed on every sieve weight. It
+makes the divisor sums finite, keeps the moduli below the
+Bombieri–Vinogradov range through Lemma~\ref{lem_R2W_below_N_half_minus_eps}, and decouples the
+sieve from the small primes absorbed into $W$.
+
+\begin{definition}[Standard symbols]
+\label{not_standard}
+\lean{PrimeGaps.primeIndicator}
+\leanok
+We write $\mathbb{N}=\{1,2,3,\ldots\}$ for the
+positive integers and $\mathbb{P}=\{2,3,5,\ldots\}$ for the primes. For integers $a,b$ we write $(a,b)=\gcd(a,b)$ and $[a,b]=\operatorname{lcm}(a,b)$, and we
+call $a$ and $b$ \emph{coprime} when $(a,b)=1$. For real $x$ we write $\lfloor x\rfloor$ and $\lceil x\rceil$ for the floor and the
+ceiling. Finally, $\chi_{\mathbb{P}}:\mathbb{N}\to\{0,1\}$ denotes the indicator function of the
+primes, so that $\chi_{\mathbb{P}}(n)=1$ if $n\in\mathbb{P}$ and
+$\chi_{\mathbb{P}}(n)=0$
+otherwise.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Asymptotic notation]
+\label{not_asymptotic}
+\lean{Asymptotics.IsBigO, Asymptotics.IsLittleO}
+\mathlibok
+For real-valued
+functions $f,g$, the statement $f\ll g$ means $|f|\le C|g|$ for some constant $C$, which may depend on the tuple length
+$k$ and on $\mathcal{H}$ (both fixed throughout) but
+never on $N$. A subscript, as in
+$f\ll_{A}g$, records an additional
+permitted dependence of $C$. We write
+$f=O(g)$ for $f\ll g$, and $f=o(g)$ when $f/g\to0$ as $N\to\infty$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{definition}
+
+\begin{definition}[Möbius function $\mu$]
+\label{def_mobius}
+\lean{ArithmeticFunction.moebius}
+\mathlibok
+The \emph{Möbius function} $\mu:\mathbb{N}\to\{-1,0,1\}$ is
+defined by
+\[\mu(n):=\left\{\begin{array}{ll}1 & \text{if }n=1, \\ (-1)^{r} & \text{if }n=p_{1}p_{2}\cdots p_{r}\text{ is a product of }r\text{ distinct primes}, \\ 0 & \text{if }p^{2}\mid n\text{ for some prime }p.\end{array}\right.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{definition}
+
+\begin{definition}[Euler totient $\varphi$]
+\label{def_totient}
+\lean{ArithmeticFunction.totient}
+\leanok
+The \emph{Euler totient
+function} $\varphi:\mathbb{N}\to\mathbb{N}$ is defined by
+\[\varphi(n):=\#\{a\in\{1,2,\ldots,n\}:(a,n)=1\}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[$r$-fold divisor function $\tau_{r}$]
+\label{def_tau_r}
+\lean{ArithmeticFunction.tau_apply_eq_card_finMulAntidiag, ArithmeticFunction.termτ_}
+\leanok
+For an integer $r\ge0$, the \emph{$r$-fold divisor function} $\tau_{r}:\mathbb{N}\to\mathbb{N}$ counts
+ordered factorisations into $r$
+positive-integer factors:
+\[\tau_{r}(n):=\#\{(d_{1},d_{2},\ldots,d_{r})\in\mathbb{N}^{r}:d_{1}d_{2}\cdots d_{r}=n\}.\]
+ We abbreviate $\tau:=\tau_{2}$, the ordinary divisor-counting function $\tau(n)=\#\{d\ge1:d\mid n\}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The function $g$]
+\label{def_g_func}
+\lean{ArithmeticFunction.detotient}
+\leanok
+Let $g:\mathbb{N}\to\mathbb{N}$ be the multiplicative function
+determined on prime powers by
+\[\begin{array}{rcl}g(p) & := & p-2, \\ g(p^{a}) & := & p^{a-2}(p-1)^{2}\quad (a\ge2),\end{array}\]
+ for every prime $p$, together with $g(1)=1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Möbius divisor-sum identity]
+\label{lem_mobius_divisor_sum}
+\lean{ArithmeticFunction.sum_divisors_coe_moebius, ArithmeticFunction.sum_divisors_moebius}
+\leanok
+\uses{def_mobius}
+For every
+positive integer $s$,
+\[\sum_{t\mid s}\mu(t)=\mathbf{1}[s=1].\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+If $s=1$, the
+only divisor is $t=1$ and $\mu(1)=1$ by Definition~\ref{def_mobius}, so the sum equals $1$. Suppose $s>1$ and let $p_{1},\ldots,p_{r}$ ($r\ge1$) be the
+distinct primes dividing $s$. By
+Definition~\ref{def_mobius}, $\mu(t)=0$ unless $t$ is squarefree,
+so only the $2^{r}$ divisors of $p_{1}\cdots p_{r}$ contribute, and such a
+divisor $t=\prod_{i\in I}p_{i}$
+contributes $(-1)^{|I|}$. Grouping by
+$|I|$ gives
+\[\sum_{t\mid s}\mu(t)=\sum_{j=0}^{r}\binom{r}{j}(-1)^{j}=(1-1)^{r}=0\]
+ by the binomial
+theorem, since $r\ge1$.
+\end{proof}
+
+\begin{lemma}[Submultiplicativity of $\tau_{r}$]
+\label{lem_tau_submultiplicative}
+\lean{ArithmeticFunction.isMultiplicative_tau, ArithmeticFunction.isSubmultiplicative_tau}
+\leanok
+\uses{def_tau_r}
+For every integer $r\ge0$ and all positive integers $m,n$,
+\[\tau_{r}(mn)\le\tau_{r}(m)\tau_{r}(n),\]
+ with equality when $(m,n)=1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+By Definition~\ref{def_tau_r}, $\tau_{r}$ is the $r$-fold Dirichlet convolution of the
+constant function $\mathbf{1}$ with
+itself. Convolution preserves multiplicativity, whence $\tau_{r}(mn)=\tau_{r}(m)\tau_{r}(n)$ whenever
+$(m,n)=1$; this gives the asserted
+equality.
+
+For the inequality in general, it suffices to produce an injection
+from the ordered $r$-fold
+factorisations of $mn$ into the pairs
+consisting of an ordered $r$-fold
+factorisation of $m$ and one of $n$. Fix a factorisation $mn=d_{1}\cdots d_{r}$. For each prime $p$ distribute the exponent $v_{p}(d_{i})$ between $m$ and $n$ by the greedy rule: assign to the $m$-part the first $\min(v_{p}(d_{i}),\text{remaining exponent of }p\text{ in }m)$ of the copies of $p$ occurring in $d_{i}$, processing $i=1,\ldots,r$ in order, and assign the
+rest to the $n$-part. This produces
+factorisations $m=a_{1}\cdots a_{r}$
+and $n=b_{1}\cdots b_{r}$ with $d_{i}=a_{i}b_{i}$, and the original
+factorisation is recovered from the pair, so the assignment is
+injective. Hence $\tau_{r}(mn)\le\tau_{r}(m)\tau_{r}(n)$.
+\end{proof}
+
+\begin{lemma}[Equality $\tau_{r}(n)^{2}=\tau_{r^{2}}(n)$ on squarefree
+integers]
+\label{lem_tau_squared}
+\lean{ArithmeticFunction.tau_sq_eq_tau_sq}
+\leanok
+\uses{def_tau_r}
+For every integer $r\ge0$ and every squarefree positive integer $n$,
+\[\tau_{r}(n)^{2}=\tau_{r^{2}}(n).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_tau_submultiplicative}
+Both sides are multiplicative in $n$ by Lemma~\ref{lem_tau_submultiplicative}, so for squarefree
+$n=p_{1}\cdots p_{s}$ with distinct
+primes $p_{i}$ it suffices to verify
+the identity at a single prime argument. An ordered $r$-fold factorisation of a prime $p$ has exactly one factor equal to $p$ and all others equal to $1$, so $\tau_{r}(p)=r$; likewise $\tau_{r^{2}}(p)=r^{2}$. Hence $\tau_{r}(p)^{2}=r^{2}=\tau_{r^{2}}(p)$, and
+multiplying over $p_{1},\ldots,p_{s}$
+gives $\tau_{r}(n)^{2}=\tau_{r^{2}}(n)$.
+(The hypothesis that $n$ be
+squarefree is essential: for $n=p^{2}$ one has $\tau_{r}(p^{2})^{2}=\binom{r+1}{2}^{2}<\binom{r^{2}+1}{2}=\tau_{r^{2}}(p^{2})$ in
+general.)
+\end{proof}
+
+\begin{lemma}[Dirichlet convolution identity $\varphi=g*\mathbf{1}$]
+\label{lem_phi_g_convolution}
+\lean{Nat.totient_eq_sum_divisors_g}
+\leanok
+\uses{def_g_func, def_totient}
+For
+every positive integer $n$,
+\[\varphi(n)=\sum_{u\mid n}g(u).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Both sides are multiplicative functions of $n$: this is standard for $\varphi$, and the divisor sum of the
+multiplicative function $g$
+(Definition~\ref{def_g_func}) is again multiplicative. It therefore
+suffices to compare the two sides at a prime power $n=p^{a}$ with $a\ge1$.
+
+For $a=1$,
+\[\sum_{u\mid p}g(u)=g(1)+g(p)=1+(p-2)=p-1=\varphi(p).\]
+ For $a\ge2$, using $g(p^{j})=p^{j-2}(p-1)^{2}$ for $2\le j\le a$,
+\[\sum_{u\mid p^{a}}g(u)=1+(p-2)+(p-1)^{2}\sum_{j=2}^{a}p^{j-2}=(p-1)+(p-1)^{2}\cdot\frac{p^{a-1}-1}{p-1}=(p-1)p^{a-1},\]
+ which is $\varphi(p^{a})$. Multiplicativity now
+gives the identity for every $n$.
+\end{proof}
+
+\begin{lemma}[Euler product identity for $\sum_{d\mid n}\mu(d)/d$]
+\label{lem_euler_product_mu_over_d}
+\lean{ArithmeticFunction.sum_moebius_div_self, Nat.totient_div_self_eq_prod}
+\leanok
+\uses{def_mobius, def_totient}
+For every
+positive integer $n$,
+\[\sum_{d\mid n}\frac{\mu(d)}{d}=\frac{\varphi(n)}{n}=\prod_{p\mid n}(1-\frac{1}{p}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The function $n\mapsto\sum_{d\mid n}\mu(d)/d$ is the Dirichlet convolution of the
+multiplicative function $d\mapsto\mu(d)/d$ with the constant function $\mathbf{1}$, hence multiplicative.
+Evaluating at a prime power $p^{a}$
+with $a\ge1$ and using $\mu(p^{j})=0$ for $j\ge2$ (Definition~\ref{def_mobius}),
+\[\sum_{d\mid p^{a}}\frac{\mu(d)}{d}=\frac{\mu(1)}{1}+\frac{\mu(p)}{p}=1-\frac{1}{p}.\]
+
+Hence, writing $n=\prod_{p\mid n}p^{a_{p}}$, the divisor sum equals $\prod_{p\mid n}(1-1/p)$. On the other
+hand $\varphi$ is multiplicative with
+$\varphi(p^{a})=p^{a}(1-1/p)$
+(Definition~\ref{def_totient}), so $\varphi(n)/n=\prod_{p\mid n}(1-1/p)$
+as well. The two displayed equalities follow.
+\end{proof}
+
+\begin{lemma}[Dirichlet expansion of $n/\varphi(n)$]
+\label{lem_n_over_phi_expansion}
+\lean{ArithmeticFunction.sum_moebius_sq_div_totient, ArithmeticFunction.sum_squarefree_totient_inv, ArithmeticFunction.sum_totient_inv}
+\leanok
+\uses{def_mobius, def_totient}
+For every positive
+integer $n$,
+\[\frac{n}{\varphi(n)}=\sum_{e\mid n}\frac{\mu(e)^{2}}{\varphi(e)}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Both sides are multiplicative in $n$; for the right-hand side this is
+because $\mu^{2}$ and $1/\varphi$ are multiplicative and the
+divisor sum of a multiplicative function is multiplicative. It therefore
+suffices to compare at a prime power $n=p^{a}$ with $a\ge1$. Since
+$\mu(p^{j})^{2}=0$ for $j\ge2$,
+\[\sum_{e\mid p^{a}}\frac{\mu(e)^{2}}{\varphi(e)}=\frac{1}{\varphi(1)}+\frac{1}{\varphi(p)}=1+\frac{1}{p-1}=\frac{p}{p-1}=\frac{p^{a}}{\varphi(p^{a})},\]
+ the last equality because $\varphi(p^{a})=p^{a-1}(p-1)$.
+Multiplicativity gives the identity in general.
+\end{proof}
+
+\begin{lemma}[Lower bound for $\varphi$ in terms of $\tau$]
+\label{lem_phi_lower_sf}
+\lean{ArithmeticFunction.div_tau₂_le_totient, ArithmeticFunction.le_tau₂_mul_totient, Nat.inv_d_totient_le}
+\leanok
+\uses{def_tau_r, def_totient}
+For every positive integer
+$n$,
+\[\begin{array}{rcl}n & \le & \tau(n)\varphi(n),\quad \text{equivalently} \\ \frac{n}{\tau(n)} & \le & \varphi(n).\end{array}\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_euler_product_mu_over_d}
+Write $n=\prod_{i=1}^{r}p_{i}^{a_{i}}$ with distinct primes $p_{i}$, so $r=\omega(n)$ and $\tau(n)=\prod_{i}(a_{i}+1)\ge2^{r}$. For every prime $p\ge2$ we have $1-1/p\ge1/2$, hence by Lemma~\ref{lem_euler_product_mu_over_d}
+\[\frac{\varphi(n)}{n}=\prod_{i=1}^{r}(1-\frac{1}{p_{i}})\ge2^{-r}\ge\frac{1}{\tau(n)}.\]
+
+Multiplying through by $n\tau(n)$
+gives $n\le\tau(n)\varphi(n)$.
+\end{proof}
+
+\begin{lemma}[Union bound for finite sums]
+\label{lem_union_bound}
+\nolean
+Let $X$ be a finite index set, let $\{A_{x}\}_{x\in X}$ be finite subsets of an
+ambient set, and write $\mathbf{1}_{A}$ for the indicator function
+of $A$. Then, for every point $y$,
+\[\mathbf{1}_{\bigcup\nolimits_{x\in X}A_{x}}(y)\le\sum_{x\in X}\mathbf{1}_{A_{x}}(y).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+If $y\notin\bigcup_{x}A_{x}$ both sides are $0$. If
+$y\in\bigcup_{x}A_{x}$, then $y\in A_{x_{0}}$ for at least one $x_{0}\in X$, so the left-hand side equals
+$1$ while the right-hand side is a
+sum of non-negative terms one of which equals $1$; the inequality follows.
+\end{proof}
+
+\begin{definition}[Admissible set]
+\label{def_admissible}
+\lean{Finset.Admissible}
+\leanok
+Let $k\in\mathbb{N}$. A finite set $\mathcal{H}=\{h_{1},\ldots,h_{k}\}\subset\mathbb{Z}_{\ge0}$ of $k$
+distinct non-negative integers is \emph{admissible} if, for every
+prime $p$, there exists an integer
+$a_{p}$ with
+\[a_{p}\not\equiv h_{i}\quad \pmod{p}\qquad \text{for every }i\in\{1,\ldots,k\}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Cardinality characterisation of
+admissibility]
+\label{lem_admissible_cardinality_char}
+\lean{PrimeGaps.lem_admissible_cardinality_char}
+\leanok
+\uses{def_admissible}
+A finite set $\mathcal{H}\subset\mathbb{Z}_{\ge0}$ is admissible (Definition~\ref{def_admissible}) if and only if
+\[\#\{h\bmod p:h\in\mathcal{H}\}<p\qquad \text{for every prime }p.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Fix a prime $p$
+and set $S_{p}:=\{h\bmod p:h\in\mathcal{H}\}\subseteq\mathbb{Z}/p\mathbb{Z}$. There exists
+$a_{p}$ with $a_{p}\not\equiv h_{i}\pmod{p}$ for every
+$i$ if and only if $S_{p}\not=\mathbb{Z}/p\mathbb{Z}$: given
+such an $a_{p}$, its residue class is
+missing from $S_{p}$; conversely, if
+$S_{p}\subsetneq\mathbb{Z}/p\mathbb{Z}$, any representative of a class not in
+$S_{p}$ will do. Since $\mathbb{Z}/p\mathbb{Z}$ is finite of
+cardinality $p$, the condition $S_{p}\not=\mathbb{Z}/p\mathbb{Z}$ is
+equivalent to $\#S_{p}<p$.
+Applying this for every prime $p$
+gives the claim.
+\end{proof}
+
+\begin{lemma}[Admissibility is a finite check]
+\label{lem_adm_small_primes}
+\lean{Finset.admissible_iff_le_card}
+\leanok
+\uses{def_admissible}
+A
+finite set $\mathcal{H}\subset\mathbb{Z}_{\ge0}$ is admissible (Definition~\ref{def_admissible}) if and only if, for every prime
+$p\le\#\mathcal{H}$, there exists
+$a<p$ with $h\not\equiv a\pmod{p}$ for every $h\in\mathcal{H}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_admissible_cardinality_char}
+Admissibility trivially implies the stated condition,
+since the latter only restricts the primes $p\le\#\mathcal{H}$ and, as in the proof of Lemma~\ref{lem_admissible_cardinality_char}, one may always
+replace a missed residue by its representative in $\{0,1,\ldots,p-1\}$.
+
+Conversely, assume the condition and let $p$ be an arbitrary prime. If $p\le\#\mathcal{H}$ there is nothing to
+prove. If $p>\#\mathcal{H}$,
+then the image of $\mathcal{H}$ in
+$\mathbb{Z}/p\mathbb{Z}$ has at most
+$\#\mathcal{H}<p$ elements, so
+it is a proper subset of $\mathbb{Z}/p\mathbb{Z}$ and some residue
+class is missed; by Lemma~\ref{lem_admissible_cardinality_char} this is exactly
+what admissibility requires at $p$.
+Hence $\mathcal{H}$ is
+admissible.
+\end{proof}
+
+\begin{definition}[Diameter of $\mathcal{H}$]
+\label{def_diam}
+\lean{Finset.diameter}
+\leanok
+Let $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ be a
+finite non-empty set of non-negative integers. The \emph{diameter} of
+$\mathcal{H}$ is
+\[\operatorname{diam}(\mathcal{H}):=\max\limits_{1\le i,j\le k}(h_{i}-h_{j}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Diameter as largest minus smallest]
+\label{lem_diam_max_min}
+\lean{Finset.diameter_eq_max_sub_min}
+\leanok
+\uses{def_diam}
+Let $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ be a finite non-empty set of non-negative integers,
+labelled so that $h_{1}<h_{2}<\cdots<h_{k}$. Then
+\[\operatorname{diam}(\mathcal{H})=h_{k}-h_{1}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The pair $(i,j)=(k,1)$ is admissible in the maximum of Definition~\ref{def_diam} and contributes $h_{k}-h_{1}$, so $\operatorname{diam}(\mathcal{H})\ge h_{k}-h_{1}$. Conversely, for any $i,j$ we have $h_{i}\le h_{k}$ and
+$h_{j}\ge h_{1}$, whence $h_{i}-h_{j}\le h_{k}-h_{1}$; taking the
+maximum over $i,j$ gives $\operatorname{diam}(\mathcal{H})\le h_{k}-h_{1}$.
+\end{proof}
+
+\begin{definition}[Prime-counting functions]
+\label{not_pi}
+\nolean
+For real
+$x$, a modulus $q\in\mathbb{N}$, a residue $a$ modulo $q$, and a subset $S\subseteq\mathbb{N}$, set
+\[\begin{array}{rcl}\pi_{S}(x) & := & \#\{p\le x:p\in\mathbb{P},p\in S\}, \\ \pi_{S}(x;q,a) & := & \#\{p\le x:p\in\mathbb{P},p\in S,p\equiv a\pmod{q}\}.\end{array}\]
+ When $S=\mathbb{N}$ we drop it from the notation and write $\pi(x)$ and $\pi(x;q,a)$; these are the classical
+prime-counting function and its analogue in an arithmetic progression. A
+real argument is always interpreted through its floor, so $\pi_{S}(x)=\pi_{S}(\lfloor x\rfloor)$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Level of distribution]
+\label{def_level_of_distribution}
+\lean{Nat.HasLevelOfDistribution}
+\leanok
+\uses{def_totient, not_pi}
+Let $S\subseteq\mathbb{N}$, let $\vartheta\in\mathbb{R}$, and let $\Xi\in\mathbb{N}$ be an auxiliary
+modulus. We say that \emph{$S$ has
+level of distribution $\vartheta$
+relative to $\Xi$} if for every
+$A\ge1$ there is a constant $c=c(A)>0$ such that, for every real
+$x\ge3$,
+\[\sum_{\substack{1\le q\le x^{\vartheta} \\ (q,\Xi)=1}}\max\limits_{\substack{a\bmod q \\ (a,q)=1}}\Big|\pi_{S}(x;q,a)-\frac{\pi_{S}(x)}{\varphi(q)}\Big|\le\frac{cx}{(\log x)^{A}}.\]
+ The unadorned phrase “the primes
+have level of distribution $\vartheta$” means that $\mathbb{P}$ has level of distribution
+$\vartheta$ relative to $\Xi=1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Insensitivity to intersecting with the
+primes]
+\label{lem_level_prime_restriction}
+\nolean
+\uses{def_level_of_distribution}
+Let $S\subseteq\mathbb{N}$, let $\vartheta\in\mathbb{R}$ and let $\Xi\in\mathbb{N}$. Then $S\cap\mathbb{P}$ has level of distribution $\vartheta$ relative to $\Xi$ if and only if $S$ does.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{not_pi}
+By Notation~\ref{not_pi}, both $\pi_{S}$ and $\pi_{S}(\cdot;q,a)$ count only elements
+of $S$ that are prime, so
+\[\begin{array}{rcl}\pi_{S\cap\mathbb{P}}(x) & = & \pi_{S}(x)\quad \text{and} \\ \pi_{S\cap\mathbb{P}}(x;q,a) & = & \pi_{S}(x;q,a)\end{array}\]
+ for all $x,q,a$. The two instances of the inequality in Definition~\ref{def_level_of_distribution} are therefore literally
+the same, so each implies the other.
+\end{proof}
+
+\begin{theorem}[Bombieri–Vinogradov]
+\label{thm_BV}
+\lean{hasLevelOfDistribution_Prime}
+\leanok
+\uses{def_level_of_distribution}
+For every $\theta<1/2$, the set $\mathbb{N}$ has level of distribution
+$\theta$ relative to $\Xi=1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The Lean theorem takes Bombieri–Vinogradov as a hypothesis (hBV : BombieriVinogradov) and derives the level-of-distribution statement for Nat.Prime, so it is conditional, whereas the blueprint states it outright (its proof does call BV an external input). 'N' versus 'P' is harmless, since pi\_S counts only primes in S.}
+\end{theorem}
+\begin{proof}
+\leanok
+This is the classical theorem of Bombieri and
+Vinogradov, taken as an external input; see Bombieri (1965), Vinogradov
+(1965), and the textbook treatment in Davenport’s \emph{Multiplicative
+Number Theory}. No proof is given here.
+\end{proof}
+
+\begin{lemma}[Bombieri–Vinogradov for the primes]
+\label{lem_BV_primes}
+\nolean
+\uses{def_level_of_distribution, thm_BV}
+Assume Bombieri–Vinogradov (Theorem~\ref{thm_BV}). Then for every
+$\theta<1/2$ the set $\mathbb{P}$ of primes has level of
+distribution $\theta$ relative to
+$\Xi=1$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+\uses{lem_level_prime_restriction}
+Fix $\theta<1/2$. By Theorem~\ref{thm_BV} the set $\mathbb{N}$ has level of distribution
+$\theta$ relative to $1$. Since $\mathbb{P}=\mathbb{N}\cap\mathbb{P}$,
+Lemma~\ref{lem_level_prime_restriction} applied with $S=\mathbb{N}$ transfers the property
+from $\mathbb{N}$ to $\mathbb{P}$.
+\end{proof}
+
+\begin{theorem}[Prime number theorem with secondary
+term]
+\label{thm_PNT}
+\nolean
+\uses{not_pi}
+\emph{There exist a constant $C>0$ and an integer $N_{0}$ such
+that, for every integer $N\ge N_{0}$,
+
+\[\Big|\pi(N)-\frac{N}{\log N}\Big|\le\frac{CN}{(\log N)^{2}}.\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{theorem}
+\begin{proof}
+This is the prime number theorem in the form $\pi(x)=x/\log x+O(x/(\log x)^{2})$, equivalently $\psi(x)=x+O(x/\log x)$ after partial summation and the
+passage from $\psi$ to $\theta$ to $\pi$. It is taken as an external input; no
+proof is given here.
+\end{proof}
+
+\begin{definition}[Notation 3.24]
+\label{not_XN}
+\lean{Nat.primeCountingIoc}
+\leanok
+\uses{not_standard}
+(Prime-counting in $(N,2N]$).
+\[X_{N}:=\sum_{N<n\le2N}\chi_{\mathbb{P}}(n)=\#\{p\in\mathbb{P}:N<p\le2N\}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[$X_{N}$ as
+a difference of prime-counting functions]
+\label{lem_XN_pi_diff}
+\lean{PrimeGaps.primeCountingIoc_eq_primeCounting_diff}
+\leanok
+\uses{not_XN, not_pi}
+For every $N\ge0$,
+\[X_{N}=\pi(2N)-\pi(N).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+By Notation~\ref{not_pi}, $\pi(x)=\sum_{n\le x}\chi_{\mathbb{P}}(n)$, the primes $\le x$ being counted once each by the
+indicator $\chi_{\mathbb{P}}$. The
+set of primes $\le N$ is contained in
+the set of primes $\le2N$, so the
+two counts differ by exactly the primes in $(N,2N]$:
+\[\pi(2N)-\pi(N)=\sum_{n\le2N}\chi_{\mathbb{P}}(n)-\sum_{n\le N}\chi_{\mathbb{P}}(n)=\sum_{N<n\le2N}\chi_{\mathbb{P}}(n)=X_{N},\]
+ the last
+equality being Notation~\ref{not_XN}.
+\end{proof}
+
+\begin{theorem}[Theorem 3]
+\label{thm_PNT_XN}
+\lean{PNT.primeCountingIoc_self_two_mul}
+\leanok
+\uses{not_XN}
+(Prime number theorem for $(N,2N]$). \emph{There exist a
+constant $C>0$ and an integer
+$N_{0}$ such that, for every integer
+$N\ge N_{0}$,
+\[\Big|X_{N}-\frac{N}{\log N}\Big|\le\frac{CN}{(\log N)^{2}}.\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{lem_XN_pi_diff, thm_PNT}
+By Lemma~\ref{lem_XN_pi_diff}, $X_{N}=\pi(2N)-\pi(N)$. Let $C_{0}$ and $N_{0}'$ be as furnished by Theorem~\ref{thm_PNT}, and take $N\ge\max(N_{0}',2)$. Applying Theorem~\ref{thm_PNT} at $2N$ and at $N$, and using $\log(2N)\ge\log N$ to weaken the error
+term at $2N$,
+\[\begin{array}{rcl}\Big|\pi(2N)-\frac{2N}{\log(2N)}\Big| & \le & \frac{2C_{0}N}{(\log N)^{2}}, \\ \Big|\pi(N)-\frac{N}{\log N}\Big| & \le & \frac{C_{0}N}{(\log N)^{2}}.\end{array}\]
+ It remains to compare the main terms. Since $\log(2N)=\log2+\log N$,
+\[\frac{2N}{\log(2N)}-\frac{2N}{\log N}=-\frac{2N\log2}{(\log2+\log N)\log N},\]
+ whose absolute
+value is at most $2N\log2/(\log N)^{2}$ because $(\log2+\log N)\log N\ge(\log N)^{2}$. Combining, and writing
+\[X_{N}-\frac{N}{\log N}=(\pi(2N)-\frac{2N}{\log2N})-(\pi(N)-\frac{N}{\log N})+(\frac{2N}{\log2N}-\frac{2N}{\log N}),\]
+ the
+triangle inequality gives the claim with $C=3C_{0}+2\log2$.
+\end{proof}
+
+\begin{definition}[Local error $E(N,q)$]
+\label{not_error}
+\lean{Nat.primeCountingIocError}
+\leanok
+\uses{def_totient, not_XN}
+For $q\in\mathbb{N}$,
+\[E(N,q):=1+\sup\limits_{(a,q)=1}\Big|\sum_{\substack{N<n\le2N \\ n\equiv a\pmod{q}}}\chi_{\mathbb{P}}(n)-\frac{1}{\varphi(q)}\sum_{N<n\le2N}\chi_{\mathbb{P}}(n)\Big|,\]
+ the supremum being over the
+residue classes $a$ modulo $q$ that are coprime to $q$. The additive $1$ is a convenience: it makes $E(N,q)\ge1$, so that $E(N,q)$ may be used as a multiplicative
+majorant without a separate case for a vanishing discrepancy.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Lemma 3.27]
+\label{lem_BV_restated}
+\lean{PrimeGaps.lem_BV_restated}
+\leanok
+\uses{def_AM, def_mobius, not_error, thm_BV}
+Assume Bombieri–Vinogradov (Theorem~\ref{thm_BV}).
+Let $A>0$ and $\varepsilon\in(0,1/2)$ be fixed. Then
+there is a constant $C=C(A,\varepsilon)>0$ such that, for every $N\ge1$,
+\[\sum_{\substack{1\le q\le N \\ q<N^{1/2-\varepsilon}}}\mu(q)^{2}E(N,q)\le\frac{CN}{(\log N)^{A}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_level_of_distribution, lem_BV_primes, lem_XN_pi_diff, not_XN}
+Write $Q:=\{q:1\le q\le N,q<N^{1/2-\varepsilon}\}$ for the range of moduli,
+and put $\theta:=1/2-\varepsilon$, so that $0<\theta<1/2$ and $Q\subseteq\{q:1\le q\le N^{\theta}\}$.
+
+\emph{Step 1: bound $E(N,q)$ by two
+cumulative discrepancies.} Fix $q$ and a residue $a$ coprime to $q$. The window count $\sum_{N<n\le2N,n\equiv a}\chi_{\mathbb{P}}(n)$ equals $\pi(2N;q,a)-\pi(N;q,a)$, and $\sum_{N<n\le2N}\chi_{\mathbb{P}}(n)=X_{N}=\pi(2N)-\pi(N)$ by
+Lemma~\ref{lem_XN_pi_diff}. Hence the quantity inside the
+supremum in Notation~\ref{not_error} equals
+\[(\pi(2N;q,a)-\frac{\pi(2N)}{\varphi(q)})-(\pi(N;q,a)-\frac{\pi(N)}{\varphi(q)}),\]
+ so by the triangle inequality
+
+\[\begin{array}{rcl}E(N,q) & \le & 1+D(2N,q)+D(N,q), \\ D(x,q) & := & \max\limits_{(a,q)=1}\Big|\pi(x;q,a)-\frac{\pi(x)}{\varphi(q)}\Big|.\end{array}\]
+
+\emph{Step 2: sum over $q\in Q$.} Since $\mu(q)^{2}\le1$, summing Step 1 over $q\in Q$ gives
+\[\sum_{q\in Q}\mu(q)^{2}E(N,q)\le\#Q+\sum_{q\in Q}D(2N,q)+\sum_{q\in Q}D(N,q),\]
+ and $\#Q\le N^{1/2-\varepsilon}$ by the definition of $Q$.
+
+\emph{Step 3: apply the level-of-distribution bound.} Set $A':=\max(A,1)$. Since $\theta<1/2$, Lemma~\ref{lem_BV_primes} says the primes have level of
+distribution $\theta$ relative to
+$\Xi=1$, so Definition~\ref{def_level_of_distribution} supplies $c=c(A')>0$ with $\sum_{q\le x^{\theta}}D(x,q)\le cx(\log x)^{-A'}$ for all $x\ge3$. All summands $D(x,q)$ are
+non-negative, so restricting to $q\in Q\subseteq\{q\le x^{\theta}\}$ (valid at $x=N$ by the choice of $\theta$, and at $x=2N$ since $N^{\theta}\le(2N)^{\theta}$ for $\theta\ge0$) yields, for $N\ge3$,
+\[\begin{array}{rcl}\displaystyle \sum_{q\in Q}D(N,q) & \le & \frac{cN}{(\log N)^{A'}}\quad \text{and} \\ \displaystyle \sum_{q\in Q}D(2N,q) & \le & \frac{2cN}{(\log2N)^{A'}}\le\frac{2cN}{(\log N)^{A'}}.\end{array}\]
+ Moreover $\log N\ge1$ for $N\ge3$, so $(\log N)^{-A'}\le(\log N)^{-A}$.
+
+\emph{Step 4: absorb the trivial term and the small $N$.} The term $\#Q\le N^{1/2-\varepsilon}$ satisfies
+$N^{1/2-\varepsilon}\le KN(\log N)^{-A}$ for a constant $K=K(A,\varepsilon)$ and all $N\ge2$: indeed $(\log N)^{A}\ll_{A,\varepsilon}N^{1/2+\varepsilon}$, and $N^{1/2-\varepsilon}\cdot N^{1/2+\varepsilon}=N$. Combining Steps 2–4 gives the asserted bound with a suitable
+constant for all $N$ beyond an
+explicit threshold; enlarging the constant to accommodate the finitely
+many remaining $N\ge1$ (for which
+the left-hand side is a finite sum, and is empty when $N=1$) gives the lemma.
+\end{proof}
+
+\begin{definition}[The primorial cutoff $D_{0}$]
+\label{def_D_0}
+\lean{PrimeGaps.D₀}
+\leanok
+For real $N$, set
+\[D_{0}:=\log\log\log N.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The primorial $W$]
+\label{def_W_trick}
+\lean{Finset.CompatibleWith, PrimeGaps.sieveModulus}
+\leanok
+\uses{def_D_0}
+Let $D_{0}$ be as in Definition~\ref{def_D_0}. Set
+\[W:=\prod_{\substack{p\le\lfloor D_{0}\rfloor \\ p\in\mathbb{P}}}p,\]
+ the product of all primes not exceeding $\lfloor D_{0}\rfloor$ (an empty product,
+equal to $1$, when $D_{0}<2$).
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: sieveModulus matches the primorial W, but the attached Finset.CompatibleWith (v0 + h coprime to W for all h in H) defines a compatibility predicate that this informal statement never mentions; it belongs to def\_v0\_compatible.}
+\end{definition}
+
+\begin{lemma}[Prime divisors of $W$]
+\label{lem_W_prime_dvd}
+\nolean
+\uses{def_D_0, def_W_trick}
+For every prime $p$,
+\[p\mid W\iff p\le D_{0}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+By Definition~\ref{def_W_trick}, $W$ is a product of distinct primes, so a
+prime $p$ divides $W$ if and only if $p$ is one of the factors, that is, if and
+only if $p\le\lfloor D_{0}\rfloor$.
+Since $p$ is an integer, $p\le\lfloor D_{0}\rfloor$ is equivalent
+to $p\le D_{0}$.
+\end{proof}
+
+\begin{lemma}[$W$ is
+squarefree]
+\label{lem_W_squarefree}
+\nolean
+\uses{def_W_trick}
+$W$ is
+squarefree.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+By Definition~\ref{def_W_trick}, $W$ is a product of \emph{distinct}
+primes, each occurring to the first power. Hence no prime square divides
+$W$, i.e.~$W$ is squarefree.
+\end{proof}
+
+\begin{lemma}[Size of $W$]
+\label{lem_W_size}
+\lean{PrimeGaps.lem_W_size}
+\leanok
+\uses{def_D_0, def_W_trick}
+For all sufficiently large $N$,
+\[W\le(\log\log N)^{2}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+We use the elementary Chebyshev-type bound $\prod_{p\le n}p\le4^{n}$, valid for
+every integer $n\ge0$; it is proved
+by induction on $n$ using the
+divisibility of $\binom{2m+1}{m}$ by
+all primes in $(m+1,2m+1]$ together
+with $\binom{2m+1}{m}\le4^{m}$. No
+appeal to the prime number theorem is required.
+
+By Definition~\ref{def_W_trick} and this bound,
+\[W=\prod_{p\le\lfloor D_{0}\rfloor}p\le4^{\lfloor D_{0}\rfloor}\le4^{D_{0}}\]
+ whenever $D_{0}\ge0$. Now $D_{0}=\log\log\log N$ by Definition~\ref{def_D_0}, so $e^{D_{0}}=\log\log N$ and hence
+\[4^{D_{0}}=e^{D_{0}\log4}=(e^{D_{0}})^{\log4}=(\log\log N)^{\log4}.\]
+ Finally $\log4\le2$, so once $N$ is large
+enough that $\log\log N\ge1$ —
+equivalently $N\ge e^{e}$, which
+also forces $D_{0}\ge0$ — we may
+raise the exponent from $\log4$ to
+$2$ and conclude $W\le(\log\log N)^{2}$.
+\end{proof}
+
+\begin{definition}[Compatible residue class $v_{0}$]
+\label{def_v0_compatible}
+\nolean
+\uses{def_W_trick}
+Let $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ be a
+finite set of non-negative integers and let $W$ be as in Definition~\ref{def_W_trick}. An integer $v_{0}$ is \emph{compatible with $\mathcal{H}$ modulo $W$} if
+\[(v_{0}+h_{i},W)=1\qquad \text{for every }i\in\{1,\ldots,k\}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{lemma}[Existence of $v_{0}$]
+\label{lem_exists_v0}
+\lean{Finset.Admissible.exists_compatibleWith}
+\leanok
+\uses{def_W_trick, def_admissible, def_v0_compatible}
+Let $\mathcal{H}$ be an admissible set
+(Definition~\ref{def_admissible}) and let $N$ be arbitrary. Then there exists $v_{0}$ with $0\le v_{0}<W$ that is compatible with $\mathcal{H}$ modulo $W$ (Definition~\ref{def_v0_compatible}).
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_W_prime_dvd, lem_W_squarefree}
+By Definition~\ref{def_W_trick}, $W$ is a product of distinct primes $p\le\lfloor D_{0}\rfloor$. For each such
+prime $p$, admissibility of $\mathcal{H}$ (Definition~\ref{def_admissible}) supplies a residue $a_{p}$ with $a_{p}\not\equiv h_{i}\pmod{p}$ for every $i$; equivalently, setting $b_{p}:=-a_{p}$, we have $b_{p}+h_{i}\not\equiv0\pmod{p}$ for every
+$i$.
+
+The primes dividing $W$ are
+pairwise coprime, so by the Chinese remainder theorem there is an
+integer $v$ with $v\equiv b_{p}\pmod{p}$ for every prime
+$p\mid W$. Put $v_{0}:=v\bmod W$, so $0\le v_{0}<W$ and $v_{0}\equiv b_{p}\pmod{p}$ for each such
+$p$.
+
+It remains to check compatibility. Fix $i$. Since $W$ is squarefree (Lemma~\ref{lem_W_squarefree}), $(v_{0}+h_{i},W)=1$ holds if and only if
+no prime divisor of $W$ divides $v_{0}+h_{i}$; and by Lemma~\ref{lem_W_prime_dvd} the prime divisors of $W$ are exactly the primes $p\le D_{0}$, which are the primes handled
+above. For such a $p$ we have $v_{0}+h_{i}\equiv b_{p}+h_{i}\not\equiv0\pmod{p}$ by the choice of $b_{p}$.
+Hence $(v_{0}+h_{i},W)=1$ for every
+$i$, i.e.~$v_{0}$ is compatible with $\mathcal{H}$ modulo $W$.
+\end{proof}
+
+\begin{definition}[Standing notation]
+\label{not_standing}
+\nolean
+\uses{def_D_0, def_W_trick, def_admissible, def_v0_compatible, not_asymptotic}
+We fix throughout:
+an integer $k\ge2$; an admissible
+set $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$ with $h_{1}<\cdots<h_{k}$; the parameters $D_{0}$
+and $W$ of Definitions~\ref{def_D_0}
+and~\ref{def_W_trick}; and a residue $v_{0}$ compatible with $\mathcal{H}$ modulo $W$ (Definition~\ref{def_v0_compatible}). All constants implicit in
+$O(\cdot)$, $\ll$ and $o(\cdot)$ may depend on $k$ and on $\mathcal{H}$, but never on $N$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[The auxiliary parameter $\delta$]
+\label{def_delta}
+\nolean
+\uses{def_level_of_distribution, not_asymptotic}
+Let $\vartheta$ be a level of distribution
+(Definition~\ref{def_level_of_distribution}). Throughout the
+blueprint, $\delta$ denotes a fixed
+real number in the open interval
+\[\delta\in(0,\vartheta/2),\]
+ which may be chosen
+arbitrarily small. The proofs treat $\delta$ as a fixed positive constant, and
+the dependence of error terms on $\delta$ is suppressed in the asymptotic
+notation of Notation~\ref{not_asymptotic}.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[The truncation $R$]
+\label{def_R}
+\lean{PrimeGaps.sieveTruncation, PrimeGaps.sieveTruncation.termR}
+\leanok
+\uses{def_delta}
+Let $\delta$ be as in Definition~\ref{def_delta}. The \emph{sieve truncation
+parameter} is
+\[R:=N^{\vartheta/2-\delta}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[$R^{2}W$
+lies below $N^{1/2}$]
+\label{lem_R2W_below_N_half_minus_eps}
+\lean{PrimeGaps.sieve_support_le}
+\leanok
+\uses{def_R, def_W_trick, def_delta, def_level_of_distribution}
+Let $\vartheta$ and $\delta$ be as in Definitions~\ref{def_level_of_distribution} and~\ref{def_delta}, let $R$ be as in Definition~\ref{def_R}, and let $\eta$ be a real number with
+\[\eta<\frac{1}{2}-(\vartheta-2\delta).\]
+ Then, for all sufficiently large $N$,
+\[R^{2}W\le N^{1/2-\eta}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_W_size}
+Set $\gamma:=\frac{1}{2}-\eta-(\vartheta-2\delta)$, which is positive by hypothesis.
+By Definition~\ref{def_R},
+\[R^{2}=N^{\vartheta-2\delta},\]
+ so it suffices to show that $W\le N^{\gamma}$ for all large $N$, since then $R^{2}W\le N^{\vartheta-2\delta+\gamma}=N^{1/2-\eta}$.
+
+By Lemma~\ref{lem_W_size}, $W\le(\log\log N)^{2}$ for all large $N$, and $\log\log N\le\log N$ for $N\ge e$. Hence $W\le(\log N)^{2}$ for all large $N$. Since $(\log N)^{2}=o(N^{\gamma})$ for every
+$\gamma>0$ — powers of the
+logarithm are dominated by every positive power of $N$ — we obtain $W\le N^{\gamma}$ for all large $N$, as required.
+\end{proof}
+
+\begin{definition}[Permissible support at a truncation
+level]
+\label{def_adm_support}
+\lean{Finset.mem_permissibleSupport_iff, Finset.permissibleSupport, Finsupp.HasPermissibleSupport}
+\leanok
+\uses{def_R, def_W_trick}
+Let $T$ be a positive
+integer, the \emph{truncation level}. A function $\lambda:\mathbb{N}^{k}\to\mathbb{R}$
+has \emph{permissible support at level $T$} if $\lambda(d_{1},\ldots,d_{k})=0$ whenever
+one of the following three conditions fails:
+
+\begin{enumerate}
+\item $\prod_{i=1}^{k}d_{i}\le T$;
+\item $(\prod_{i=1}^{k}d_{i},W)=1$;
+\item $\prod_{i=1}^{k}d_{i}$ is
+squarefree.
+\end{enumerate}
+
+Two levels occur below. The development on the standard simplex takes
+$T=\lfloor R\rfloor$, and the
+development on the enlarged simplex takes $T=\lfloor R^{1+\varepsilon}\rfloor$; the enlargement buys
+exactly the longer divisors that the larger level admits. Where the
+level is clear from context we say simply \emph{permissible
+support}.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Permissibility passes to divisors]
+\label{lem_adm_support_dvd_closed}
+\nolean
+\uses{def_adm_support}
+Let
+$\mathbf{r}=(r_{1},\ldots,r_{k})$
+satisfy the three conditions (i)–(iii) of Definition~\ref{def_adm_support}, and let $\mathbf{d}=(d_{1},\ldots,d_{k})$ satisfy
+$d_{i}\mid r_{i}$ for every $i$. Then $\mathbf{d}$ satisfies (i)–(iii) as
+well.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+Since $d_{i}\mid r_{i}$ for every $i$, we have
+$\prod_{i}d_{i}\mid\prod_{i}r_{i}$.
+Because $\prod_{i}r_{i}$ is squarefree
+it is in particular non-zero, so $\prod_{i}d_{i}\le\prod_{i}r_{i}\le R$, giving (i). A divisor of an integer
+coprime to $W$ is itself coprime to
+$W$, giving (ii), and a divisor of a
+squarefree integer is squarefree, giving (iii).
+\end{proof}
+
+\begin{definition}[Singular series]
+\label{not_singular_series}
+\lean{PrimeGaps.singularSeries, PrimeGaps.singularSeries_primorial, PrimeGaps.term𝔖}
+\leanok
+For a density $\gamma:\mathbb{N}\to\mathbb{R}$ the
+associated \emph{singular series} is
+\[\mathfrak{S}(\gamma):=\prod_{p\in\mathbb{P}}\frac{1-1/p}{1-\gamma(p)/p},\]
+ the product being
+taken over all primes.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}

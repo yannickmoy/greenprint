@@ -177,6 +177,7 @@ class Node:
     used_by: list[str] = field(default_factory=list)
     # set when read from a published site: sanitized HTML of the statement/proof, and its number
     statement_html: str | None = None
+    no_lean: bool = False         # greenprint's \nolean: a step the formalisation does not state on its own
     proof_html: str | None = None
     number: str | None = None
     lean_urls: dict = field(default_factory=dict)   # links the published blueprint gives for its Lean names
@@ -328,12 +329,12 @@ def parse_blueprint(entry: Path, envs=THEOREM_ENVS, bib: Path | None = None) -> 
                 sec = name
         return ch, sec
 
-    env_re = re.compile(r"\\begin\{(" + "|".join(envs) + r")\}\s*(\[([^\]]*)\])?(.*?)\\end\{\1\}", re.S)
+    env_re = re.compile(r"\\begin\{(" + "|".join(envs) + r")\}\s*(\[((?:\{(?:[^{}]|\{[^{}]*\})*\}|[^\]])*)\])?(.*?)\\end\{\1\}", re.S)
     proof_re = re.compile(r"\s*\\begin\{proof\}(\[[^\]]*\])?(.*?)\\end\{proof\}", re.S)
 
     def clean(body):
         body = re.sub(r"\\(label|lean|uses|proves|discussion)\s*\{[^}]*\}", "", body)
-        body = re.sub(r"\\(leanok|mathlibok|notready)\b", "", body)
+        body = re.sub(r"\\(leanok|mathlibok|notready|nolean)\b", "", body)
         body = re.sub(r"[ \t]+\n", "\n", body)
         body = re.sub(r"\n\s*\n+", "\n\n", body)
         return "\n".join(l.strip() for l in body.strip().split("\n"))
@@ -342,6 +343,12 @@ def parse_blueprint(entry: Path, envs=THEOREM_ENVS, bib: Path | None = None) -> 
     alias: dict[str, str] = {}
     for order, m in enumerate(env_re.finditer(content)):
         kind, name, body = m.group(1), m.group(3), m.group(4)
+        if name and name.startswith("{") and name.endswith("}"):
+            try:
+                if braced(name, 0)[1] == len(name):
+                    name = name[1:-1]
+            except ValueError:
+                pass
         body, sources = take_macro(body, "provenance")
         labels = arg_list("label", body)
         pm = proof_re.match(content, m.end())
@@ -362,7 +369,7 @@ def parse_blueprint(entry: Path, envs=THEOREM_ENVS, bib: Path | None = None) -> 
             statement=clean(body), proof=clean(proof) if proof is not None else None,
             lean=arg_list("lean", body), stmt_ok="\\leanok" in body,
             proof_ok=bool(proof and "\\leanok" in proof), mathlib_ok="\\mathlibok" in body,
-            not_ready="\\notready" in body,
+            not_ready="\\notready" in body, no_lean="\\nolean" in body,
             uses=arg_list("uses", body), proof_uses=arg_list("uses", proof or ""),
             proof_refs=[r for r in arg_list(REF_CMDS, proof or "")], sources=sources)
 

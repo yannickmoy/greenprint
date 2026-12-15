@@ -1,0 +1,772 @@
+\chapter{Sieve manipulations: the reduction of $S_{1}(\lambda)$}
+\label{chapter:sec_S1_reduction}
+
+For the first moment $S_{1}(\lambda)$, we pass from the
+coefficients $\lambda(d_{1},\ldots,d_{k})$ to the $y$-variables.
+We expand the square defining $w_{n}$
+and interchange the order of summation (Lemma~\ref{lem_S1_expansion}); we evaluate the resulting
+inner count by the Chinese remainder theorem and bound the aggregate
+error (Lemmas~\ref{lem_S1_CRT}–\ref{lem_S1_after_CRT}); we
+split $1/[d_{i},e_{i}]$ across the two
+coordinates, detect the residual cross-coprimality by Möbius inversion,
+and restrict the resulting off-diagonal variables (Lemmas~\ref{lem_S1_remove_automatic}–\ref{lem_S1_restrict_sij}); we substitute the inversion
+formula expressing $\lambda$ in terms
+of $y$, and show that all but the
+diagonal term $s_{i,j}\equiv1$ is
+negligible (Lemmas~\ref{lem_S1_substitute_y}–\ref{lem_S1_from_y}); and finally we insert the $F$-derived weight, drop the last
+coprimality constraint, and convert the discrete sum to an integral by
+partial summation (Lemmas~\ref{lem_S1_substitute_smooth_y}–\ref{lem_S1_smooth}). The final statement, Lemma~\ref{lem_S1_smooth}, is the asymptotic
+\[S_{1}(\lambda_{0})=\frac{\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}}I_{k}(F)+O_{k}(\frac{F_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}D_{0}}).\]
+
+Throughout, $k\ge2$ is fixed,
+$\mathcal{H}=\{h_{1},\ldots,h_{k}\}$
+is admissible (Definition~\ref{def_admissible}), $\vartheta\in(0,1)$ and $\delta\in(0,\vartheta/2)$ are fixed
+real parameters, $R=N^{\vartheta/2-\delta}$ (Definition~\ref{def_R}), $D_{0}=\log\log\log N$ (Definition~\ref{def_D_0}), $W=\prod_{p\le D_{0}}p$ (Definition~\ref{def_W_trick}), and $v_{0}$ is a valid residue class (Lemma~\ref{lem_exists_v0}). No level-of-distribution
+hypothesis is used in this section: $\vartheta$ enters only through the
+truncation $R$, and the arithmetic
+input is elementary (Mertens sums and partial summation).
+Bombieri–Vinogradov is needed only for the second moment.
+
+\begin{definition}[The lcm modulus $q(\mathbf{d},\mathbf{e})$]
+\label{def_q_lcm}
+\lean{PrimeGaps.qMod}
+\leanok
+\uses{def_W_trick, not_bold_tuple}
+Let $\mathbf{d}=(d_{1},\ldots,d_{k})$ and $\mathbf{e}=(e_{1},\ldots,e_{k})$ be $k$-tuples of positive integers. Define
+
+\[q(\mathbf{d},\mathbf{e}):=W\prod_{i=1}^{k}[d_{i},e_{i}].\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The CRT remainder $\varrho(\mathbf{d},\mathbf{e})$]
+\label{def_varrho_summand}
+\nolean
+\uses{def_W_trick, def_q_lcm, not_bold_tuple}
+For
+$k$-tuples $\mathbf{d},\mathbf{e}$ of positive
+integers, set
+\[\varrho(\mathbf{d},\mathbf{e}):=\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W} \\ [d_{i},e_{i}]\mid n+h_{i}\forall i}}1-\frac{N}{q(\mathbf{d},\mathbf{e})}\mathbf{1}[W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]\text{ are pairwise coprime}].\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{definition}
+
+\begin{definition}[Restricted sum $\sum^{*}$ over the $s_{i,j}$]
+\label{not_starsum}
+\lean{PrimeGaps.LemS1RestrictSij.SigmaRestr}
+\leanok
+Fix positive integers $u_{1},\ldots,u_{k}$. For a function $f$ of the variables $(s_{i,j})_{1\le i\not=j\le k}$ we write
+
+\[\sum_{s_{1,2},\ldots,s_{k,k-1}}^{*}f((s_{i,j})_{i\not=j}):=\sum_{\substack{s_{i,j}\ge1,1\le i\not=j\le k \\ (*_{1}),(*_{2}),(*_{3}),(*_{4})}}f((s_{i,j})_{i\not=j}),\]
+ where the four restrictions
+are
+\[\begin{array}{rlrl}(*_{1}) & (s_{i,j},u_{i})=1 & & \text{for all }i\not=j, \\ (*_{2}) & (s_{i,j},u_{j})=1 & & \text{for all }i\not=j, \\ (*_{3}) & (s_{i,j},s_{i,a})=1 & & \text{for all }a\notin\{i,j\}, \\ (*_{4}) & (s_{i,j},s_{b,j})=1 & & \text{for all }b\notin\{i,j\}.\end{array}\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement was inconclusive: The four coprimality restrictions (*1)-(*4) match RestrictedCoprime exactly, but the Lean SigmaRestr is not a general starred-sum operator: it is the specific sum over d,e in D, u in uDomain and s in the finite sDomain of the summand T, so it is an instance of the notation rather than the notation itself.}
+\end{definition}
+
+\begin{definition}[The exponent tuple $\mathbf{a}$]
+\label{def_bold_a}
+\lean{PrimeGaps.boldA}
+\leanok
+Given positive integers
+$u_{1},\ldots,u_{k}$ and $(s_{i,j})_{1\le i\not=j\le k}$, set
+
+\[\begin{array}{rcl}a_{j} & := & \displaystyle u_{j}\prod_{i\not=j}s_{j,i}\qquad (1\le j\le k), \\ \mathbf{a} & := & (a_{1},\ldots,a_{k}).\end{array}\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The exponent tuple $\mathbf{b}$]
+\label{def_bold_b}
+\lean{PrimeGaps.boldB}
+\leanok
+\uses{def_bold_a}
+With the same data, set
+
+\[\begin{array}{rcl}b_{j} & := & \displaystyle u_{j}\prod_{i\not=j}s_{i,j}\qquad (1\le j\le k), \\ \mathbf{b} & := & (b_{1},\ldots,b_{k}).\end{array}\]
+ Note the transposition of the indices of $s$ relative to Definition~\ref{def_bold_a}: in $a_{j}$ the first index of $s$ is fixed to $j$, in $b_{j}$ the second.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Expansion of $S_{1}(\lambda)$]
+\label{lem_S1_expansion}
+\lean{PrimeGaps.lem_S1_expansion_S1_expansion}
+\leanok
+\uses{def_S1, def_W_trick, def_weight, not_bold_tuple, not_standing}
+Let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$
+have finite support. Then
+\[S_{1}(\lambda)=\sum_{\mathbf{d}}\sum_{\mathbf{e}}\lambda(\mathbf{d})\lambda(\mathbf{e})\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W} \\ [d_{i},e_{i}]\mid n+h_{i}\forall i}}1.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+We perform three rearrangements.
+
+\emph{Step 1: expand the square.} By Definition~\ref{def_weight},
+\[w_{n}=(\sum_{d_{i}\mid n+h_{i}\forall i}\lambda(\mathbf{d}))^{2}=\sum_{d_{i}\mid n+h_{i}\forall i}\sum_{e_{i}\mid n+h_{i}\forall i}\lambda(\mathbf{d})\lambda(\mathbf{e}),\]
+ the second equality
+being the distributive law for the product of two finite sums (both
+inner sums are over divisors of the fixed positive integers $n+h_{i}$, hence finite).
+
+\emph{Step 2: substitute into $S_{1}$.} By Definition~\ref{def_S1},
+\[S_{1}(\lambda)=\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W}}}\sum_{d_{i}\mid n+h_{i}\forall i}\sum_{e_{i}\mid n+h_{i}\forall i}\lambda(\mathbf{d})\lambda(\mathbf{e}).\]
+
+\emph{Step 3: interchange.} All three sums are finite: the outer
+one is over a finite arithmetic progression in $(N,2N]$, and the inner ones are supported
+in the finite support of $\lambda$.
+Interchanging, and merging the two divisibilities $d_{i}\mid n+h_{i}$ and $e_{i}\mid n+h_{i}$ into the single
+condition $[d_{i},e_{i}]\mid n+h_{i}$,
+gives the assertion.
+\end{proof}
+
+\begin{lemma}[CRT evaluation of the inner count]
+\label{lem_S1_CRT}
+\lean{PrimeGaps.lem_S1_CRT}
+\leanok
+\uses{def_D_0, def_W_trick, def_adm_support, def_q_lcm, lem_exists_v0, not_bold_tuple, not_standing}
+\emph{Let
+$\lambda$ have $R$-permissible support (Definition~\ref{def_adm_support}), let $v_{0}$ be a valid residue class, and let
+$\mathbf{d},\mathbf{e}$ be $k$-tuples of positive integers with $\lambda(\mathbf{d})\not=0$ and $\lambda(\mathbf{e})\not=0$. If $N$ is large enough that $|h_{i}-h_{j}|\le D_{0}$ for all $i\not=j$, then
+\[\sum_{\substack{N<n\le2N \\ n\equiv v_{0}\pmod{W} \\ [d_{i},e_{i}]\mid n+h_{i}\forall i}}1=\left\{\begin{array}{ll}\frac{N}{q(\mathbf{d},\mathbf{e})}+O(1) & \text{if }W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]\text{ are pairwise coprime}, \\ 0 & \text{otherwise,}\end{array}\right.\]
+ with an absolute implied constant.}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Write $q:=q(\mathbf{d},\mathbf{e})$. The summation imposes the system of congruences
+$n\equiv v_{0}\pmod{W}$ and $n\equiv-h_{i}\pmod{[d_{i},e_{i}]}$ for $i=1,\ldots,k$.
+
+\emph{Coprime case.} If the $k+1$ moduli $W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]$ are pairwise coprime, the
+Chinese remainder theorem gives a unique solution modulo their product,
+which is exactly $q$. The interval
+$(N,2N]$ has length $N$, so it contains $N/q+O(1)$ integers in a fixed residue
+class modulo $q$; the error is at
+most $1$ in absolute value.
+
+\emph{Non-coprime case.} Suppose the moduli are not pairwise
+coprime, so some prime $p$ divides
+two of them. If $p\mid W$ and $p\mid[d_{i},e_{i}]$ for some $i$, then $p\le D_{0}$ by Definition~\ref{def_W_trick}, while
+$[d_{i},e_{i}]$ divides $\prod_{\ell}d_{\ell}e_{\ell}$, which is
+coprime to $W$ by $R$-permissibility of the support
+(Definition~\ref{def_adm_support}); this is a contradiction, so
+this case does not occur. Otherwise $p\mid[d_{i},e_{i}]$ and $p\mid[d_{j},e_{j}]$ for some $i\not=j$. Any
+$n$ counted by the sum satisfies
+$p\mid n+h_{i}$ and $p\mid n+h_{j}$, hence $p\mid h_{i}-h_{j}$. As $p\nmid W$ we have $p>D_{0}$, whereas $0<|h_{i}-h_{j}|\le D_{0}$ for $N$ large; so $h_{i}-h_{j}$ is a nonzero integer of
+absolute value smaller than $p$, and
+$p\mid h_{i}-h_{j}$ is impossible. The
+set of counted $n$ is therefore empty
+and the sum is $0$.
+\end{proof}
+
+\begin{lemma}[Aggregate CRT lookup error]
+\label{lem_S1_CRT_error_aggregate}
+\lean{PrimeGaps.gpy_aggregate_remainder_bound}
+\leanok
+\uses{def_R, def_adm_support, def_varrho_summand, def_y_from_lambda, def_y_max, lem_S1_CRT, not_bold_tuple}
+Let $\delta\in(0,\vartheta/2)$ and let $\lambda$ have $R$-permissible support. Then, for all
+sufficiently large $N$, with $\varrho$ as in Definition~\ref{def_varrho_summand},
+\[\Big|\sum_{\mathbf{d}}\sum_{\mathbf{e}}\lambda(\mathbf{d})\lambda(\mathbf{e})\varrho(\mathbf{d},\mathbf{e})\Big|\le\lambda_{\max}^{2}\sum_{\mathbf{d}}\sum_{\mathbf{e}}|\varrho(\mathbf{d},\mathbf{e})|\ll_{k}\lambda_{\max}^{2}R^{2}(\log R)^{2k}\ll_{k}y_{\max}^{2}R^{2}(\log R)^{4k},\]
+ the sums being over
+the (finite) support of $\lambda$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The Lean theorem takes as hypotheses a uniform bound |rho| <= C\_rho on the permissible support and the bound lambda\_max <= C\_lam * y\_max * (log R)^k, both of which the blueprint derives rather than assumes. It also sums over the whole permissible-support set Ssupp N rather than over the support of lambda, and it puts no validity condition on v0.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_ym_vars, lem_lambda_max_bound}
+The first inequality is the triangle inequality
+together with $|\lambda(\mathbf{d})\lambda(\mathbf{e})|\le\lambda_{\max}^{2}$.
+
+\emph{Step 1: each remainder is bounded.} By Lemma~\ref{lem_S1_CRT}, for every pair $(\mathbf{d},\mathbf{e})$ in the support
+of $\lambda$ we have $|\varrho(\mathbf{d},\mathbf{e})|\le C_{\varrho}$ for an absolute constant $C_{\varrho}$: in the pairwise coprime case
+$\varrho$ is the $O(1)$ discrepancy of the count, and in the
+remaining case both terms defining $\varrho$ vanish.
+
+\emph{Step 2: count the tuples in the support.} By $R$-permissibility every $\mathbf{d}$ in the support satisfies $d_{i}\ge1$ for all $i$ and $\prod_{i}d_{i}\le R$. The number of such tuples is at most
+\[\#\{\mathbf{d}\in\mathbb{N}^{k}:\prod_{i}d_{i}\le R\}\le\lfloor R\rfloor\cdot(\sum_{1\le a\le\lfloor R\rfloor}\frac{1}{a})^{k}\ll_{k}R(\log R)^{k}.\]
+ The middle bound holds because on the
+counting set one has $1\le R\prod_{i}d_{i}^{-1}$, so the cardinality is at most $R\sum_{\mathbf{d}}\prod_{i}d_{i}^{-1}$ with
+each $d_{i}$ running over $[1,\lfloor R\rfloor]$, and this
+factorises into $k$ harmonic sums;
+the last step uses $\sum_{a\le x}1/a\le1+\log x$.
+
+\emph{Step 3: assemble.} Squaring Step~2 bounds the number of pairs
+by $\ll_{k}R^{2}(\log R)^{2k}$;
+multiplying by $C_{\varrho}\lambda_{\max}^{2}$ gives the second inequality.
+
+\emph{Step 4: pass from $\lambda_{\max}$ to $y_{\max}$.} By Lemma~\ref{lem_lambda_max_bound}, $\lambda_{\max}\ll_{k}y_{\max}(\log R)^{k}$,
+so $\lambda_{\max}^{2}\ll_{k}y_{\max}^{2}(\log R)^{2k}$; substituting gives the last bound.
+\end{proof}
+
+\begin{lemma}[Negligibility of the CRT lookup error]
+\label{lem_S1_CRT_error_negligible}
+\lean{PrimeGaps.crt_error_negligible}
+\leanok
+\uses{def_D_0, def_R, def_W_trick, def_totient}
+Let $\vartheta\in(0,1)$, $\delta\in(0,\vartheta/2)$ and $Y\ge0$. Then, for all sufficiently large
+$N$,
+\[Y^{2}R^{2}(\log R)^{4k}\ll_{k}\frac{Y^{2}\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}D_{0}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_W_size}
+Both sides carry the factor $Y^{2}\ge0$, so we may divide it out.
+
+\emph{Step 1: polynomial saving.} By Definition~\ref{def_R}, $R^{2}=N^{\vartheta-2\delta}$, and $\vartheta-2\delta<\vartheta<1$. Put $\eta:=1-(\vartheta-2\delta)>0$, so $R^{2}=N^{1-\eta}$ and, using $\log R\le\log N$,
+\[R^{2}(\log R)^{4k}\le N^{1-\eta}(\log N)^{4k}.\]
+
+\emph{Step 2: the $W$-factor is
+harmless.} By Lemma~\ref{lem_W_size}, $W\ll(\log\log N)^{2}\le\log N$ for large $N$, so $W^{k+1}\le(\log N)^{2k+2}$; combined with $\varphi(W)\ge1$ this gives $\varphi(W)^{k}(\log N)^{2k+2}/W^{k+1}\ge1$.
+
+\emph{Step 3: combine.} Multiplying the bound of Step~1 by the
+quantity of Step~2,
+\[R^{2}(\log R)^{4k}\le N^{1-\eta}(\log N)^{6k+2}\frac{\varphi(W)^{k}}{W^{k+1}}=N\frac{\varphi(W)^{k}}{W^{k+1}}\cdot N^{-\eta}(\log N)^{6k+2}.\]
+ Since $\log R=(\vartheta/2-\delta)\log N$ and $D_{0}=\log\log\log N$, the target factor
+$(\log R)^{k}/D_{0}$ is $\gg_{k}(\log N)^{k}/\log\log\log N$,
+whereas $N^{-\eta}(\log N)^{6k+2}\to0$ as $N\to\infty$ because
+$\eta>0$ dominates any fixed
+power of $\log N$. Hence $N^{-\eta}(\log N)^{6k+2}\le(\log R)^{k}/D_{0}$ for large $N$,
+which is the claim.
+\end{proof}
+
+\begin{lemma}[Main term of $S_{1}(\lambda)$ after the CRT step]
+\label{lem_S1_after_CRT}
+\lean{GPYSieveS1.main_S1_asymptotic}
+\leanok
+\uses{def_D_0, def_R, def_S1, def_W_trick, def_adm_support, def_admissible, def_y_from_lambda, def_y_max, lem_exists_v0, not_bold_tuple, not_standing}
+Let
+$k\ge2$, let $\mathcal{H}$ be admissible, let $\vartheta\in(0,1)$ and $\delta\in(0,\vartheta/2)$. Then, for
+all sufficiently large $N$, for every
+$\lambda$ with $R$-permissible support and every valid
+$v_{0}$,
+\[S_{1}(\lambda)=\frac{N}{W}\sum_{\mathbf{d},\mathbf{e}}^{\prime}\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i=1}^{k}[d_{i},e_{i}]}+O_{k}(\frac{y_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}D_{0}}),\]
+ where $\sum'$ denotes summation
+restricted to pairs $(\mathbf{d},\mathbf{e})$ of tuples of positive integers for which $W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]$ are
+pairwise coprime.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_q_lcm, def_varrho_summand, lem_S1_CRT, lem_S1_CRT_error_aggregate, lem_S1_CRT_error_negligible, lem_S1_expansion}
+\emph{Step 1.} By Lemma~\ref{lem_S1_expansion}, $S_{1}(\lambda)=\sum_{\mathbf{d},\mathbf{e}}\lambda(\mathbf{d})\lambda(\mathbf{e})T(\mathbf{d},\mathbf{e})$, where $T(\mathbf{d},\mathbf{e})$ is the inner
+count.
+
+\emph{Step 2.} Admissibility makes $h_{1},\ldots,h_{k}$ distinct, so for $N$ large enough $|h_{i}-h_{j}|\le D_{0}$ for all $i\not=j$, and Lemma~\ref{lem_S1_CRT} applies to
+every pair in the support. By Definition~\ref{def_varrho_summand} this
+says precisely
+\[T(\mathbf{d},\mathbf{e})=\frac{N}{q(\mathbf{d},\mathbf{e})}\mathbf{1}[W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]\text{pairwise coprime}]+\varrho(\mathbf{d},\mathbf{e}).\]
+ Substituting into Step~1
+and using $N/q(\mathbf{d},\mathbf{e})=(N/W)\prod_{i}[d_{i},e_{i}]^{-1}$,
+\[S_{1}(\lambda)=\frac{N}{W}\sum_{\mathbf{d},\mathbf{e}}^{\prime}\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i}[d_{i},e_{i}]}+\sum_{\mathbf{d},\mathbf{e}}\lambda(\mathbf{d})\lambda(\mathbf{e})\varrho(\mathbf{d},\mathbf{e}).\]
+
+\emph{Step 3.} By Lemma~\ref{lem_S1_CRT_error_aggregate} the second sum is
+$\ll_{k}y_{\max}^{2}R^{2}(\log R)^{4k}$.
+
+\emph{Step 4.} By Lemma~\ref{lem_S1_CRT_error_negligible} applied with $Y=y_{\max}$, this is $\ll_{k}y_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}/(W^{k+1}D_{0})$, which is the stated error term.
+\end{proof}
+
+\begin{lemma}[Removing the automatic constraints]
+\label{lem_S1_remove_automatic}
+\lean{PrimeGaps.lem_S1_remove_automatic}
+\leanok
+\uses{def_W_trick, def_adm_support, lem_S1_after_CRT, not_bold_tuple}
+\emph{Let $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be such that $\lambda(\mathbf{t})\not=0$ implies that
+every $t_{i}$ is positive, $\prod_{i}t_{i}$ is squarefree, and $(\prod_{i}t_{i},W)=1$. Then, for every
+function $f$ of pairs of tuples,
+
+\[\sum_{\mathbf{d},\mathbf{e}}^{\prime}\lambda(\mathbf{d})\lambda(\mathbf{e})f(\mathbf{d},\mathbf{e})=\sum_{\substack{\mathbf{d},\mathbf{e} \\ (d_{i},e_{j})=1\forall i\not=j}}\lambda(\mathbf{d})\lambda(\mathbf{e})f(\mathbf{d},\mathbf{e}),\]
+ where $\sum'$ is the restricted
+summation of Lemma~\ref{lem_S1_after_CRT}.}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+It suffices to show that, on the support of $\lambda(\mathbf{d})\lambda(\mathbf{e})$,
+the pairwise coprimality of $W,[d_{1},e_{1}],\ldots,[d_{k},e_{k}]$ is equivalent to $(d_{i},e_{j})=1$ for all $i\not=j$; both sides then have the same
+summands.
+
+\emph{Step 1: the intra-coprimalities are automatic.} If $\lambda(\mathbf{d})\not=0$ then $\prod_{i}d_{i}$ is squarefree. If a prime
+$p$ divided both $d_{i}$ and $d_{j}$ with $i\not=j$, then $p^{2}\mid\prod_{\ell}d_{\ell}$, a contradiction. Hence $(d_{i},d_{j})=1$ for $i\not=j$, and likewise $(e_{i},e_{j})=1$ for $i\not=j$.
+
+\emph{Step 2: coprimality to $W$ is
+automatic.} From $(\prod_{i}d_{i},W)=1$ and $(\prod_{i}e_{i},W)=1$, and since $[d_{i},e_{i}]$
+divides $\prod_{\ell}d_{\ell}e_{\ell}$,
+we get $([d_{i},e_{i}],W)=1$ for
+every $i$.
+
+\emph{Step 3: the residual condition.} Pairwise coprimality of the
+$k+1$ moduli unwinds into $([d_{i},e_{i}],W)=1$ for all $i$ (Step~2) together with $([d_{i},e_{i}],[d_{j},e_{j}])=1$ for $i\not=j$. A prime $p$ dividing both $[d_{i},e_{i}]$ and $[d_{j},e_{j}]$ divides one of $d_{i},e_{i}$ and one of $d_{j},e_{j}$; by Step~1 the possibilities
+$p\mid d_{i},d_{j}$ and $p\mid e_{i},e_{j}$ are excluded, leaving
+$p\mid(d_{i},e_{j})$ or $p\mid(d_{j},e_{i})$. Thus the only
+non-automatic constraint is $(d_{i},e_{j})=1$ for all $i\not=j$, and
+conversely that constraint together with Steps~1–2 gives the full
+pairwise coprimality.
+\end{proof}
+
+\begin{lemma}[Decoupling the outer lcm product]
+\label{lem_S1_decouple_lcm}
+\lean{PrimeGaps.lem_S1_decouple_lcm}
+\leanok
+\uses{def_totient, lem_S1_remove_automatic, lem_lcm_split, not_bold_tuple}
+Let
+$\lambda:\mathbb{N}^{k}\to\mathbb{R}$ be such that $\lambda(\mathbf{t})\not=0$ implies that
+every $t_{i}$ is positive and
+squarefree and that $t_{1},\ldots,t_{k}$ are pairwise coprime. Then
+\[\sum_{\substack{\mathbf{d},\mathbf{e} \\ (d_{i},e_{j})=1\forall i\not=j}}\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i=1}^{k}[d_{i},e_{i}]}=\sum_{\substack{\mathbf{d},\mathbf{e} \\ (d_{i},e_{j})=1\forall i\not=j}}(\sum_{\substack{u_{1},\ldots,u_{k} \\ u_{i}\mid(d_{i},e_{i})\forall i}}\prod_{i=1}^{k}\varphi(u_{i}))\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i=1}^{k}d_{i}e_{i}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+We may work summand by summand, and we may assume
+$\lambda(\mathbf{d})\lambda(\mathbf{e})\not=0$, since otherwise both summands vanish. Then every $d_{i}$ and every $e_{i}$ is positive and squarefree, so
+Lemma~\ref{lem_lcm_split} gives, for each $i$,
+\[\frac{1}{[d_{i},e_{i}]}=\frac{1}{d_{i}e_{i}}\sum_{u_{i}\mid(d_{i},e_{i})}\varphi(u_{i}).\]
+ Taking the product
+over $i=1,\ldots,k$ and expanding
+the product of $k$ finite sums into a
+single sum over the tuple $(u_{1},\ldots,u_{k})$ with $u_{i}\mid(d_{i},e_{i})$,
+\[\frac{1}{\prod\nolimits_{i=1}^{k}[d_{i},e_{i}]}=\frac{1}{\prod\nolimits_{i=1}^{k}d_{i}e_{i}}\sum_{\substack{u_{1},\ldots,u_{k} \\ u_{i}\mid(d_{i},e_{i})\forall i}}\prod_{i=1}^{k}\varphi(u_{i}).\]
+ Multiplying by $\lambda(\mathbf{d})\lambda(\mathbf{e})$
+and summing over the pairs satisfying the cross-coprimality guard gives
+the identity; the guard is a condition on $(\mathbf{d},\mathbf{e})$ alone and is
+untouched by the manipulation, since the $\mathbf{u}$-sum is internal to the
+summand.
+\end{proof}
+
+\begin{lemma}[Möbius inversion of the constraint $(d_{i},e_{j})=1$]
+\label{lem_S1_mobius_coprime}
+\lean{PrimeGaps.LemS1RestrictSij.lem_S1_mobius_coprime}
+\leanok
+\uses{def_mobius, def_totient, lem_S1_decouple_lcm, not_bold_tuple}
+\emph{For every finite
+family of coefficients $\lambda$ and
+every pair $(\mathbf{d},\mathbf{e})$,
+\[\sum_{\substack{\mathbf{d},\mathbf{e} \\ (d_{i},e_{j})=1\forall i\not=j}}(\sum_{\substack{u_{1},\ldots,u_{k} \\ u_{i}\mid(d_{i},e_{i})}}\prod_{i}\varphi(u_{i}))\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i}d_{i}e_{i}}=\Sigma_{\mathrm{full}},\]
+ where $\Sigma_{\mathrm{full}}$ is the finite sum
+
+\[\Sigma_{\mathrm{full}}=\sum_{\mathbf{d},\mathbf{e}}\sum_{\substack{u_{1},\ldots,u_{k} \\ u_{i}\mid(d_{i},e_{i})}}\sum_{\substack{s_{1,2},\ldots,s_{k,k-1} \\ s_{i,j}\mid(d_{i},e_{j})(i\not=j)}}(\prod_{i=1}^{k}\varphi(u_{i}))(\prod_{i\not=j}\mu(s_{i,j}))\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i=1}^{k}d_{i}e_{i}}.\]
+}
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_mobius_divisor_sum}
+\emph{Step 1: factor the indicator.} The constraint
+is a conjunction over the $k(k-1)$
+ordered pairs $(i,j)$ with $i\not=j$, so
+\[\mathbf{1}[(d_{i},e_{j})=1\forall i\not=j]=\prod_{i\not=j}\mathbf{1}[(d_{i},e_{j})=1].\]
+
+\emph{Step 2: detect each factor by Möbius inversion.} By Lemma~\ref{lem_mobius_divisor_sum} applied at $n=(d_{i},e_{j})$,
+\[\mathbf{1}[(d_{i},e_{j})=1]=\sum_{s_{i,j}\mid(d_{i},e_{j})}\mu(s_{i,j}),\]
+ and $s_{i,j}\mid(d_{i},e_{j})$ is the
+conjunction $s_{i,j}\mid d_{i}$ and
+$s_{i,j}\mid e_{j}$. Taking the
+product over the $k(k-1)$ pairs turns
+Step~1 into a single sum over tuples $(s_{i,j})_{i\not=j}$ of positive integers weighted by $\prod_{i\not=j}\mu(s_{i,j})$.
+
+\emph{Step 3: insert and interchange.} Insert the expansion of
+Step~2 into the left-hand side. All sums are finite: $\mathbf{d},\mathbf{e}$ range over the
+finite support of $\lambda$, the
+$u_{i}$ over divisors of $(d_{i},e_{i})$ and the $s_{i,j}$ over divisors of $(d_{i},e_{j})$. Interchanging the order of
+summation and merging the divisibility indicators into the summation
+ranges yields exactly $\Sigma_{\mathrm{full}}$.
+\end{proof}
+
+\begin{lemma}[Pointwise coprimalities of the $s_{i,j}$]
+\label{lem_S1_sij_coprimality}
+\lean{PrimeGaps.LemS1RestrictSij.lem_S1_sij_coprimality}
+\leanok
+\uses{def_adm_support, lem_S1_mobius_coprime, not_bold_tuple, not_starsum}
+Let $\lambda$ be such that $\lambda(\mathbf{t})\not=0$ implies that
+every $t_{i}$ is positive and that
+$t_{1},\ldots,t_{k}$ are pairwise
+coprime. Let $(\mathbf{d},\mathbf{e},\mathbf{u},(s_{i,j})_{i\not=j})$ be a configuration occurring in $\Sigma_{\mathrm{full}}$, so that $u_{i}\mid d_{i}$, $u_{i}\mid e_{i}$ and $s_{i,j}\mid d_{i}$, $s_{i,j}\mid e_{j}$ for $i\not=j$, and suppose its summand is
+nonzero, i.e.~$\lambda(\mathbf{d})\lambda(\mathbf{e})\not=0$. Then the four restrictions $(*_{1})$–$(*_{4})$ of Notation~\ref{not_starsum} hold.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+By hypothesis the coordinates of $\mathbf{d}$ are pairwise coprime and so
+are those of $\mathbf{e}$:
+\[(d_{i},d_{j})=1,\qquad (e_{i},e_{j})=1\qquad (i\not=j).\tag{∗}\]
+ Each of the four cases assumes a prime
+$p$ divides $s_{i,j}$ and one further listed factor,
+and contradicts $(*)$.
+
+\emph{$(*_{1})$.} If $p\mid s_{i,j}$ and $p\mid u_{i}$, then $p\mid s_{i,j}\mid e_{j}$ and $p\mid u_{i}\mid e_{i}$, so $p\mid(e_{i},e_{j})$ with $i\not=j$: contradiction.
+
+\emph{$(*_{2})$.} If $p\mid s_{i,j}$ and $p\mid u_{j}$, then $p\mid s_{i,j}\mid d_{i}$ and $p\mid u_{j}\mid d_{j}$, so $p\mid(d_{i},d_{j})$: contradiction.
+
+\emph{$(*_{3})$.} If $p\mid s_{i,j}$ and $p\mid s_{i,a}$ with $a\notin\{i,j\}$, then $p\mid e_{j}$ and $p\mid e_{a}$ with $j\not=a$: contradiction.
+
+\emph{$(*_{4})$.} If $p\mid s_{i,j}$ and $p\mid s_{b,j}$ with $b\notin\{i,j\}$, then $p\mid d_{i}$ and $p\mid d_{b}$ with $i\not=b$: contradiction.
+\end{proof}
+
+\begin{lemma}[The restricted and unrestricted $s$-sums agree]
+\label{lem_S1_restrict_sij}
+\lean{PrimeGaps.LemS1RestrictSij.lem_S1_restrict_sij}
+\leanok
+\uses{lem_S1_mobius_coprime, lem_S1_sij_coprimality, not_bold_tuple, not_starsum}
+Under the hypothesis
+of Lemma~\ref{lem_S1_sij_coprimality} on $\lambda$, let $\Sigma_{\mathrm{restr}}$ denote the sum
+obtained from $\Sigma_{\mathrm{full}}$ by replacing the
+unrestricted $s$-summation by the
+restricted summation $\sum^{*}$ of Notation~\ref{not_starsum}. Then
+\[\Sigma_{\mathrm{restr}}=\Sigma_{\mathrm{full}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The restricted sum is obtained from the unrestricted
+one by deleting the configurations that violate at least one of $(*_{1})$–$(*_{4})$. By Lemma~\ref{lem_S1_sij_coprimality}, every configuration whose
+summand is nonzero satisfies all four restrictions; contrapositively,
+every deleted configuration has summand $0$. Deleting terms that vanish does not
+change the value of a sum, so the two sums are equal.
+\end{proof}
+
+\begin{lemma}[Substituting $y$ into $S_{1}(\lambda)$]
+\label{lem_S1_substitute_y}
+\lean{PrimeGaps.lem_S1_substitute_y}
+\leanok
+\uses{def_D_0, def_R, def_S1, def_W_trick, def_adm_support, def_admissible, def_bold_a, def_bold_b, def_y_from_lambda, def_y_max, lem_exists_v0, not_bold_tuple, not_standing, not_starsum}
+Let $k\ge2$, let $\mathcal{H}$ be admissible, let $\vartheta\in(0,1)$ and $\delta\in(0,\vartheta/2)$. Then, for
+all sufficiently large $N$, for every
+$\lambda$ with $R$-permissible support and every valid
+$v_{0}$,
+\[S_{1}(\lambda)=\frac{N}{W}\Sigma_{y}(\lambda)+O_{k}(\frac{y_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}D_{0}}),\]
+ where, with $\mathbf{a},\mathbf{b}$ as in
+Definitions~\ref{def_bold_a} and~\ref{def_bold_b}, $\Sigma_{y}(\lambda)$ is the finite sum
+\[\Sigma_{y}(\lambda)=\sum_{\mathbf{u}}(\prod_{i=1}^{k}\frac{\mu(u_{i})^{2}}{\varphi(u_{i})})\sum_{s_{1,2},\ldots,s_{k,k-1}}^{*}(\prod_{i\not=j}\frac{\mu(s_{i,j})}{\varphi(s_{i,j})^{2}})y(a_{1},\ldots,a_{k})y(b_{1},\ldots,b_{k}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_lambda_from_y, lem_S1_after_CRT, lem_S1_decouple_lcm, lem_S1_mobius_coprime, lem_S1_remove_automatic, lem_S1_restrict_sij, lem_S1_sij_coprimality, lem_lambda_from_y}
+\emph{Step 1: the starting point.} By Lemma~\ref{lem_S1_after_CRT}, $S_{1}(\lambda)$ equals $(N/W)$ times the primed sum, up to the
+stated error. Applying, in turn, Lemma~\ref{lem_S1_remove_automatic} (legitimate: $R$-permissibility of the support gives
+positivity, squarefreeness of $\prod_{i}t_{i}$ and coprimality to $W$),
+Lemma~\ref{lem_S1_decouple_lcm} (legitimate: squarefreeness
+of $\prod_{i}t_{i}$ gives squarefreeness
+and pairwise coprimality of the coordinates), Lemma~\ref{lem_S1_mobius_coprime} and Lemma~\ref{lem_S1_restrict_sij}, we obtain
+\[S_{1}(\lambda)=\frac{N}{W}\sum_{\mathbf{u}}(\prod_{i=1}^{k}\varphi(u_{i}))\sum_{s_{1,2},\ldots,s_{k,k-1}}^{*}(\prod_{i\not=j}\mu(s_{i,j}))\sum_{\substack{\mathbf{d},\mathbf{e} \\ u_{i}\mid d_{i},e_{i} \\ s_{i,j}\mid d_{i},e_{j}}}\frac{\lambda(\mathbf{d})\lambda(\mathbf{e})}{\prod\nolimits_{i=1}^{k}d_{i}e_{i}}+E,\]
+ with $E$ the error
+term of Lemma~\ref{lem_S1_after_CRT}.
+
+\emph{Step 2: collapse the $\mathbf{d}$-sum.} Fix $\mathbf{u}$ and $(s_{i,j})$ satisfying the restrictions of
+Notation~\ref{not_starsum}, which by Lemma~\ref{lem_S1_sij_coprimality} is no loss. Then, for each
+$i$, the integers $u_{i}$ and $\{s_{i,j}\}_{j\not=i}$ are pairwise
+coprime, so the conjunction of $u_{i}\mid d_{i}$ and $s_{i,j}\mid d_{i}$
+for all $j\not=i$ is equivalent to
+the single divisibility $a_{i}\mid d_{i}$ (Definition~\ref{def_bold_a}). Hence the inner $\mathbf{d}$-sum is over $a_{i}\mid d_{i}$ for all $i$, and by Definition~\ref{def_y_from_lambda} and the Möbius inversion of
+Lemma~\ref{lem_lambda_from_y},
+\[\sum_{\substack{\mathbf{d} \\ a_{i}\mid d_{i}\forall i}}\frac{\lambda(\mathbf{d})}{\prod\nolimits_{i}d_{i}}=\frac{y(a_{1},\ldots,a_{k})}{\prod\nolimits_{i=1}^{k}\mu(a_{i})\varphi(a_{i})}\]
+ whenever $\prod_{i}a_{i}$ is squarefree, the summand vanishing otherwise. The same
+argument with $b_{i}$ in place of $a_{i}$ (using coprimality of $u_{i}$ and $\{s_{j,i}\}_{j\not=i}$, and Definition~\ref{def_bold_b}) collapses the $\mathbf{e}$-sum.
+
+\emph{Step 3: recombine the arithmetic factors.} On the support,
+$a_{i}=u_{i}\prod_{j\not=i}s_{i,j}$ and $b_{i}=u_{i}\prod_{j\not=i}s_{j,i}$ are squarefree with pairwise coprime
+factors, so $\mu$ and $\varphi$ are multiplicative across them.
+Collecting the three sources of $\mu(s_{i,j})$ — one from $\mu(a_{i})$,
+one from $\mu(b_{j})$, and the Möbius
+weight inserted in Lemma~\ref{lem_S1_mobius_coprime} —
+and the factors $\varphi(u_{i})^{2}$
+against $\prod_{i}\varphi(u_{i})$, we
+obtain, for each $i$, a factor $\mu(u_{i})^{2}/\varphi(u_{i})$, and for each
+ordered pair $i\not=j$ a factor $\mu(s_{i,j})/\varphi(s_{i,j})^{2}$. This
+is exactly the summand of $\Sigma_{y}(\lambda)$, and Step~1’s error
+term is unchanged.
+\end{proof}
+
+\begin{lemma}[Contributing $s_{i,j}$ are coprime to $W$]
+\label{lem_S1_sij_coprime_to_W}
+\lean{PrimeGaps.lem_S1_sij_coprime_to_W}
+\leanok
+\uses{def_W_trick, def_adm_support, def_bold_a, def_bold_b, def_y_from_lambda, lem_S1_substitute_y}
+Let $\lambda$ have $R$-permissible support. If a configuration
+$(\mathbf{u},(s_{i,j}))$
+contributes to $\Sigma_{y}(\lambda)$,
+that is if $y(a_{1},\ldots,a_{k})\not=0$ and $y(b_{1},\ldots,b_{k})\not=0$, then $(s_{i,j},W)=1$
+for every $i\not=j$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Fix $i\not=j$. By
+Definition~\ref{def_y_from_lambda}, $y(b_{1},\ldots,b_{k})\not=0$ forces the
+inner sum defining it to be nonzero, so there is a tuple $\mathbf{d}$ with $\lambda(\mathbf{d})\not=0$ and $b_{\ell}\mid d_{\ell}$ for every $\ell$. By Definition~\ref{def_bold_b}, $s_{i,j}\mid b_{j}\mid d_{j}$. By $R$-permissibility of the support of $\lambda$ we have $(\prod_{\ell}d_{\ell},W)=1$, hence $(d_{j},W)=1$ and therefore $(s_{i,j},W)=1$.
+\end{proof}
+
+\begin{lemma}[Dichotomy for the contributing $s_{i,j}$]
+\label{lem_S1_sij_dichotomy}
+\lean{PrimeGaps.lem_S1_sij_dichotomy}
+\leanok
+\uses{def_D_0, def_W_trick, def_adm_support, def_bold_a, def_bold_b, def_y_from_lambda, lem_S1_sij_coprime_to_W}
+Let $\lambda$ have $R$-permissible support and let $W=\prod_{p\le D_{0}}p$. If a
+configuration contributes to $\Sigma_{y}(\lambda)$, then for every $i\not=j$ either $s_{i,j}=1$, or every prime factor of
+$s_{i,j}$ exceeds $D_{0}$; in particular $s_{i,j}=1$ or $s_{i,j}>D_{0}$.
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+If $s_{i,j}=1$
+there is nothing to prove, so assume $s_{i,j}>1$ and let $q$ be a
+prime factor of $s_{i,j}$. By
+Lemma~\ref{lem_S1_sij_coprime_to_W}, $(s_{i,j},W)=1$, so $q\nmid W$. By Definition~\ref{def_W_trick}, $W$ is the product of all primes $p\le D_{0}$, so a prime divides $W$ if and only if it is at most $D_{0}$. Hence $q>D_{0}$. Since $s_{i,j}$
+is then divisible by a prime exceeding $D_{0}$, we get $s_{i,j}>D_{0}$.
+\end{proof}
+
+\begin{lemma}[The contribution of $s_{i,j}>D_{0}$]
+\label{lem_S1_sij_D0}
+\lean{PrimeGaps.lem_S1_sij_D0}
+\leanok
+\uses{def_D_0, def_R, def_W_trick, def_adm_support, def_bold_a, def_bold_b, def_y_from_lambda, def_y_max, lem_S1_substitute_y, not_starsum}
+Let $k\ge2$, $\vartheta\in(0,1)$, $\delta\in(0,\vartheta/2)$. For all
+sufficiently large $N$ and every
+$\lambda$ with $R$-permissible support, the part of $(N/W)\Sigma_{y}(\lambda)$ supported on
+configurations with $s_{i,j}>D_{0}$ for at least one pair $i\not=j$ is
+\[O_{k}(\frac{y_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}D_{0}}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_S1_sij_coprime_to_W, lem_mertens_W}
+There are $k(k-1)$
+ordered pairs $(i,j)$ with $i\not=j$, so by the union bound it
+suffices to bound, for one fixed pair, the contribution of the
+configurations with $s_{i,j}>D_{0}$, and then multiply by $k(k-1)$.
+
+Bound $|y(\mathbf{a})y(\mathbf{b})|\le y_{\max}^{2}$ and take absolute values in the summand. Every
+variable is constrained to be squarefree and coprime to $W$ (Lemma~\ref{lem_S1_sij_coprime_to_W} and $R$-permissibility), and each of $\mathbf{a},\mathbf{b}$ has product at
+most $R$ on the support of $y$, so each $u_{\ell}$ and each $s_{a,b}$ is at most $R$. Therefore the contribution of the
+fixed pair is at most
+\[y_{\max}^{2}(\sum_{\substack{u\le R \\ (u,W)=1}}\frac{\mu(u)^{2}}{\varphi(u)})^{k}(\sum_{\substack{s\le R \\ (s,W)=1}}\frac{\mu(s)^{2}}{\varphi(s)^{2}})^{k(k-1)-1}\sum_{\substack{s>D_{0} \\ (s,W)=1}}\frac{\mu(s)^{2}}{\varphi(s)^{2}}.\]
+ By Lemma~\ref{lem_mertens_W} the first factor is $\ll(\varphi(W)(\log R)/W)^{k}$;
+the middle factor is $O_{k}(1)$ because
+$\sum_{s\ge1}\mu(s)^{2}/\varphi(s)^{2}$ converges; and the last factor is $\ll1/D_{0}$, since $\varphi(s)\gg s/\log\log(3s)$ makes the
+tail $\sum_{s>D_{0}}\mu(s)^{2}/\varphi(s)^{2}$ comparable to $\sum_{s>D_{0}}s^{-2+o(1)}\ll1/D_{0}$. Multiplying by $N/W$
+and by $k(k-1)$ gives the
+assertion.
+\end{proof}
+
+\begin{lemma}[The diagonal term $s_{i,j}\equiv1$]
+\label{lem_S1_sij_one}
+\lean{PrimeGaps.lem_S1_sij_one}
+\leanok
+\uses{def_bold_a, def_bold_b, def_mobius, def_totient, def_y_from_lambda, lem_S1_substitute_y, not_starsum}
+For every $\lambda:\mathbb{N}^{k}\to\mathbb{R}$ of
+finite support,
+\[\sum_{\mathbf{u}}(\prod_{i=1}^{k}\frac{\mu(u_{i})^{2}}{\varphi(u_{i})})y(u_{1},\ldots,u_{k})^{2}=\sum_{\mathbf{u}}\frac{y(u_{1},\ldots,u_{k})^{2}}{\prod\nolimits_{i=1}^{k}\varphi(u_{i})},\]
+ the sums being over $k$-tuples of positive integers. (The
+left-hand side is the summand of $\Sigma_{y}(\lambda)$ at $s_{i,j}=1$ for all $i\not=j$, since then $\mathbf{a}=\mathbf{b}=\mathbf{u}$, $\mu(1)=\varphi(1)=1$, and the restrictions of Notation~\ref{not_starsum} are
+vacuous.)
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+It suffices to compare the two summands at a fixed
+tuple $\mathbf{u}$. If $\prod_{i}u_{i}$ is squarefree then each $\mu(u_{i})^{2}=1$ and the two summands
+coincide. If $\prod_{i}u_{i}$ is not
+squarefree, then by Definition~\ref{def_y_from_lambda} the
+value $y(u_{1},\ldots,u_{k})$ vanishes
+— the $y$-variables are supported on
+tuples with squarefree product — so both summands are $0$. In either case the summands agree, and
+hence so do the sums.
+\end{proof}
+
+\begin{lemma}[$S_{1}(\lambda)$ in terms of $y$]
+\label{lem_S1_from_y}
+\lean{PrimeGaps.lem_S1_from_y}
+\leanok
+\uses{def_D_0, def_R, def_S1, def_W_trick, def_adm_support, def_admissible, def_y_from_lambda, def_y_max, lem_exists_v0, not_bold_tuple, not_standing}
+Let $k\ge2$, let $\mathcal{H}$ be
+admissible, let $\vartheta\in(0,1)$ and $\delta\in(0,\vartheta/2)$. Then, for all sufficiently large $N$, for every $\lambda$ with $R$-permissible support and every valid
+$v_{0}$,
+\[S_{1}(\lambda)=\frac{N}{W}\sum_{\mathbf{u}}\frac{y(u_{1},\ldots,u_{k})^{2}}{\prod\nolimits_{i=1}^{k}\varphi(u_{i})}+O_{k}(\frac{y_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}D_{0}}).\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_BM, def_M_k, def_bold_a, def_bold_b, lem_S1_sij_D0, lem_S1_sij_dichotomy, lem_S1_sij_one, lem_S1_substitute_y}
+By Lemma~\ref{lem_S1_substitute_y},
+$S_{1}(\lambda)=(N/W)\Sigma_{y}(\lambda)+E_{1}$ with $E_{1}\ll_{k}y_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}/(W^{k+1}D_{0})$.
+
+Split $\Sigma_{y}(\lambda)$
+according to whether all the $s_{i,j}$ with $i\not=j$ equal
+$1$. By Lemma~\ref{lem_S1_sij_dichotomy}, on every contributing
+configuration each $s_{i,j}$ is
+either $1$ or exceeds $D_{0}$; hence the configurations that are
+not diagonal are exactly those with $s_{i,j}>D_{0}$ for at least one pair, and their total contribution to
+$(N/W)\Sigma_{y}(\lambda)$ is $O_{k}(y_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}/(W^{k+1}D_{0}))$ by Lemma~\ref{lem_S1_sij_D0}.
+
+The diagonal part is $(N/W)$ times
+the left-hand side of Lemma~\ref{lem_S1_sij_one}, which
+that lemma identifies with $(N/W)\sum_{\mathbf{u}}y(\mathbf{u})^{2}/\prod_{i}\varphi(u_{i})$. Adding the two error contributions gives the
+assertion.
+\end{proof}
+
+\begin{lemma}[Substituting the smooth $y$]
+\label{lem_S1_substitute_smooth_y}
+\lean{PrimeGaps.lem_S1_substitute_smooth_y}
+\leanok
+\uses{def_D_0, def_F_smooth_max, def_R, def_W_trick, def_lambda_from_F, def_simplex, def_y_from_lambda, def_y_max, lem_S1_from_y, lem_smooth_y, not_standing}
+Let $k\ge2$, let $\mathcal{H}$ be
+admissible, let $\vartheta\in(0,1)$ and $\delta\in(0,\vartheta/2)$, and let $F:\mathbb{R}^{k}\to\mathbb{R}$ be smooth with support contained in
+$\mathcal{R}_{k}$ (Definition~\ref{def_simplex}). Let $\lambda_{0}$ be the $F$-derived sieve weight of Definition~\ref{def_lambda_from_F}. Then there is a constant $C>0$, depending only on $k$, $\vartheta$ and $\delta$, such that for all sufficiently
+large $N$ and every valid $v_{0}$,
+\[\Big|S_{1}(\lambda_{0})-\frac{N}{W}\sum_{\substack{u_{1},\ldots,u_{k} \\ \prod\nolimits_{i}u_{i}\mathrm{squarefree} \\ (\prod\nolimits_{i}u_{i},W)=1}}\frac{1}{\prod\nolimits_{i=1}^{k}\varphi(u_{i})}F(\frac{\log u_{1}}{\log R},\ldots,\frac{\log u_{k}}{\log R})^{2}\Big|\le C\frac{F_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}D_{0}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: In the blueprint the constant C depends only on k, theta and delta. In Lean, F and h are quantified before ∃ C, so C (and N0) may depend on F and H, which is weaker than the uniformity the blueprint states.}
+\end{lemma}
+\begin{proof}
+\leanok
+Apply Lemma~\ref{lem_S1_from_y} to $\lambda=\lambda_{0}$, which has $R$-permissible support by Definition~\ref{def_lambda_from_F}. By Lemma~\ref{lem_smooth_y}, the associated $y$-variables are given in closed form:
+
+\[y(u_{1},\ldots,u_{k})=\left\{\begin{array}{ll}F(\frac{\log u_{1}}{\log R},\ldots,\frac{\log u_{k}}{\log R}) & \text{if }\prod\nolimits_{i}u_{i}\text{ is squarefree and }(\prod\nolimits_{i}u_{i},W)=1, \\ 0 & \text{otherwise.}\end{array}\right.\]
+ Substituting this into the main term of Lemma~\ref{lem_S1_from_y} restricts the $\mathbf{u}$-sum to tuples with $\prod_{i}u_{i}$ squarefree and coprime to
+$W$ and replaces $y(\mathbf{u})^{2}$ by $F(\log u_{1}/\log R,\ldots)^{2}$, which is
+the displayed main term.
+
+For the error term, the same closed form gives $y_{\max}=\sup_{\mathbf{u}}|y(\mathbf{u})|\le\sup_{[0,1]^{k}}|F|\le F_{\max}$: indeed the support condition
+on $F$ forces $F$ to vanish unless $\log u_{i}/\log R\in[0,1]$ for every
+$i$, and $F_{\max}\ge\sup_{[0,1]^{k}}|F|$ by
+Definition~\ref{def_F_smooth_max}. Replacing $y_{\max}$ by $F_{\max}$ in the error term of Lemma~\ref{lem_S1_from_y} gives the stated bound.
+\end{proof}
+
+\begin{lemma}[Dropping the constraint $(u_{i},u_{j})=1$]
+\label{lem_S1_drop_uij}
+\lean{PrimeGaps.drop_uij_coupling_bound}
+\leanok
+\uses{def_D_0, def_F_smooth_max, def_R, def_W_trick, def_mobius, def_simplex, def_totient, lem_S1_substitute_smooth_y}
+Let $\vartheta\in(0,1)$, $\delta\in(0,\vartheta/2)$. There is a
+constant $C>0$ depending only on
+$k$, $\vartheta$, $\delta$ such that for all sufficiently
+large $N$ and every smooth $F:\mathbb{R}^{k}\to\mathbb{R}$ supported
+in $\mathcal{R}_{k}$,
+\[\Big|\sum_{\substack{\mathbf{u} \\ \prod\nolimits_{i}u_{i}\mathrm{squarefree} \\ (\prod\nolimits_{i}u_{i},W)=1}}\prod\nolimits_{i}\varphi(u_{i})F(\frac{\log u_{1}}{\log R},\ldots)^{2}-\sum_{\substack{\mathbf{u} \\ (u_{i},W)=1\forall i}}(\prod_{i=1}^{k}\frac{\mu(u_{i})^{2}}{\varphi(u_{i})})F(\frac{\log u_{1}}{\log R},\ldots)^{2}\Big|\le C\frac{F_{\max}^{2}\varphi(W)^{k}(\log R)^{k}}{W^{k}D_{0}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: In the first sum the blueprint's summand is prod\_i phi(u\_i) * F(...)^2, but Lean's raTerm is F(...)^2 / prod\_i phi(u\_i). The phi product is in the denominator in Lean, and the blueprint's own proof assumes the reciprocal when it says that the two summands coincide.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_A_m_x, def_M_k, lem_mertens_W}
+\emph{Step 1: identify the difference.} A tuple
+$\mathbf{u}$ has $\prod_{i}u_{i}$ squarefree and coprime to
+$W$ if and only if every $u_{i}$ is squarefree and coprime to $W$ \emph{and} the $u_{i}$ are pairwise coprime. On such tuples
+$\mu(u_{i})^{2}=1$ for every $i$, so the two summands coincide. The
+second sum runs over the larger index set $\{(u_{i},W)=1\forall i\}$, on which its summand is nonnegative and vanishes
+unless each $u_{i}$ is squarefree.
+Hence the difference is, in absolute value, exactly
+\[\sum_{\substack{\mathbf{u}:(u_{i},W)=1\forall i \\ \exists i\not=j:(u_{i},u_{j})>1}}(\prod_{\ell=1}^{k}\frac{\mu(u_{\ell})^{2}}{\varphi(u_{\ell})})F(\frac{\log u_{1}}{\log R},\ldots)^{2}.\]
+
+\emph{Step 2: a shared prime is large.} Fix $i\not=j$ and suppose a prime $p$ divides both $u_{i}$ and $u_{j}$. Since $(u_{i},W)=1$ and $W=\prod_{q\le D_{0}}q$, we have $p>D_{0}$.
+
+\emph{Step 3: bound one pair.} Bound $F^{2}\le F_{\max}^{2}$; the support of $F$ inside $\mathcal{R}_{k}$ forces $u_{\ell}\le R$ for every $\ell$ in each nonzero term. For fixed
+$i\not=j$ and a fixed prime $p>D_{0}$, summing over $u_{i},u_{j}$ divisible by $p$ and over the remaining coordinates
+freely,
+\[\sum_{\substack{\mathbf{u}\le R,(u_{\ell},W)=1 \\ p\mid u_{i},p\mid u_{j}}}\prod_{\ell}\frac{\mu(u_{\ell})^{2}}{\varphi(u_{\ell})}\le\frac{1}{(p-1)^{2}}(\sum_{\substack{u\le R \\ (u,W)=1}}\frac{\mu(u)^{2}}{\varphi(u)})^{k},\]
+ because for squarefree
+$u_{i}$ with $p\mid u_{i}$ one has $\mu(u_{i})^{2}/\varphi(u_{i})=(p-1)^{-1}\mu(u_{i}/p)^{2}/\varphi(u_{i}/p)$.
+
+\emph{Step 4: sum over $p$ and over
+pairs.} By Lemma~\ref{lem_mertens_W}, $\sum_{u\le R,(u,W)=1}\mu(u)^{2}/\varphi(u)\ll\varphi(W)(\log R)/W$. Moreover $\sum_{p>D_{0}}(p-1)^{-2}\ll1/D_{0}$.
+Summing Step~3 over the primes $p>D_{0}$ and over the $k(k-1)$
+ordered pairs $(i,j)$ bounds the
+quantity of Step~1 by
+\[\ll_{k}F_{\max}^{2}\cdot\frac{1}{D_{0}}\cdot\frac{\varphi(W)^{k}(\log R)^{k}}{W^{k}},\]
+
+which is the assertion.
+\end{proof}
+
+\begin{lemma}[Applying partial summation once per
+coordinate]
+\label{lem_S1_apply_partial_sum}
+\lean{PrimeGaps.S1_aggregate}
+\leanok
+\uses{def_D_0, def_F_smooth_max, def_I_k, def_R, def_W_trick, def_simplex, lem_S1_drop_uij, lem_partial_sum, not_singular_series}
+Let $\vartheta\in(0,1)$, $\delta\in(0,\vartheta/2)$. There is a constant $C>0$ depending only on $k$, $\vartheta$, $\delta$ such that for all sufficiently
+large $N$ and every smooth $F:\mathbb{R}^{k}\to\mathbb{R}$ supported
+in $\mathcal{R}_{k}$,
+\[\begin{aligned} & \displaystyle \Big|\sum_{\substack{u_{1},\ldots,u_{k} \\ (u_{i},W)=1\forall i}}(\prod_{i=1}^{k}\frac{\mu(u_{i})^{2}}{\varphi(u_{i})})F(\frac{\log u_{1}}{\log R},\ldots,\frac{\log u_{k}}{\log R})^{2}-\frac{\varphi(W)^{k}(\log R)^{k}}{W^{k}}I_{k}(F)\Big| \\ & \le C\frac{F_{\max}^{2}\varphi(W)^{k}(\log D_{0})(\log R)^{k-1}}{W^{k}}.\end{aligned}\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def_M_k, def_ell_m, lem_W_size, lem_h_support, slem_gg_singular_series}
+We verify the hypotheses of Lemma~\ref{lem_partial_sum} for the density $\gamma_{W}$ and then iterate it once per
+coordinate.
+
+\emph{Step 1: the sieve data.} Let $\gamma_{W}$ be the multiplicative density
+with $\gamma_{W}(p)=\mathbf{1}[p\nmid W]$. Then $\gamma_{W}(p)/p\le1/2$ for all $p$, so the
+growth hypothesis holds with $A_{1}=1/2$. For the logarithmic hypothesis, Mertens’ first theorem
+gives $\sum_{w\le p\le z}(\log p)/p=\log(z/w)+O(1)$, while the primes dividing $W$ contribute at most $\sum_{p\le D_{0}}(\log p)/p=\log D_{0}+O(1)$; subtracting, the hypothesis holds with $A_{2}=O(1)$ and $L\ll\log D_{0}$. Finally the structural
+hypothesis holds with $V=W$
+(squarefree) and $A_{3}=0$, since
+$\gamma_{W}(p)=0$ for $p\mid W$ and $\gamma_{W}(p)=1$ otherwise; the associated
+residual error of Lemma~\ref{lem_partial_sum} is
+$O(\tau(W)\log(2WR)/\log R)$,
+negligible because $W\le(\log\log N)^{2}$ while $\log R$ is a
+fixed positive multiple of $\log N$.
+
+\emph{Step 2: the singular product and the multiplicative weight.}
+By Lemma~\ref{slem_gg_singular_series}, $\mathfrak{S}(\gamma_{W})=\varphi(W)/W$.
+The associated totally multiplicative function is $g_{*}(p)=\gamma_{W}(p)/(p-\gamma_{W}(p))$,
+i.e.~$g_{*}(p)=0$ for $p\mid W$ and $g_{*}(p)=1/(p-1)$ for $p\nmid W$. Consequently, for squarefree
+$u$ coprime to $W$, $g_{*}(u)=1/\varphi(u)$, and $\mu(u)^{2}g_{*}(u)=\mu(u)^{2}/\varphi(u)$ is supported exactly on the squarefree
+$u$ coprime to $W$ — the vanishing off the integers
+coprime to the modulus being Lemma~\ref{lem_h_support} at $V=W$ — which is precisely the summand
+appearing in the statement.
+
+\emph{Step 3: one coordinate at a time.} Take $z:=R$ throughout; the support of $F$ inside $\mathcal{R}_{k}$ makes the summand vanish
+unless $\log u_{i}/\log R\le1$,
+i.e.~$u_{i}\le R$. Fix values $x_{\ell}:=\log u_{\ell}/\log R$ for $\ell>1$ and apply Lemma~\ref{lem_partial_sum} to the smooth profile $G_{1}(t):=F(t,x_{2},\ldots,x_{k})^{2}$ on
+$[0,1]$, whose $C^{1}$-norm satisfies $G_{\max}\ll F_{\max}^{2}$ by Definition~\ref{def_F_smooth_max}. This yields
+\[\begin{aligned}\displaystyle \sum_{\substack{u_{1}\le R \\ (u_{1},W)=1}}\frac{\mu(u_{1})^{2}}{\varphi(u_{1})}F(\frac{\log u_{1}}{\log R},x_{2},\ldots,x_{k})^{2} & \displaystyle =\frac{\varphi(W)}{W}(\log R)\int_{0}^{1}F(t_{1},x_{2},\ldots,x_{k})^{2}dt_{1} \\ & +O(\frac{\varphi(W)}{W}(\log D_{0})F_{\max}^{2}).\end{aligned}\]
+ Iterate over the coordinates $i=2,\ldots,k$, at stage $i$ applying Lemma~\ref{lem_partial_sum} to the profile $G_{i}(t):=\int_{[0,1]^{i-1}}F(t_{1},\ldots,t_{i-1},t,x_{i+1},\ldots,x_{k})^{2}dt_{1}\cdots dt_{i-1}$,
+whose $C^{1}$-norm is again $\ll F_{\max}^{2}$.
+
+\emph{Step 4: aggregate.} After $k$ iterations the main term is
+\[(\frac{\varphi(W)\log R}{W})^{k}\int_{[0,1]^{k}}F(t_{1},\ldots,t_{k})^{2}dt_{1}\cdots dt_{k}=\frac{\varphi(W)^{k}(\log R)^{k}}{W^{k}}I_{k}(F),\]
+ using that
+$F$ is supported in $\mathcal{R}_{k}\subseteq[0,1]^{k}$ so that
+the integral over the cube is $I_{k}(F)$ (Definition~\ref{def_I_k}). The total
+error is the sum over $i=1,\ldots,k$ of the terms in which the error appears in the $i$-th coordinate and the main term in the
+other $k-1$; each such term has
+size
+\[(\frac{\varphi(W)\log R}{W})^{k-1}\cdot\frac{\varphi(W)}{W}(\log D_{0})F_{\max}^{2}=\frac{F_{\max}^{2}\varphi(W)^{k}(\log D_{0})(\log R)^{k-1}}{W^{k}},\]
+ and there are $k$ of them. This is the stated
+bound.
+\end{proof}
+
+\begin{lemma}[Asymptotic for $S_{1}(\lambda_{0})$ in the smooth case]
+\label{lem_S1_smooth}
+\lean{PrimeGaps.lem_S1_smooth}
+\leanok
+\uses{def_D_0, def_F_smooth_max, def_I_k, def_R, def_S1, def_W_trick, def_admissible, def_lambda_from_F, def_simplex, lem_exists_v0, not_standing}
+Let $k\ge2$, let $\mathcal{H}$ be admissible, let $\vartheta\in(0,1)$ and $\delta\in(0,\vartheta/2)$, and let
+$F:\mathbb{R}^{k}\to\mathbb{R}$ be
+smooth with support contained in $\mathcal{R}_{k}$. Let $\lambda_{0}$ be the $F$-derived sieve weight of Definition~\ref{def_lambda_from_F}. Then there is a constant $C>0$, depending only on $k$, $\vartheta$ and $\delta$, such that for all sufficiently
+large $N$ and every valid $v_{0}$,
+\[\Big|S_{1}(\lambda_{0})-\frac{\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}}I_{k}(F)\Big|\le C\frac{F_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}D_{0}}.\]
+\provenance{Axiom Math's blueprint of PrimeGapsLib (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: In the blueprint the constant C depends only on k, theta and delta, so it is uniform in F. In Lean, F (and H) are fixed before ∃ C, so C and N0 may depend on F and H, which is a weaker statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem_S1_apply_partial_sum, lem_S1_drop_uij, lem_S1_substitute_smooth_y}
+Write $A:=\sum_{\mathbf{u}}\mathbf{1}[\prod_{i}u_{i}\text{ squarefree},(\prod_{i}u_{i},W)=1]F(\log u_{1}/\log R,\ldots)^{2}/\prod_{i}\varphi(u_{i})$ for the sum
+appearing in Lemma~\ref{lem_S1_substitute_smooth_y}, $B$ for the sum appearing on the right of
+Lemma~\ref{lem_S1_drop_uij}, and $M:=\varphi(W)^{k}(\log R)^{k}I_{k}(F)/W^{k}$.
+The three preceding lemmas give, for $N$ large,
+\[\begin{array}{rcl}\Big|S_{1}(\lambda_{0})-\frac{N}{W}A\Big| & \le & C_{1}\frac{F_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}D_{0}}, \\ |A-B| & \le & C_{2}\frac{F_{\max}^{2}\varphi(W)^{k}(\log R)^{k}}{W^{k}D_{0}},\end{array}\]
+
+\[|B-M|\le C_{3}\frac{F_{\max}^{2}\varphi(W)^{k}(\log D_{0})(\log R)^{k-1}}{W^{k}}.\]
+
+Since $N/W\ge0$, the triangle
+inequality gives
+\[\Big|S_{1}(\lambda_{0})-\frac{N}{W}M\Big|\le C_{1}\frac{F_{\max}^{2}\varphi(W)^{k}N(\log R)^{k}}{W^{k+1}D_{0}}+\frac{N}{W}(|A-B|+|B-M|),\]
+ and $(N/W)M$ is exactly $\varphi(W)^{k}N(\log R)^{k}I_{k}(F)/W^{k+1}$,
+the asserted main term.
+
+It remains to see that the third error is of the same shape as the
+first two. Set $K:=F_{\max}^{2}\varphi(W)^{k}N(\log R)^{k-1}/W^{k+1}\ge0$; then the first two errors are
+$C_{1}K(\log R)/D_{0}$ and $C_{2}K(\log R)/D_{0}$, while the third is
+$C_{3}K\log D_{0}$. Since $D_{0}=\log\log\log N$ and $\log R=(\vartheta/2-\delta)\log N$, we
+have $D_{0}\log D_{0}\le\log R$ for
+all large $N$, that is $\log D_{0}\le(\log R)/D_{0}$. Hence the
+third error is at most $C_{3}K(\log R)/D_{0}$, and the total is at most $(C_{1}+C_{2}+C_{3})K(\log R)/D_{0}$, which
+is the stated bound with $C:=C_{1}+C_{2}+C_{3}$.
+\end{proof}

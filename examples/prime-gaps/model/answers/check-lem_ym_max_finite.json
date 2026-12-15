@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "Lean only proves the set of values |y^(m)(r)| is bounded above (BddAbove); the blueprint additionally claims the supremum is attained as a maximum on a finite subset, which the Lean statement does not assert."}

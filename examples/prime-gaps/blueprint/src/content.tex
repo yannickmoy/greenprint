@@ -1,0 +1,147 @@
+% Written by greenprint blueprint from a skeleton; edit the answers, not this file, which is overwritten.
+\blueprintnotice{This blueprint is Axiom Math's blueprint of the Lean proof that infinitely many pairs of primes differ by at most 246 (PrimeGapsLib, Apache-2.0), read back from their web page: the statements and proofs are the authors' text, with each formula rebuilt in LaTeX from the page. greenprint has checked each statement that has Lean declarations against them with a language model; it did not build the Lean code.}
+
+\section*{1 Introduction}
+
+The long-standing \textbf{twin prime conjecture}
+asserts that, if $p_{n}$ is the $n$-th prime, then
+\[\liminf\limits_{n\to\infty}(p_{n+1}-p_{n})=2.\]
+ One
+of many reasons for the difficulty of the conjecture is the fact that it
+imposes additive structure on primes, which are defined
+multiplicatively. The twin prime conjecture is a special case of a more
+general conjecture, the \textbf{Hardy–Littlewood $k$-tuples conjecture},
+which we now state. Suppose that $\mathcal{H}_{k}=\{h_{1},\ldots,h_{k}\}$ is an
+\emph{admissible set} (Definition~\ref{def_admissible}). The conjecture then states that
+there are infinitely many positive integers $n$ such that each of the numbers $n+h_{1},\ldots,n+h_{k}$ is prime. Since $\{0,2\}$ is an admissible set, the
+Hardy–Littlewood $k$-tuples
+conjecture implies the twin prime conjecture.
+
+The prime number theorem implies that as $n\to\infty$, the average value of $p_{n+1}-p_{n}$ is asymptotic to $\log p_{n}$. Foundational work of Goldston,
+Pintz, and Yıldırım developed the
+“GPY method,” which led to the proof that
+\[\liminf\limits_{n\to\infty}\frac{p_{n+1}-p_{n}}{\log p_{n}}=0.\]
+ Their method crucially relies on the distribution of
+primes in arithmetic progressions given by the
+\textbf{Bombieri–Vinogradov theorem}: If $0<\varepsilon<\frac{1}{2}$ and $A>0$ are fixed, then for all $x\ge2$,
+\[\sum_{q\le x^{1/2-\varepsilon}}\max\limits_{\gcd(a,q)=1}\Big|\pi(x;q,a)-\frac{\pi(x)}{\varphi(q)}\Big|\ll_{A}\frac{x}{(\log x)^{A}}.\]
+ The \textbf{Elliott–Halberstam
+conjecture} asserts that $x^{1/2-\varepsilon}$ can be replaced with
+$x^{1-\varepsilon}$. If there exists
+a fixed $\delta>0$ such that $1/2-\varepsilon$ can be improved to $1/2+\delta$, then the GPY method suffices
+to establish the infinitude of \emph{bounded gaps between
+primes}, namely
+\[\liminf\limits_{n\to\infty}(p_{n+1}-p_{n})<\infty.\]
+
+In May 2013, Zhang established deep new results on the distribution
+of primes in arithmetic progressions, a variant of the
+Bombieri–Vinogradov theorem. When combined with a modification of the
+GPY method, it yields for the first time the existence of infinitely
+many bounded gaps between primes:
+\[\liminf\limits_{n\to\infty}(p_{n+1}-p_{n})\le70000000.\]
+ The work of Zhang was meticulously refined by the
+Polymath 8a project, the net result of which was the bound
+\[\liminf\limits_{n\to\infty}(p_{n+1}-p_{n})\le4680.\]
+
+In November 2013, the breakthrough work of Maynard1
+established a substantially more robust version of the GPY method that
+leads to significant theoretical and numerical improvements over the
+work of Zhang using only the original Bombieri–Vinogradov theorem.
+Writing
+\[H_{m}:=\liminf\limits_{n\to\infty}(p_{m+n}-p_{n}),\]
+
+Maynard proved that $H_{m}\ll m^{3}e^{4m}$, and in particular that $H_{1}\le600$. Shortly thereafter, the
+Polymath8b project theoretically and numerically refined these ideas,
+obtaining $H_{m}\ll me^{(4-\frac{28}{157})m}$ and in particular $H_{1}\le246$.
+
+This blueprint develops the bound $H_{1}\le246$ from a multidimensional sieve. The only result that is
+assumed is the Bombieri–Vinogradov theorem.
+
+\textbf{Theorem} (Main result). \emph{Assume the
+Bombieri–Vinogradov theorem. Then $H_{1}\le246$; that is,
+\[\liminf\limits_{n\to\infty}(p_{n+1}-p_{n})\le246.\]
+}
+
+\section*{2 Overview}
+
+We give a blueprint of the proof of the bound of Section~\ref{chapter:sec_intro}, in a form meant to be formalized in
+Lean. This section outlines the method; the rest of the paper carries it
+out. Throughout, the only analytic input is the Bombieri–Vinogradov
+theorem.
+
+\paragraph{2.1 The GPY method and the sum $S_{2}(\lambda)-\rho S_{1}(\lambda)$.} Fix an admissible $k$-tuple $\mathcal{H}=\{h_{1},\ldots,h_{k}\}$
+(Definition~\ref{def_admissible}); we seek infinitely many $n$ for which at least $\lfloor\rho\rfloor+1$ of $n+h_{1},\ldots,n+h_{k}$ are prime. Following
+Goldston–Pintz–Yıldırım,
+introduce weights $w_{n}\ge0$ and set
+
+\[S(N,\rho):=\sum_{N<n\le2N}(\sum_{i=1}^{k}\chi_{\mathbb{P}}(n+h_{i})-\rho)w_{n},\]
+ with $\chi_{\mathbb{P}}$ the characteristic
+function of the primes. If $S(N,\rho)>0$ for all large $N$, then
+infinitely many $n$ have at least
+$\lfloor\rho\rfloor+1$ of the
+$n+h_{i}$ prime: some summand is
+positive, and since $w_{n}\ge0$ that
+$n$ satisfies $\sum_{i}\chi_{\mathbb{P}}(n+h_{i})>\rho$. Writing
+\[\begin{array}{rcl}S_{1}(\lambda) & = & \displaystyle \sum_{N<n\le2N}w_{n}, \\ S_{2}(\lambda) & = & \displaystyle \sum_{N<n\le2N}(\sum_{i}\chi_{\mathbb{P}}(n+h_{i}))w_{n},\end{array}\]
+ we have
+\[S(N,\rho)=S_{2}(\lambda)-\rho S_{1}(\lambda).\]
+ One chooses $w_{n}$ to make $S_{2}(\lambda)/S_{1}(\lambda)$ large.
+
+\paragraph{2.2 The sieve weights and the $W$-trick.} Maynard’s weights are
+\[w_{n}=(\sum_{d_{i}\mid n+h_{i}\forall i}\lambda(d_{1},\ldots,d_{k}))^{2},\qquad \lambda:\mathbb{N}^{k}\to\mathbb{R},\]
+ supported on
+$\prod_{i}d_{i}\le R$, where $R$ is a truncation parameter below the
+level of distribution $\vartheta$.
+The one-dimensional choice $\lambda(d_{1},\ldots,d_{k})=\mu(d)F(\log(R/d))$ with $d=d_{1}\cdots d_{k}$ recovers the Selberg
+weights of
+Goldston–Pintz–Yıldırım; for
+these the level $\vartheta<1/2$
+does not suffice to make $S_{2}(\lambda)-\rho S_{1}(\lambda)>0$ for any $\rho\ge1$, and it is the extra freedom of the $k$-dimensional $\lambda$ that removes this obstruction.
+The $\lambda(d_{1},\ldots,d_{k})$ are
+built from a fixed profile $F$ on a
+subset of $\mathbb{R}^{k}$ fixed in
+Section~\ref{chapter:sec_variational}.
+
+To handle small primes, we restrict $w_{n}$ to be nonzero only for $n$ in a single residue class $v_{0}\pmod{W}$, where $W=\prod_{p\le D_{0}}p$ and $D_{0}=\log\log\log N$. By admissibility of
+$\mathcal{H}$ and the Chinese
+remainder theorem there is a $v_{0}$
+with $v_{0}+h_{i}$ coprime to $W$ for every $i$, so no prime $p\le D_{0}$ divides any $n+h_{i}$.
+
+\paragraph{2.3 The variational problem.} Write $\mathcal{R}_{k}(s):=\{t\in\mathbb{R}_{\ge0}^{k}:t_{1}+\cdots+t_{k}\le s\}$ for the
+standard simplex scaled to total mass $s$, and $\mathcal{R}_{k}:=\mathcal{R}_{k}(1)$. Fix
+$\varepsilon\ge0$ and take $F$ supported on $\mathcal{R}_{k}(1+\varepsilon)$. With $W$ the primorial of the $W$-trick, the sieve sums satisfy
+\[\begin{aligned}S_{1}(\lambda) & =(1+o(1))\frac{\varphi(W)^{k}}{W^{k+1}}N(\log R)^{k}I_{k}(F), \\ S_{2}(\lambda) & \displaystyle =(1+o(1))\frac{\log R}{\log N}\frac{\varphi(W)^{k}}{W^{k+1}}N(\log R)^{k}\sum_{m=1}^{k}J_{k,\varepsilon}^{(m)}(F),\end{aligned}\]
+ where $I_{k}(F)=\int_{\mathcal{R}_{k}(1+\varepsilon)}F^{2}$ and $J_{k,\varepsilon}^{(m)}(F)$ is the $L^{2}$ mass of the $m$th marginal $\int Fdt_{m}$ over the slice $\mathcal{R}_{k-1}(1-\varepsilon)$
+(Section~\ref{chapter:sec_variational} gives the precise definitions).
+Since $\log R=(\vartheta/2-\delta)\log N$,
+\[\begin{array}{rcl}\frac{S_{2}(\lambda)}{S_{1}(\lambda)} & \sim & (\frac{\vartheta}{2}-\delta)M_{k,\varepsilon}, \\ M_{k,\varepsilon} & := & \sup\limits_{F}\frac{\sum\nolimits_{m=1}^{k}J_{k,\varepsilon}^{(m)}(F)}{I_{k}(F)}.\end{array}\]
+ Provided $\vartheta$ and $\varepsilon$ satisfy a compatibility
+condition, $S(N,\rho)$ is eventually
+positive when $\rho<(\vartheta/2)M_{k,\varepsilon}$; two of the $n+h_{i}$ are then prime for infinitely many
+$n$, giving a gap at most the
+diameter of $\mathcal{H}$, once $M_{k,\varepsilon}>2/\vartheta$.
+
+The bound $H_{1}\le246$ is the
+case $\varepsilon=1/25$, $k=50$. Enlarging the support to $\mathcal{R}_{k}(1+\varepsilon)$ raises the
+supremum to $M_{50,1/25}>4.0043$, exhibited by an explicit $F$ from a finite basis of symmetric
+polynomials, for which the ratio is a quotient of rational quadratic
+forms verified by the certificate of Section~\ref{chapter:sec_cert}. With an
+admissible $50$-tuple of diameter
+$246$ this gives $H_{1}\le246$.
+
+Bombieri–Vinogradov supplies every $\vartheta<1/2$. The remaining input
+is the finite numerical inequality $M_{50,1/25}>4.0043$, which we prove
+by exact computation.
+
+\input{chapter/sec_defs}
+\input{chapter/sec_sieve_foundations}
+\input{chapter/sec_variational}
+\input{chapter/sec_arithmetic_estimates}
+\input{chapter/sec_transforms}
+\input{chapter/sec_S1_reduction}
+\input{chapter/sec_S2m_reduction}
+\input{chapter/sec_gpy_reduction}
+\input{chapter/sec_enlarged}
+\input{chapter/sec_cert}
+\input{chapter/sec-tuple}
+\input{chapter/sec_assembly}

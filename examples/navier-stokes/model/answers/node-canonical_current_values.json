@@ -1,0 +1,9 @@
+{
+ "title": "The copy sums take current-band values",
+ "statement": "Let $l$ be a label, $n\\in\\mathbb{N}$, $a>0$, $i$ a chart index and $w$ a point of the Cartesian chart domain of $(q_{\\mathrm{big}},n,a,i)$. Then the real vector part of the canonical potential of $l$ at $w$ equals the current potential, the real part of the canonical pressure equals the current pressure, and if $l$ is not an active label at band $n$, both canonical potential and canonical pressure vanish at $w$.",
+ "proof": "Distinguish whether $w$ is in the active region with $Q(w)$ within a factor $2$ of the reference scale of $l$. If so, the label has a chart containing $w$ and the values agree by construction; if not, both sides vanish. The last part is complex-valued, which justifies truncating the complex sum before taking real parts.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

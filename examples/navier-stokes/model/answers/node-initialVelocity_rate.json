@@ -1,0 +1,9 @@
+{
+ "title": "The rate of the initial velocity",
+ "statement": "For $\\text{upper}\\in\\mathbb{R}$, $B\\in\\mathbb{N}$, wave data $W_A$, mean inputs $M_T,M_R$ (at exponent $A(h)-\\frac12$) and $M_B$ (at exponent $A(h)$), and every $m$, the initial velocity has a jet rate of order $m$ at the base-velocity endpoint, in terms of the physical $Q$, with exponent $-\\ell$, where $\\ell$ is the initial loss determined by $h$, $W_A$, $\\min(\\alpha_{M_T},\\alpha_{M_R})$ and $\\alpha_{M_B}$.",
+ "proof": "Take $q_{\\mathrm{big}}$ the least of the first-band scales of the three mean inputs; bound the wave part and the mean parts separately, summing the tails over the bands with \\ref{weighted_tail_bound}.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

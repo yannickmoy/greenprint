@@ -1,0 +1,9 @@
+{
+ "title": "Entrance profiles exist",
+ "statement": "Let $d$ be analytic inputs for $(h,j,\\sigma,P_0)$, with $(h,j)$ in the parameter range, $\\sigma>0$, $P_0$ smooth, $\\delta>0$, and assume the cutoff condition (for $\\eta\\in[-1,1]$, $|Z_{h,j,P_0}(\\eta)|\\le\\delta$ implies $\\chi_{h,j,\\sigma}(\\eta)>\\frac{99}{100}$). There is $M>0$ such that for every $\\Lambda\\ge M$ and every $C$ at least the entrance normalisation of $(d,\\Lambda,\\delta)$, an entrance profile for $(d,\\Lambda,C)$ exists.",
+ "proof": "A fixed-point theorem of the code gives the coefficient profiles for all large scales, uniformly over the normalisations; a lower bound for the actual source, which uses the positivity of the leading axis profile (\\ref{profile_gt_quarter}), gives a second threshold. With $M$ the larger of the two, the entrance profile is built for every admissible $C$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

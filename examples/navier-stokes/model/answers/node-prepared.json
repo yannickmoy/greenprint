@@ -1,0 +1,9 @@
+{
+ "title": "The prepared pulse datum",
+ "statement": "Given \\texttt{FullTrueCone}~$v$, $\\text{upper}\\in\\mathbb{R}$, $B\\in\\mathbb{N}$, $r_0\\in\\mathbb{R}$ with twice the active right edge at most the box radius at $\\text{upper}$, and $N_0\\in\\mathbb{N}$, \\texttt{prepared} is a datum of type \\texttt{Prepared}$(H,v,\\text{upper},B,r_0,N_0)$, chosen (by the axiom of choice) from the nonempty type given by a lemma of the code: a fully constructed selection of the smooth summed base, its representatives and the pulse geometry.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

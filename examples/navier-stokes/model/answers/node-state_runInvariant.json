@@ -1,0 +1,10 @@
+{
+ "title": "Every cycle keeps the invariant",
+ "statement": "For $B,N_0\\in\\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry and every $j\\in\\mathbb{N}$, the $j$-th state of the cycle construction satisfies the run invariant (\\texttt{RunInvariant}) at the $j$-th smallness exponent $\\sigma_j$ of the iteration ledger: its analytic estimates, coherence and periodicity hold.",
+ "proof": "Induction on $j$. For $j=0$ this is \\ref{initial_runInvariant}. For the step, $\\sigma_{j+1}$ and the state $j+1$ are obtained from $\\sigma_j$ and state $j$ by one cycle, and the code's preservation lemma, built on the analytic step \\ref{step} and the particular-cycle data \\ref{actual_data}, keeps the invariant, using that every $\\sigma_j$ is admissible.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

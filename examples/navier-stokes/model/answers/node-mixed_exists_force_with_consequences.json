@@ -1,0 +1,9 @@
+{
+ "title": "The force and its consequences",
+ "statement": "Let $A,v$ be velocity fields and $p$ a pressure field, all smooth for $t<1$. Assume the cut potential of $v$ is divergence-free for $t<1$, every derivative of the original residual of the mixed periodic assembly tends to $0$ as $(t,x)\\to(1,0)$ with $t<1$, the three fields have extensions away from the singular set, and the speed on the axis, $\\|u(t,0)\\|$ for the mixed velocity $u$, tends to $+\\infty$ as $t\\to1^-$. Then there is a force $F$ such that:\n\\begin{enumerate}\n\\item the time-activated periodic velocity and pressure and $F$ have the candidate properties, and $F$ is smooth;\n\\item the consequences of the code hold for them;\n\\item the $\\dot H^3$ norm of the velocity tends to $+\\infty$ as $t\\to1^-$;\n\\item for all $m$ and $K\\ge0$ there is $C>0$ with every $m$-th derivative of $F$ along coordinate directions bounded by $C(1+t)^{-K}$ for $t\\ge0$;\n\\item at $t=1$, every derivative of $F$ equals the boundary limit of the assembly.\n\\end{enumerate}",
+ "proof": "A lemma of the code gives the force $F$ with the candidate properties and the boundary jets; the consequences follow from the candidate properties, the blow-up of the $\\dot H^3$ norm from the blow-up of the speed on the axis, and the decay of all derivatives of $F$ from its construction. Nothing is assumed about the output force, the equations for all times, or the Sobolev embedding.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

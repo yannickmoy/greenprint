@@ -1,0 +1,9 @@
+{
+ "title": "The angular stress coefficient",
+ "statement": "For a parameter $h$ and a point $w=(w_1,w_2)$,\n\\[\\theta(h,w)=\\frac{f(w)\\,w_1\\,\\mathrm{angularLag}(h,w)}{L(h,w_2)}+2w_1\\,\\partial_Xf(w),\\]\nwhere $P$ is any profile family of the code (a section variable), $f=P.f$ its angular profile, $\\mathrm{angularLag}$ its angular lag term and $L$ the code's length function. It is the coefficient of the angular radial stress of the leading flow.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

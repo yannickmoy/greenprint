@@ -1,0 +1,10 @@
+{
+ "title": "The pulse cone",
+ "statement": "Let $d$ be tail data and $w$ a reset witness with constant $K>0$. Assume the waiting length is $60\\log(1/\\lambda)$, $\\lambda\\le\\frac1{100000}$, $h\\le\\lambda/100000$, the combined scale of the corrected amplitude is at most $\\frac1{1000}$, the angular error constant times $\\lambda^{27}$ is at most $\\frac14$, and the corrected pulse budget is at most $\\frac1{100}$. Then for $|\\eta|\\le1$ and $0\\le y\\le$ the pulse length, the pulse cone holds for $w$ and its corrected amplitude at $(s_{\\mathrm{pulse}}+y,\\eta)$.",
+ "proof": "The corrected amplitude satisfies its specification (energy closing and size bounds) under these conditions; bound it and its derivative on the pulse, then control the direction ratio and the angular errors, which places the stress in the cone. No stress or cone estimate is assumed.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

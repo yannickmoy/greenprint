@@ -1,0 +1,37 @@
+\chapter{Correcting the base flow to every order}
+\label{chapter:base}
+
+The leading profile is only a first approximation. This chapter improves it order by order near the axis, where the coefficients are given by Bessel-type functions. A few integral quantities are kept at zero so that the leftover stays confined to the ring. The result is a smooth base flow, still symmetric around the axis, whose error is again a stress divergence plus a negligible part. In the paper, this is the section on base corrections.
+
+\begin{lemma}[Bounds on the reference path]
+\label{exists_reference_bounds}
+\lean{NavierStokes.ReferenceBounds.exists_reference_bounds}
+\leanok
+Let $d$ be analytic inputs for $(h,j,\sigma,P_0)$ with $(h,j)$ small parameters, $\sigma>0$, $P_0$ smooth, $\nu>0$, and assume the cutoff condition (for $\eta\in[-1,1]$, $|Z_{h,j,P_0}(\eta)|\le\nu$ implies $\chi_{h,j,\sigma}(\eta)>\frac{99}{100}$). There is $M>0$ such that for every $\Lambda\ge M$ there is $C_0>0$ such that for every $C\ge C_0$ there are an entrance profile $E$ for $(d,\Lambda,C)$ and $r>0$ such that for every $\delta\in(0,r)$ one has $2\delta<$ the ramp limit of the reference path and the reference bounds on the holding interval hold for $E$'s profile (\texttt{ReferenceBoundsOnHold}).
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{exists_entranceProfile}
+Take the ordered jet bounds of the reference path and a uniform threshold for the source $Q$ (lemmas of the code), an entrance profile from \ref{exists_entranceProfile}, and a short cutoff time chosen last; the scale threshold is the largest of the thresholds found, and the pressure normalisation threshold is chosen before $C$. No source, stock or cone estimate is an input.
+\end{proof}
+
+\begin{lemma}[Positivity of the axis profile]
+\label{profile_gt_quarter}
+\lean{NavierStokes.AxisSeries.profile_gt_quarter}
+\leanok
+For all $\chi\in[0,1]$ and $Y\in[0,\frac{41}{10}]$, the leading axis profile satisfies $\mathrm{profile}(\chi,Y)>\frac14$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The profile is a Bessel-type function, and a lemma of the code gives the lower bound $\frac14$ on the range of its argument, which is checked from $0\le\chi\le1$ and $0\le Y\le\frac{41}{10}$.
+\end{proof}
+
+\begin{definition}[The slow hierarchy along the axis]
+\label{hierarchy}
+\lean{NavierStokes.ActualSlowAxis.hierarchy}
+\leanok
+For $T>0$, $\delta>0$ with $2\delta<$ the ramp limit of the reference path, $\kappa\in\mathbb{R}$, a smooth $P_0$ and $C\in\mathbb{R}$, \texttt{ActualSlowAxis.hierarchy} is the local hierarchy of slow coefficients of every positive order, built by the recursion of the code (\texttt{buildLocalHierarchy}) on the axis domain of radius determined by $N$ and $\delta$, starting from the base profile of the entrance data at $(T,\delta,\kappa,P_0,C)$.
+\provenance{the Lean code; Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

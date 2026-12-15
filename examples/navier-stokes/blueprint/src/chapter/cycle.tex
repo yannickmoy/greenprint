@@ -1,0 +1,155 @@
+\chapter{Correction cycles, summation and the local field}
+\label{chapter:cycle}
+
+The pulses leave new, smaller errors behind. So the proof runs cycles of corrections, one after another. Each cycle adds mean corrections, signed waves and pressure adjustments, and each one makes the error smaller by a fixed amount while keeping all the bounds. The cycle invariant is proved by induction, and the estimates for every finite stage are collected so that all the corrections can be summed. The sum is a smooth, divergence-free local flow that still blows up at time $1$. In the paper, this is the mean corrections, the residual improvement and the local field.
+
+\begin{lemma}[A geometric tail bound]
+\label{weighted_tail_bound}
+\lean{NavierStokes.DiagonalScale.weighted_tail_bound}
+\leanok
+Let $g:\mathbb{N}\to\mathbb{R}$ be monotone, $L\in\mathbb{R}$, $0<q\le1$ and $J\in\mathbb{N}$. Then the series $\sum_{n\ge0}2^{-(J+1+n)}q^{g(J+1+n)/2-L}$ converges, and
+\[\sum_{n\ge0}2^{-(J+1+n)}\,q^{g(J+1+n)/2-L}\le 2^{-J}\,q^{g(J+1)/2-L}.\]
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Since $g$ is monotone and $q\le1$, each power $q^{g(J+1+n)/2-L}$ is at most $q^{g(J+1)/2-L}$. The series is therefore dominated by $q^{g(J+1)/2-L}\sum_n2^{-(J+1+n)}=2^{-J}q^{g(J+1)/2-L}$, a convergent geometric series; the terms are nonnegative, so the comparison gives both summability and the bound.
+\end{proof}
+
+\begin{definition}[The stage estimates of the candidate]
+\label{estimates}
+\lean{NavierStokes.ActualCandidateAssembly.estimates}
+\leanok
+\uses{actualStageEstimates, actual_data, axial, correctionIteration_norm_le, exists_constructed_bounds, forward_stresses_eq_profile, hierarchy, physicalData, profile, state_runInvariant, theta, true_cone_iff, weighted_tail_bound}
+For $B,N_0\in\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry, \texttt{ActualCandidateAssembly.estimates} is the record of mixed stage estimates (\texttt{StageEstimates}) for the potential, direct and pressure stages of the constructed candidate, at the scale $q_{\mathrm{big}}(B,N_0)$: rates for every stage and every derivative order, as required by the final assembly.
+\provenance{the Lean code; Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Every cycle keeps the invariant]
+\label{state_runInvariant}
+\lean{NavierStokes.ActualCyclePreservation.state_runInvariant}
+\leanok
+\uses{axial, correctionIteration_norm_le, exists_constructed_bounds, hierarchy, profile, theta}
+For $B,N_0\in\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry and every $j\in\mathbb{N}$, the $j$-th state of the cycle construction satisfies the run invariant (\texttt{RunInvariant}) at the $j$-th smallness exponent $\sigma_j$ of the iteration ledger: its analytic estimates, coherence and periodicity hold.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{actual_data, initial_runInvariant, step}
+Induction on $j$. For $j=0$ this is \ref{initial_runInvariant}. For the step, $\sigma_{j+1}$ and the state $j+1$ are obtained from $\sigma_j$ and state $j$ by one cycle, and the code's preservation lemma, built on the analytic step \ref{step} and the particular-cycle data \ref{actual_data}, keeps the invariant, using that every $\sigma_j$ is admissible.
+\end{proof}
+
+\begin{lemma}[Physical data for every prefix]
+\label{physicalData}
+\lean{NavierStokes.ActualCandidateAssembly.physicalData}
+\leanok
+\uses{actual_data, axial, correctionIteration_norm_le, exists_constructed_bounds, forward_stresses_eq_profile, hierarchy, profile, state_runInvariant, theta, true_cone_iff, weighted_tail_bound}
+For $B,N_0\in\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry and every $J$, the physical data of the cycle residual bounds (\texttt{PhysicalData}) hold at band $B$ and the residual band of $(B,N_0)$ for the state of cycle $J$, the uncut velocity of the first $J+1$ stages (indices $0,\dots,J$) and the pressure of the first $J+1$ stages.
+\provenance{the Lean code; Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{canonical_current_values}
+All finite prefixes are physical fields built from the stage realisations and the exterior stages, all smooth; a lemma of the code provides their physical bounds, using that the copy sums of the signed waves take the current-band values (\ref{canonical_current_values}).
+\end{proof}
+
+\begin{lemma}[The initial state satisfies the invariant]
+\label{initial_runInvariant}
+\lean{NavierStokes.ActualCyclePreservation.initial_runInvariant}
+\leanok
+\uses{axial, correctionIteration_norm_le, exists_constructed_bounds, hierarchy, profile, theta}
+For all $B,N_0\in\mathbb{N}$, the initial state of the cycle construction satisfies the run invariant at the exponent $\sigma_0$: the initial analytic invariant, coherence and periodicity hold.
+\provenance{the Lean code. Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Each of the three parts is a lemma of the code about the initial state.
+\end{proof}
+
+\begin{definition}[Stage estimates from the glued bands]
+\label{actualStageEstimates}
+\lean{NavierStokes.GluedStageEstimates.actualStageEstimates}
+\leanok
+\uses{axial, correctionIteration_norm_le, exists_constructed_bounds, forward_stresses_eq_profile, hierarchy, profile, stageEstimates_of_component_bounds, theta, true_cone_iff, weighted_tail_bound}
+Given coherence of every state of the cycle, $0<q_{\mathrm{big}}\le Q(N)$, $N_0$ at least the geometric threshold, velocity stages $A,B_{\mathrm{direct}}$ and pressure stages $P$ with an exact representation of them (\texttt{ActualRepresentations}), and for every $J$ the physical data of the prefixes, \texttt{actualStageEstimates} gives the complete mixed stage record \texttt{StageEstimates}$(h,q_{\mathrm{big}},A,B_{\mathrm{direct}},P)$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[The analytic correction step]
+\label{step}
+\lean{NavierStokes.CorrectionAnalyticStep.step}
+\leanok
+Given static data $D$ for a geometry $G$, the cycle analytic invariant $H$ at exponent $\sigma\ge\frac15$, $\kappa\le\frac1{100000}$, and step data $d$ for these, the analytic step produces a \texttt{StepResult}: the next correction state with all its estimates (covariance estimates, finite-head cross defects, temporal and rank reconstruction, error bookkeeping), as packaged by the code.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{mean_gain_from_waves_of_cross_defects}
+Build the signed wave family of the cycle from its particular, tangent and curl blocks and assemble its mean gain; the measured mean gain is \ref{mean_gain_from_waves_of_cross_defects}; the remaining parts of the result (pressure, defects, increments) are assembled from it.
+\end{proof}
+
+\begin{lemma}[The mean gain of one cycle]
+\label{mean_gain_from_waves_of_cross_defects}
+\lean{NavierStokes.CrossBasedMeanComposition.CycleParameters.mean_gain_from_waves_of_cross_defects}
+\leanok
+Under the hypotheses of the code (the signed family is computed from this cycle's particular, tangent and curl blocks; zero-mode and support conditions on the oscillations; $0\le\kappa\le\frac1{100000}$; bounds on the operators, the base and the cumulative state; vanishing radial moments of the mean; residuals in the mean class of order $1+\sigma$; defect bounds; moving-field conditions on the covariance and cross tensors; cross defects of order $1+\sigma+\frac{17}{100}+\kappa$; scale, index-gap, rank-geometry and normalisation conditions), the corrections of the cycle improve the residual:
+\begin{itemize}
+\item after the signed waves, the angular and axial residuals are in the mean class of order $1+\sigma-2\kappa$ and the cumulative bounds hold;
+\item the temporal and rank increments, and the change in pressure, are of order $1+\sigma-2\kappa$;
+\item for the next state, the cumulative bounds and the defect bounds at $\sigma+\frac1{10}$ hold, the angular residual is of order $1+\sigma+\frac1{10}$, and so is the axial residual after removing the temporal alias term.
+\end{itemize}
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Represent the oscillation as the sum over labels of the wave blocks; the covariance increment of the assembled family lies in the right class, and its cross defects are of the assumed order. The particular, signed, temporal and rank corrections each cancel part of the residual; tracking the error of each step gives the stated classes, with the gain of $\frac1{10}$ in $\sigma$.
+\end{proof}
+
+\begin{definition}[Stage estimates from component bounds]
+\label{stageEstimates_of_component_bounds}
+\lean{NavierStokes.GluedStageEstimates.stageEstimates_of_component_bounds}
+\leanok
+\uses{axial, correctionIteration_norm_le, exists_constructed_bounds, hierarchy, initialVelocity_rate, profile, theta}
+Assume the particular potential and pressure stages are smooth on the physical sublevel set at $q_{\mathrm{big}}$ and satisfy, for every stage $j$ and derivative order $m$, rate bounds with exponents $\mathrm{gain}(h,j+1)-L_A(m)$ and $\mathrm{gain}(h,j+1)-L_P(m)$; that $q_{\mathrm{big}}>0$; that $N_0$ is at least the geometric threshold; and that the physical data of every prefix hold at band $N+1$. Then the mixed stage record \texttt{StageEstimates}$(h,q_{\mathrm{big}},A,B_{\mathrm{direct}},P)$ follows.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Data for the particular cycle]
+\label{actual_data}
+\lean{NavierStokes.ActualParticularCycleData.actual_data}
+\leanok
+\uses{axial, correctionIteration_norm_le, exists_constructed_bounds, hierarchy, profile, theta}
+Given the analytic invariant $H$ at exponent $\sigma\ge\frac15$ for a state $x$, its periodicity, and $N_0$ at least the geometric threshold, all fields of the particular-cycle data \texttt{Data}$(x,\sigma)$ hold: amplitude and pressure bounds, smoothness of the coefficients (pressure and Gaussian coefficients included), the solenoidal property, and the other fields of the structure.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Each field is a separate lemma of the code derived from $H$ and the carrier geometry.
+\end{proof}
+
+\begin{lemma}[The rate of the initial velocity]
+\label{initialVelocity_rate}
+\lean{NavierStokes.ActualPhysicalStageBounds.initialVelocity_rate}
+\leanok
+\uses{correctionIteration_norm_le, hierarchy}
+For $\text{upper}\in\mathbb{R}$, $B\in\mathbb{N}$, wave data $W_A$, mean inputs $M_T,M_R$ (at exponent $A(h)-\frac12$) and $M_B$ (at exponent $A(h)$), and every $m$, the initial velocity has a jet rate of order $m$ at the base-velocity endpoint, in terms of the physical $Q$, with exponent $-\ell$, where $\ell$ is the initial loss determined by $h$, $W_A$, $\min(\alpha_{M_T},\alpha_{M_R})$ and $\alpha_{M_B}$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{weighted_tail_bound}
+Take $q_{\mathrm{big}}$ the least of the first-band scales of the three mean inputs; bound the wave part and the mean parts separately, summing the tails over the bands with \ref{weighted_tail_bound}.
+\end{proof}
+
+\begin{lemma}[The copy sums take current-band values]
+\label{canonical_current_values}
+\lean{NavierStokes.ActualSignedPhysicalCoherence.canonical_current_values}
+\leanok
+\uses{axial, correctionIteration_norm_le, exists_constructed_bounds, hierarchy, profile, theta}
+Let $l$ be a label, $n\in\mathbb{N}$, $a>0$, $i$ a chart index and $w$ a point of the Cartesian chart domain of $(q_{\mathrm{big}},n,a,i)$. Then the real vector part of the canonical potential of $l$ at $w$ equals the current potential, the real part of the canonical pressure equals the current pressure, and if $l$ is not an active label at band $n$, both canonical potential and canonical pressure vanish at $w$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Distinguish whether $w$ is in the active region with $Q(w)$ within a factor $2$ of the reference scale of $l$. If so, the label has a chart containing $w$ and the values agree by construction; if not, both sides vanish. The last part is complex-valued, which justifies truncating the complex sum before taking real parts.
+\end{proof}

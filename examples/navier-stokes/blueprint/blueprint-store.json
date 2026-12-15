@@ -1,0 +1,851 @@
+{
+ "nodes": {
+  "navier_stokes_breakdown_R3": {
+   "title": "Breakdown on the whole space (Clay alternative C)",
+   "statement": "For every viscosity $\\nu>0$ there are an initial velocity $u_0:\\mathbb{R}^3\\to\\mathbb{R}^3$ satisfying \\ref{InitialVelocityConditionDecay} and a force $f:\\mathbb{R}^3\\times\\mathbb{R}\\to\\mathbb{R}^3$ satisfying \\ref{ForceConditionDecay} such that there are no velocity $v$ and pressure $p$ forming a solution in the sense of \\ref{NavierStokesExistenceAndSmoothnessRn}, that is, a smooth solution on $\\mathbb{R}^3\\times[0,\\infty)$ of the Navier–Stokes equations with this datum and force whose velocity is square-integrable at each time with uniformly bounded energy.",
+   "proof": "This is the Clay formulation of the paper's main theorem. The code passes through an adapter (\\texttt{ComparatorBridge}) that translates the paper's statement \\ref{theorem_1_1}, written with its own definitions, into the reference definitions: the zero initial velocity satisfies the initial conditions, the paper's force (smooth, compactly supported in space and in positive times) satisfies the decay conditions, and a Clay solution with this datum and force would give a global finite-energy solution in the paper's sense, which \\ref{theorem_1_1} excludes.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "abd62d4773ed180d"
+  },
+  "navier_stokes_breakdown_periodic": {
+   "title": "Breakdown on the torus (Clay alternative D)",
+   "statement": "For every viscosity $\\nu>0$ there are an initial velocity $u_0:\\mathbb{R}^3\\to\\mathbb{R}^3$ satisfying \\ref{InitialVelocityConditionPeriodic} and a force $f$ satisfying \\ref{ForceConditionPeriodic} such that there is no solution $(v,p)$ in the sense of \\ref{NavierStokesExistenceAndSmoothnessPeriodic}: no smooth solution on $\\mathbb{R}^3\\times[0,\\infty)$, with velocity and pressure $1$-periodic in each space direction, of the Navier–Stokes equations with this datum and force.",
+   "proof": "Through an adapter of the code, as for the whole space, from the periodic corollary \\ref{periodic_corollary}: its periodic datum and force satisfy the reference conditions, and a periodic Clay solution would give a global smooth periodic solution, which the corollary excludes.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "56c47c4c8fa3beb4"
+  },
+  "ForceConditionDecay": {
+   "title": "Decaying force (Clay condition 5)",
+   "statement": "A force $f:\\mathbb{R}^n\\times\\mathbb{R}\\to\\mathbb{R}^n$ satisfies \\texttt{ForceConditionDecay} when it is smooth on $\\mathbb{R}^n\\times[0,\\infty)$ and all its space-time derivatives decay faster than any power: for every order $m\\in\\mathbb{N}$ and every $K\\in\\mathbb{R}$ there is $C$ with\n\\[\\bigl\\|\\partial^m_{(x,t)}f(x,t)\\bigr\\|\\le\\frac{C}{(1+\\|x\\|+t)^K}\\qquad\\text{for all }x\\text{ and all }t\\ge0,\\]\nthe derivatives being taken within $\\mathbb{R}^n\\times[0,\\infty)$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "1b1c51b3f0ffd09f"
+  },
+  "InitialVelocityConditionDecay": {
+   "title": "Decaying initial velocity (Clay condition 4)",
+   "statement": "An initial velocity $u_0:\\mathbb{R}^n\\to\\mathbb{R}^n$ satisfies \\texttt{InitialVelocityConditionDecay} when it is smooth, divergence-free ($\\nabla\\cdot u_0=0$ everywhere), and all its derivatives decay faster than any power: for every $m\\in\\mathbb{N}$ and $K\\in\\mathbb{R}$ there is $C$ with $\\|\\partial^m u_0(x)\\|\\le C/(1+\\|x\\|)^K$ for all $x$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "3377c1d123e94477"
+  },
+  "NavierStokesExistenceAndSmoothnessRn": {
+   "title": "A Clay solution on the whole space",
+   "statement": "For $\\nu$, $u_0$, $f$, a velocity $v:\\mathbb{R}^n\\times\\mathbb{R}\\to\\mathbb{R}^n$ and a pressure $p:\\mathbb{R}^n\\times\\mathbb{R}\\to\\mathbb{R}$, \\texttt{NavierStokesExistenceAndSmoothnessRn} holds when:\n\\begin{itemize}\n\\item for all $x$ and $t\\ge0$, ${}^{}$$\\partial_t v+(v\\cdot\\nabla)v=\\nu\\Delta v-\\nabla p+f$ at $(x,t)$, with the time derivative taken within $[0,\\infty)$ (one-sided at $t=0$);\n\\item $\\nabla\\cdot v(\\cdot,t)=0$ for all $t\\ge0$, and $v(x,0)=u_0(x)$ for all $x$;\n\\item $v$ and $p$ are smooth on $\\mathbb{R}^n\\times[0,\\infty)$;\n\\item $v(\\cdot,t)\\in L^2$ for every $t\\ge0$, and there is $E$ with $\\int_{\\mathbb{R}^n}\\|v(x,t)\\|^2\\,dx<E$ for all $t\\ge0$.\n\\end{itemize}",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "42ae3f0382afa281"
+  },
+  "ForceConditionPeriodic": {
+   "title": "Periodic force (Clay conditions 8 and 9)",
+   "statement": "A force $f$ satisfies \\texttt{ForceConditionPeriodic} when it is smooth on $\\mathbb{R}^n\\times[0,\\infty)$, is $1$-periodic in each space coordinate at every time $t\\ge0$ ($f(x+e_i,t)=f(x,t)$), and its derivatives decay in time faster than any power: for every $m$ and $K$ there is $C$ with $\\|\\partial^m_{(x,t)}f(x,t)\\|\\le C/(1+t)^K$ for all $x$ and $t\\ge0$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "9bda97737102a1df"
+  },
+  "InitialVelocityConditionPeriodic": {
+   "title": "Periodic initial velocity (Clay condition 8)",
+   "statement": "An initial velocity $u_0$ satisfies \\texttt{InitialVelocityConditionPeriodic} when it is smooth, divergence-free, and $1$-periodic in each coordinate: $u_0(x+e_i)=u_0(x)$ for all $x$ and each unit vector $e_i$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "2303984e1e5535e9"
+  },
+  "NavierStokesExistenceAndSmoothnessPeriodic": {
+   "title": "A Clay solution on the torus",
+   "statement": "\\texttt{NavierStokesExistenceAndSmoothnessPeriodic} holds for $(\\nu,u_0,f,v,p)$ when $(v,p)$ satisfies the Navier–Stokes equations $\\partial_t v+(v\\cdot\\nabla)v=\\nu\\Delta v-\\nabla p+f$ for $t\\ge0$ (time derivative within $[0,\\infty)$), $\\nabla\\cdot v=0$ for $t\\ge0$, $v(\\cdot,0)=u_0$, $v$ and $p$ are smooth on $\\mathbb{R}^n\\times[0,\\infty)$, and both $v(\\cdot,t)$ and $p(\\cdot,t)$ are $1$-periodic in each space coordinate for every $t\\ge0$ (periodicity of the pressure follows the errata of the Clay statement). No energy bound is required.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "434e022b06bb634c"
+  },
+  "periodic_corollary": {
+   "title": "Breakdown on the torus (Corollary 10.6)",
+   "statement": "For every $\\nu>0$ there are a velocity $u$, a pressure $p$, a force $f$ (fields on $\\mathbb{R}\\times\\mathbb{R}^3$, time first) and a compact set $K$ contained in the open cube $\\{x:|x_i|<\\tfrac12\\}$ such that:\n\\begin{itemize}\n\\item $u$ and $p$ are smooth on $[0,1)\\times\\mathbb{R}^3$ and $1$-periodic in each space coordinate for $t\\in[0,1)$; $f$ is smooth on $\\mathbb{R}\\times\\mathbb{R}^3$ and $1$-periodic in space for $t\\ge0$;\n\\item for $t\\in[0,1)$, the parts of the supports of $u(t,\\cdot)$ and $p(t,\\cdot)$ that lie in the closed cube $\\{|x_i|\\le\\tfrac12\\}$ are contained in $K$;\n\\item $u(0,\\cdot)=0$; $f(t,x)=0$ for $t\\le0$, and there is $T\\ge0$ with $f(t,x)=0$ for all $t\\ge T$;\n\\item $\\nabla\\cdot u=0$ for $t\\in[0,1)$, and $\\partial_tu+(u\\cdot\\nabla)u-\\nu\\Delta u+\\nabla p=f$ for $t\\in(0,1)$;\n\\item the speed is unbounded at time one (\\ref{SpeedUnboundedAtOne});\n\\end{itemize}\nand there is no global smooth periodic solution for $\\nu$ and $f$: no velocity and pressure smooth on $[0,\\infty)\\times\\mathbb{R}^3$, $1$-periodic in space for $t\\ge0$, with zero initial velocity, divergence-free for $t\\ge0$, solving the equations with force $f$ for $t>0$. No energy bound enters either part.",
+   "proof": "Take the whole-space construction of \\ref{theorem_1_1_with_initial_rest}, which vanishes for $|t|\\le\\tfrac38$. Choose a parabolic compression scale for which its support fits strictly inside the unit cube, and compress it; an affine change of the time variable keeps the singular time at exactly $1$, using the initial rest. Periodise the compressed velocity, pressure and force. The periodised fields solve the equations and blow up at time one, and a global smooth periodic solution with the same force and zero datum is excluded (a lemma of the code: it would have to agree with the constructed fields before time one).",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "145fd24bea12295d"
+  },
+  "GlobalFiniteEnergySolution": {
+   "title": "A global finite-energy solution",
+   "statement": "For $\\nu$ and a force $f$ on space-time $\\mathbb{R}\\times\\mathbb{R}^3$ (time first), a \\emph{global finite-energy solution} consists of a velocity $v$ and a pressure $p$, both smooth on $[0,\\infty)\\times\\mathbb{R}^3$, such that $v(0,\\cdot)=0$, $\\nabla\\cdot v(t,\\cdot)=0$ for $t\\ge0$, the Navier–Stokes equations $\\partial_tv+(v\\cdot\\nabla)v-\\nu\\Delta v+\\nabla p=f$ hold for $t>0$, and the energy is uniformly bounded on $[0,\\infty)$: there is $E\\ge0$ such that for every $t\\ge0$, $\\|v(t,\\cdot)\\|^2$ is integrable and $\\tfrac12\\int_{\\mathbb{R}^3}\\|v(t,x)\\|^2\\,dx\\le E$. Nothing is assumed about supports, periodicity or growth of the pressure.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "43569de5a4a04a97"
+  },
+  "exists_reference_bounds": {
+   "title": "Bounds on the reference path",
+   "statement": "Let $d$ be analytic inputs for $(h,j,\\sigma,P_0)$ with $(h,j)$ small parameters, $\\sigma>0$, $P_0$ smooth, $\\nu>0$, and assume the cutoff condition (for $\\eta\\in[-1,1]$, $|Z_{h,j,P_0}(\\eta)|\\le\\nu$ implies $\\chi_{h,j,\\sigma}(\\eta)>\\frac{99}{100}$). There is $M>0$ such that for every $\\Lambda\\ge M$ there is $C_0>0$ such that for every $C\\ge C_0$ there are an entrance profile $E$ for $(d,\\Lambda,C)$ and $r>0$ such that for every $\\delta\\in(0,r)$ one has $2\\delta<$ the ramp limit of the reference path and the reference bounds on the holding interval hold for $E$'s profile (\\texttt{ReferenceBoundsOnHold}).",
+   "proof": "Take the ordered jet bounds of the reference path and a uniform threshold for the source $Q$ (lemmas of the code), an entrance profile from \\ref{exists_entranceProfile}, and a short cutoff time chosen last; the scale threshold is the largest of the thresholds found, and the pressure normalisation threshold is chosen before $C$. No source, stock or cone estimate is an input.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "2fbe9744303b6992"
+  },
+  "true_cone_iff": {
+   "title": "The cone test",
+   "statement": "Let $P,J,v\\in\\mathbb{R}$ with $v>2$. Then\n\\[\\bigl(P>2\\ \\text{and}\\ v<\\mathrm{coneBound}(P,J)\\bigr)\\iff\\bigl(v<P\\ \\text{and}\\ (v-2)J^2<2(P-v)^2\\bigr),\\]\nwhere $\\mathrm{coneBound}(P,J)=P+\\frac{J^2}{4}-\\rho(P,J)$ and $\\rho(P,J)\\ge0$ is the square root term of the code, with $\\rho^2$ given by the code's explicit formula (so that $\\mathrm{coneBound}(P,J)\\le P$ when $P>2$).",
+   "proof": "Forward: $v<\\mathrm{coneBound}(P,J)\\le P$; then $\\rho<P+J^2/4-v$, and multiplying $P+J^2/4-v-\\rho>0$ by $P+J^2/4-v+\\rho>0$ and using the formula for $\\rho^2$ gives the quadratic inequality. Backward: $P>v>2$, and the quadratic inequality gives $\\rho^2<(P+J^2/4-v)^2$ with $P+J^2/4-v>0$, hence $v<\\mathrm{coneBound}(P,J)$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d8510a60d29dab91"
+  },
+  "weighted_tail_bound": {
+   "title": "A geometric tail bound",
+   "statement": "Let $g:\\mathbb{N}\\to\\mathbb{R}$ be monotone, $L\\in\\mathbb{R}$, $0<q\\le1$ and $J\\in\\mathbb{N}$. Then the series $\\sum_{n\\ge0}2^{-(J+1+n)}q^{g(J+1+n)/2-L}$ converges, and\n\\[\\sum_{n\\ge0}2^{-(J+1+n)}\\,q^{g(J+1+n)/2-L}\\le 2^{-J}\\,q^{g(J+1)/2-L}.\\]",
+   "proof": "Since $g$ is monotone and $q\\le1$, each power $q^{g(J+1+n)/2-L}$ is at most $q^{g(J+1)/2-L}$. The series is therefore dominated by $q^{g(J+1)/2-L}\\sum_n2^{-(J+1+n)}=2^{-J}q^{g(J+1)/2-L}$, a convergent geometric series; the terms are nonnegative, so the comparison gives both summability and the bound.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "7822d46aba4a727e"
+  },
+  "CandidateProperties": {
+   "title": "Properties of the constructed solution",
+   "statement": "For $\\nu$, a velocity $u$, a pressure $p$, a force $f$ (fields on $\\mathbb{R}\\times\\mathbb{R}^3$, time first) and a set $K\\subseteq\\mathbb{R}^3$, \\texttt{CandidateProperties} means:\n\\begin{itemize}\n\\item $u$ and $p$ are smooth on $[0,1)\\times\\mathbb{R}^3$; $K$ is compact and contains the supports of $u(t,\\cdot)$ and $p(t,\\cdot)$ for every $t\\in[0,1)$;\n\\item $f$ is smooth on $\\mathbb{R}\\times\\mathbb{R}^3$, has compact support, and that support lies in $\\{t>0\\}$;\n\\item $u(0,\\cdot)=0$; $\\nabla\\cdot u(t,\\cdot)=0$ for $t\\in[0,1)$; $\\partial_tu+(u\\cdot\\nabla)u-\\nu\\Delta u+\\nabla p=f$ for $t\\in(0,1)$;\n\\item the energy is uniformly bounded on $[0,1)$: there is $E\\ge0$ such that for every $t\\in[0,1)$, $\\|u(t,\\cdot)\\|^2$ is integrable and $\\tfrac12\\int_{\\mathbb{R}^3}\\|u(t,x)\\|^2\\,dx\\le E$;\n\\item the speed is unbounded at time one (\\ref{SpeedUnboundedAtOne}).\n\\end{itemize}",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "9cb738a4a259abea"
+  },
+  "theorem_1_1": {
+   "title": "The main theorem (Theorem 1.1)",
+   "statement": "For every $\\nu>0$ there are $u$, $p$, $f$ and $K$ with the properties of \\ref{CandidateProperties} such that no global finite-energy solution (\\ref{GlobalFiniteEnergySolution}) exists for $\\nu$ and the same force $f$. (This is the proposition \\ref{breakdownStatement}.)",
+   "proof": "Forget the last conclusion of \\ref{theorem_1_1_with_initial_rest}.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "5a5a4d8c68b7610e"
+  },
+  "axial": {
+   "title": "The axial stress coefficient",
+   "statement": "For a parameter $h$ and a point $w=(w_1,w_2)$ of the similarity variables,\n\\[\\mathrm{axial}(h,w)=\\sqrt{2w_1}\\,\\Bigl(\\partial_XU(w)+\\frac{\\mathrm{axialLag}(h,w)}{2L(h,w_2)}\\Bigr),\\]\nwhere $P$ is any profile family of the code (a section variable), $U$ its axial profile, $\\mathrm{axialLag}$ its axial lag term and $L$ the code's length function. It is the coefficient of the axial radial stress of the leading flow.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "81ef2f0d8c4312d4"
+  },
+  "profile_gt_quarter": {
+   "title": "Positivity of the axis profile",
+   "statement": "For all $\\chi\\in[0,1]$ and $Y\\in[0,\\frac{41}{10}]$, the leading axis profile satisfies $\\mathrm{profile}(\\chi,Y)>\\frac14$.",
+   "proof": "The profile is a Bessel-type function, and a lemma of the code gives the lower bound $\\frac14$ on the range of its argument, which is checked from $0\\le\\chi\\le1$ and $0\\le Y\\le\\frac{41}{10}$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "9317c2e8c4c60805"
+  },
+  "SpeedUnboundedAtOne": {
+   "title": "Speed unbounded at time one",
+   "statement": "A velocity $u$ has \\emph{unbounded speed at time one} when for every $M>0$ and every $\\delta>0$ there are $t\\in(0,1)$ with $t>1-\\delta$ and $x\\in\\mathbb{R}^3$ such that $\\|u(t,x)\\|>M$. For fields with continuous, compactly supported space slices, this is the blowup of $\\|u(t,\\cdot)\\|_{L^\\infty}$ as $t\\to1^-$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "9b38e42eb54bbcfa"
+  },
+  "breakdownStatement": {
+   "title": "The statement of Theorem 1.1",
+   "statement": "\\texttt{breakdownStatement} is the proposition: for every $\\nu>0$ there are a velocity $u$, a pressure $p$, a force $f$ and a set $K$ such that \\texttt{CandidateProperties}$(\\nu,u,p,f,K)$ holds (\\ref{CandidateProperties}) and there is no global finite-energy solution for $\\nu$ and $f$ (\\ref{GlobalFiniteEnergySolution}).",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "fdb9d7398dfe3b1b"
+  },
+  "theta": {
+   "title": "The angular stress coefficient",
+   "statement": "For a parameter $h$ and a point $w=(w_1,w_2)$,\n\\[\\theta(h,w)=\\frac{f(w)\\,w_1\\,\\mathrm{angularLag}(h,w)}{L(h,w_2)}+2w_1\\,\\partial_Xf(w),\\]\nwhere $P$ is any profile family of the code (a section variable), $f=P.f$ its angular profile, $\\mathrm{angularLag}$ its angular lag term and $L$ the code's length function. It is the coefficient of the angular radial stress of the leading flow.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "18c83d65f4f71597"
+  },
+  "correctionIteration_norm_le": {
+   "title": "An invariant ball for moment repair",
+   "statement": "Let $E$ be a real normed space, $B:E\\to E$ a continuous linear isomorphism, $Q:E\\to E$, $d\\in E$, and $\\beta,K,r\\ge0$. Assume $\\|B^{-1}x\\|\\le\\beta\\|x\\|$ for all $x$, $\\|Q(x)\\|\\le K\\|x\\|^2$ whenever $\\|x\\|\\le r$, $4\\beta Kr\\le1$ and $2\\beta\\|d\\|\\le r$. Then for every $c$ with $\\|c\\|\\le r$, the correction iterate $T(c)$ satisfies $\\|T(c)\\|\\le r$, where $T(c)=B^{-1}(d-Q(c))$ is the map \\texttt{correctionIteration} of the code.",
+   "proof": "$\\|T(c)\\|\\le\\beta\\|d-Q(c)\\|\\le\\beta(\\|d\\|+Kr^2)\\le\\frac r2+\\frac r4\\le r$, using $\\|Q(c)\\|\\le K\\|c\\|^2\\le Kr^2$ and the two smallness conditions.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "14fa600a8141d752"
+  },
+  "theorem_1_1_with_initial_rest": {
+   "title": "Theorem 1.1, with rest at the start",
+   "statement": "For every $\\nu>0$ there are $u$, $p$, $f$ and $K$ such that \\texttt{CandidateProperties}$(\\nu,u,p,f,K)$ holds, there is no global finite-energy solution for $\\nu$ and $f$, and $u(t,x)=0$ and $p(t,x)=0$ for all $x$ and all $t$ with $|t|\\le\\tfrac38$.",
+   "proof": "Take the candidate built for viscosity one in the code (\\ref{witness} and the localisation of the following chapters), which vanishes for $|t|\\le\\tfrac38$. Rescale it to viscosity $\\nu$: $u_\\nu(t,x)=\\sqrt\\nu\\,u(t,x/\\sqrt\\nu)$, and similarly for the pressure and the force, with $K$ replaced by $\\sqrt\\nu K$; the rescaled fields have all the properties for $\\nu$. A global finite-energy solution for $\\nu$ and the rescaled force would rescale back to one for viscosity one and the original force, which the construction excludes (any smooth finite-energy solution with the same force and zero datum agrees with the constructed one before time one, where the latter blows up). Rest for $|t|\\le\\tfrac38$ is preserved by the scaling.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "d874c94b3c8f0062"
+  },
+  "witness": {
+   "title": "The candidate exists",
+   "statement": "For all $B,N_0\\in\\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry, the candidate witness \\texttt{Witness}$(B,N_0)$ of the code exists: the selected schedule, the exact mixed fields built from it, and a force with all the consequences required for the main theorem.",
+   "proof": "Apply \\ref{exists_candidate_witness_of_finite_stages} to the initial and positive potentials, direct data, initial and positive pressures, and the stage estimates \\ref{estimates}, together with their support, extension and axis conditions.",
+   "used_sources": [
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "a87adc772dab3d80"
+  },
+  "profile": {
+   "title": "The leading profile",
+   "statement": "\\texttt{ActualPrimary.profile} is \\texttt{FinalSlowBase.actualProfile}: one record of profile data, chosen (by the axiom of choice) once and before the scale lower bound and the profile box. The record holds an outgoing profile, a nominal witness for it, a cone certificate for that witness (as in \\ref{exists_certificate}), loop data, a modulation witness for the loop data, and a proof that the modulated stress weights lie in the full true cone. Such a record exists because a nominal witness with a certificate exists (built from a prepared profile, \\ref{exists_prepared}) and every certified witness can be modulated (a lemma of the code).",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "ffaa3fd376dddecf"
+  },
+  "estimates": {
+   "title": "The stage estimates of the candidate",
+   "statement": "For $B,N_0\\in\\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry, \\texttt{ActualCandidateAssembly.estimates} is the record of mixed stage estimates (\\texttt{StageEstimates}) for the potential, direct and pressure stages of the constructed candidate, at the scale $q_{\\mathrm{big}}(B,N_0)$: rates for every stage and every derivative order, as required by the final assembly.",
+   "proof": "It is built by \\ref{actualStageEstimates} from the run data of the cycle, the mean-cycle input, the signed inputs, the coherence of every state (part of \\ref{state_runInvariant}), and the physical data of every finite prefix (\\ref{physicalData}).",
+   "used_sources": [
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "dbe732c6157e332b"
+  },
+  "exists_certificate": {
+   "title": "A cone certificate for every prepared profile",
+   "statement": "For every prepared outgoing profile $d$ (a structure \\texttt{PreparedOutgoing.PreparedProfile} of the code) there is a nominal witness $W$ for its profile (\\texttt{NominalProfile.Witness}) with a cone certificate (\\texttt{Certificate}~$W$). The certificate has three parts: the profiles of $W$ are in the \\emph{relaxed} cone at every point $p$ with $\\mathrm{activeLeft}(W)<p_1<\\mathrm{activeRight}(W)$ and $p_2$ in the parameter domain; they are in the \\emph{true} cone on an initial window $0<y\\le t$ (for some $t>0$ not later than the activation time) of the chart at $\\mathrm{activeLeft}(W)$; and they are in the true cone on the outgoing region (from the start of the holding interval to the end of the tail) of the chart at the control radius.",
+   "proof": "A lemma of the code assembles, for each prepared profile, a witness together with its certificate; its ingredients are the prepared continuation (\\ref{preparedWitness_exists}) and the relaxed cone on the repair annulus (\\ref{exists_repair_cone}). No cone or matching assumption is added to the prepared profile.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "65a59028c945b11e"
+  },
+  "exists_prepared": {
+   "title": "A prepared outgoing profile exists",
+   "statement": "There exists a prepared outgoing profile: the type \\texttt{PreparedOutgoing.PreparedProfile} of the code is nonempty. Such a profile is an outgoing profile with a reset bound and an exponent chosen together, satisfying the clean-cone condition and the other requirements listed in that structure.",
+   "proof": "First obtain a reset bound $M$ with ordered cone thresholds from the code, then take $P=\\max(2,\\text{amplitude threshold}(M))$. For each $K>0$ choose a cap from the cone thresholds, which bounds the exponent; this ordering means that no exponent is changed later. Construct the profile with these choices; its clean outgoing cone follows from \\ref{clean_cone_of_components}, and the pulse estimates from \\ref{exists_corrected_pulse_threshold}.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "19a0109e4b48ecdd"
+  },
+  "state_runInvariant": {
+   "title": "Every cycle keeps the invariant",
+   "statement": "For $B,N_0\\in\\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry and every $j\\in\\mathbb{N}$, the $j$-th state of the cycle construction satisfies the run invariant (\\texttt{RunInvariant}) at the $j$-th smallness exponent $\\sigma_j$ of the iteration ledger: its analytic estimates, coherence and periodicity hold.",
+   "proof": "Induction on $j$. For $j=0$ this is \\ref{initial_runInvariant}. For the step, $\\sigma_{j+1}$ and the state $j+1$ are obtained from $\\sigma_j$ and state $j$ by one cycle, and the code's preservation lemma, built on the analytic step \\ref{step} and the particular-cycle data \\ref{actual_data}, keeps the invariant, using that every $\\sigma_j$ is admissible.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "3e5a439e3365378e"
+  },
+  "preparedWitness_exists": {
+   "title": "Prepared witnesses for outgoing profiles",
+   "statement": "Let $F$ be an outgoing profile with amplitude parameter $P\\ge2$ and $h\\le\\frac1{1000}$, let $N\\ge1$, $\\delta>0$ and a radius floor be given. Then the type \\texttt{PreparedWitness}$(F,N,\\delta,\\text{radius floor})$ of the code is nonempty: the final $j$, the axis preparation, the scale, the normalisation and the continuation can be chosen, in this order, so that the incoming cone witness is kept.",
+   "proof": "Take $\\rho$ and $j_{\\mathrm{cap}}$ from \\ref{exists_ordered_prepared_continuation}, and set $j=\\min(j_{\\mathrm{cap}}/2,\\frac1{2000})$, so that $(h,j)$ are small parameters. Prepare the axis with a cutoff margin (a lemma of the code), then choose the scale $\\Lambda$ and the normalisation $C$ large enough, and the continuation provided by the ordered continuation theorem.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "f4f34336b0a30696"
+  },
+  "physicalData": {
+   "title": "Physical data for every prefix",
+   "statement": "For $B,N_0\\in\\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry and every $J$, the physical data of the cycle residual bounds (\\texttt{PhysicalData}) hold at band $B$ and the residual band of $(B,N_0)$ for the state of cycle $J$, the uncut velocity of the first $J+1$ stages (indices $0,\\dots,J$) and the pressure of the first $J+1$ stages.",
+   "proof": "All finite prefixes are physical fields built from the stage realisations and the exterior stages, all smooth; a lemma of the code provides their physical bounds, using that the copy sums of the signed waves take the current-band values (\\ref{canonical_current_values}).",
+   "used_sources": [
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "23773b686b5bb40f"
+  },
+  "forward_stresses_eq_profile": {
+   "title": "The forward stresses are those of the profile",
+   "statement": "Let $F$ be a profile satisfying the outgoing specification with bound $B$, and $w$ a compensation witness for $F$ with radius $X_R$ and constant $C$. For every $y$ with $y$ at least the terminal start of $F$ and every $\\eta$ in the parameter domain of the heated outgoing profile:\n\\begin{enumerate}\n\\item the forward angular stress at $(y,\\eta)$ equals the profile's angular stress at the corresponding profile point,\n\\item the forward axial stress equals the profile's axial stress,\n\\item the radial quantity $A$ of the heat switch equals the profile speed,\n\\end{enumerate}\nall computed with the normalisation and shift attached to $(F,X_R)$.",
+   "proof": "The identities hold on the open set $\\{y>\\text{terminal start}\\}\\times(-1,1)$ by a lemma of the code (agreement of forward and backward histories in the interior). Both sides are continuous on the closed log-domain, and the closed set $\\{y\\ge\\text{terminal start}\\}\\times[-1,1]$ lies in the closure of the open one, so the identities extend to it, including the switch point and the parameter endpoints, without evaluating anything at the singular time.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "689cd4e2d0fe4e16"
+  },
+  "exists_ordered_prepared_continuation": {
+   "title": "Ordered choice of the continuation",
+   "statement": "Let $F$ be an outgoing profile, $N\\ge1$, $\\delta>0$ and a radius floor be given. There are $\\rho>0$ and $j_{\\mathrm{cap}}\\in(0,1]$ such that for every $j$ with $|j|\\le j_{\\mathrm{cap}}$ for which $(h,j)$ are small parameters, every axis preparation and every $\\nu>0$ for which the cutoff condition holds (for $\\eta\\in[-1,1]$, $|Z(\\eta)|\\le\\nu$ implies $\\chi(\\eta)>\\frac{99}{100}$), there is $\\Lambda_0\\ge1$ such that for every $\\Lambda\\ge\\Lambda_0$ there are $T>0$ and $C_0\\ge1$ such that for every $C\\ge C_0$: $\\Lambda$ and $C$ exceed the preparation's thresholds, there is an entrance profile $E$, and for every $J$ and $\\varepsilon>0$ there are a tolerance in $(0,\\varepsilon]$ and a continuation witness of order $\\max(N,J)$ for which the resulting controls satisfy the prepared bounds with $N$, $\\rho$, $\\delta$ and the radius floor.",
+   "proof": "Fix the jet control of the reset coefficients and choose the repair tolerance $\\tau$ from it; then apply \\ref{exists_ordered_matching_continuation}, whose thresholds are chosen in the same order, and check the prepared bounds for its controls.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "38718746e02f34e3"
+  },
+  "hierarchy": {
+   "title": "The slow hierarchy along the axis",
+   "statement": "For $T>0$, $\\delta>0$ with $2\\delta<$ the ramp limit of the reference path, $\\kappa\\in\\mathbb{R}$, a smooth $P_0$ and $C\\in\\mathbb{R}$, \\texttt{ActualSlowAxis.hierarchy} is the local hierarchy of slow coefficients of every positive order, built by the recursion of the code (\\texttt{buildLocalHierarchy}) on the axis domain of radius determined by $N$ and $\\delta$, starting from the base profile of the entrance data at $(T,\\delta,\\kappa,P_0,C)$.",
+   "used_sources": [
+    "paper"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "54aef2f79b5d041c"
+  },
+  "initial_runInvariant": {
+   "title": "The initial state satisfies the invariant",
+   "statement": "For all $B,N_0\\in\\mathbb{N}$, the initial state of the cycle construction satisfies the run invariant at the exponent $\\sigma_0$: the initial analytic invariant, coherence and periodicity hold.",
+   "proof": "Each of the three parts is a lemma of the code about the initial state.",
+   "used_sources": [],
+   "disagreements": [],
+   "_src": "3421b20744667f18"
+  },
+  "actualStageEstimates": {
+   "title": "Stage estimates from the glued bands",
+   "statement": "Given coherence of every state of the cycle, $0<q_{\\mathrm{big}}\\le Q(N)$, $N_0$ at least the geometric threshold, velocity stages $A,B_{\\mathrm{direct}}$ and pressure stages $P$ with an exact representation of them (\\texttt{ActualRepresentations}), and for every $J$ the physical data of the prefixes, \\texttt{actualStageEstimates} gives the complete mixed stage record \\texttt{StageEstimates}$(h,q_{\\mathrm{big}},A,B_{\\mathrm{direct}},P)$.",
+   "proof": "Apply \\ref{stageEstimates_of_component_bounds} to the current-band potential and pressure, with their smoothness and rate bounds derived from the glued current-band rates and the native signed and mean data. No physical derivative estimate is a premise.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "db2aa8454df237ae"
+  },
+  "clean_cone_of_components": {
+   "title": "The clean outgoing cone",
+   "statement": "Let $d$ be tail data and $w$ a reset witness for $d$ with constant $K$, and assume: $K>0$; the waiting length is $60\\log(1/\\lambda)$; $\\lambda\\le\\frac1{120}$; the combined scale of the corrected pulse amplitude is at most $\\frac1{1000}$; the pulse source constant times $\\lambda^{29}$ is at most $\\frac18$; $h\\le\\frac1{100}$; $h\\le e^{-(s_{\\mathrm{hold}}+3/5)}/8$ (with $s_{\\mathrm{hold}}$ the start of the holding interval); the reset source error is at most $\\lambda/4$; the finite-cone constant times $\\lambda^{10}$ and the release-cone constant times $\\lambda^{29}$ are at most $\\frac12$; $h\\le\\lambda/4$; $e^{\\ell_{\\mathrm{drop}}+1}\\le P^2$; the drop speed is at most the drop threshold; $\\lambda$ times the square of the entrance ratio bound is at most $\\frac14$; the holding constant times the cone rate is at most $\\frac12$; and the pulse cone holds at every $(s_{\\mathrm{pulse}}+t,\\eta)$ with $|\\eta|\\le1$ and $0\\le t\\le$ the pulse length. Then for every $\\ell\\le0$ there is $X_{R,0}>0$ such that the clean outgoing cone holds for $w$, radius $X_R$ and left end $\\ell$, for every $X_R>X_{R,0}$. (All named quantities are those of the code.)",
+   "proof": "Before the endpoint, the source criterion holds by a lemma of the code; a compactness argument turns it into the cone on the pre-window for large radius. After the endpoint, \\ref{corrected_tail_cone} gives the cone on the tail. Joining the proved intervals, with $X_{R,0}$ the larger of the two radius thresholds, gives the clean cone without choosing another reset or amplitude.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "978ba714d694871c"
+  },
+  "exists_ordered_matching_continuation": {
+   "title": "Matching with an ordered continuation",
+   "statement": "Let $F$ be an outgoing profile, $N\\in\\mathbb{N}$ and $0<\\rho\\le$ the radius of the reset solver. There is $\\varepsilon\\in(0,1]$ such that for every $j$ with $|j|\\le\\varepsilon$ for which $(h,j)$ are small parameters, every axis preparation and every $\\nu>0$ satisfying the cutoff condition, there is $\\Lambda_0\\ge1$ such that for every $\\Lambda\\ge\\Lambda_0$ there are $T>0$ and $C_0\\ge1$ such that for every $C\\ge C_0$: $\\Lambda$ and $C$ exceed the preparation's thresholds, there is an entrance profile $E$, and for every $J$ and $\\epsilon>0$ there is a continuation witness of order $\\max(N,J)$ and tolerance $\\min(\\varepsilon,\\epsilon)$ whose controls satisfy the matching bounds with $N$ and $\\rho$, and have small matching debt at every $\\eta\\in[-1,1]$.",
+   "proof": "Take $\\varepsilon$ and the scale threshold from the code's matching-threshold lemma, then the continuation from \\ref{exists_activation_continuation}, chosen with the same entrance profile; the thresholds of the matching lemma hold for every later choice of controls satisfying its log-control estimate, so no new profile is chosen when a smaller tolerance is required.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "0ee97d722472de57"
+  },
+  "exists_constructed_bounds": {
+   "title": "Zero-order bounds for the constructed pulses",
+   "statement": "Assume that the leading stress weights of $v$ lie in the full admissible cone (\\texttt{FullTrueCone}~$v$). Let $\\text{upper}\\in\\mathbb{R}$, $B\\in\\mathbb{N}$, $r_0>0$ with twice the active right edge at most the box radius at $\\text{upper}$, $N_0\\in\\mathbb{N}$, and two plane vectors $v_r,v_t$ with $v_{r,1}v_{t,2}-v_{r,2}v_{t,1}\\neq0$. Then there are a prepared datum $a$ (of type \\texttt{Prepared}$(H,v,\\text{upper},B,r_0,N_0)$) and constants $g>0$ (determinant gap), $e\\ge1$ (entry bound) and $\\ell>0$ (inverse lower bound) such that for every index $L$ of the band $a.N$ and every slow point $p$ in the positive part of the reference set and in the carrier of $L$, the zero-order bounds (\\texttt{ZeroOrderBounds}) hold at scale $\\sqrt{S(\\text{band of }L)}$ with constants $g,e,\\ell$, for the moving weight at $p$, the prepared covariance of the pulses at $(L,p)$, and the actual target stress at $p$.",
+   "proof": "Take the prepared datum of \\ref{prepared}, then the final band threshold of \\ref{exists_restricted_actual_bounds}, and restrict the datum to that band. The source profile supplies the whole geometry; no target orientation, determinant, inverse weight or ODE error is an input.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "92c65f9d0a85d408"
+  },
+  "step": {
+   "title": "The analytic correction step",
+   "statement": "Given static data $D$ for a geometry $G$, the cycle analytic invariant $H$ at exponent $\\sigma\\ge\\frac15$, $\\kappa\\le\\frac1{100000}$, and step data $d$ for these, the analytic step produces a \\texttt{StepResult}: the next correction state with all its estimates (covariance estimates, finite-head cross defects, temporal and rank reconstruction, error bookkeeping), as packaged by the code.",
+   "proof": "Build the signed wave family of the cycle from its particular, tangent and curl blocks and assemble its mean gain; the measured mean gain is \\ref{mean_gain_from_waves_of_cross_defects}; the remaining parts of the result (pressure, defects, increments) are assembled from it.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "1f03f4de5bfba932"
+  },
+  "exists_candidate_witness_of_finite_stages": {
+   "title": "From finite stages to a candidate",
+   "statement": "Fix a nominal witness with a cone certificate $H$ and a modulation witness $v$ (section data of the code). Form the potential series whose term $0$ is the final slow-base potential (determined by $H$, $v$, $\\text{upper}$ and the band floor) plus a given initial velocity, and whose term $j+1$ is a given stage $j$; form the pressure series in the same way from the final slow-base pressure, an initial pressure and pressure stages. Given $\\text{upper}$, a band floor, $q_{\\mathrm{big}}>0$, the initial velocity and velocity stages, angular diagonal data $D$, initial and stage pressures, the mixed stage estimates for these series (with the direct angular series of $D$), shrinking support on the sublevel sets for all of them, one-sided extensions of every term of the three series at every point $x$ with $x_3\\neq0$ and $\\mathrm{endpointRoot}(2h,x_3)<q_{\\mathrm{big}}$ (points near the plane $x_3=0$ but off it), and vanishing near the axis $x_1=x_2=0$ (inside the local domain) for the initial velocity and the stages: there is a selected schedule $a:\\mathbb{N}\\to\\mathbb{N}$ such that the series summed with this schedule give a velocity, pressure and force $F$ with the conclusions of \\ref{mixed_exists_force_with_consequences}: the candidate properties and the consequences of the code, smoothness of $F$, blow-up of the $\\dot H^3$ norm as $t\\to1^-$, decay of every derivative of $F$ faster than any power of $1+t$, and the values of the derivatives of $F$ at $t=1$.",
+   "proof": "Select the schedule from the stage estimates, form the mixed fields, check smoothness, divergence-freeness and the vanishing of the residual jets at the singular time, and apply \\ref{mixed_exists_force_with_consequences}.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "fb87a2d8981d1f91"
+  },
+  "exists_activation_continuation": {
+   "title": "The activation continuation",
+   "statement": "Let $d$ be analytic inputs for $(h,j,\\sigma,P_0)$ with $(h,j)$ small parameters, $\\sigma>0$, $P_0$ smooth, $\\nu>0$, and assume the cutoff condition (for $\\eta\\in[-1,1]$, $|Z_{h,j,P_0}(\\eta)|\\le\\nu$ implies $\\chi_{h,j,\\sigma}(\\eta)>\\frac{99}{100}$). There is $M\\ge1$ such that for every $\\Lambda\\ge M$ there is $C_0\\ge1$ such that for every $C\\ge C_0$ there is an entrance profile $E$ for $(d,\\Lambda,C)$ such that for every $N$ and every $\\varepsilon>0$ a continuation witness of order $N$ and tolerance $\\varepsilon$ exists.",
+   "proof": "Prepare the reference fields with the scale and pressure normalisation chosen before any small parameter (a lemma of the code), which gives $M$; for each $\\Lambda$ this provides $C_0$, a constant $K$ and entrance profiles. For each $C$, $N$ and $\\varepsilon$, construct a single shared cutoff, activation and two-ramp schedule (a lemma of the code) and assemble the witness from it. No source, stock or cone estimate is an input.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "99ef56f3ed87d0fa"
+  },
+  "mean_gain_from_waves_of_cross_defects": {
+   "title": "The mean gain of one cycle",
+   "statement": "Under the hypotheses of the code (the signed family is computed from this cycle's particular, tangent and curl blocks; zero-mode and support conditions on the oscillations; $0\\le\\kappa\\le\\frac1{100000}$; bounds on the operators, the base and the cumulative state; vanishing radial moments of the mean; residuals in the mean class of order $1+\\sigma$; defect bounds; moving-field conditions on the covariance and cross tensors; cross defects of order $1+\\sigma+\\frac{17}{100}+\\kappa$; scale, index-gap, rank-geometry and normalisation conditions), the corrections of the cycle improve the residual:\n\\begin{itemize}\n\\item after the signed waves, the angular and axial residuals are in the mean class of order $1+\\sigma-2\\kappa$ and the cumulative bounds hold;\n\\item the temporal and rank increments, and the change in pressure, are of order $1+\\sigma-2\\kappa$;\n\\item for the next state, the cumulative bounds and the defect bounds at $\\sigma+\\frac1{10}$ hold, the angular residual is of order $1+\\sigma+\\frac1{10}$, and so is the axial residual after removing the temporal alias term.\n\\end{itemize}",
+   "proof": "Represent the oscillation as the sum over labels of the wave blocks; the covariance increment of the assembled family lies in the right class, and its cross defects are of the assumed order. The particular, signed, temporal and rank corrections each cancel part of the residual; tracking the error of each step gives the stated classes, with the gain of $\\frac1{10}$ in $\\sigma$.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "300adbfcde52af70"
+  },
+  "corrected_tail_cone": {
+   "title": "The cone on the tail",
+   "statement": "Let $d$ be tail data and $w$ a reset witness with constant $K$, and assume: $K>0$; the waiting length is $60\\log(1/\\lambda)$; $\\lambda\\le\\frac1{120}$; the combined scale of the corrected pulse amplitude is at most $\\frac1{1000}$; the pulse source constant times $\\lambda^{29}$ is at most $\\frac18$; $h\\le\\frac1{100}$; $h\\le e^{-(s_{\\mathrm{hold}}+3/5)}/8$ (with $s_{\\mathrm{hold}}$ the start of the holding interval); the reset source error is at most $\\lambda/4$; the finite-cone constant times $\\lambda^{10}$ and the release-cone constant times $\\lambda^{29}$ are at most $\\frac12$. Let $X_R$ exceed the tail radius threshold, $|\\eta|\\le1$ and $y$ between the endpoint of $d$ and the tail start plus $\\frac12$. Then, with $a$ the corrected pulse amplitude, the source $Q_s>0$ at $(y,\\eta)$, the quantity $B_s=0$, $2<A(y,\\eta)\\le4$, $p_1>2$, and\n\\[A(y,\\eta)<\\mathrm{coneBound}\\bigl(p_1,p_2\\bigr),\\]\nwhere $p_1,p_2$ are the outgoing histories of $w$ and $a$ at radius $X_R$ (so the stress is in the admissible cone, by \\ref{true_cone_iff}).",
+   "proof": "Bound the corrected amplitude and its energy on the tail, and show that the source stays positive; then check the quadratic form of the cone test of \\ref{true_cone_iff} for $v=A$ with the bounds on $p_1$, $p_2$ supplied by the smallness conditions.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "266ce0fd387312ee"
+  },
+  "mixed_exists_force_with_consequences": {
+   "title": "The force and its consequences",
+   "statement": "Let $A,v$ be velocity fields and $p$ a pressure field, all smooth for $t<1$. Assume the cut potential of $v$ is divergence-free for $t<1$, every derivative of the original residual of the mixed periodic assembly tends to $0$ as $(t,x)\\to(1,0)$ with $t<1$, the three fields have extensions away from the singular set, and the speed on the axis, $\\|u(t,0)\\|$ for the mixed velocity $u$, tends to $+\\infty$ as $t\\to1^-$. Then there is a force $F$ such that:\n\\begin{enumerate}\n\\item the time-activated periodic velocity and pressure and $F$ have the candidate properties, and $F$ is smooth;\n\\item the consequences of the code hold for them;\n\\item the $\\dot H^3$ norm of the velocity tends to $+\\infty$ as $t\\to1^-$;\n\\item for all $m$ and $K\\ge0$ there is $C>0$ with every $m$-th derivative of $F$ along coordinate directions bounded by $C(1+t)^{-K}$ for $t\\ge0$;\n\\item at $t=1$, every derivative of $F$ equals the boundary limit of the assembly.\n\\end{enumerate}",
+   "proof": "A lemma of the code gives the force $F$ with the candidate properties and the boundary jets; the consequences follow from the candidate properties, the blow-up of the $\\dot H^3$ norm from the blow-up of the speed on the axis, and the decay of all derivatives of $F$ from its construction. Nothing is assumed about the output force, the equations for all times, or the Sobolev embedding.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "6306ed2a23856a22"
+  },
+  "exists_repair_cone": {
+   "title": "The relaxed cone on the repair annulus",
+   "statement": "For every profile $F$ there are $\\delta>0$ and $R_0>0$ such that for every axis stage $A$ of $F$, every control $c$ of $A$ with separation at most $e^{-8}$ whose endpoint error and reset coefficients have first-order jet bounds $\\delta$ on $[-1,1]$ and whose radius is at least $R_0$, and every point $p=(p_1,p_2)$ with $p_1\\in[c.r\\,e^{-8},c.r\\,e^{-5}]$, $p_2\\in[-1,1]$ and small debt at $p_2$: the profiles of $c$ are relaxed at $p$ (\\texttt{IsRelaxed}, the relaxed form of the admissible cone).",
+   "proof": "This is the logarithmic version of the code (with the same $\\delta$ and $R_0$) after the change of variable $x\\mapsto x/c.r$, which sends the annulus to $[e^{-8},e^{-5}]$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "9a60703d18528cda"
+  },
+  "stageEstimates_of_component_bounds": {
+   "title": "Stage estimates from component bounds",
+   "statement": "Assume the particular potential and pressure stages are smooth on the physical sublevel set at $q_{\\mathrm{big}}$ and satisfy, for every stage $j$ and derivative order $m$, rate bounds with exponents $\\mathrm{gain}(h,j+1)-L_A(m)$ and $\\mathrm{gain}(h,j+1)-L_P(m)$; that $q_{\\mathrm{big}}>0$; that $N_0$ is at least the geometric threshold; and that the physical data of every prefix hold at band $N+1$. Then the mixed stage record \\texttt{StageEstimates}$(h,q_{\\mathrm{big}},A,B_{\\mathrm{direct}},P)$ follows.",
+   "proof": "Represent the raw bounds through the exact representations, which gives constants for the potential, direct and pressure parts; the initial velocity has its rate by \\ref{initialVelocity_rate}. The residual floor is fixed to the next band, and only exact physical realisations of finite prefixes enter the residual part.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "c255310f13550000"
+  },
+  "actual_data": {
+   "title": "Data for the particular cycle",
+   "statement": "Given the analytic invariant $H$ at exponent $\\sigma\\ge\\frac15$ for a state $x$, its periodicity, and $N_0$ at least the geometric threshold, all fields of the particular-cycle data \\texttt{Data}$(x,\\sigma)$ hold: amplitude and pressure bounds, smoothness of the coefficients (pressure and Gaussian coefficients included), the solenoidal property, and the other fields of the structure.",
+   "proof": "Each field is a separate lemma of the code derived from $H$ and the carrier geometry.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "227682397f7c1c2e"
+  },
+  "exists_restricted_actual_bounds": {
+   "title": "One band threshold for the covariance bounds",
+   "statement": "Assume \\texttt{FullTrueCone}~$v$, let $a$ be a prepared datum, $v_r,v_t$ plane vectors with $v_{r,1}v_{t,2}-v_{r,2}v_{t,1}\\neq0$, and $r_0>0$. There are $N\\ge a.N$ and constants $g>0$, $e\\ge1$, $\\ell>0$ such that for every index $L$ of band $N$ and every slow point $p$ in the positive part of the reference set and in the carrier of $L$, the zero-order bounds hold at scale $\\sqrt{S(\\text{band of }L)}$ with $g,e,\\ell$, for the moving weight at $p$, the prepared covariance of the datum restricted to band $N$ at $(L,p)$, and the actual target at $p$.",
+   "proof": "The bounds for the unrestricted datum hold beyond some band by a lemma of the code (which uses the cone test \\ref{true_cone_iff} and the identification of stresses \\ref{forward_stresses_eq_profile}); restriction to a later band keeps the representative, carrier and phase of each surviving label, so the covariance is unchanged and the same constants work.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "623bac4a6628908f"
+  },
+  "exists_corrected_pulse_threshold": {
+   "title": "One threshold for the pulse cone",
+   "statement": "For all $P>0$, $m$ and $K>0$ there is $\\lambda_0>0$ such that for all tail data $d$ with amplitude parameter $P$, parameter $m$, waiting length $60\\log(1/\\lambda)$, $\\lambda<\\lambda_0$ and $h\\le\\lambda/100000$, every reset witness $w$ for $d$ with constant $K$, and all $\\eta,y$ with $|\\eta|\\le1$ and $0\\le y\\le$ the pulse length, the pulse cone holds for $w$ and the corrected pulse amplitude at $(s_{\\mathrm{pulse}}+y,\\eta)$.",
+   "proof": "Choose $\\lambda_0$ as the minimum of thresholds for the pulse budget, for the amplitude rate and for the angular error constant (lemmas of the code), so that the numerical conditions of \\ref{corrected_pulse_cone} hold; then apply it. The threshold is uniform over the reset witnesses and the parameter band.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "067e6e6258429ffd"
+  },
+  "corrected_pulse_cone": {
+   "title": "The pulse cone",
+   "statement": "Let $d$ be tail data and $w$ a reset witness with constant $K>0$. Assume the waiting length is $60\\log(1/\\lambda)$, $\\lambda\\le\\frac1{100000}$, $h\\le\\lambda/100000$, the combined scale of the corrected amplitude is at most $\\frac1{1000}$, the angular error constant times $\\lambda^{27}$ is at most $\\frac14$, and the corrected pulse budget is at most $\\frac1{100}$. Then for $|\\eta|\\le1$ and $0\\le y\\le$ the pulse length, the pulse cone holds for $w$ and its corrected amplitude at $(s_{\\mathrm{pulse}}+y,\\eta)$.",
+   "proof": "The corrected amplitude satisfies its specification (energy closing and size bounds) under these conditions; bound it and its derivative on the pulse, then control the direction ratio and the angular errors, which places the stress in the cone. No stress or cone estimate is assumed.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "dae7d1fe255cd2e0"
+  },
+  "initialVelocity_rate": {
+   "title": "The rate of the initial velocity",
+   "statement": "For $\\text{upper}\\in\\mathbb{R}$, $B\\in\\mathbb{N}$, wave data $W_A$, mean inputs $M_T,M_R$ (at exponent $A(h)-\\frac12$) and $M_B$ (at exponent $A(h)$), and every $m$, the initial velocity has a jet rate of order $m$ at the base-velocity endpoint, in terms of the physical $Q$, with exponent $-\\ell$, where $\\ell$ is the initial loss determined by $h$, $W_A$, $\\min(\\alpha_{M_T},\\alpha_{M_R})$ and $\\alpha_{M_B}$.",
+   "proof": "Take $q_{\\mathrm{big}}$ the least of the first-band scales of the three mean inputs; bound the wave part and the mean parts separately, summing the tails over the bands with \\ref{weighted_tail_bound}.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d18740205ec84306"
+  },
+  "canonical_current_values": {
+   "title": "The copy sums take current-band values",
+   "statement": "Let $l$ be a label, $n\\in\\mathbb{N}$, $a>0$, $i$ a chart index and $w$ a point of the Cartesian chart domain of $(q_{\\mathrm{big}},n,a,i)$. Then the real vector part of the canonical potential of $l$ at $w$ equals the current potential, the real part of the canonical pressure equals the current pressure, and if $l$ is not an active label at band $n$, both canonical potential and canonical pressure vanish at $w$.",
+   "proof": "Distinguish whether $w$ is in the active region with $Q(w)$ within a factor $2$ of the reference scale of $l$. If so, the label has a chart containing $w$ and the values agree by construction; if not, both sides vanish. The last part is complex-valued, which justifies truncating the complex sum before taking real parts.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "24f2ca51d2ea4387"
+  },
+  "prepared": {
+   "title": "The prepared pulse datum",
+   "statement": "Given \\texttt{FullTrueCone}~$v$, $\\text{upper}\\in\\mathbb{R}$, $B\\in\\mathbb{N}$, $r_0\\in\\mathbb{R}$ with twice the active right edge at most the box radius at $\\text{upper}$, and $N_0\\in\\mathbb{N}$, \\texttt{prepared} is a datum of type \\texttt{Prepared}$(H,v,\\text{upper},B,r_0,N_0)$, chosen (by the axiom of choice) from the nonempty type given by a lemma of the code: a fully constructed selection of the smooth summed base, its representatives and the pulse geometry.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "582b304fe24cbe0e"
+  },
+  "exists_entranceProfile": {
+   "title": "Entrance profiles exist",
+   "statement": "Let $d$ be analytic inputs for $(h,j,\\sigma,P_0)$, with $(h,j)$ in the parameter range, $\\sigma>0$, $P_0$ smooth, $\\delta>0$, and assume the cutoff condition (for $\\eta\\in[-1,1]$, $|Z_{h,j,P_0}(\\eta)|\\le\\delta$ implies $\\chi_{h,j,\\sigma}(\\eta)>\\frac{99}{100}$). There is $M>0$ such that for every $\\Lambda\\ge M$ and every $C$ at least the entrance normalisation of $(d,\\Lambda,\\delta)$, an entrance profile for $(d,\\Lambda,C)$ exists.",
+   "proof": "A fixed-point theorem of the code gives the coefficient profiles for all large scales, uniformly over the normalisations; a lower bound for the actual source, which uses the positivity of the leading axis profile (\\ref{profile_gt_quarter}), gives a second threshold. With $M$ the larger of the two, the entrance profile is built for every admissible $C$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "959a70edd8bd46d0"
+  }
+ },
+ "checks": {
+  "navier_stokes_breakdown_R3": {
+   "verdict": "match",
+   "note": "",
+   "_src": "fc822a3474ec1915"
+  },
+  "navier_stokes_breakdown_periodic": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9aae1644977029a8"
+  },
+  "ForceConditionDecay": {
+   "verdict": "match",
+   "note": "",
+   "_src": "dfe8843b9f86520f"
+  },
+  "InitialVelocityConditionDecay": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6d23cd0f75b82741"
+  },
+  "NavierStokesExistenceAndSmoothnessRn": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a7d79b9c8886a9a8"
+  },
+  "ForceConditionPeriodic": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0a674c15703b8fdd"
+  },
+  "InitialVelocityConditionPeriodic": {
+   "verdict": "match",
+   "note": "",
+   "_src": "763bd28b46531576"
+  },
+  "NavierStokesExistenceAndSmoothnessPeriodic": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bc55c54f23c2a714"
+  },
+  "periodic_corollary": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b2bf93c7f399ebc2"
+  },
+  "GlobalFiniteEnergySolution": {
+   "verdict": "match",
+   "note": "",
+   "_src": "054956f8f6ef25e0"
+  },
+  "exists_reference_bounds": {
+   "verdict": "match",
+   "note": "",
+   "_src": "050f8f3325558e49"
+  },
+  "true_cone_iff": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f5c203537f66b5cd"
+  },
+  "weighted_tail_bound": {
+   "verdict": "match",
+   "note": "",
+   "_src": "100ec5209f856f03"
+  },
+  "CandidateProperties": {
+   "verdict": "match",
+   "note": "",
+   "_src": "93215f1058a441e6"
+  },
+  "theorem_1_1": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e5371498fc3d8724"
+  },
+  "profile_gt_quarter": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3ce418facac508fe"
+  },
+  "SpeedUnboundedAtOne": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6ffc77f1509cc3fb"
+  },
+  "breakdownStatement": {
+   "verdict": "match",
+   "note": "",
+   "_src": "184ad5e4bc88f708"
+  },
+  "correctionIteration_norm_le": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1aa1c34a6604daa3"
+  },
+  "theorem_1_1_with_initial_rest": {
+   "verdict": "match",
+   "note": "",
+   "_src": "504b6751f1b88426"
+  },
+  "witness": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0167e47fbc5dd73a"
+  },
+  "estimates": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e15af7720fc1c73b"
+  },
+  "exists_prepared": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c17eb81e53725637"
+  },
+  "state_runInvariant": {
+   "verdict": "match",
+   "note": "",
+   "_src": "45f25263d8ef6f1f"
+  },
+  "preparedWitness_exists": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d6fe088736ec32be"
+  },
+  "forward_stresses_eq_profile": {
+   "verdict": "match",
+   "note": "",
+   "_src": "43fa820fbfef6a68"
+  },
+  "exists_ordered_prepared_continuation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "789a4dd28d515045"
+  },
+  "hierarchy": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0b4c61fe0aba513d"
+  },
+  "initial_runInvariant": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4d6a05875c72833e"
+  },
+  "actualStageEstimates": {
+   "verdict": "match",
+   "note": "",
+   "_src": "093e67fa2cfac9d0"
+  },
+  "clean_cone_of_components": {
+   "verdict": "match",
+   "note": "",
+   "_src": "7e1b5b1ede900c48"
+  },
+  "exists_ordered_matching_continuation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0d4be13bddff140a"
+  },
+  "exists_constructed_bounds": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b11828cb2652ffc7"
+  },
+  "step": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bba2e1d958d0e377"
+  },
+  "exists_activation_continuation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e5e2db3136c3bd9d"
+  },
+  "mean_gain_from_waves_of_cross_defects": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a85e8334f01223a9"
+  },
+  "corrected_tail_cone": {
+   "verdict": "match",
+   "note": "",
+   "_src": "cef4e5d08a4795f4"
+  },
+  "exists_repair_cone": {
+   "verdict": "match",
+   "note": "",
+   "_src": "70d4d492dd12bde0"
+  },
+  "stageEstimates_of_component_bounds": {
+   "verdict": "match",
+   "note": "",
+   "_src": "8043db2f08913b60"
+  },
+  "actual_data": {
+   "verdict": "match",
+   "note": "",
+   "_src": "79ea32cdd37ee775"
+  },
+  "exists_restricted_actual_bounds": {
+   "verdict": "match",
+   "note": "",
+   "_src": "80e08b8fba28184b"
+  },
+  "exists_corrected_pulse_threshold": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0002f820772a8f00"
+  },
+  "corrected_pulse_cone": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f92026a0d48e0a9e"
+  },
+  "initialVelocity_rate": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9e2b52bb388cd772"
+  },
+  "canonical_current_values": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a3b55cfd16034d94"
+  },
+  "prepared": {
+   "verdict": "match",
+   "note": "",
+   "_src": "33f8cc522740d099"
+  },
+  "exists_entranceProfile": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3696c7c7432b095d"
+  },
+  "axial": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e62f64e5ef98155d"
+  },
+  "theta": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c2d8bfe7fcb4bdc6"
+  },
+  "profile": {
+   "verdict": "match",
+   "note": "",
+   "_src": "775e4c6d956efa75"
+  },
+  "exists_certificate": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3ea2bed335dc21d2"
+  },
+  "physicalData": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6be726ca2741dd4e"
+  },
+  "mixed_exists_force_with_consequences": {
+   "verdict": "match",
+   "note": "",
+   "_src": "755c348c62d9447c"
+  },
+  "exists_candidate_witness_of_finite_stages": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f4aa639ac65aaaee"
+  }
+ },
+ "chapters": {
+  "statement": {
+   "intro": "This chapter states what is proved. The Navier--Stokes equations describe how a viscous, incompressible fluid moves under a force. The question is whether a smooth flow that starts calm can develop infinite speed in finite time. The Lean code states two versions. On the whole space $\\mathbb{R}^3$, for every viscosity $\\nu>0$, it builds a force that is smooth and switched on only for a bounded stretch of time and space, together with a flow that starts at rest and keeps bounded energy, yet whose speed becomes unbounded as time approaches $1$; it follows that no smooth global solution with bounded energy exists for that force. On the periodic cube (the torus), it compresses and repeats the same construction, which rules out a smooth periodic solution. The code also restates the problem in the format of the Clay Millennium Prize problem (the \"comparator\" statements), so that the result can be compared with the official wording.",
+   "_src": "8fe2051f8dc122e3"
+  },
+  "leading": {
+   "intro": "The construction starts from a single model flow. It rotates around an axis and concentrates at the origin as time approaches $1$, with a thin core and an increasing swirl. Written in rescaled (\"similarity\") variables, this flow almost solves the equations. What is left over is the divergence of a stress that lives in a ring around the axis and points in an allowed range of directions: the \"cone\". This chapter fixes that leading profile. It also proves the algebraic cone test and assembles the certificates showing that the stress stays inside the cone along the whole construction. In the paper, this is the outline section, the section on the leading profile and the three appendices.",
+   "_src": "76c494716b8b55ad"
+  },
+  "base": {
+   "intro": "The leading profile is only a first approximation. This chapter improves it order by order near the axis, where the coefficients are given by Bessel-type functions. A few integral quantities are kept at zero so that the leftover stays confined to the ring. The result is a smooth base flow, still symmetric around the axis, whose error is again a stress divergence plus a negligible part. In the paper, this is the section on base corrections.",
+   "_src": "5117e62180bf48d6"
+  },
+  "pulses": {
+   "intro": "A symmetric flow cannot cancel the leftover stress on its own. The proof therefore adds many small fast oscillations, called pulses. Each pulse draws energy from the shearing of the background flow and is then damped by viscosity. Their amplitudes are tuned so that their averaged momentum flux equals the stress that must be removed. This chapter gathers the bounds that make the pulses do exactly that, uniformly over all scales. In the paper, this is the auxiliary torus and the oscillatory pulses.",
+   "_src": "d7712494dce58380"
+  },
+  "cycle": {
+   "intro": "The pulses leave new, smaller errors behind. So the proof runs cycles of corrections, one after another. Each cycle adds mean corrections, signed waves and pressure adjustments, and each one makes the error smaller by a fixed amount while keeping all the bounds. The cycle invariant is proved by induction, and the estimates for every finite stage are collected so that all the corrections can be summed. The sum is a smooth, divergence-free local flow that still blows up at time $1$. In the paper, this is the mean corrections, the residual improvement and the local field.",
+   "_src": "2efa8dcbe06a50de"
+  },
+  "force": {
+   "intro": "The last chapter makes the construction global. The local flow is cut off in space and time. Whatever remains of its error is declared to be the force, and the code proves that this force is smooth, has compact support and decays with all its derivatives. Two facts complete the proof. The energy of the constructed flow stays bounded. Any other smooth solution with the same force, starting at rest and with bounded energy, would have to coincide with the constructed flow before time $1$, which is impossible because the constructed flow blows up there. In the paper, this is the localisation and forcing section.",
+   "_src": "53ef7a7cb0f88c4a"
+  }
+ }
+}

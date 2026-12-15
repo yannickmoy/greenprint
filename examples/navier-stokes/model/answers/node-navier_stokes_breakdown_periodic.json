@@ -1,0 +1,10 @@
+{
+ "title": "Breakdown on the torus (Clay alternative D)",
+ "statement": "For every viscosity $\\nu>0$ there are an initial velocity $u_0:\\mathbb{R}^3\\to\\mathbb{R}^3$ satisfying \\ref{InitialVelocityConditionPeriodic} and a force $f$ satisfying \\ref{ForceConditionPeriodic} such that there is no solution $(v,p)$ in the sense of \\ref{NavierStokesExistenceAndSmoothnessPeriodic}: no smooth solution on $\\mathbb{R}^3\\times[0,\\infty)$, with velocity and pressure $1$-periodic in each space direction, of the Navier–Stokes equations with this datum and force.",
+ "proof": "Through an adapter of the code, as for the whole space, from the periodic corollary \\ref{periodic_corollary}: its periodic datum and force satisfy the reference conditions, and a periodic Clay solution would give a global smooth periodic solution, which the corollary excludes.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,20 @@
+\documentclass{report}
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph]{blueprint}
+\input{macros/common}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Finite-time blowup for Navier–Stokes: a blueprint of OpenAI's Lean proof}
+\github{https://github.com/openai/NavierStokesAndEuler}
+\home{https://openai.com/index/navier-stokes-solution/}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}

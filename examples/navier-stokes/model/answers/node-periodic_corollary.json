@@ -1,0 +1,10 @@
+{
+ "title": "Breakdown on the torus (Corollary 10.6)",
+ "statement": "For every $\\nu>0$ there are a velocity $u$, a pressure $p$, a force $f$ (fields on $\\mathbb{R}\\times\\mathbb{R}^3$, time first) and a compact set $K$ contained in the open cube $\\{x:|x_i|<\\tfrac12\\}$ such that:\n\\begin{itemize}\n\\item $u$ and $p$ are smooth on $[0,1)\\times\\mathbb{R}^3$ and $1$-periodic in each space coordinate for $t\\in[0,1)$; $f$ is smooth on $\\mathbb{R}\\times\\mathbb{R}^3$ and $1$-periodic in space for $t\\ge0$;\n\\item for $t\\in[0,1)$, the parts of the supports of $u(t,\\cdot)$ and $p(t,\\cdot)$ that lie in the closed cube $\\{|x_i|\\le\\tfrac12\\}$ are contained in $K$;\n\\item $u(0,\\cdot)=0$; $f(t,x)=0$ for $t\\le0$, and there is $T\\ge0$ with $f(t,x)=0$ for all $t\\ge T$;\n\\item $\\nabla\\cdot u=0$ for $t\\in[0,1)$, and $\\partial_tu+(u\\cdot\\nabla)u-\\nu\\Delta u+\\nabla p=f$ for $t\\in(0,1)$;\n\\item the speed is unbounded at time one (\\ref{SpeedUnboundedAtOne});\n\\end{itemize}\nand there is no global smooth periodic solution for $\\nu$ and $f$: no velocity and pressure smooth on $[0,\\infty)\\times\\mathbb{R}^3$, $1$-periodic in space for $t\\ge0$, with zero initial velocity, divergence-free for $t\\ge0$, solving the equations with force $f$ for $t>0$. No energy bound enters either part.",
+ "proof": "Take the whole-space construction of \\ref{theorem_1_1_with_initial_rest}, which vanishes for $|t|\\le\\tfrac38$. Choose a parabolic compression scale for which its support fits strictly inside the unit cube, and compress it; an affine change of the time variable keeps the singular time at exactly $1$, using the initial rest. Periodise the compressed velocity, pressure and force. The periodised fields solve the equations and blow up at time one, and a global smooth periodic solution with the same force and zero datum is excluded (a lemma of the code: it would have to agree with the constructed fields before time one).",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

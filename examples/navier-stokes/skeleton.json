@@ -1,0 +1,3264 @@
+{
+ "schema": "greenprint-skeleton/1",
+ "title": "Finite-time blowup for Navier–Stokes: a blueprint of OpenAI's Lean proof",
+ "lean": {
+  "root": "../../../NavierStokesAndEuler",
+  "repo_url": "https://github.com/openai/NavierStokesAndEuler",
+  "commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+  "url_prefix": ""
+ },
+ "sources": [
+  {
+   "id": "docstrings",
+   "title": "docstrings of the Lean code",
+   "author": "OpenAI",
+   "url": "https://github.com/openai/NavierStokesAndEuler",
+   "licence": "Apache-2.0",
+   "authority": "author",
+   "reuse": "quote"
+  },
+  {
+   "id": "paper",
+   "title": "Finite time blowup for Navier–Stokes (paper)",
+   "author": "OpenAI",
+   "url": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+   "licence": "none stated",
+   "authority": "author",
+   "reuse": "paraphrase"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "statement",
+   "title": "The problem and the two breakdown theorems",
+   "paper": "§1, §10.4–10.5"
+  },
+  {
+   "id": "leading",
+   "title": "The leading profile and its stress cone",
+   "paper": "§3.1–3.2, §4, Appendices A–C"
+  },
+  {
+   "id": "base",
+   "title": "Correcting the base flow to every order",
+   "paper": "§5"
+  },
+  {
+   "id": "pulses",
+   "title": "Oscillatory pulses and their momentum flux",
+   "paper": "§6–7"
+  },
+  {
+   "id": "cycle",
+   "title": "Correction cycles, summation and the local field",
+   "paper": "§8–9"
+  },
+  {
+   "id": "force",
+   "title": "Localisation, forcing and whole-space breakdown",
+   "paper": "§10"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "navier_stokes_breakdown_R3",
+   "decl": "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+   "file": "NavierStokes/ComparatorSolution.lean",
+   "line": 16,
+   "chapter": "statement",
+   "kind": "theorem",
+   "weight": 16
+  },
+  {
+   "id": "navier_stokes_breakdown_periodic",
+   "decl": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+   "file": "NavierStokes/ComparatorSolution.lean",
+   "line": 23,
+   "chapter": "statement",
+   "kind": "theorem",
+   "weight": 92
+  },
+  {
+   "id": "ForceConditionDecay",
+   "decl": "NavierStokes.Comparator.ForceConditionDecay",
+   "file": "NavierStokes/ComparatorDefinitions.lean",
+   "line": 159,
+   "chapter": "statement",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "InitialVelocityConditionDecay",
+   "decl": "NavierStokes.Comparator.InitialVelocityConditionDecay",
+   "file": "NavierStokes/ComparatorDefinitions.lean",
+   "line": 124,
+   "chapter": "statement",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "NavierStokesExistenceAndSmoothnessRn",
+   "decl": "NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessRn",
+   "file": "NavierStokes/ComparatorDefinitions.lean",
+   "line": 219,
+   "chapter": "statement",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "ForceConditionPeriodic",
+   "decl": "NavierStokes.Comparator.ForceConditionPeriodic",
+   "file": "NavierStokes/ComparatorDefinitions.lean",
+   "line": 174,
+   "chapter": "statement",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "InitialVelocityConditionPeriodic",
+   "decl": "NavierStokes.Comparator.InitialVelocityConditionPeriodic",
+   "file": "NavierStokes/ComparatorDefinitions.lean",
+   "line": 138,
+   "chapter": "statement",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "NavierStokesExistenceAndSmoothnessPeriodic",
+   "decl": "NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessPeriodic",
+   "file": "NavierStokes/ComparatorDefinitions.lean",
+   "line": 236,
+   "chapter": "statement",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "periodic_corollary",
+   "decl": "NavierStokes.PeriodicPaper.periodic_corollary",
+   "file": "NavierStokes/PeriodicPaperTheorem.lean",
+   "line": 155,
+   "chapter": "statement",
+   "kind": "lemma",
+   "weight": 75
+  },
+  {
+   "id": "GlobalFiniteEnergySolution",
+   "decl": "NavierStokesR3.ProblemStatement.GlobalFiniteEnergySolution",
+   "file": "NavierStokes/R3/ProblemStatement.lean",
+   "line": 125,
+   "chapter": "statement",
+   "kind": "definition",
+   "weight": 2
+  },
+  {
+   "id": "exists_reference_bounds",
+   "decl": "NavierStokes.ReferenceBounds.exists_reference_bounds",
+   "file": "NavierStokes/ReferenceBounds.lean",
+   "line": 1180,
+   "chapter": "base",
+   "kind": "lemma",
+   "weight": 40
+  },
+  {
+   "id": "true_cone_iff",
+   "decl": "NavierStokes.ConeAlgebra.true_cone_iff",
+   "file": "NavierStokes/ConeAlgebra.lean",
+   "line": 69,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 3
+  },
+  {
+   "id": "weighted_tail_bound",
+   "decl": "NavierStokes.DiagonalScale.weighted_tail_bound",
+   "file": "NavierStokes/DiagonalScale.lean",
+   "line": 209,
+   "chapter": "cycle",
+   "kind": "lemma",
+   "weight": 2
+  },
+  {
+   "id": "CandidateProperties",
+   "decl": "NavierStokesR3.ProblemStatement.CandidateProperties",
+   "file": "NavierStokes/R3/ProblemStatement.lean",
+   "line": 92,
+   "chapter": "statement",
+   "kind": "definition",
+   "weight": 2
+  },
+  {
+   "id": "theorem_1_1",
+   "decl": "NavierStokesR3.theorem_1_1",
+   "file": "NavierStokes/R3/Theorem.lean",
+   "line": 46,
+   "chapter": "statement",
+   "kind": "lemma",
+   "weight": 2
+  },
+  {
+   "id": "axial",
+   "decl": "NavierStokes.LeadingStress.axial",
+   "file": "NavierStokes/LeadingStress.lean",
+   "line": 38,
+   "chapter": "leading",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "profile_gt_quarter",
+   "decl": "NavierStokes.AxisSeries.profile_gt_quarter",
+   "file": "NavierStokes/AxisSeries.lean",
+   "line": 302,
+   "chapter": "base",
+   "kind": "lemma",
+   "weight": 1
+  },
+  {
+   "id": "SpeedUnboundedAtOne",
+   "decl": "NavierStokesR3.ProblemStatement.SpeedUnboundedAtOne",
+   "file": "NavierStokes/R3/ProblemStatement.lean",
+   "line": 88,
+   "chapter": "statement",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "breakdownStatement",
+   "decl": "NavierStokesR3.ProblemStatement.breakdownStatement",
+   "file": "NavierStokes/R3/ProblemStatement.lean",
+   "line": 150,
+   "chapter": "statement",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "theta",
+   "decl": "NavierStokes.LeadingStress.theta",
+   "file": "NavierStokes/LeadingStress.lean",
+   "line": 34,
+   "chapter": "leading",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "correctionIteration_norm_le",
+   "decl": "NavierStokes.MomentRepair.correctionIteration_norm_le",
+   "file": "NavierStokes/MomentRepair.lean",
+   "line": 154,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 1
+  },
+  {
+   "id": "theorem_1_1_with_initial_rest",
+   "decl": "NavierStokesR3.theorem_1_1_with_initial_rest",
+   "file": "NavierStokes/R3/Theorem.lean",
+   "line": 26,
+   "chapter": "statement",
+   "kind": "lemma",
+   "weight": 18170
+  },
+  {
+   "id": "witness",
+   "decl": "NavierStokes.ActualCandidateAssembly.witness",
+   "file": "NavierStokes/ActualCandidateAssembly.lean",
+   "line": 1153,
+   "chapter": "force",
+   "kind": "lemma",
+   "weight": 2699
+  },
+  {
+   "id": "profile",
+   "decl": "NavierStokes.CorrectionInitialization.ActualPrimary.profile",
+   "file": "NavierStokes/CorrectionInitialization.lean",
+   "line": 3886,
+   "chapter": "leading",
+   "kind": "definition",
+   "weight": 2618
+  },
+  {
+   "id": "estimates",
+   "decl": "NavierStokes.ActualCandidateAssembly.estimates",
+   "file": "NavierStokes/ActualCandidateAssembly.lean",
+   "line": 1090,
+   "chapter": "cycle",
+   "kind": "definition",
+   "weight": 1702
+  },
+  {
+   "id": "exists_certificate",
+   "decl": "NavierStokes.NominalConeAssembly.exists_certificate",
+   "file": "NavierStokes/NominalConeAssembly.lean",
+   "line": 1512,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 1251
+  },
+  {
+   "id": "exists_prepared",
+   "decl": "NavierStokes.PreparedOutgoing.exists_prepared",
+   "file": "NavierStokes/PreparedOutgoing.lean",
+   "line": 36,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 1111
+  },
+  {
+   "id": "state_runInvariant",
+   "decl": "NavierStokes.ActualCyclePreservation.state_runInvariant",
+   "file": "NavierStokes/ActualCyclePreservation.lean",
+   "line": 826,
+   "chapter": "cycle",
+   "kind": "lemma",
+   "weight": 985
+  },
+  {
+   "id": "preparedWitness_exists",
+   "decl": "NavierStokes.MatchingConeBounds.preparedWitness_exists",
+   "file": "NavierStokes/MatchingConeBounds.lean",
+   "line": 976,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 795
+  },
+  {
+   "id": "physicalData",
+   "decl": "NavierStokes.ActualCandidateAssembly.physicalData",
+   "file": "NavierStokes/ActualCandidateAssembly.lean",
+   "line": 1079,
+   "chapter": "cycle",
+   "kind": "lemma",
+   "weight": 619
+  },
+  {
+   "id": "forward_stresses_eq_profile",
+   "decl": "NavierStokes.TerminalHistoryBridge.forward_stresses_eq_profile",
+   "file": "NavierStokes/TerminalHistoryBridge.lean",
+   "line": 1401,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 486
+  },
+  {
+   "id": "exists_ordered_prepared_continuation",
+   "decl": "NavierStokes.MatchingConeBounds.exists_ordered_prepared_continuation",
+   "file": "NavierStokes/MatchingConeBounds.lean",
+   "line": 852,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 480
+  },
+  {
+   "id": "hierarchy",
+   "decl": "NavierStokes.ActualSlowAxis.hierarchy",
+   "file": "NavierStokes/ActualSlowAxis.lean",
+   "line": 287,
+   "chapter": "base",
+   "kind": "definition",
+   "weight": 473
+  },
+  {
+   "id": "initial_runInvariant",
+   "decl": "NavierStokes.ActualCyclePreservation.initial_runInvariant",
+   "file": "NavierStokes/ActualCyclePreservation.lean",
+   "line": 773,
+   "chapter": "cycle",
+   "kind": "lemma",
+   "weight": 458
+  },
+  {
+   "id": "actualStageEstimates",
+   "decl": "NavierStokes.GluedStageEstimates.actualStageEstimates",
+   "file": "NavierStokes/GluedStageEstimates.lean",
+   "line": 684,
+   "chapter": "cycle",
+   "kind": "definition",
+   "weight": 455
+  },
+  {
+   "id": "clean_cone_of_components",
+   "decl": "NavierStokes.OutgoingCone.clean_cone_of_components",
+   "file": "NavierStokes/OutgoingCone.lean",
+   "line": 399,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 392
+  },
+  {
+   "id": "exists_ordered_matching_continuation",
+   "decl": "NavierStokes.MatchingDebtBounds.exists_ordered_matching_continuation",
+   "file": "NavierStokes/MatchingDebtBounds.lean",
+   "line": 753,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 382
+  },
+  {
+   "id": "exists_constructed_bounds",
+   "decl": "NavierStokes.PrimaryTargetBounds.exists_constructed_bounds",
+   "file": "NavierStokes/PrimaryTargetBounds.lean",
+   "line": 1014,
+   "chapter": "pulses",
+   "kind": "lemma",
+   "weight": 327
+  },
+  {
+   "id": "step",
+   "decl": "NavierStokes.CorrectionAnalyticStep.step",
+   "file": "NavierStokes/CorrectionAnalyticStep.lean",
+   "line": 521,
+   "chapter": "cycle",
+   "kind": "lemma",
+   "weight": 307
+  },
+  {
+   "id": "exists_candidate_witness_of_finite_stages",
+   "decl": "NavierStokes.GermCandidateAssembly.exists_candidate_witness_of_finite_stages",
+   "file": "NavierStokes/GermCandidateAssembly.lean",
+   "line": 164,
+   "chapter": "force",
+   "kind": "lemma",
+   "weight": 301
+  },
+  {
+   "id": "exists_activation_continuation",
+   "decl": "NavierStokes.ActivationContinuation.exists_activation_continuation",
+   "file": "NavierStokes/ActivationContinuation.lean",
+   "line": 1945,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 261
+  },
+  {
+   "id": "mean_gain_from_waves_of_cross_defects",
+   "decl": "NavierStokes.CrossBasedMeanComposition.CycleParameters.mean_gain_from_waves_of_cross_defects",
+   "file": "NavierStokes/CrossBasedMeanComposition.lean",
+   "line": 546,
+   "chapter": "cycle",
+   "kind": "lemma",
+   "weight": 247
+  },
+  {
+   "id": "corrected_tail_cone",
+   "decl": "NavierStokes.TailCone.corrected_tail_cone",
+   "file": "NavierStokes/TailCone.lean",
+   "line": 1538,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 225
+  },
+  {
+   "id": "mixed_exists_force_with_consequences",
+   "decl": "NavierStokes.CandidateConsequences.mixed_exists_force_with_consequences",
+   "file": "NavierStokes/CandidateConsequences.lean",
+   "line": 185,
+   "chapter": "force",
+   "kind": "lemma",
+   "weight": 194
+  },
+  {
+   "id": "exists_repair_cone",
+   "decl": "NavierStokes.RepairConeBounds.exists_repair_cone",
+   "file": "NavierStokes/RepairConeBounds.lean",
+   "line": 1262,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 188
+  },
+  {
+   "id": "stageEstimates_of_component_bounds",
+   "decl": "NavierStokes.GluedStageEstimates.stageEstimates_of_component_bounds",
+   "file": "NavierStokes/GluedStageEstimates.lean",
+   "line": 379,
+   "chapter": "cycle",
+   "kind": "definition",
+   "weight": 183
+  },
+  {
+   "id": "actual_data",
+   "decl": "NavierStokes.ActualParticularCycleData.actual_data",
+   "file": "NavierStokes/ActualParticularCycleData.lean",
+   "line": 799,
+   "chapter": "cycle",
+   "kind": "lemma",
+   "weight": 174
+  },
+  {
+   "id": "exists_restricted_actual_bounds",
+   "decl": "NavierStokes.PrimaryTargetBounds.exists_restricted_actual_bounds",
+   "file": "NavierStokes/PrimaryTargetBounds.lean",
+   "line": 996,
+   "chapter": "pulses",
+   "kind": "lemma",
+   "weight": 172
+  },
+  {
+   "id": "exists_corrected_pulse_threshold",
+   "decl": "NavierStokes.PulseCone.exists_corrected_pulse_threshold",
+   "file": "NavierStokes/PulseCone.lean",
+   "line": 1980,
+   "chapter": "pulses",
+   "kind": "lemma",
+   "weight": 170
+  },
+  {
+   "id": "corrected_pulse_cone",
+   "decl": "NavierStokes.PulseCone.corrected_pulse_cone",
+   "file": "NavierStokes/PulseCone.lean",
+   "line": 1926,
+   "chapter": "pulses",
+   "kind": "lemma",
+   "weight": 142
+  },
+  {
+   "id": "initialVelocity_rate",
+   "decl": "NavierStokes.ActualPhysicalStageBounds.initialVelocity_rate",
+   "file": "NavierStokes/ActualPhysicalStageBounds.lean",
+   "line": 660,
+   "chapter": "cycle",
+   "kind": "lemma",
+   "weight": 138
+  },
+  {
+   "id": "canonical_current_values",
+   "decl": "NavierStokes.ActualSignedPhysicalCoherence.canonical_current_values",
+   "file": "NavierStokes/ActualSignedPhysicalCoherence.lean",
+   "line": 608,
+   "chapter": "cycle",
+   "kind": "lemma",
+   "weight": 138
+  },
+  {
+   "id": "prepared",
+   "decl": "NavierStokes.PrimaryGeometryAssembly.prepared",
+   "file": "NavierStokes/PrimaryGeometryAssembly.lean",
+   "line": 459,
+   "chapter": "pulses",
+   "kind": "definition",
+   "weight": 137
+  },
+  {
+   "id": "exists_entranceProfile",
+   "decl": "NavierStokes.NaturalEntrance.exists_entranceProfile",
+   "file": "NavierStokes/NaturalEntrance.lean",
+   "line": 1109,
+   "chapter": "leading",
+   "kind": "lemma",
+   "weight": 136
+  }
+ ],
+ "edges": [
+  {
+   "from": "navier_stokes_breakdown_R3",
+   "to": "ForceConditionDecay",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "navier_stokes_breakdown_R3",
+   "to": "InitialVelocityConditionDecay",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "navier_stokes_breakdown_R3",
+   "to": "NavierStokesExistenceAndSmoothnessRn",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "navier_stokes_breakdown_R3",
+   "to": "theorem_1_1",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ComparatorBridge.navier_stokes_breakdown_R3"
+   ]
+  },
+  {
+   "from": "navier_stokes_breakdown_periodic",
+   "to": "ForceConditionPeriodic",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "navier_stokes_breakdown_periodic",
+   "to": "InitialVelocityConditionPeriodic",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "navier_stokes_breakdown_periodic",
+   "to": "NavierStokesExistenceAndSmoothnessPeriodic",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "navier_stokes_breakdown_periodic",
+   "to": "periodic_corollary",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ComparatorBridge.navier_stokes_breakdown_periodic"
+   ]
+  },
+  {
+   "from": "periodic_corollary",
+   "to": "theorem_1_1_with_initial_rest",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exists_reference_bounds",
+   "to": "exists_entranceProfile",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "CandidateProperties",
+   "to": "SpeedUnboundedAtOne",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "theorem_1_1",
+   "to": "breakdownStatement",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "theorem_1_1",
+   "to": "theorem_1_1_with_initial_rest",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "breakdownStatement",
+   "to": "CandidateProperties",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "breakdownStatement",
+   "to": "GlobalFiniteEnergySolution",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "theorem_1_1_with_initial_rest",
+   "to": "CandidateProperties",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "theorem_1_1_with_initial_rest",
+   "to": "GlobalFiniteEnergySolution",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "theorem_1_1_with_initial_rest",
+   "to": "witness",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokesR3.ActualCandidate.selected_candidate_one_with_initial_rest",
+    "NavierStokes.ActualCandidateAssembly.selected_witness"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "state_runInvariant",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.Witness",
+    "NavierStokes.ActualCandidateAssembly.pressureStages",
+    "NavierStokes.ActualCandidateAssembly.positivePressure",
+    "NavierStokes.ActualCandidateAssembly.signedPressure",
+    "NavierStokes.ActualCandidateAssembly.postParticularResult",
+    "NavierStokes.ActualCyclePreservation.state_particularInputs",
+    "NavierStokes.ActualCyclePreservation.state_particularData"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "actual_data",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.Witness",
+    "NavierStokes.ActualCandidateAssembly.pressureStages",
+    "NavierStokes.ActualCandidateAssembly.positivePressure",
+    "NavierStokes.ActualCandidateAssembly.signedPressure",
+    "NavierStokes.ActualCandidateAssembly.postParticularResult",
+    "NavierStokes.ActualCyclePreservation.state_particularInputs",
+    "NavierStokes.ActualCyclePreservation.state_particularData",
+    "NavierStokes.ActualCyclePreservation.particularData"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.Witness",
+    "NavierStokes.ActualCandidateConstruction.qbig",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "true_cone_iff",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.Witness",
+    "NavierStokes.ActualCandidateAssembly.directStages",
+    "NavierStokes.ActualCandidateAssembly.directData",
+    "NavierStokes.ActualCandidateAssembly.meanCycleInput",
+    "NavierStokes.ActualCyclePreservation.state_wave_transport",
+    "NavierStokes.ActualCyclePreservation.wave_transport_of_particular",
+    "NavierStokes.ActualCyclePreservation.waveData_of_particular",
+    "NavierStokes.ActualCyclePreservation.signed_tangent_field_smooth",
+    "NavierStokes.ActualCyclePreservation.signed_common_bounds",
+    "NavierStokes.ActualSignedOutputBounds.actual_common_bounds",
+    "NavierStokes.ActualSignedOutputBounds.common_bounds",
+    "NavierStokes.ActualSignedOutputBounds.native_inputs",
+    "NavierStokes.ActualSignedStageControls.raw_coefficients_jets",
+    "NavierStokes.ActualSignedStageControls.nativeCovariance",
+    "NavierStokes.ActualSignedStageControls.target_local_jets",
+    "NavierStokes.ActualSignedStageControls.copied_target_jets",
+    "NavierStokes.ActualSignedStageControls.native_target_jets",
+    "NavierStokes.PrimaryCopyBounds.actualTarget_jets",
+    "NavierStokes.PrimaryCopyBounds.leadingStress_nativeJets",
+    "NavierStokes.FinalSlowBase.leading_radial_jets",
+    "NavierStokes.FinalSlowBase.leading_weighted",
+    "NavierStokes.LeadingStressWeights.weighted_bounds",
+    "NavierStokes.LeadingStressWeights.logStress_ne_zero",
+    "NavierStokes.LeadingStressWeights.stress_ne_zero"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.Witness",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.h",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.outgoing"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "weighted_tail_bound",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.Witness",
+    "NavierStokes.ActualCandidateAssembly.pressureStages",
+    "NavierStokes.ActualCandidateAssembly.positivePressure",
+    "NavierStokes.ActualCandidateAssembly.signedPressure",
+    "NavierStokes.ActualCandidateAssembly.postParticularResult",
+    "NavierStokes.ActualParticularMeanGain.postParticular_gain",
+    "NavierStokes.ActualInitialization.base_bounds",
+    "NavierStokes.CommonBaseContext.context_base_bounds",
+    "NavierStokes.BaseContextAssembly.native_base_bounds",
+    "NavierStokes.BaseContextAssembly.base_bounds",
+    "NavierStokes.BaseContextAssembly.radialBase_unweighted",
+    "NavierStokes.AllBandBaseJets.final_radial_envelope",
+    "NavierStokes.AllBandBaseJets.radial_envelope",
+    "NavierStokes.AllBandBaseJets.reducedRadial_polynomial",
+    "NavierStokes.AllBandBaseJets.normalizedStream_polynomial",
+    "NavierStokes.AllBandBaseJets.scaled_sum_polynomial",
+    "NavierStokes.AllBandBaseJets.normalized_correction_bound",
+    "NavierStokes.SlowBorelBase.normalized_correction_bound",
+    "NavierStokes.SlowBorelBase.blown_tail_bound",
+    "NavierStokes.DiagonalJetBounds.norm_tsum_sub_prefix_jet_le",
+    "NavierStokes.DiagonalJetBounds.scalar_tail_bound"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.Witness",
+    "NavierStokes.ActualCandidateConstruction.qbig",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.Witness",
+    "NavierStokes.ActualCandidateConstruction.qbig",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCarrierGeometry.geometricThreshold",
+    "NavierStokes.PrimaryGeometryAssembly.active_order",
+    "NavierStokes.NominalConeAssembly.activeRight",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "exists_constructed_bounds",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.Witness",
+    "NavierStokes.ActualCandidateConstruction.qbig",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "forward_stresses_eq_profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.Witness",
+    "NavierStokes.ActualCandidateAssembly.directStages",
+    "NavierStokes.ActualCandidateAssembly.directData",
+    "NavierStokes.ActualCandidateConstruction.directData",
+    "NavierStokes.ActualMeanStageData.initialAngularData",
+    "NavierStokes.ActualMeanPhysicalData.initial_mean_moving",
+    "NavierStokes.ActualInitialCoherence.initialized_primitive",
+    "NavierStokes.ActualInitialCoherence.seed_primitive",
+    "NavierStokes.ActualInitialCoherence.common_virtual_moving",
+    "NavierStokes.CommonBaseContext.context_stress_properties",
+    "NavierStokes.BaseContextAssembly.native_stress_properties",
+    "NavierStokes.BaseContextAssembly.virtualStress_movingSupport",
+    "NavierStokes.BaseContextAssembly.virtualStress_support",
+    "NavierStokes.FinalSlowBase.normalizedStress_zero_outside",
+    "NavierStokes.EntranceAlignedBase.modulated_normalizedTensor_zero",
+    "NavierStokes.EntranceAlignedBase.modulated_all_stress_support",
+    "NavierStokes.EntranceAlignedBase.modulated_stress_zero_right",
+    "NavierStokes.LeadingStressWeights.stress_zero_after",
+    "NavierStokes.LeadingStressWeights.modulated_terminal_stress",
+    "NavierStokes.LeadingStressWeights.nominal_terminal_stress"
+   ]
+  },
+  {
+   "from": "witness",
+   "to": "estimates",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "witness",
+   "to": "exists_candidate_witness_of_finite_stages",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "profile",
+   "to": "exists_certificate",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.FinalSlowBase.actualProfile",
+    "NavierStokes.FinalSlowBase.profileData_nonempty",
+    "NavierStokes.NominalConeAssembly.exists_nominal_cone"
+   ]
+  },
+  {
+   "from": "profile",
+   "to": "exists_prepared",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.FinalSlowBase.actualProfile",
+    "NavierStokes.FinalSlowBase.profileData_nonempty",
+    "NavierStokes.NominalConeAssembly.exists_nominal_cone"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "state_runInvariant",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.pressureStages",
+    "NavierStokes.ActualCandidateAssembly.positivePressure",
+    "NavierStokes.ActualCandidateAssembly.signedPressure",
+    "NavierStokes.ActualCandidateAssembly.postParticularResult",
+    "NavierStokes.ActualCyclePreservation.state_particularInputs",
+    "NavierStokes.ActualCyclePreservation.state_particularData"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "actual_data",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.pressureStages",
+    "NavierStokes.ActualCandidateAssembly.positivePressure",
+    "NavierStokes.ActualCandidateAssembly.signedPressure",
+    "NavierStokes.ActualCandidateAssembly.postParticularResult",
+    "NavierStokes.ActualCyclePreservation.state_particularInputs",
+    "NavierStokes.ActualCyclePreservation.state_particularData",
+    "NavierStokes.ActualCyclePreservation.particularData"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateConstruction.qbig",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "true_cone_iff",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.directStages",
+    "NavierStokes.ActualCandidateAssembly.directData",
+    "NavierStokes.ActualCandidateAssembly.meanCycleInput",
+    "NavierStokes.ActualCyclePreservation.state_wave_transport",
+    "NavierStokes.ActualCyclePreservation.wave_transport_of_particular",
+    "NavierStokes.ActualCyclePreservation.waveData_of_particular",
+    "NavierStokes.ActualCyclePreservation.signed_tangent_field_smooth",
+    "NavierStokes.ActualCyclePreservation.signed_common_bounds",
+    "NavierStokes.ActualSignedOutputBounds.actual_common_bounds",
+    "NavierStokes.ActualSignedOutputBounds.common_bounds",
+    "NavierStokes.ActualSignedOutputBounds.native_inputs",
+    "NavierStokes.ActualSignedStageControls.raw_coefficients_jets",
+    "NavierStokes.ActualSignedStageControls.nativeCovariance",
+    "NavierStokes.ActualSignedStageControls.target_local_jets",
+    "NavierStokes.ActualSignedStageControls.copied_target_jets",
+    "NavierStokes.ActualSignedStageControls.native_target_jets",
+    "NavierStokes.PrimaryCopyBounds.actualTarget_jets",
+    "NavierStokes.PrimaryCopyBounds.leadingStress_nativeJets",
+    "NavierStokes.FinalSlowBase.leading_radial_jets",
+    "NavierStokes.FinalSlowBase.leading_weighted",
+    "NavierStokes.LeadingStressWeights.weighted_bounds",
+    "NavierStokes.LeadingStressWeights.logStress_ne_zero",
+    "NavierStokes.LeadingStressWeights.stress_ne_zero"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.CorrectionInitialization.ActualPrimary.h",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.outgoing"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "weighted_tail_bound",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.pressureStages",
+    "NavierStokes.ActualCandidateAssembly.positivePressure",
+    "NavierStokes.ActualCandidateAssembly.signedPressure",
+    "NavierStokes.ActualCandidateAssembly.postParticularResult",
+    "NavierStokes.ActualParticularMeanGain.postParticular_gain",
+    "NavierStokes.ActualInitialization.base_bounds",
+    "NavierStokes.CommonBaseContext.context_base_bounds",
+    "NavierStokes.BaseContextAssembly.native_base_bounds",
+    "NavierStokes.BaseContextAssembly.base_bounds",
+    "NavierStokes.BaseContextAssembly.radialBase_unweighted",
+    "NavierStokes.AllBandBaseJets.final_radial_envelope",
+    "NavierStokes.AllBandBaseJets.radial_envelope",
+    "NavierStokes.AllBandBaseJets.reducedRadial_polynomial",
+    "NavierStokes.AllBandBaseJets.normalizedStream_polynomial",
+    "NavierStokes.AllBandBaseJets.scaled_sum_polynomial",
+    "NavierStokes.AllBandBaseJets.normalized_correction_bound",
+    "NavierStokes.SlowBorelBase.normalized_correction_bound",
+    "NavierStokes.SlowBorelBase.blown_tail_bound",
+    "NavierStokes.DiagonalJetBounds.norm_tsum_sub_prefix_jet_le",
+    "NavierStokes.DiagonalJetBounds.scalar_tail_bound"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateConstruction.qbig",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateConstruction.qbig",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCarrierGeometry.geometricThreshold",
+    "NavierStokes.PrimaryGeometryAssembly.active_order",
+    "NavierStokes.NominalConeAssembly.activeRight",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "exists_constructed_bounds",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateConstruction.qbig",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "forward_stresses_eq_profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.directStages",
+    "NavierStokes.ActualCandidateAssembly.directData",
+    "NavierStokes.ActualCandidateConstruction.directData",
+    "NavierStokes.ActualMeanStageData.initialAngularData",
+    "NavierStokes.ActualMeanPhysicalData.initial_mean_moving",
+    "NavierStokes.ActualInitialCoherence.initialized_primitive",
+    "NavierStokes.ActualInitialCoherence.seed_primitive",
+    "NavierStokes.ActualInitialCoherence.common_virtual_moving",
+    "NavierStokes.CommonBaseContext.context_stress_properties",
+    "NavierStokes.BaseContextAssembly.native_stress_properties",
+    "NavierStokes.BaseContextAssembly.virtualStress_movingSupport",
+    "NavierStokes.BaseContextAssembly.virtualStress_support",
+    "NavierStokes.FinalSlowBase.normalizedStress_zero_outside",
+    "NavierStokes.EntranceAlignedBase.modulated_normalizedTensor_zero",
+    "NavierStokes.EntranceAlignedBase.modulated_all_stress_support",
+    "NavierStokes.EntranceAlignedBase.modulated_stress_zero_right",
+    "NavierStokes.LeadingStressWeights.stress_zero_after",
+    "NavierStokes.LeadingStressWeights.modulated_terminal_stress",
+    "NavierStokes.LeadingStressWeights.nominal_terminal_stress"
+   ]
+  },
+  {
+   "from": "estimates",
+   "to": "physicalData",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "estimates",
+   "to": "actualStageEstimates",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exists_certificate",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "exists_certificate",
+   "to": "preparedWitness_exists",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.NominalConeAssembly.assembly_exists"
+   ]
+  },
+  {
+   "from": "exists_certificate",
+   "to": "exists_repair_cone",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.NominalConeAssembly.assembly_exists"
+   ]
+  },
+  {
+   "from": "exists_prepared",
+   "to": "correctionIteration_norm_le",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ScheduledProfileChoice.exists_scheduled_family_below",
+    "NavierStokes.ScheduledProfileChoice.exists_scheduled_core_below",
+    "NavierStokes.UniformAngularReset.exists_scheduled_reset",
+    "NavierStokes.UniformAngularReset.uniform_reset_branch",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "exists_prepared",
+   "to": "clean_cone_of_components",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.OutgoingCone.exists_ordered_profile_cone",
+    "NavierStokes.OutgoingCone.exists_ordered_clean_cone"
+   ]
+  },
+  {
+   "from": "exists_prepared",
+   "to": "exists_corrected_pulse_threshold",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.OutgoingCone.exists_ordered_profile_cone",
+    "NavierStokes.OutgoingCone.exists_ordered_clean_cone"
+   ]
+  },
+  {
+   "from": "state_runInvariant",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonContext",
+    "NavierStokes.CommonBaseContext.context",
+    "NavierStokes.BaseContextAssembly.nativeContext",
+    "NavierStokes.BaseContextAssembly.context",
+    "NavierStokes.BaseContextAssembly.virtualStress",
+    "NavierStokes.BaseContextAssembly.rawStress",
+    "NavierStokes.FinalSlowBase.scales",
+    "NavierStokes.EntranceAlignedBase.scales",
+    "NavierStokes.EntranceAlignedBase.modulated_smooth",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "state_runInvariant",
+   "to": "profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonContext",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.upper",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.nominal"
+   ]
+  },
+  {
+   "from": "state_runInvariant",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.ActualInitialization.initialCycleState",
+    "NavierStokes.ActualInitialization.initialState",
+    "NavierStokes.ActualInitialization.rankState",
+    "NavierStokes.ActualInitialization.temporalState",
+    "NavierStokes.ActualInitialization.primaryState",
+    "NavierStokes.ActualInitialization.sourceState",
+    "NavierStokes.ActualInitialization.primaryPiece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.piece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.chartCutoff",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.phases",
+    "NavierStokes.PrimaryGeometryAssembly.construction",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "state_runInvariant",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.ActualInitialization.initialCycleState",
+    "NavierStokes.ActualInitialization.initialState",
+    "NavierStokes.ActualInitialization.rankState",
+    "NavierStokes.ActualInitialization.temporalState",
+    "NavierStokes.ActualInitialization.primaryState",
+    "NavierStokes.ActualInitialization.sourceState",
+    "NavierStokes.ActualInitialization.primaryPiece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.piece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.chartCutoff",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.phases",
+    "NavierStokes.PrimaryGeometryAssembly.construction",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "state_runInvariant",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonContext",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.upper",
+    "NavierStokes.NominalConeAssembly.activeRight",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "state_runInvariant",
+   "to": "exists_constructed_bounds",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.ActualInitialization.initialCycleState",
+    "NavierStokes.ActualInitialization.initialState",
+    "NavierStokes.ActualInitialization.rankState",
+    "NavierStokes.ActualInitialization.temporalState",
+    "NavierStokes.ActualInitialization.primaryState",
+    "NavierStokes.ActualInitialization.sourceState",
+    "NavierStokes.ActualInitialization.primaryPiece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.piece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.chartCutoff",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.phases",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty"
+   ]
+  },
+  {
+   "from": "state_runInvariant",
+   "to": "initial_runInvariant",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "state_runInvariant",
+   "to": "actual_data",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.next_runInvariant",
+    "NavierStokes.ActualCyclePreservation.particularData"
+   ]
+  },
+  {
+   "from": "state_runInvariant",
+   "to": "step",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.next_runInvariant",
+    "NavierStokes.ActualCyclePreservation.next_runInvariant_of_particular",
+    "NavierStokes.ActualCyclePreservation.stepResult_of_particular"
+   ]
+  },
+  {
+   "from": "preparedWitness_exists",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.MatchingConeBounds.PreparedWitness",
+    "NavierStokes.MatchingConeBounds.PreparedBounds",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "preparedWitness_exists",
+   "to": "exists_ordered_prepared_continuation",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "physicalData",
+   "to": "state_runInvariant",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.pressureStages",
+    "NavierStokes.ActualCandidateAssembly.positivePressure",
+    "NavierStokes.ActualCandidateAssembly.signedPressure",
+    "NavierStokes.ActualCandidateAssembly.postParticularResult",
+    "NavierStokes.ActualCyclePreservation.state_particularInputs",
+    "NavierStokes.ActualCyclePreservation.state_particularData"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "actual_data",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.pressureStages",
+    "NavierStokes.ActualCandidateAssembly.positivePressure",
+    "NavierStokes.ActualCandidateAssembly.signedPressure",
+    "NavierStokes.ActualCandidateAssembly.postParticularResult",
+    "NavierStokes.ActualCyclePreservation.state_particularInputs",
+    "NavierStokes.ActualCyclePreservation.state_particularData",
+    "NavierStokes.ActualCyclePreservation.particularData"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCycleResidualBounds.PhysicalData",
+    "NavierStokes.ActualCycleResidualBounds.PhysicalFields",
+    "NavierStokes.FinalSlowBase.velocity",
+    "NavierStokes.FinalSlowBase.scales",
+    "NavierStokes.EntranceAlignedBase.scales",
+    "NavierStokes.EntranceAlignedBase.modulated_smooth",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "true_cone_iff",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.directStages",
+    "NavierStokes.ActualCandidateAssembly.directData",
+    "NavierStokes.ActualCandidateAssembly.meanCycleInput",
+    "NavierStokes.ActualCyclePreservation.state_wave_transport",
+    "NavierStokes.ActualCyclePreservation.wave_transport_of_particular",
+    "NavierStokes.ActualCyclePreservation.waveData_of_particular",
+    "NavierStokes.ActualCyclePreservation.signed_tangent_field_smooth",
+    "NavierStokes.ActualCyclePreservation.signed_common_bounds",
+    "NavierStokes.ActualSignedOutputBounds.actual_common_bounds",
+    "NavierStokes.ActualSignedOutputBounds.common_bounds",
+    "NavierStokes.ActualSignedOutputBounds.native_inputs",
+    "NavierStokes.ActualSignedStageControls.raw_coefficients_jets",
+    "NavierStokes.ActualSignedStageControls.nativeCovariance",
+    "NavierStokes.ActualSignedStageControls.target_local_jets",
+    "NavierStokes.ActualSignedStageControls.copied_target_jets",
+    "NavierStokes.ActualSignedStageControls.native_target_jets",
+    "NavierStokes.PrimaryCopyBounds.actualTarget_jets",
+    "NavierStokes.PrimaryCopyBounds.leadingStress_nativeJets",
+    "NavierStokes.FinalSlowBase.leading_radial_jets",
+    "NavierStokes.FinalSlowBase.leading_weighted",
+    "NavierStokes.LeadingStressWeights.weighted_bounds",
+    "NavierStokes.LeadingStressWeights.logStress_ne_zero",
+    "NavierStokes.LeadingStressWeights.stress_ne_zero"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCycleResidualBounds.PhysicalData",
+    "NavierStokes.ActualPolarCoverage.nativeDomain",
+    "NavierStokes.ActualInitialization.geometry",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.standardRegion",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.outgoing"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "weighted_tail_bound",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.pressureStages",
+    "NavierStokes.ActualCandidateAssembly.positivePressure",
+    "NavierStokes.ActualCandidateAssembly.signedPressure",
+    "NavierStokes.ActualCandidateAssembly.postParticularResult",
+    "NavierStokes.ActualParticularMeanGain.postParticular_gain",
+    "NavierStokes.ActualInitialization.base_bounds",
+    "NavierStokes.CommonBaseContext.context_base_bounds",
+    "NavierStokes.BaseContextAssembly.native_base_bounds",
+    "NavierStokes.BaseContextAssembly.base_bounds",
+    "NavierStokes.BaseContextAssembly.radialBase_unweighted",
+    "NavierStokes.AllBandBaseJets.final_radial_envelope",
+    "NavierStokes.AllBandBaseJets.radial_envelope",
+    "NavierStokes.AllBandBaseJets.reducedRadial_polynomial",
+    "NavierStokes.AllBandBaseJets.normalizedStream_polynomial",
+    "NavierStokes.AllBandBaseJets.scaled_sum_polynomial",
+    "NavierStokes.AllBandBaseJets.normalized_correction_bound",
+    "NavierStokes.SlowBorelBase.normalized_correction_bound",
+    "NavierStokes.SlowBorelBase.blown_tail_bound",
+    "NavierStokes.DiagonalJetBounds.norm_tsum_sub_prefix_jet_le",
+    "NavierStokes.DiagonalJetBounds.scalar_tail_bound"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateConstruction.residualBand",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateConstruction.residualBand",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCycleResidualBounds.PhysicalData",
+    "NavierStokes.ActualPolarCoverage.nativeDomain",
+    "NavierStokes.ActualInitialization.geometry",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonGauge",
+    "NavierStokes.PrimaryTargetBounds.rightRadius",
+    "NavierStokes.NominalConeAssembly.activeRight",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "exists_constructed_bounds",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateConstruction.residualBand",
+    "NavierStokes.ActualCandidateConstruction.firstBand",
+    "NavierStokes.ActualCycleParameters.bandFloor",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "forward_stresses_eq_profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.directStages",
+    "NavierStokes.ActualCandidateAssembly.directData",
+    "NavierStokes.ActualCandidateConstruction.directData",
+    "NavierStokes.ActualMeanStageData.initialAngularData",
+    "NavierStokes.ActualMeanPhysicalData.initial_mean_moving",
+    "NavierStokes.ActualInitialCoherence.initialized_primitive",
+    "NavierStokes.ActualInitialCoherence.seed_primitive",
+    "NavierStokes.ActualInitialCoherence.common_virtual_moving",
+    "NavierStokes.CommonBaseContext.context_stress_properties",
+    "NavierStokes.BaseContextAssembly.native_stress_properties",
+    "NavierStokes.BaseContextAssembly.virtualStress_movingSupport",
+    "NavierStokes.BaseContextAssembly.virtualStress_support",
+    "NavierStokes.FinalSlowBase.normalizedStress_zero_outside",
+    "NavierStokes.EntranceAlignedBase.modulated_normalizedTensor_zero",
+    "NavierStokes.EntranceAlignedBase.modulated_all_stress_support",
+    "NavierStokes.EntranceAlignedBase.modulated_stress_zero_right",
+    "NavierStokes.LeadingStressWeights.stress_zero_after",
+    "NavierStokes.LeadingStressWeights.modulated_terminal_stress",
+    "NavierStokes.LeadingStressWeights.nominal_terminal_stress"
+   ]
+  },
+  {
+   "from": "physicalData",
+   "to": "canonical_current_values",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCandidateAssembly.stageRealizations",
+    "NavierStokes.ActualCandidateAssembly.positivePressure_on_chart",
+    "NavierStokes.ActualCandidateAssembly.signedPressure_on_chart",
+    "NavierStokes.ActualSignedPhysicalCoherence.cyclePressure_eq",
+    "NavierStokes.ActualSignedPhysicalCoherence.measuredPressure_eq",
+    "NavierStokes.ActualSignedPhysicalCoherence.measuredPressure_eq_sum"
+   ]
+  },
+  {
+   "from": "exists_ordered_prepared_continuation",
+   "to": "exists_ordered_matching_continuation",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "initial_runInvariant",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonContext",
+    "NavierStokes.CommonBaseContext.context",
+    "NavierStokes.BaseContextAssembly.nativeContext",
+    "NavierStokes.BaseContextAssembly.context",
+    "NavierStokes.BaseContextAssembly.virtualStress",
+    "NavierStokes.BaseContextAssembly.rawStress",
+    "NavierStokes.FinalSlowBase.scales",
+    "NavierStokes.EntranceAlignedBase.scales",
+    "NavierStokes.EntranceAlignedBase.modulated_smooth",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "initial_runInvariant",
+   "to": "profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonContext",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.upper",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.nominal"
+   ]
+  },
+  {
+   "from": "initial_runInvariant",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.ActualInitialization.initialCycleState",
+    "NavierStokes.ActualInitialization.initialState",
+    "NavierStokes.ActualInitialization.rankState",
+    "NavierStokes.ActualInitialization.temporalState",
+    "NavierStokes.ActualInitialization.primaryState",
+    "NavierStokes.ActualInitialization.sourceState",
+    "NavierStokes.ActualInitialization.primaryPiece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.piece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.chartCutoff",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.phases",
+    "NavierStokes.PrimaryGeometryAssembly.construction",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "initial_runInvariant",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.ActualInitialization.initialCycleState",
+    "NavierStokes.ActualInitialization.initialState",
+    "NavierStokes.ActualInitialization.rankState",
+    "NavierStokes.ActualInitialization.temporalState",
+    "NavierStokes.ActualInitialization.primaryState",
+    "NavierStokes.ActualInitialization.sourceState",
+    "NavierStokes.ActualInitialization.primaryPiece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.piece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.chartCutoff",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.phases",
+    "NavierStokes.PrimaryGeometryAssembly.construction",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "initial_runInvariant",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonContext",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.upper",
+    "NavierStokes.NominalConeAssembly.activeRight",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "initial_runInvariant",
+   "to": "exists_constructed_bounds",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.ActualInitialization.initialCycleState",
+    "NavierStokes.ActualInitialization.initialState",
+    "NavierStokes.ActualInitialization.rankState",
+    "NavierStokes.ActualInitialization.temporalState",
+    "NavierStokes.ActualInitialization.primaryState",
+    "NavierStokes.ActualInitialization.sourceState",
+    "NavierStokes.ActualInitialization.primaryPiece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.piece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.chartCutoff",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.phases",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty"
+   ]
+  },
+  {
+   "from": "actualStageEstimates",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.GluedStageEstimates.ActualRepresentations",
+    "NavierStokes.InitialPhysicalData.pressureWaveData",
+    "NavierStokes.InitialPhysicalData.pressure_support",
+    "NavierStokes.InitialPhysicalData.width_physical",
+    "NavierStokes.InitialPhysicalData.carrier_center",
+    "NavierStokes.InitialPhysicalData.selected_label",
+    "NavierStokes.InitialPhysicalData.selected",
+    "NavierStokes.InitialPhysicalData.active",
+    "NavierStokes.InitialPhysicalData.bandLabel",
+    "NavierStokes.InitialPhysicalData.SignedLabel",
+    "NavierStokes.ActualPrimaryBounds.SignedLabel",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Label",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "actualStageEstimates",
+   "to": "true_cone_iff",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.GluedStageEstimates.ActualRepresentations",
+    "NavierStokes.GluedStageEstimates.Representations",
+    "NavierStokes.ActualPhysicalStageBounds.actualInitialTemporalInput",
+    "NavierStokes.ActualMeanPhysicalData.initialTemporal_nativeJets",
+    "NavierStokes.ActualMeanPhysicalData.initialTemporal_class",
+    "NavierStokes.ActualInitialMean.primary_bounds",
+    "NavierStokes.ActualInitialMean.primary_mean_data",
+    "NavierStokes.ActualInitialMean.primaryData_of_covariance",
+    "NavierStokes.CommonBaseContext.context_stress_classes",
+    "NavierStokes.BaseStressClasses.virtualStress_components",
+    "NavierStokes.BaseStressClasses.virtualStress_meanClass",
+    "NavierStokes.BaseStressClasses.raw_stress_meanClass",
+    "NavierStokes.BaseStressClasses.raw_leading_meanClass",
+    "NavierStokes.BaseStressClasses.leading_composed_meanClass",
+    "NavierStokes.FinalSlowBase.leading_coefficient_jets",
+    "NavierStokes.FinalSlowBase.leading_radial_jets",
+    "NavierStokes.FinalSlowBase.leading_weighted",
+    "NavierStokes.LeadingStressWeights.weighted_bounds",
+    "NavierStokes.LeadingStressWeights.logStress_ne_zero",
+    "NavierStokes.LeadingStressWeights.stress_ne_zero"
+   ]
+  },
+  {
+   "from": "actualStageEstimates",
+   "to": "profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.GluedStageEstimates.ActualRepresentations",
+    "NavierStokes.InitialPhysicalData.pressureWaveData",
+    "NavierStokes.InitialPhysicalData.sourceStrip",
+    "NavierStokes.InitialPhysicalData.outerRadius",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.nominal"
+   ]
+  },
+  {
+   "from": "actualStageEstimates",
+   "to": "weighted_tail_bound",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.GluedStageEstimates.ActualRepresentations",
+    "NavierStokes.InitialPhysicalData.potentialWaveData",
+    "NavierStokes.InitialPhysicalData.potentialSource_bounds",
+    "NavierStokes.InitialPhysicalData.nativePotentialSource_bounds",
+    "NavierStokes.InitialPhysicalData.nativePotentialSource_uniform",
+    "NavierStokes.InitialPhysicalData.copyPotential_uniform",
+    "NavierStokes.InitialPhysicalData.potentialCoefficient_uniform",
+    "NavierStokes.InitialPhysicalData.potentialCoefficient_local",
+    "NavierStokes.ActualPrimaryBounds.actual_local_inputs",
+    "NavierStokes.BaseContextAssembly.radialBase_unweighted",
+    "NavierStokes.AllBandBaseJets.final_radial_envelope",
+    "NavierStokes.AllBandBaseJets.radial_envelope",
+    "NavierStokes.AllBandBaseJets.reducedRadial_polynomial",
+    "NavierStokes.AllBandBaseJets.normalizedStream_polynomial",
+    "NavierStokes.AllBandBaseJets.scaled_sum_polynomial",
+    "NavierStokes.AllBandBaseJets.normalized_correction_bound",
+    "NavierStokes.SlowBorelBase.normalized_correction_bound",
+    "NavierStokes.SlowBorelBase.blown_tail_bound",
+    "NavierStokes.DiagonalJetBounds.norm_tsum_sub_prefix_jet_le",
+    "NavierStokes.DiagonalJetBounds.scalar_tail_bound"
+   ]
+  },
+  {
+   "from": "actualStageEstimates",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.GluedStageEstimates.ActualRepresentations",
+    "NavierStokes.InitialPhysicalData.pressureWaveData",
+    "NavierStokes.InitialPhysicalData.pressure_support",
+    "NavierStokes.InitialPhysicalData.width_physical",
+    "NavierStokes.InitialPhysicalData.carrier_center",
+    "NavierStokes.InitialPhysicalData.selected_label",
+    "NavierStokes.InitialPhysicalData.selected",
+    "NavierStokes.InitialPhysicalData.active",
+    "NavierStokes.InitialPhysicalData.bandLabel",
+    "NavierStokes.InitialPhysicalData.SignedLabel",
+    "NavierStokes.ActualPrimaryBounds.SignedLabel",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Label",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "actualStageEstimates",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.GluedStageEstimates.ActualRepresentations",
+    "NavierStokes.InitialPhysicalData.pressureWaveData",
+    "NavierStokes.InitialPhysicalData.pressure_support",
+    "NavierStokes.InitialPhysicalData.width_physical",
+    "NavierStokes.InitialPhysicalData.carrier_center",
+    "NavierStokes.InitialPhysicalData.selected_label",
+    "NavierStokes.InitialPhysicalData.selected",
+    "NavierStokes.InitialPhysicalData.active",
+    "NavierStokes.InitialPhysicalData.bandLabel",
+    "NavierStokes.InitialPhysicalData.SignedLabel",
+    "NavierStokes.ActualPrimaryBounds.SignedLabel",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Label",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "actualStageEstimates",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.GluedStageEstimates.ActualRepresentations",
+    "NavierStokes.InitialPhysicalData.pressureWaveData",
+    "NavierStokes.InitialPhysicalData.sourceStrip",
+    "NavierStokes.InitialPhysicalData.outerRadius",
+    "NavierStokes.PrimaryTargetBounds.rightRadius",
+    "NavierStokes.NominalConeAssembly.activeRight",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "actualStageEstimates",
+   "to": "exists_constructed_bounds",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.GluedStageEstimates.ActualRepresentations",
+    "NavierStokes.InitialPhysicalData.pressureWaveData",
+    "NavierStokes.InitialPhysicalData.pressure_support",
+    "NavierStokes.InitialPhysicalData.width_physical",
+    "NavierStokes.InitialPhysicalData.carrier_center",
+    "NavierStokes.InitialPhysicalData.selected_label",
+    "NavierStokes.InitialPhysicalData.selected",
+    "NavierStokes.InitialPhysicalData.active",
+    "NavierStokes.InitialPhysicalData.bandLabel",
+    "NavierStokes.InitialPhysicalData.SignedLabel",
+    "NavierStokes.ActualPrimaryBounds.SignedLabel",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Label",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty"
+   ]
+  },
+  {
+   "from": "actualStageEstimates",
+   "to": "forward_stresses_eq_profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.GluedStageEstimates.ActualRepresentations",
+    "NavierStokes.GluedStageEstimates.Representations",
+    "NavierStokes.GluedStageEstimates.pressure",
+    "NavierStokes.ActualStageEstimates.pressureInput",
+    "NavierStokes.ActualPhysicalStageBounds.actualCyclePressureInput",
+    "NavierStokes.ActualMeanPhysicalData.pressureIncrement_nativeJets",
+    "NavierStokes.ActualMeanPhysicalData.initialCycleData",
+    "NavierStokes.ActualMeanPhysicalData.initialized_overlap",
+    "NavierStokes.ActualInitialCoherence.initialized_on_overlap",
+    "NavierStokes.ActualInitialCoherence.initialized_band",
+    "NavierStokes.ActualInitialCoherence.seed_primitive",
+    "NavierStokes.ActualInitialCoherence.common_virtual_moving",
+    "NavierStokes.CommonBaseContext.context_stress_properties",
+    "NavierStokes.BaseContextAssembly.native_stress_properties",
+    "NavierStokes.BaseContextAssembly.virtualStress_movingSupport",
+    "NavierStokes.BaseContextAssembly.virtualStress_support",
+    "NavierStokes.FinalSlowBase.normalizedStress_zero_outside",
+    "NavierStokes.EntranceAlignedBase.modulated_normalizedTensor_zero",
+    "NavierStokes.EntranceAlignedBase.modulated_all_stress_support",
+    "NavierStokes.EntranceAlignedBase.modulated_stress_zero_right",
+    "NavierStokes.LeadingStressWeights.stress_zero_after",
+    "NavierStokes.LeadingStressWeights.modulated_terminal_stress",
+    "NavierStokes.LeadingStressWeights.nominal_terminal_stress"
+   ]
+  },
+  {
+   "from": "actualStageEstimates",
+   "to": "stageEstimates_of_component_bounds",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "clean_cone_of_components",
+   "to": "corrected_tail_cone",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exists_ordered_matching_continuation",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "exists_ordered_matching_continuation",
+   "to": "exists_activation_continuation",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exists_constructed_bounds",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "exists_constructed_bounds",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "exists_constructed_bounds",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "exists_constructed_bounds",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.modulation_after_entrance",
+    "NavierStokes.NominalConeAssembly.activeLeft",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "exists_constructed_bounds",
+   "to": "prepared",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exists_constructed_bounds",
+   "to": "exists_restricted_actual_bounds",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "step",
+   "to": "mean_gain_from_waves_of_cross_defects",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exists_candidate_witness_of_finite_stages",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.MixedCandidateAssembly.pressureStages",
+    "NavierStokes.FinalSlowBase.pressure",
+    "NavierStokes.FinalSlowBase.scales",
+    "NavierStokes.EntranceAlignedBase.scales",
+    "NavierStokes.EntranceAlignedBase.modulated_smooth",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "exists_candidate_witness_of_finite_stages",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.MixedCandidateAssembly.pressureStages",
+    "NavierStokes.FinalSlowBase.pressure",
+    "NavierStokes.FinalSlowBase.scales",
+    "NavierStokes.EntranceAlignedBase.scales",
+    "NavierStokes.EntranceAlignedBase.modulated_smooth",
+    "NavierStokes.EntranceAlignedBase.modulation_after_entrance",
+    "NavierStokes.NominalConeAssembly.activeLeft",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "exists_candidate_witness_of_finite_stages",
+   "to": "mixed_exists_force_with_consequences",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exists_activation_continuation",
+   "to": "true_cone_iff",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActivationContinuation.exists_comparable_ramp",
+    "NavierStokes.ActivationCone.natural_initial_activation",
+    "NavierStokes.ActivationCone.uniform_ramp_from_comparison"
+   ]
+  },
+  {
+   "from": "exists_activation_continuation",
+   "to": "exists_reference_bounds",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActivationContinuation.ordered_reference_preparation"
+   ]
+  },
+  {
+   "from": "corrected_tail_cone",
+   "to": "true_cone_iff",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.TailCone.cone_of_zero_bs",
+    "NavierStokes.ConeAlgebra.finite_amplitude_cone"
+   ]
+  },
+  {
+   "from": "exists_repair_cone",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.NominalProfile.resetCoefficients",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "stageEstimates_of_component_bounds",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCycleResidualBounds.PhysicalData",
+    "NavierStokes.ActualCycleResidualBounds.PhysicalFields",
+    "NavierStokes.FinalSlowBase.velocity",
+    "NavierStokes.FinalSlowBase.scales",
+    "NavierStokes.EntranceAlignedBase.scales",
+    "NavierStokes.EntranceAlignedBase.modulated_smooth",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "stageEstimates_of_component_bounds",
+   "to": "profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.GluedStageEstimates.Bound",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.h",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.outgoing"
+   ]
+  },
+  {
+   "from": "stageEstimates_of_component_bounds",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.ActualInitialization.initialCycleState",
+    "NavierStokes.ActualInitialization.initialState",
+    "NavierStokes.ActualInitialization.rankState",
+    "NavierStokes.ActualInitialization.temporalState",
+    "NavierStokes.ActualInitialization.primaryState",
+    "NavierStokes.ActualInitialization.sourceState",
+    "NavierStokes.ActualInitialization.primaryPiece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.piece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.chartCutoff",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.phases",
+    "NavierStokes.PrimaryGeometryAssembly.construction",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "stageEstimates_of_component_bounds",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.ActualInitialization.initialCycleState",
+    "NavierStokes.ActualInitialization.initialState",
+    "NavierStokes.ActualInitialization.rankState",
+    "NavierStokes.ActualInitialization.temporalState",
+    "NavierStokes.ActualInitialization.primaryState",
+    "NavierStokes.ActualInitialization.sourceState",
+    "NavierStokes.ActualInitialization.primaryPiece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.piece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.chartCutoff",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.phases",
+    "NavierStokes.PrimaryGeometryAssembly.construction",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "stageEstimates_of_component_bounds",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCycleResidualBounds.PhysicalData",
+    "NavierStokes.ActualPolarCoverage.nativeDomain",
+    "NavierStokes.ActualInitialization.geometry",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonGauge",
+    "NavierStokes.PrimaryTargetBounds.rightRadius",
+    "NavierStokes.NominalConeAssembly.activeRight",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "stageEstimates_of_component_bounds",
+   "to": "exists_constructed_bounds",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualCyclePreservation.state",
+    "NavierStokes.ActualInitialization.initialCycleState",
+    "NavierStokes.ActualInitialization.initialState",
+    "NavierStokes.ActualInitialization.rankState",
+    "NavierStokes.ActualInitialization.temporalState",
+    "NavierStokes.ActualInitialization.primaryState",
+    "NavierStokes.ActualInitialization.sourceState",
+    "NavierStokes.ActualInitialization.primaryPiece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.piece",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.chartCutoff",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.phases",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty"
+   ]
+  },
+  {
+   "from": "stageEstimates_of_component_bounds",
+   "to": "initialVelocity_rate",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualPhysicalStageBounds.represented_initial_rate"
+   ]
+  },
+  {
+   "from": "actual_data",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualParticularCycleData.Invariant",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonContext",
+    "NavierStokes.CommonBaseContext.context",
+    "NavierStokes.BaseContextAssembly.nativeContext",
+    "NavierStokes.BaseContextAssembly.context",
+    "NavierStokes.BaseContextAssembly.virtualStress",
+    "NavierStokes.BaseContextAssembly.rawStress",
+    "NavierStokes.FinalSlowBase.scales",
+    "NavierStokes.EntranceAlignedBase.scales",
+    "NavierStokes.EntranceAlignedBase.modulated_smooth",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "actual_data",
+   "to": "profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualParticularCycleData.Invariant",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonContext",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.upper",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.nominal"
+   ]
+  },
+  {
+   "from": "actual_data",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualParticularCycleData.Invariant",
+    "NavierStokes.ActualParticularCycleData.Index",
+    "NavierStokes.ActualInitialization.Index",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Label",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "actual_data",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualParticularCycleData.Invariant",
+    "NavierStokes.ActualParticularCycleData.Index",
+    "NavierStokes.ActualInitialization.Index",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Label",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Choice",
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "actual_data",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualParticularCycleData.Invariant",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.commonContext",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.upper",
+    "NavierStokes.NominalConeAssembly.activeRight",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "actual_data",
+   "to": "exists_constructed_bounds",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualParticularCycleData.Invariant",
+    "NavierStokes.ActualParticularCycleData.Index",
+    "NavierStokes.ActualInitialization.Index",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.Label",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty"
+   ]
+  },
+  {
+   "from": "exists_restricted_actual_bounds",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "exists_restricted_actual_bounds",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "exists_restricted_actual_bounds",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "exists_restricted_actual_bounds",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryTargetBounds.preparedCovariance",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.modulation_after_entrance",
+    "NavierStokes.NominalConeAssembly.activeLeft",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "exists_restricted_actual_bounds",
+   "to": "true_cone_iff",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryTargetBounds.exists_actual_bounds",
+    "NavierStokes.PrimaryTargetBounds.targetAmplitude_lower_all",
+    "NavierStokes.PrimaryTargetBounds.targetAmplitude_lower",
+    "NavierStokes.FinalSlowBase.leading_lowerBound",
+    "NavierStokes.FinalSlowBase.leading_weighted",
+    "NavierStokes.LeadingStressWeights.weighted_bounds",
+    "NavierStokes.LeadingStressWeights.logStress_ne_zero",
+    "NavierStokes.LeadingStressWeights.stress_ne_zero"
+   ]
+  },
+  {
+   "from": "exists_restricted_actual_bounds",
+   "to": "forward_stresses_eq_profile",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryTargetBounds.exists_actual_bounds",
+    "NavierStokes.PrimaryTargetBounds.targetAmplitude_lower_all",
+    "NavierStokes.PrimaryTargetBounds.targetAmplitude_lower",
+    "NavierStokes.FinalSlowBase.leading_lowerBound",
+    "NavierStokes.FinalSlowBase.leading_weighted",
+    "NavierStokes.LeadingStressWeights.weighted_bounds",
+    "NavierStokes.LeadingStressWeights.modulated_terminal_stress",
+    "NavierStokes.LeadingStressWeights.nominal_terminal_stress"
+   ]
+  },
+  {
+   "from": "exists_corrected_pulse_threshold",
+   "to": "corrected_pulse_cone",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "initialVelocity_rate",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualPhysicalStageBounds.initialVelocity",
+    "NavierStokes.ActualPhysicalStageBounds.initialPotential",
+    "NavierStokes.TailGaugePotential.finalPotential",
+    "NavierStokes.FinalSlowBase.scales",
+    "NavierStokes.EntranceAlignedBase.scales",
+    "NavierStokes.EntranceAlignedBase.modulated_smooth",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "initialVelocity_rate",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualPhysicalStageBounds.initialVelocity",
+    "NavierStokes.ActualPhysicalStageBounds.initialPotential",
+    "NavierStokes.TailGaugePotential.finalPotential",
+    "NavierStokes.FinalSlowBase.scales",
+    "NavierStokes.EntranceAlignedBase.scales",
+    "NavierStokes.EntranceAlignedBase.modulated_smooth",
+    "NavierStokes.EntranceAlignedBase.modulation_after_entrance",
+    "NavierStokes.NominalConeAssembly.activeLeft",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "initialVelocity_rate",
+   "to": "weighted_tail_bound",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.ActualBaseVelocityBounds.velocity_rate",
+    "NavierStokes.ActualBaseVelocityBounds.actual_bounded_rate",
+    "NavierStokes.BaseResidual.velocity_prefix_rate",
+    "NavierStokes.BaseResidual.potential_prefix_rate",
+    "NavierStokes.BaseResidual.cartesian_prefix_finiteJetRate",
+    "NavierStokes.BaseResidual.cartesian_fixed_prefix_bound",
+    "NavierStokes.SlowBorelBase.powered_fixed_prefix_bound",
+    "NavierStokes.SlowBorelBase.uncut_fixed_prefix_bound",
+    "NavierStokes.SlowBorelBase.ordinary_tail_bound",
+    "NavierStokes.DiagonalJetBounds.norm_tsum_sub_prefix_jet_le",
+    "NavierStokes.DiagonalJetBounds.scalar_tail_bound"
+   ]
+  },
+  {
+   "from": "canonical_current_values",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.CurrentSignedCurl.currentPressure",
+    "NavierStokes.ActualSignedPotentialCoherence.cylindricalPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.rescaledPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.pressureMode",
+    "NavierStokes.ActualSignedCoherence.copies",
+    "NavierStokes.ActualSignedStageControls.parameters",
+    "NavierStokes.PrimaryGeometryAssembly.angularMode",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "canonical_current_values",
+   "to": "profile",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.CurrentSignedCurl.currentPressure",
+    "NavierStokes.ActualSignedPotentialCoherence.cylindricalPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.rescaledPressureMode",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.h",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.outgoing"
+   ]
+  },
+  {
+   "from": "canonical_current_values",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.CurrentSignedCurl.currentPressure",
+    "NavierStokes.ActualSignedPotentialCoherence.cylindricalPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.rescaledPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.pressureMode",
+    "NavierStokes.ActualSignedCoherence.copies",
+    "NavierStokes.ActualSignedStageControls.parameters",
+    "NavierStokes.PrimaryGeometryAssembly.angularMode",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "canonical_current_values",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.CurrentSignedCurl.currentPressure",
+    "NavierStokes.ActualSignedPotentialCoherence.cylindricalPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.rescaledPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.pressureMode",
+    "NavierStokes.ActualSignedCoherence.copies",
+    "NavierStokes.ActualSignedStageControls.parameters",
+    "NavierStokes.PrimaryGeometryAssembly.angularMode",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "canonical_current_values",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.CurrentSignedCurl.currentPressure",
+    "NavierStokes.ActualSignedPotentialCoherence.cylindricalPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.rescaledPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.pressureMode",
+    "NavierStokes.ActualSignedCoherence.copies",
+    "NavierStokes.ActualSignedStageControls.parameters",
+    "NavierStokes.PrimaryGeometryAssembly.angularMode",
+    "NavierStokes.PrimaryGeometryAssembly.family",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.modulation_after_entrance",
+    "NavierStokes.NominalConeAssembly.activeLeft",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "canonical_current_values",
+   "to": "exists_constructed_bounds",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.CurrentSignedCurl.currentPressure",
+    "NavierStokes.ActualSignedPotentialCoherence.cylindricalPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.rescaledPressureMode",
+    "NavierStokes.ActualSignedPotentialCoherence.pressureMode",
+    "NavierStokes.ActualSignedCoherence.copies",
+    "NavierStokes.ActualSignedStageControls.parameters",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice",
+    "NavierStokes.CorrectionInitialization.ActualPrimary.choice_nonempty"
+   ]
+  },
+  {
+   "from": "prepared",
+   "to": "hierarchy",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.alignedCoefficients",
+    "NavierStokes.EntranceAlignedBase.smallZeroOrder",
+    "NavierStokes.EntranceAlignedBase.zero_coefficients",
+    "NavierStokes.NaturalCoefficientBridge.fromNatural_coefficients_zero",
+    "NavierStokes.NaturalCoefficientBridge.hierarchy_flux_zero"
+   ]
+  },
+  {
+   "from": "prepared",
+   "to": "axial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "prepared",
+   "to": "theta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.ProfileSpectralCone.stressVector"
+   ]
+  },
+  {
+   "from": "prepared",
+   "to": "correctionIteration_norm_le",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryGeometryAssembly.Prepared",
+    "NavierStokes.PrimaryGeometryAssembly.shear",
+    "NavierStokes.PrimaryGeometryAssembly.leadingFrequency",
+    "NavierStokes.FinalSlowBase.coefficients",
+    "NavierStokes.EntranceAlignedBase.modulatedCoefficients",
+    "NavierStokes.EntranceAlignedBase.modulation_after_entrance",
+    "NavierStokes.NominalConeAssembly.activeLeft",
+    "NavierStokes.NominalProfile.Witness",
+    "NavierStokes.NominalProfile.SmallDebt",
+    "NavierStokes.NominalProfile.resetSolver",
+    "NavierStokes.NominalProfile.resetSolver_exists",
+    "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+    "NavierStokes.UniformAngularReset.exists_smooth_solver_on_ball",
+    "NavierStokes.MomentRepair.exists_unique_small_correction"
+   ]
+  },
+  {
+   "from": "prepared",
+   "to": "true_cone_iff",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryGeometryAssembly.exists_prepared",
+    "NavierStokes.AlignedProfileSpectralCone.modulated_representative_bounds",
+    "NavierStokes.AlignedProfileSpectralCone.exists_reference_direction",
+    "NavierStokes.AlignedProfileSpectralCone.exists_closed_direction",
+    "NavierStokes.ProfileSpectralCone.profile_spectral_cones",
+    "NavierStokes.ProfileSpectralCone.spectral_cones_of_trueCone"
+   ]
+  },
+  {
+   "from": "prepared",
+   "to": "weighted_tail_bound",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryGeometryAssembly.exists_prepared",
+    "NavierStokes.BaseChartJets.exists_actual_positive_charts",
+    "NavierStokes.BaseChartJets.actual_estimates",
+    "NavierStokes.BaseChartJets.actual_error_envelopes",
+    "NavierStokes.SlowBorelBase.normalized_tangential_bounds",
+    "NavierStokes.SlowBorelBase.normalized_correction_smul_inner",
+    "NavierStokes.SlowBorelBase.normalized_correction_bound",
+    "NavierStokes.SlowBorelBase.blown_tail_bound",
+    "NavierStokes.DiagonalJetBounds.norm_tsum_sub_prefix_jet_le",
+    "NavierStokes.DiagonalJetBounds.scalar_tail_bound"
+   ]
+  },
+  {
+   "from": "prepared",
+   "to": "forward_stresses_eq_profile",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.PrimaryGeometryAssembly.exists_prepared",
+    "NavierStokes.AlignedProfileSpectralCone.modulated_representative_bounds",
+    "NavierStokes.AlignedProfileSpectralCone.exists_reference_direction",
+    "NavierStokes.AlignedProfileSpectralCone.exists_closed_direction",
+    "NavierStokes.LeadingStressWeights.outer_direction_positive",
+    "NavierStokes.LeadingStressWeights.modulated_terminal_stress",
+    "NavierStokes.LeadingStressWeights.nominal_terminal_stress"
+   ]
+  },
+  {
+   "from": "exists_entranceProfile",
+   "to": "profile_gt_quarter",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "NavierStokes.NaturalEntrance.exists_coefficientProfile",
+    "NavierStokes.NaturalEntrance.coefficient_phi_lower",
+    "NavierStokes.AxisReference.positive_of_uniformMixedError",
+    "NavierStokes.AxisReference.referenceCoefficients_gt_quarter"
+   ]
+  }
+ ],
+ "fragments": [
+  {
+   "source": "docstrings",
+   "nodes": [
+    "navier_stokes_breakdown_R3"
+   ],
+   "text": "(C) Breakdown of Navier–Stokes solutions on ℝ³."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "navier_stokes_breakdown_periodic"
+   ],
+   "text": "(D) Breakdown of Navier–Stokes solutions on ℝ³/ℤ³."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "ForceConditionDecay"
+   ],
+   "text": "Force conditions for the Navier-Stokes problem on all of $\\mathbb{R}^n$.\n\nThe force must be smooth and decay faster than any polynomial\nin both space and time (condition 5 in Fefferman's paper)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "InitialVelocityConditionDecay"
+   ],
+   "text": "Initial velocity conditions for the Navier-Stokes problem on all of $\\mathbb{R}^n$.\n\nIn addition to being smooth and divergence-free, the velocity must decay\nfaster than any polynomial at spatial infinity (condition 4 in Fefferman's paper).\n\nThis condition ensures the velocity field has finite energy and reasonable\nbehavior as $\\lVert x \\rVert \\to \\infty$."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "NavierStokesExistenceAndSmoothnessRn"
+   ],
+   "text": "A solution to the Navier-Stokes equations on all of $\\mathbb{R}^n$ with appropriate\ndecay and energy bounds.\n\nIn addition to the basic solution properties, we require:\n- The velocity is in $L^2$ at each time $t \\ge 0$ (finite kinetic energy)\n- The total energy remains bounded for all time (condition 7)"
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "ForceConditionPeriodic"
+   ],
+   "text": "Force conditions for the periodic Navier-Stokes problem on\n$\\mathbb{R}^n/\\mathbb{Z}^n$.\n\nThe force must be smooth, 1-periodic in space, and decay in time\n(conditions 8, part 1 and 9 in Fefferman's paper)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "InitialVelocityConditionPeriodic"
+   ],
+   "text": "Initial velocity conditions for the periodic Navier-Stokes problem on\n$\\mathbb{R}^n/\\mathbb{Z}^n$.\n\nThe velocity must be smooth, divergence-free, and 1-periodic in each coordinate\n(condition 8, part 1 in Fefferman's paper)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "NavierStokesExistenceAndSmoothnessPeriodic"
+   ],
+   "text": "A solution to the Navier-Stokes equations on the $n$-torus $\\mathbb{R}^n/\\mathbb{Z}^n$.\n\nThe velocity must be 1-periodic in each spatial direction for all times (condition 10).\nThe pressure is also required to be 1-periodic, following the errata appended to the\nClay problem statement."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "periodic_corollary"
+   ],
+   "text": "The full periodic corollary is unconditional for every positive\nviscosity. The affine parabolic clock preserves singular time exactly one."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "GlobalFiniteEnergySolution"
+   ],
+   "text": "A global smooth solution with uniformly bounded kinetic energy for the\ngiven viscosity and the given force, starting from the same zero datum.\n\nThere are no support, periodicity, pressure-growth, derivative-growth, or energy\ninequality assumptions on a competitor. The square-integrability requirement\nand its uniform energy bound use all of R³ and all nonnegative times."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_reference_bounds"
+   ],
+   "text": "Lemma 5.2 for the actual reference path and its literal histories.\nThe bounded jet constants and the scale threshold precede Λ; the pressure\nnormalization threshold precedes C; the short cutoff time is chosen last.\nNo source estimate, stock estimate, or cone condition is an input."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "true_cone_iff"
+   ],
+   "text": "Lemma 3.5: the full square-root criterion is equivalent to the quadratic test."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "weighted_tail_bound"
+   ],
+   "text": "The scalar tail bound printed in Lemma 11.3, valid uniformly for every\n`0 < q ≤ 1`. The sum indexes the tail by `j = J + 1 + n`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "CandidateProperties"
+   ],
+   "text": "The properties of the constructed fields in Theorem 1.1. The same single\ncompact set `K` contains both spatial supports for every `0 ≤ t < 1`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "theorem_1_1"
+   ],
+   "text": "Theorem 1.1, with all properties of the same velocity, pressure, force,\nand compact support witnessed simultaneously, for every positive viscosity."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "axial"
+   ],
+   "text": "The coefficient of the axial radial stress in Proposition 3.2."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "profile_gt_quarter"
+   ],
+   "text": "Positivity on the entire axis interval requested in Proposition 5.1,\nfor the leading profile rather than its nonlinear perturbation."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "SpeedUnboundedAtOne"
+   ],
+   "text": "Pointwise unbounded speed in every left neighborhood of time one. For the\ncontinuous, compactly supported spatial slices in `CandidateProperties`, this\nexpresses the L∞ blow-up assertion of Theorem 1.1."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "breakdownStatement"
+   ],
+   "text": "The full assertion of Theorem 1.1: at every positive viscosity there is a\ncandidate whose same prescribed force and zero datum have no global smooth\nsolution with uniformly bounded kinetic energy. This is a target proposition,\nnot an asserted theorem."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "theta"
+   ],
+   "text": "The coefficient of the angular radial stress in Proposition 3.2."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "correctionIteration_norm_le"
+   ],
+   "text": "The quantitative hypotheses in Lemma 3.7 make the correction ball invariant."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "theorem_1_1_with_initial_rest"
+   ],
+   "text": "The full paper conclusion, together with the initial time interval on\nwhich the constructed velocity is at rest. No construction hypotheses remain."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_certificate"
+   ],
+   "text": "Any one prepared outgoing profile has a nominal witness with the\ncomplete actual cone certificate. No cone or matching-debt assumption is\nadded to the prepared profile."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_prepared"
+   ],
+   "text": "Select the reset bound and exponent together, respecting the clean-cone\ncap before constructing the profile. No existing exponent is changed later."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "state_runInvariant"
+   ],
+   "text": "Every stage belongs to the same fixed construction, with no wave,\nregularity, covariance, or periodicity output supplied as an assumption."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "preparedWitness_exists"
+   ],
+   "text": "The final `j`, axis preparation, scale, normalization and continuation\nare chosen in their required order. The incoming cone witness remains part\nof the output, rather than being replaced by unrelated fields."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "forward_stresses_eq_profile"
+   ],
+   "text": "Joint closure in log radius and parameter includes the switch-attachment\npoint and both parameter endpoints, without evaluating physical coordinates\nat the singular time `t=1`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_ordered_prepared_continuation"
+   ],
+   "text": "Ordered common-witness selection. The repair tolerance and requested\nfinite jet order are fixed before `j`; the source and endpoint scales are\nfixed before `C`. Every sufficiently large `C` works. The same entrance\nprofile then supports every later finite control order and tolerance."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "actualStageEstimates"
+   ],
+   "text": "The actual glued current-band rates, native signed/mean data, and\nexact finite-prefix realizations supply the complete mixed-stage record.\nNo physical derivative estimate is a premise of this constructor."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "clean_cone_of_components"
+   ],
+   "text": "Join the proved intervals without choosing another reset or amplitude."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_ordered_matching_continuation"
+   ],
+   "text": "Ordered existence with the exact entrance profile produced by the actual\nactivation-continuation theorem.  The profile is chosen before the final\ncontrol order and tolerance.  The same controls retain the continuation cone,\nthe physical and logarithmic estimates, and the matching-debt bounds."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_constructed_bounds"
+   ],
+   "text": "The source profile supplies the whole geometry.  There is no extra\ntarget orientation, determinant, inverse-weight or ODE-error input."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "step"
+   ],
+   "text": "The complete analytic step, with actual covariance estimates,\nfinite-head cross defects, temporal/rank reconstruction, and all error\nbookkeeping derived in the proof."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_candidate_witness_of_finite_stages"
+   ],
+   "text": "This has the original finite-stage obligations, with arbitrary physical\npotential increments and their primitive local axis zero germs.  It returns\nthe same selected schedule, exact mixed fields and full force consequences."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_activation_continuation"
+   ],
+   "text": "The actual relaxed continuation through `X = 110`, with the order\n`Λ`, then `C`, then the small cutoff/activation/ramp parameters.  No source,\nstock closeness or cone inequality is an input to this theorem."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "mean_gain_from_waves_of_cross_defects"
+   ],
+   "text": "The complete measured-mean gain for `next`. The signed family is\ncomputed from this cycle's actual particular, tangent, and curl blocks;\nits first covariance estimate is derived from the same finite labels."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "corrected_tail_cone"
+   ],
+   "text": "All quantities are those of the corrected profile and its actual integral\nhistories. The scalar smallness conditions are arranged by the thresholds below."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "mixed_exists_force_with_consequences"
+   ],
+   "text": "The exact mixed assembly inputs produce one force carrying all the\nlifespan, Sobolev, and full force-jet conclusions.  Nothing is assumed about\nthe output force, the infinite-time PDE, or the Sobolev embedding."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_repair_cone"
+   ],
+   "text": "Actual relaxed cone on the complete closed physical restore/repair\nannulus, with a tolerance and radius floor depending only on `F`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "stageEstimates_of_component_bounds"
+   ],
+   "text": "The residual floor is fixed to the next band.  Only exact physical\nrealizations of finite prefixes enter the residual part of the proof."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "actual_data"
+   ],
+   "text": "Every field is derived for the literal particular construction from\nthe incoming analytic invariant and its separately tracked periods."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_restricted_actual_bounds"
+   ],
+   "text": "A single final band threshold suffices.  Restriction retains the\noriginal representative, carrier and phase on each surviving label."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_corrected_pulse_threshold"
+   ],
+   "text": "One threshold is chosen after the fixed prefix and reset constant.\nIt works for every supplied reset witness, keeps its actual energy-closing\namplitude, and is uniform over the full pulse and the physical parameter band."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "corrected_pulse_cone"
+   ],
+   "text": "The full actual pulse cone for the same corrected amplitude and reset\nwitness as the global schedule. No stress or cone estimate is assumed."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "initialVelocity_rate"
+   ],
+   "text": "The true-domain initialization has the same fixed loss as the prior\nphysical-background calculation, using the minimum of the two stream classes."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "canonical_current_values"
+   ],
+   "text": "The physical copy sum has the current-band value.  The last conclusion\nis complex-valued: it justifies truncating the original complex sum before\ntaking real parts."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "prepared"
+   ],
+   "text": "A selected, fully constructed datum.  The caller supplies no local\nbase bound, eigenpair estimate, or phase comparison."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exists_entranceProfile"
+   ],
+   "text": "A single large scale works for every subsequent sufficiently large\nnormalization. Both choices are made from the constructed analytic inputs."
+  },
+  {
+   "source": "paper",
+   "chapters": [
+    "statement"
+   ],
+   "text": "The paper's main theorem: for every positive viscosity there are a smooth, compactly supported force and a solution starting from rest whose kinetic energy stays bounded while its maximum speed becomes unbounded as time approaches 1. It derives the two breakdown alternatives of the Clay problem: on the whole space (no global smooth solution with bounded energy) and, in Section 10.5, on the torus by periodising the construction (Corollary 10.6).",
+   "note": "paraphrase of the paper"
+  },
+  {
+   "source": "paper",
+   "chapters": [
+    "leading"
+   ],
+   "text": "The construction starts from an axisymmetric flow that concentrates at the origin at time 1, with a thin core and a growing swirl. In similarity variables the profile equations are solved so that the momentum residual is the divergence of a stress supported in an annulus and lying in an admissible cone (Lemma 4.5 gives an equivalent test for the cone). Five cumulative radial integrals are matched so that the profile joins a heat-equation exterior (Theorem 4.6, with Appendices A-C: moment matching, the analytic profile near the axis and its continuation, and the realisation of the cone).",
+   "note": "paraphrase of the paper"
+  },
+  {
+   "source": "paper",
+   "chapters": [
+    "base"
+   ],
+   "text": "Section 5 corrects the base flow to every order: the order-n coefficients are solved near the axis (Lemma 5.1), five moment integrals are cancelled while keeping the stress in the annulus (Lemma 5.2), all orders are built by induction (Proposition 5.3) and summed with cutoffs that keep the velocity divergence-free (Lemma 5.4), giving smooth axisymmetric base fields whose residual is a stress divergence plus a flat error (Proposition 5.5).",
+   "note": "paraphrase of the paper"
+  },
+  {
+   "source": "paper",
+   "chapters": [
+    "pulses"
+   ],
+   "text": "Sections 6-7 insert two families of oscillatory pulses, supported on separated rectangles of an auxiliary torus, which take energy from the shear of the background and decay by viscosity. Their amplitudes are chosen so that the averaged momentum flux (covariance) of the pulses equals the required annular stress (Propositions 7.5 and 7.6), and an exact curl construction keeps the velocity divergence-free (Lemma 7.7).",
+   "note": "paraphrase of the paper"
+  },
+  {
+   "source": "paper",
+   "chapters": [
+    "cycle"
+   ],
+   "text": "Sections 8-9 iterate correction cycles. Mean corrections with compact support fix three compatibility defects in the integrated equations (Section 8); each full cycle improves the order of the residual by one tenth while preserving bounds and moments (Proposition 9.6); all partial sums live on one common domain (Lemma 9.7) with physical derivative bounds (Lemma 9.8), and summing the corrections with cutoffs gives smooth divergence-free local fields that still blow up (Proposition 9.9).",
+   "note": "paraphrase of the paper"
+  },
+  {
+   "source": "paper",
+   "chapters": [
+    "force"
+   ],
+   "text": "Section 10 localises the fields in space and time (Proposition 10.1), extends the residual to a smooth compactly supported force on the whole half-line of times (Lemmas 10.2-10.3), bounds the energy and dissipation (Lemma 10.4) and shows that any smooth solution with the same force, zero datum and bounded energy agrees with the constructed one before time 1 (Lemma 10.5), which contradicts the blowup.",
+   "note": "paraphrase of the paper"
+  }
+ ],
+ "stats": {
+  "closure": 18378,
+  "cited": 11
+ },
+ "notice": "This blueprint was written by a language model from OpenAI's Lean proof of finite-time blowup for the Navier–Stokes equations with smooth forcing (cases (C) and (D) of the Clay problem), with the code's docstrings and a paraphrase of the paper as context. The proof was produced by AI agents and has not been peer reviewed. The results were chosen from the dependency graph of the code; each statement was compared with its Lean statement by a second model. A result is marked formalised when its Lean source contains no sorry, admit or axiom; greenprint did not build the code.",
+ "home": "https://openai.com/index/navier-stokes-solution/"
+}

@@ -1,0 +1,10 @@
+{
+ "title": "Bounds on the reference path",
+ "statement": "Let $d$ be analytic inputs for $(h,j,\\sigma,P_0)$ with $(h,j)$ small parameters, $\\sigma>0$, $P_0$ smooth, $\\nu>0$, and assume the cutoff condition (for $\\eta\\in[-1,1]$, $|Z_{h,j,P_0}(\\eta)|\\le\\nu$ implies $\\chi_{h,j,\\sigma}(\\eta)>\\frac{99}{100}$). There is $M>0$ such that for every $\\Lambda\\ge M$ there is $C_0>0$ such that for every $C\\ge C_0$ there are an entrance profile $E$ for $(d,\\Lambda,C)$ and $r>0$ such that for every $\\delta\\in(0,r)$ one has $2\\delta<$ the ramp limit of the reference path and the reference bounds on the holding interval hold for $E$'s profile (\\texttt{ReferenceBoundsOnHold}).",
+ "proof": "Take the ordered jet bounds of the reference path and a uniform threshold for the source $Q$ (lemmas of the code), an entrance profile from \\ref{exists_entranceProfile}, and a short cutoff time chosen last; the scale threshold is the largest of the thresholds found, and the pressure normalisation threshold is chosen before $C$. No source, stock or cone estimate is an input.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

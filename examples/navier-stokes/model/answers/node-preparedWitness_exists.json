@@ -1,0 +1,9 @@
+{
+ "title": "Prepared witnesses for outgoing profiles",
+ "statement": "Let $F$ be an outgoing profile with amplitude parameter $P\\ge2$ and $h\\le\\frac1{1000}$, let $N\\ge1$, $\\delta>0$ and a radius floor be given. Then the type \\texttt{PreparedWitness}$(F,N,\\delta,\\text{radius floor})$ of the code is nonempty: the final $j$, the axis preparation, the scale, the normalisation and the continuation can be chosen, in this order, so that the incoming cone witness is kept.",
+ "proof": "Take $\\rho$ and $j_{\\mathrm{cap}}$ from \\ref{exists_ordered_prepared_continuation}, and set $j=\\min(j_{\\mathrm{cap}}/2,\\frac1{2000})$, so that $(h,j)$ are small parameters. Prepare the axis with a cutoff margin (a lemma of the code), then choose the scale $\\Lambda$ and the normalisation $C$ large enough, and the continuation provided by the ordered continuation theorem.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

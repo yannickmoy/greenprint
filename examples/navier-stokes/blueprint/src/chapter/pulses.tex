@@ -1,0 +1,66 @@
+\chapter{Oscillatory pulses and their momentum flux}
+\label{chapter:pulses}
+
+A symmetric flow cannot cancel the leftover stress on its own. The proof therefore adds many small fast oscillations, called pulses. Each pulse draws energy from the shearing of the background flow and is then damped by viscosity. Their amplitudes are tuned so that their averaged momentum flux equals the stress that must be removed. This chapter gathers the bounds that make the pulses do exactly that, uniformly over all scales. In the paper, this is the auxiliary torus and the oscillatory pulses.
+
+\begin{lemma}[Zero-order bounds for the constructed pulses]
+\label{exists_constructed_bounds}
+\lean{NavierStokes.PrimaryTargetBounds.exists_constructed_bounds}
+\leanok
+\uses{axial, correctionIteration_norm_le, hierarchy, theta}
+Assume that the leading stress weights of $v$ lie in the full admissible cone (\texttt{FullTrueCone}~$v$). Let $\text{upper}\in\mathbb{R}$, $B\in\mathbb{N}$, $r_0>0$ with twice the active right edge at most the box radius at $\text{upper}$, $N_0\in\mathbb{N}$, and two plane vectors $v_r,v_t$ with $v_{r,1}v_{t,2}-v_{r,2}v_{t,1}\neq0$. Then there are a prepared datum $a$ (of type \texttt{Prepared}$(H,v,\text{upper},B,r_0,N_0)$) and constants $g>0$ (determinant gap), $e\ge1$ (entry bound) and $\ell>0$ (inverse lower bound) such that for every index $L$ of the band $a.N$ and every slow point $p$ in the positive part of the reference set and in the carrier of $L$, the zero-order bounds (\texttt{ZeroOrderBounds}) hold at scale $\sqrt{S(\text{band of }L)}$ with constants $g,e,\ell$, for the moving weight at $p$, the prepared covariance of the pulses at $(L,p)$, and the actual target stress at $p$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{exists_restricted_actual_bounds, prepared}
+Take the prepared datum of \ref{prepared}, then the final band threshold of \ref{exists_restricted_actual_bounds}, and restrict the datum to that band. The source profile supplies the whole geometry; no target orientation, determinant, inverse weight or ODE error is an input.
+\end{proof}
+
+\begin{lemma}[One band threshold for the covariance bounds]
+\label{exists_restricted_actual_bounds}
+\lean{NavierStokes.PrimaryTargetBounds.exists_restricted_actual_bounds}
+\leanok
+\uses{axial, correctionIteration_norm_le, hierarchy, theta}
+Assume \texttt{FullTrueCone}~$v$, let $a$ be a prepared datum, $v_r,v_t$ plane vectors with $v_{r,1}v_{t,2}-v_{r,2}v_{t,1}\neq0$, and $r_0>0$. There are $N\ge a.N$ and constants $g>0$, $e\ge1$, $\ell>0$ such that for every index $L$ of band $N$ and every slow point $p$ in the positive part of the reference set and in the carrier of $L$, the zero-order bounds hold at scale $\sqrt{S(\text{band of }L)}$ with $g,e,\ell$, for the moving weight at $p$, the prepared covariance of the datum restricted to band $N$ at $(L,p)$, and the actual target at $p$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{forward_stresses_eq_profile, true_cone_iff}
+The bounds for the unrestricted datum hold beyond some band by a lemma of the code (which uses the cone test \ref{true_cone_iff} and the identification of stresses \ref{forward_stresses_eq_profile}); restriction to a later band keeps the representative, carrier and phase of each surviving label, so the covariance is unchanged and the same constants work.
+\end{proof}
+
+\begin{lemma}[One threshold for the pulse cone]
+\label{exists_corrected_pulse_threshold}
+\lean{NavierStokes.PulseCone.exists_corrected_pulse_threshold}
+\leanok
+For all $P>0$, $m$ and $K>0$ there is $\lambda_0>0$ such that for all tail data $d$ with amplitude parameter $P$, parameter $m$, waiting length $60\log(1/\lambda)$, $\lambda<\lambda_0$ and $h\le\lambda/100000$, every reset witness $w$ for $d$ with constant $K$, and all $\eta,y$ with $|\eta|\le1$ and $0\le y\le$ the pulse length, the pulse cone holds for $w$ and the corrected pulse amplitude at $(s_{\mathrm{pulse}}+y,\eta)$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{corrected_pulse_cone}
+Choose $\lambda_0$ as the minimum of thresholds for the pulse budget, for the amplitude rate and for the angular error constant (lemmas of the code), so that the numerical conditions of \ref{corrected_pulse_cone} hold; then apply it. The threshold is uniform over the reset witnesses and the parameter band.
+\end{proof}
+
+\begin{lemma}[The pulse cone]
+\label{corrected_pulse_cone}
+\lean{NavierStokes.PulseCone.corrected_pulse_cone}
+\leanok
+Let $d$ be tail data and $w$ a reset witness with constant $K>0$. Assume the waiting length is $60\log(1/\lambda)$, $\lambda\le\frac1{100000}$, $h\le\lambda/100000$, the combined scale of the corrected amplitude is at most $\frac1{1000}$, the angular error constant times $\lambda^{27}$ is at most $\frac14$, and the corrected pulse budget is at most $\frac1{100}$. Then for $|\eta|\le1$ and $0\le y\le$ the pulse length, the pulse cone holds for $w$ and its corrected amplitude at $(s_{\mathrm{pulse}}+y,\eta)$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The corrected amplitude satisfies its specification (energy closing and size bounds) under these conditions; bound it and its derivative on the pulse, then control the direction ratio and the angular errors, which places the stress in the cone. No stress or cone estimate is assumed.
+\end{proof}
+
+\begin{definition}[The prepared pulse datum]
+\label{prepared}
+\lean{NavierStokes.PrimaryGeometryAssembly.prepared}
+\leanok
+\uses{axial, correctionIteration_norm_le, forward_stresses_eq_profile, hierarchy, theta, true_cone_iff, weighted_tail_bound}
+Given \texttt{FullTrueCone}~$v$, $\text{upper}\in\mathbb{R}$, $B\in\mathbb{N}$, $r_0\in\mathbb{R}$ with twice the active right edge at most the box radius at $\text{upper}$, and $N_0\in\mathbb{N}$, \texttt{prepared} is a datum of type \texttt{Prepared}$(H,v,\text{upper},B,r_0,N_0)$, chosen (by the axiom of choice) from the nonempty type given by a lemma of the code: a fully constructed selection of the smooth summed base, its representatives and the pulse geometry.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

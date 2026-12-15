@@ -1,0 +1,9 @@
+{
+ "title": "A Clay solution on the whole space",
+ "statement": "For $\\nu$, $u_0$, $f$, a velocity $v:\\mathbb{R}^n\\times\\mathbb{R}\\to\\mathbb{R}^n$ and a pressure $p:\\mathbb{R}^n\\times\\mathbb{R}\\to\\mathbb{R}$, \\texttt{NavierStokesExistenceAndSmoothnessRn} holds when:\n\\begin{itemize}\n\\item for all $x$ and $t\\ge0$, ${}^{}$$\\partial_t v+(v\\cdot\\nabla)v=\\nu\\Delta v-\\nabla p+f$ at $(x,t)$, with the time derivative taken within $[0,\\infty)$ (one-sided at $t=0$);\n\\item $\\nabla\\cdot v(\\cdot,t)=0$ for all $t\\ge0$, and $v(x,0)=u_0(x)$ for all $x$;\n\\item $v$ and $p$ are smooth on $\\mathbb{R}^n\\times[0,\\infty)$;\n\\item $v(\\cdot,t)\\in L^2$ for every $t\\ge0$, and there is $E$ with $\\int_{\\mathbb{R}^n}\\|v(x,t)\\|^2\\,dx<E$ for all $t\\ge0$.\n\\end{itemize}",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

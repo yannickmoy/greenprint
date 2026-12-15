@@ -1,0 +1,9 @@
+{
+ "title": "The axial stress coefficient",
+ "statement": "For a parameter $h$ and a point $w=(w_1,w_2)$ of the similarity variables,\n\\[\\mathrm{axial}(h,w)=\\sqrt{2w_1}\\,\\Bigl(\\partial_XU(w)+\\frac{\\mathrm{axialLag}(h,w)}{2L(h,w_2)}\\Bigr),\\]\nwhere $P$ is any profile family of the code (a section variable), $U$ its axial profile, $\\mathrm{axialLag}$ its axial lag term and $L$ the code's length function. It is the coefficient of the axial radial stress of the leading flow.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

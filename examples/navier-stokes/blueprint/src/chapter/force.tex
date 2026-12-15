@@ -1,0 +1,51 @@
+\chapter{Localisation, forcing and whole-space breakdown}
+\label{chapter:force}
+
+The last chapter makes the construction global. The local flow is cut off in space and time. Whatever remains of its error is declared to be the force, and the code proves that this force is smooth, has compact support and decays with all its derivatives. Two facts complete the proof. The energy of the constructed flow stays bounded. Any other smooth solution with the same force, starting at rest and with bounded energy, would have to coincide with the constructed flow before time $1$, which is impossible because the constructed flow blows up there. In the paper, this is the localisation and forcing section.
+
+\begin{lemma}[The candidate exists]
+\label{witness}
+\lean{NavierStokes.ActualCandidateAssembly.witness}
+\leanok
+\uses{actual_data, axial, correctionIteration_norm_le, exists_constructed_bounds, forward_stresses_eq_profile, hierarchy, profile, state_runInvariant, theta, true_cone_iff, weighted_tail_bound}
+For all $B,N_0\in\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry, the candidate witness \texttt{Witness}$(B,N_0)$ of the code exists: the selected schedule, the exact mixed fields built from it, and a force with all the consequences required for the main theorem.
+\provenance{the Lean code; Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{estimates, exists_candidate_witness_of_finite_stages}
+Apply \ref{exists_candidate_witness_of_finite_stages} to the initial and positive potentials, direct data, initial and positive pressures, and the stage estimates \ref{estimates}, together with their support, extension and axis conditions.
+\end{proof}
+
+\begin{lemma}[From finite stages to a candidate]
+\label{exists_candidate_witness_of_finite_stages}
+\lean{NavierStokes.GermCandidateAssembly.exists_candidate_witness_of_finite_stages}
+\leanok
+\uses{correctionIteration_norm_le, hierarchy}
+Fix a nominal witness with a cone certificate $H$ and a modulation witness $v$ (section data of the code). Form the potential series whose term $0$ is the final slow-base potential (determined by $H$, $v$, $\text{upper}$ and the band floor) plus a given initial velocity, and whose term $j+1$ is a given stage $j$; form the pressure series in the same way from the final slow-base pressure, an initial pressure and pressure stages. Given $\text{upper}$, a band floor, $q_{\mathrm{big}}>0$, the initial velocity and velocity stages, angular diagonal data $D$, initial and stage pressures, the mixed stage estimates for these series (with the direct angular series of $D$), shrinking support on the sublevel sets for all of them, one-sided extensions of every term of the three series at every point $x$ with $x_3\neq0$ and $\mathrm{endpointRoot}(2h,x_3)<q_{\mathrm{big}}$ (points near the plane $x_3=0$ but off it), and vanishing near the axis $x_1=x_2=0$ (inside the local domain) for the initial velocity and the stages: there is a selected schedule $a:\mathbb{N}\to\mathbb{N}$ such that the series summed with this schedule give a velocity, pressure and force $F$ with the conclusions of \ref{mixed_exists_force_with_consequences}: the candidate properties and the consequences of the code, smoothness of $F$, blow-up of the $\dot H^3$ norm as $t\to1^-$, decay of every derivative of $F$ faster than any power of $1+t$, and the values of the derivatives of $F$ at $t=1$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{mixed_exists_force_with_consequences}
+Select the schedule from the stage estimates, form the mixed fields, check smoothness, divergence-freeness and the vanishing of the residual jets at the singular time, and apply \ref{mixed_exists_force_with_consequences}.
+\end{proof}
+
+\begin{lemma}[The force and its consequences]
+\label{mixed_exists_force_with_consequences}
+\lean{NavierStokes.CandidateConsequences.mixed_exists_force_with_consequences}
+\leanok
+Let $A,v$ be velocity fields and $p$ a pressure field, all smooth for $t<1$. Assume the cut potential of $v$ is divergence-free for $t<1$, every derivative of the original residual of the mixed periodic assembly tends to $0$ as $(t,x)\to(1,0)$ with $t<1$, the three fields have extensions away from the singular set, and the speed on the axis, $\|u(t,0)\|$ for the mixed velocity $u$, tends to $+\infty$ as $t\to1^-$. Then there is a force $F$ such that:
+\begin{enumerate}
+\item the time-activated periodic velocity and pressure and $F$ have the candidate properties, and $F$ is smooth;
+\item the consequences of the code hold for them;
+\item the $\dot H^3$ norm of the velocity tends to $+\infty$ as $t\to1^-$;
+\item for all $m$ and $K\ge0$ there is $C>0$ with every $m$-th derivative of $F$ along coordinate directions bounded by $C(1+t)^{-K}$ for $t\ge0$;
+\item at $t=1$, every derivative of $F$ equals the boundary limit of the assembly.
+\end{enumerate}
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+A lemma of the code gives the force $F$ with the candidate properties and the boundary jets; the consequences follow from the candidate properties, the blow-up of the $\dot H^3$ norm from the blow-up of the speed on the axis, and the decay of all derivatives of $F$ from its construction. Nothing is assumed about the output force, the equations for all times, or the Sobolev embedding.
+\end{proof}

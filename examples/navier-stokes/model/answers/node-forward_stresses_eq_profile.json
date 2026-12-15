@@ -1,0 +1,9 @@
+{
+ "title": "The forward stresses are those of the profile",
+ "statement": "Let $F$ be a profile satisfying the outgoing specification with bound $B$, and $w$ a compensation witness for $F$ with radius $X_R$ and constant $C$. For every $y$ with $y$ at least the terminal start of $F$ and every $\\eta$ in the parameter domain of the heated outgoing profile:\n\\begin{enumerate}\n\\item the forward angular stress at $(y,\\eta)$ equals the profile's angular stress at the corresponding profile point,\n\\item the forward axial stress equals the profile's axial stress,\n\\item the radial quantity $A$ of the heat switch equals the profile speed,\n\\end{enumerate}\nall computed with the normalisation and shift attached to $(F,X_R)$.",
+ "proof": "The identities hold on the open set $\\{y>\\text{terminal start}\\}\\times(-1,1)$ by a lemma of the code (agreement of forward and backward histories in the interior). Both sides are continuous on the closed log-domain, and the closed set $\\{y\\ge\\text{terminal start}\\}\\times[-1,1]$ lies in the closure of the open one, so the identities extend to it, including the switch point and the parameter endpoints, without evaluating anything at the singular time.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

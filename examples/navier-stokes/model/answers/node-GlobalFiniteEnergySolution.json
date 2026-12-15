@@ -1,0 +1,9 @@
+{
+ "title": "A global finite-energy solution",
+ "statement": "For $\\nu$ and a force $f$ on space-time $\\mathbb{R}\\times\\mathbb{R}^3$ (time first), a \\emph{global finite-energy solution} consists of a velocity $v$ and a pressure $p$, both smooth on $[0,\\infty)\\times\\mathbb{R}^3$, such that $v(0,\\cdot)=0$, $\\nabla\\cdot v(t,\\cdot)=0$ for $t\\ge0$, the Navier–Stokes equations $\\partial_tv+(v\\cdot\\nabla)v-\\nu\\Delta v+\\nabla p=f$ hold for $t>0$, and the energy is uniformly bounded on $[0,\\infty)$: there is $E\\ge0$ such that for every $t\\ge0$, $\\|v(t,\\cdot)\\|^2$ is integrable and $\\tfrac12\\int_{\\mathbb{R}^3}\\|v(t,x)\\|^2\\,dx\\le E$. Nothing is assumed about supports, periodicity or growth of the pressure.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

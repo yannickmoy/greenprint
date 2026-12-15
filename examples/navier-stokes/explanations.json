@@ -1,0 +1,1185 @@
+{
+ "nodes": {
+  "ForceConditionDecay": {
+   "t": "Forces that fade away very fast",
+   "lay": "This describes which outside pushes $f(x,t)$ on a fluid are allowed: the {{force|force}} must be {{smooth|smooth}} (no jumps or kinks, however closely you look), and it must fade out extremely quickly far away in space and at late times. Precisely, the force and all its {{derivative|rates of change}}, of every order, in space and time, show {{rapid_decay|rapid decay}}: they are eventually smaller than $\\frac{1}{(1+\\|x\\|+t)^K}$ for every power $K$, be it $10$ or $1000$, much as a bell curve like $e^{-\\|x\\|^2-t^2}$ does.",
+   "idea": null,
+   "src": "53f78a4cac74",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "212a4dfef99a",
+   "why": "It fixes the rules of the game for the failure result in whole space: the outside push $f$ on the fluid must be {{smooth|smooth}} and show {{rapid_decay|rapid decay}}, so a breakdown cannot be blamed on a push that is itself jagged, or that stays strong far away or forever. Without this condition, the claim that some allowed {{force|force}} leaves the {{navier_stokes|Navier–Stokes equations}} with no smooth solution of bounded {{kinetic_energy|energy of motion}} would not have the precise meaning that alternative C of the Clay prize problem asks for.",
+   "_dw": "3a12938a2232"
+  },
+  "InitialVelocityConditionDecay": {
+   "t": "A smooth starting flow that fades far away",
+   "lay": "This describes which starting states of a fluid are allowed: the {{initial_velocity|initial velocity}} $u_0$, which gives the fluid's speed and direction at each point $x$, must be {{smooth|smooth}} (no jumps or kinks, however closely you look) and {{divergence_free|divergence-free}} (at every point, as much fluid flows in as flows out). It must also have {{rapid_decay|rapid decay}}: far from the origin, the velocity and all its rates of change shrink faster than $1/\\|x\\|$, $1/\\|x\\|^2$, $1/\\|x\\|^{100}$ or any other such power, a bit like a swirl in the middle of a vast pool whose effect is almost imperceptible far away.",
+   "idea": null,
+   "src": "bc8a4adc3adf",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "8f07099fd8dc",
+   "why": "The claim that fluid flow can fail only means something if the fluid begins in a perfectly reasonable state, and this definition spells out what \"reasonable\" means: a {{smooth|smooth}}, {{divergence_free|divergence-free}} {{initial_velocity|initial velocity}} that fades quickly far away. It fixes which starting flows the final theorem may use, so that the failure cannot be blamed on a start that was already jagged or wild at great distances; the still fluid used in the proof meets these conditions easily.",
+   "_dw": "824014342255"
+  },
+  "NavierStokesExistenceAndSmoothnessRn": {
+   "t": "What counts as a solution in whole space",
+   "lay": "This definition lists what a velocity $v$ and a {{pressure|pressure}} $p$ must satisfy to count as a solution of the {{navier_stokes|Navier–Stokes equations}}, the laws of motion for a fluid such as water, when the fluid fills all of space and has {{viscosity|viscosity}} (internal friction) $\\nu$, starting velocity $u_0$ and outside push $f$. At every place and every time from $0$ onwards, the equations must hold, the flow must be {{divergence_free|divergence-free}} (fluid is neither created nor squeezed), and $v$ and $p$ must be {{smooth|smooth}} (no jumps, kinks or blow-ups); $v$ must also start out equal to $u_0$, and its {{kinetic_energy|total energy of motion}}, measured by $\\int\\|v(x,t)\\|^2\\,dx$, must stay below one fixed number $E$ for all time.",
+   "idea": null,
+   "src": "323e211bb302",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "2fa65c241d63",
+   "why": "To prove that <em>no</em> solution exists, you must first say exactly what would count as one, and this definition fixes that list of requirements for a fluid filling all of space. The result that uses it, that {{smooth|smooth}} fluid flow can fail in whole space, says precisely that for some choice of starting flow and outside push, no velocity and {{pressure|pressure}} can meet every requirement on the list at once.",
+   "_dw": "e963d2ac7320"
+  },
+  "ForceConditionPeriodic": {
+   "t": "Repeating outside forces that fade quickly",
+   "lay": "This describes which outside pushes $f$ on a fluid are allowed when everything repeats in space like a wallpaper pattern: the push must be {{smooth|smooth}} (no jumps or kinks, however closely you look), must be {{periodic|periodic}} (shifting by one unit along any coordinate direction changes nothing), and must, together with all its {{derivative|derivatives}} (rates of change in space and time), die away {{rapid_decay|faster than any power of time}}. For example, in three dimensions, a push of strength $e^{-t}\\sin(2\\pi x_1)$ in a fixed direction qualifies, because $e^{-t}$ eventually shrinks faster than $1/(1+t)^K$ for every $K$, whereas a steady push that never fades does not, unless it is zero.",
+   "idea": null,
+   "src": "55a933f02258",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "4a5c0c0c648e",
+   "why": "The breakdown result claims that some allowed outside push leads to trouble, so we first need to say exactly which pushes are allowed: this definition sets that rule for the repeating world. By insisting that the push be {{smooth|smooth}}, {{periodic|periodic}} and {{rapid_decay|quickly fading}}, it ensures that the failure to find a smooth solution lasting for all time cannot be blamed on a push that was itself jagged or refused to die away.",
+   "_dw": "8350e70813fd"
+  },
+  "InitialVelocityConditionPeriodic": {
+   "t": "Allowed starting flows that repeat in space",
+   "lay": "This describes which starting snapshots of a fluid's motion are allowed: the {{initial_velocity|initial velocity}} $u_0$, which assigns a speed and direction to every point of space, must be {{smooth|smooth}} (no jumps or kinks, however closely you look), {{divergence_free|divergence-free}} (fluid is neither created nor squeezed anywhere) and {{periodic|periodic}}. Periodic means that moving one unit along any coordinate axis brings you to a point with exactly the same velocity, $u_0(x+e_i)=u_0(x)$, so the whole flow is one unit-sized block repeated forever, like a wallpaper pattern; a fluid moving everywhere at the same constant velocity is a simple example.",
+   "idea": null,
+   "src": "24beaff01536",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "65e82adcae5a",
+   "why": "The breakdown result claims that some allowed starting flow, combined with a suitable outside push, admits no {{smooth|smooth}} repeating solution lasting for all time, so it needs a precise meaning for “allowed”. This definition supplies it: by insisting that the {{initial_velocity|initial velocity}} is smooth, {{divergence_free|divergence-free}} and {{periodic|periodic}}, it ensures that the failure cannot be blamed on a starting flow that was already jagged, physically inconsistent or not repeating.",
+   "_dw": "dfce3342e8fc"
+  },
+  "NavierStokesExistenceAndSmoothnessPeriodic": {
+   "t": "What counts as a periodic Navier–Stokes solution",
+   "lay": "This definition lists what a velocity $v$ and a {{pressure|pressure}} $p$ must do to count as a solution of the {{navier_stokes|Navier–Stokes equations}}, the laws of motion for a fluid such as water, with {{viscosity|viscosity}} $\\nu$, starting velocity $u_0$ and outside push $f$: they obey the equations at all times $t\\ge 0$, the flow is {{divergence_free|divergence-free}} (fluid is neither created nor squeezed), it starts at $u_0$, and everything stays {{smooth|smooth}} forever. Both $v$ and $p$ must also be {{periodic|periodic}}, repeating every $1$ unit in each space direction like a wallpaper pattern, which amounts to a fluid living on a {{torus|torus}}, where leaving through one side of a box means re-entering through the opposite side; no separate limit on the fluid's energy is required.",
+   "idea": null,
+   "src": "3dbb5430725c",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "4b9e49a45cd1",
+   "why": "To show that a fluid in a repeating world can have no {{smooth|smooth}} flow lasting for all time, you must first say exactly what such a flow would be. This definition fixes that list of requirements, so the breakdown result has a precise meaning: for some allowed starting flow and {{external_force|outside push}}, no velocity and {{pressure|pressure}} can meet all of them at once.",
+   "_dw": "0d6da2359061"
+  },
+  "GlobalFiniteEnergySolution": {
+   "t": "What counts as a well-behaved fluid flow",
+   "lay": "Imagine a fluid filling all of space, completely still at time $0$ and then pushed around by a given {{force|force}} $f$, like an endless tank of water being stirred. A <b>global finite-energy solution</b> is a {{velocity_field|velocity}} $v$ and a {{pressure|pressure}} $p$ that obey the {{navier_stokes|Navier–Stokes equations}} with {{viscosity|viscosity}} $\\nu$ and stay {{smooth|smooth}} for all time $t\\ge 0$, where the fluid is never compressed or expanded ({{divergence_free|$\\nabla\\cdot v=0$}}) and its total {{kinetic_energy|kinetic energy}} $\\tfrac12\\int_{\\mathbb{R}^3}\\|v(t,x)\\|^2\\,dx$ never exceeds some fixed number $E$.",
+   "idea": null,
+   "src": "67a504681c25",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "9d15520b7e82",
+   "why": "The breakdown theorems say that, for a certain {{force|force}}, no well-behaved flow can last for all time, and that claim only has a precise meaning once “well-behaved” is pinned down. This definition does that job: it spells out exactly what is being ruled out, namely a flow starting from rest that obeys the {{navier_stokes|Navier–Stokes equations}}, stays {{smooth|smooth}} forever and keeps its total {{kinetic_energy|kinetic energy}} below a fixed limit.",
+   "_dw": "a1414d9e0a88"
+  },
+  "SpeedUnboundedAtOne": {
+   "t": "Speed grows without limit approaching time one",
+   "lay": "Picture a fluid filling space, with a {{velocity_field|velocity field}} $u(t,x)$ giving the speed and direction of flow at time $t$ and place $x$. It has <b>unbounded speed at time one</b> if, whatever speed limit $M$ you name and however short a final stretch before time $1$ you look at, the fluid breaks that limit somewhere during that stretch; for example, a flow whose top speed at time $t$ is $\\frac{1}{1-t}$ passes $10$, then $1000$, then every other limit as $t$ gets close to $1$ (a form of {{blowup|blowup}}).",
+   "idea": null,
+   "src": "17cc144f78d4",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "604d84297e20",
+   "why": "It pins down exactly what “the flow breaks down” means: not just that the fluid gets fast, but that its {{velocity_field|velocity field}} exceeds every possible speed limit in every final stretch before time $1$. The checklist for a fluid flow that blows up uses this as its key requirement, the one that turns an otherwise well-behaved flow (smooth, confined to a bounded region and with limited {{kinetic_energy|kinetic energy}}) into a genuine example of {{blowup|blowup}}.",
+   "_dw": "69744f16602f"
+  },
+  "true_cone_iff": {
+   "t": "Testing the cone without square roots",
+   "lay": "The {{cone_bound|cone bound}} is a threshold computed from two numbers $P$ and $J$ by a formula containing a square root. For any $v>2$, this lemma says that having $P>2$ and $v$ below the threshold is exactly the same as passing two square-root-free checks: $v<P$ and $(v-2)J^2<2(P-v)^2$. For example, when $P=8$ and $J=4$ the threshold is $4$: the value $v=3$ passes, since $16<50$, while $v=5$ fails, since $48$ is not less than $18$.",
+   "idea": "Write $\\rho$ for the square root term, so the threshold is $P+\\frac{J^2}{4}-\\rho$. Being below it means that the gap $P+\\frac{J^2}{4}-v$ is bigger than $\\rho$. If so, the gap minus $\\rho$ and the gap plus $\\rho$ are both positive, so their product is positive too; this product is the gap squared minus $\\rho^2$, so the square root disappears, and the explicit formula for $\\rho^2$ turns the result into $(v-2)J^2<2(P-v)^2$. The other check, $v<P$, holds because the threshold is never more than $P$ when $P>2$. Conversely, if both checks hold, then $P>v>2$ and the same algebra shows that $\\rho^2$ is less than the gap squared; since the gap is positive and $\\rho$ is not negative, $\\rho$ itself is less than the gap, which puts $v$ below the threshold.",
+   "src": "15e13b7cee5c",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "379dbad89309",
+   "why": "The construction repeatedly has to make sure that a key number stays below the {{cone_bound|cone bound}}, a threshold whose formula contains a square root and is awkward to handle directly. This lemma replaces that test by two simple inequalities without square roots, which makes it easier to show that the {{stress|stress}} stays in the allowed region, a requirement that matters when the opening piece of the flow is continued and, further on, when the full blow-up candidate is assembled.",
+   "_dw": "d8c11f39fc82"
+  },
+  "axial": {
+   "t": "Strength of the flow's lengthwise stress",
+   "lay": "This defines a number, at each point of the rescaled picture of a fluid flow (its {{similarity_variables|similarity variables}} $w=(w_1,w_2)$), that sets the size of one part of the {{stress|stress}} in the main, or \"leading\", flow: the part linking motion along the axis with the direction pointing away from it, a bit like the drag between layers of honey sliding lengthwise past each other. The recipe adds the rate of change $\\partial_XU$ of the {{axial_profile|axial profile}} $U$ (which describes the motion along the axis) to a correction called the {{axial_lag|axial lag}}, divided by twice a length $L$, and then multiplies the total by $\\sqrt{2w_1}$; for example, if at some point the rate of change were $3$, the correction after division $1$, and $w_1=2$, the coefficient would be $\\sqrt{4}\\times(3+1)=8$.",
+   "idea": null,
+   "src": "2e7b571b04ad",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d006b1f3eb6a",
+   "why": "The rapidly oscillating {{pulse|pulses}} have to be designed so that their average push, recorded by their {{covariance|covariance}}, matches a target set by the {{stress|stress}} in the main flow, and this number gives the size of the lengthwise part of that stress. Having one explicit formula for it lets the later results state their conditions on the main flow, choose a pulse construction kit, and carry size bounds through the {{correction_cycle|correction cycles}} up to the final blow-up candidate, all referring to the same quantity.",
+   "_dw": "eb44418a54a3"
+  },
+  "theta": {
+   "t": "The angular stress coefficient",
+   "lay": "This defines a number $\\theta(h,w)$, attached to each point $w=(w_1,w_2)$ and each value of a parameter $h$, that measures one part of the internal friction-like push, or {{stress|stress}}, in the main approximate flow: the part linking the {{radial_direction|radial direction}} (outwards from an axis) with the {{angular_direction|angular direction}} (around it). It adds two pieces built from the {{angular_profile|angular profile}} $f$, a function describing the flow's swirling part: one uses the value of $f$ at the point, multiplied by $w_1$ and a correction called the {{angular_lag|angular lag}} and divided by a {{length_function|length function}} $L$, and the other is $2w_1$ times the {{partial_derivative|rate of change}} of $f$ in its first variable. For example, at any point with $w_1=0$ both pieces contain the factor $w_1$, so the coefficient is zero there (as long as $L(h,w_2)$ is not zero).",
+   "idea": null,
+   "src": "99698cd696d2",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "617b0520fb05",
+   "why": "The rapidly oscillating {{pulse|pulses}} added to the main flow are designed so that their average push, the {{covariance|covariance}}, matches a target built from the main flow's {{stress|stress}}, and this definition gives an explicit formula for one part of that stress. Having a precise formula lets the later results state their conditions on the stress, choose the pulses to fit it, and carry the resulting size bounds through the repeated {{correction_cycle|correction cycles}} up to the final candidate flow.",
+   "_dw": "8de219ad3b21"
+  },
+  "correctionIteration_norm_le": {
+   "t": "Correction steps never leave a small ball",
+   "lay": "Suppose you want to solve $B(c)+Q(c)=d$, where $B$ is a reversible {{linear_map|linear map}}, $Q$ is a small {{quadratic_error|quadratic error}} and $d$ is a small target. A natural method is to turn a guess $c$ into a new guess $T(c)=B^{-1}(d-Q(c))$, and the lemma says that if $d$ and the ball's radius $r$ are small enough, any guess within distance $r$ of the origin gives a new guess that is also within distance $r$. For example, with ordinary numbers, $B(c)=c$, $Q(c)=c^2$, $d=0.1$ and $r=0.2$, the rule is $T(c)=0.1-c^2$, and every $c$ between $-0.2$ and $0.2$ gives a result between $0.06$ and $0.1$.",
+   "idea": "Measure the size of the new guess using the {{norm|norm}}, written $\\|\\cdot\\|$, which plays the role of length. Undoing $B$ multiplies sizes by at most $\\beta$, so $\\|T(c)\\|$ is at most $\\beta\\|d\\|$ plus $\\beta\\|Q(c)\\|$. The first part is at most $\\frac r2$, because the target was assumed small ($2\\beta\\|d\\|\\le r$). For the second part, $\\|Q(c)\\|\\le Kr^2$ since $\\|c\\|\\le r$, and the condition $4\\beta Kr\\le 1$ makes $\\beta Kr^2$ at most $\\frac r4$. Together they give at most $\\frac34 r$, so the new guess stays inside the {{invariant_ball|ball}} with room to spare.",
+   "src": "6d2c89c0341b",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "4fc9cc6cdfc8",
+   "why": "Many later steps need small adjustments that make an equation hold exactly, even though a small {{quadratic_error|quadratic error}} gets in the way, and the natural way to find them is to improve a guess again and again. This result guarantees that the improved guesses never wander out of the small ball where the estimates are valid, which is a key ingredient in showing that a suitable small adjustment really exists, and so it supports the later results that choose {{profile|profiles}}, controls and {{pulse|pulses}} with the required properties.",
+   "_dw": "5e199f748e78"
+  },
+  "forward_stresses_eq_profile": {
+   "t": "Forward stresses agree with the profile's own",
+   "lay": "A {{profile|profile}} is a fixed template describing the shape of a flow, and its {{stress|stresses}} are quantities attached to that shape. The lemma says that, from a certain starting point onwards, two stresses and one speed-like quantity computed by a second route, the \"forward\" one, are exactly equal to those of the template, even at the very edges of the allowed region.",
+   "idea": "Strictly inside the region, away from its edges, the equalities are already known from an earlier lemma in the code, which says that the forward and backward descriptions agree there. Both sides of each equality are {{continuous|continuous}}, meaning they vary without jumps, and every edge point can be approached as closely as we like by interior points. Two quantities without jumps that agree at all those nearby points must also agree at the edge point itself. This covers the starting point and the two extreme parameter values $-1$ and $1$, and nothing ever has to be evaluated at the {{singular_time|singular time}}.",
+   "src": "53fdeeeb4edd",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "88a561061ce5",
+   "why": "The later steps, from the size bounds on the {{covariance|covariance}} of the {{pulse|pulses}} to the assembly of the blow-up candidate, need to pass freely between the {{stress|stresses}} computed by the \"forward\" route and those built into the {{profile|profile}}. This lemma allows that swap with no error at all, even at the edges of the allowed region, so what is known about one version can be used directly for the other from a certain starting point onwards.",
+   "_dw": "51da86554605"
+  },
+  "profile_gt_quarter": {
+   "t": "The axis profile stays safely above zero",
+   "lay": "The {{axis_profile|leading axis profile}} is a function of two numbers, $\\chi$ and $Y$. The lemma says that whenever $\\chi$ lies between $0$ and $1$ and $Y$ lies between $0$ and $4.1$, its value is greater than $\\frac14$: like a road that never dips below a certain altitude, it not only stays positive but keeps a fixed distance from zero.",
+   "idea": "The profile is a {{bessel_function|Bessel-type function}}, evaluated at an argument built from $\\chi$ and $Y$. A separate lemma in the Lean code already shows that this kind of function stays above $\\frac14$ on a certain range of arguments. So it only remains to check that the limits $0\\le\\chi\\le1$ and $0\\le Y\\le\\frac{41}{10}$ keep the argument inside that range. The blueprint does not spell out how the separate lemma obtains the bound $\\frac14$.",
+   "src": "02511bbc0dcc",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "0f4af35e1001",
+   "why": "To show that an {{entrance_profile|entrance profile}} exists at every large scale, one needs to know that the {{axis_profile|leading axis profile}} does not vanish or get arbitrarily close to zero in the range that matters. This lemma supplies that guarantee, with the fixed margin $\\frac14$: a definite gap above zero leaves room for small errors, whereas merely being positive might not.",
+   "_dw": "f5761d2f504e"
+  },
+  "hierarchy": {
+   "t": "Building the slow corrections, order by order",
+   "lay": "This names a list of {{slow_coefficient|slow coefficients}}, one for each order $1, 2, 3, \\dots$, which serve as successive corrections to a starting {{base_profile|base profile}} near the axis. They are built by {{recursion|recursion}}, a step-by-step recipe launched from the starting profile, a bit like computing the decimals of a number one after another, where each new digit relies on the work already done. The starting profile is fixed by the chosen data: the positive numbers $T$ and $\\delta$ (with $\\delta$ small enough), the real numbers $\\kappa$ and $C$, and the smooth function $P_0$.",
+   "idea": null,
+   "src": "6bf8e0e43d29",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "f9cc66416be2",
+   "why": "It supplies the {{slow_coefficient|slow coefficients}} that, added one after another to the {{base_profile|base profile}}, give the {{smooth|smooth}} main flow on which the rest of the construction is built. The later steps, from choosing the rapidly oscillating {{pulse|pulses}} and bounding their size to running the {{correction_cycle|correction cycles}} and assembling the final blow-up candidate, all need this one definite list of corrections to refer to.",
+   "_dw": "906326b3a130"
+  },
+  "corrected_pulse_cone": {
+   "t": "Stress stays in the cone during pulses",
+   "lay": "The construction uses a {{pulse|pulse}}, a stretch of oscillation whose strength is set by a {{corrected_amplitude|corrected amplitude}}. The lemma says that if a few parameters are small enough (for example $\\lambda\\le\\frac{1}{100000}$, with $h$ at least $100000$ times smaller than $\\lambda$), then at every moment of the pulse, and for every $\\eta$ between $-1$ and $1$, the {{stress|stress}} satisfies the {{pulse_cone|pulse cone}} condition: roughly, it points in an allowed range of directions, like a compass needle that may wobble but never leaves a marked sector.",
+   "idea": "First, the smallness conditions guarantee that the corrected amplitude does its job: it makes the required energy balance close, and it obeys definite size bounds. Those bounds are then used to control both the amplitude and its rate of change throughout the pulse. Next, one controls the ratio that describes the direction of the stress, together with the small errors in its angle. With both under control, the stress must lie in the cone. The blueprint stresses that no estimate on the stress or the cone is assumed along the way.",
+   "src": "1aa66372d422",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "37e16def5736",
+   "why": "This result does the main work behind the single cutoff $\\lambda_0$: it shows that explicit smallness conditions on the parameters are enough to keep the {{stress|stress}} inside the {{pulse_cone|pulse cone}} at every moment of a {{pulse|pulse}} and for every $\\eta$ between $-1$ and $1$. The result that uses it then only has to choose $\\lambda_0$ small enough, once $P$, $m$ and $K$ are fixed, for those conditions to hold for every smaller $\\lambda$.",
+   "_dw": "46be7e136a4e"
+  },
+  "weighted_tail_bound": {
+   "t": "Bounding an infinite tail by its start",
+   "lay": "Take an endless sum whose terms are halving weights $2^{-(J+1)}, 2^{-(J+2)}, \\dots$, each multiplied by a positive factor that never grows from one term to the next. Then the {{infinite_series|infinite sum}} has a finite value, and it is at most $2^{-J}$ times the first of those factors: for example, with $J=0$ the weights are $\\tfrac12,\\tfrac14,\\tfrac18,\\dots$, and the total is at most the first factor itself.",
+   "idea": "The factors are powers $q^{g(m)/2-L}$, where $q$ is positive and at most $1$, and $g$ is {{monotone|monotone}}, meaning it never decreases. Raising such a $q$ to a larger exponent cannot give a larger result, so every factor is at most the first one, $q^{g(J+1)/2-L}$. Replace every factor by that first one: the sum can only go up, and what remains is a fixed number times the {{geometric_series|geometric series}} $2^{-(J+1)}+2^{-(J+2)}+\\cdots$, which adds up to exactly $2^{-J}$. Since all the terms are nonnegative, staying below a sum with a finite value forces the original sum to have a finite value too, and gives the stated bound.",
+   "src": "8a80f86c6561",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "ac6ba6969604",
+   "why": "The flow is built by adding endlessly many corrections, and this result gives a simple way to control everything from some stage onwards: if the later corrections are bounded by halving weights times factors that never grow, then their {{infinite_series|infinite sum}} is finite and no bigger than $2^{-J}$ times the first factor. Size estimates of this kind are what the results using it rely on, whether they concern the {{initial_velocity|initial velocity}}, the records of size limits for the stages, or the final blow-up candidate, because they let one bound stand in for infinitely many leftover terms.",
+   "_dw": "7538d88c11ca"
+  },
+  "mean_gain_from_waves_of_cross_defects": {
+   "t": "One correction cycle shrinks the average error",
+   "lay": "The construction starts from an approximate solution and repairs it in repeated rounds, called {{correction_cycle|correction cycles}}; what is still wrong after a round is the {{residual|residual}}. This lemma says that, under a long list of technical conditions, one full round improves the averaged part of the error: its {{order|order}}, a number measuring how small it is (higher means smaller), goes from $1+\\sigma$ to $1+\\sigma+\\frac1{10}$, once one specific leftover piece, the {{temporal_alias|temporal alias term}}, is set aside in the axial direction (along the axis). It is a bit like polishing a lens, where each pass leaves finer scratches than the last and the surface stays fit for another pass.",
+   "idea": "The rapidly varying part of the correction is written as a sum of separate building blocks, called {{wave_block|wave blocks}}. One then checks that the average effect of these waves interacting with each other (their {{covariance|covariance}}) has the expected size, and that the unwanted interactions are as small as assumed. Four successive corrections, named particular, signed, temporal and rank, each cancel part of the residual. Keeping track of the small new error made at each step shows that the total gain is $\\frac1{10}$ in $\\sigma$, while the bounds needed for the next state still hold. The blueprint gives only this outline, not the detailed estimates.",
+   "src": "cd7f8343d6e4",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "b50ffc75e84f",
+   "why": "To run one full round of the repair process, one must know that the round really leaves a smaller error than it started with, and this lemma supplies that guarantee for the averaged part of the {{residual|residual}}. Its fixed gain of $\\frac1{10}$ in {{order|order}} is one of the estimates recorded about the corrected state at the end of a {{correction_cycle|correction cycle}}, with the {{temporal_alias|temporal alias term}} in the axial direction kept apart because the gain is not claimed for it here.",
+   "_dw": "08af0b33709c"
+  },
+  "mixed_exists_force_with_consequences": {
+   "t": "A smooth force driving a fluid to blow-up",
+   "lay": "Start from suitable smooth building blocks for a fluid's {{velocity_field|velocity}} and {{pressure_field|pressure}} before time $1$, where the speed at one point grows without limit as time approaches $1$. Then, roughly, there is a perfectly {{smooth_function|smooth}} {{external_force|external force}}, dying away very fast at late times, that goes with a repeating-in-space flow built from those blocks, and a measure of that flow's size and roughness (its {{sobolev_norm|$\\dot H^3$ norm}}) also shoots up to infinity: a bit like a steady, gentle push accompanying a whirl that becomes infinitely violent.",
+   "idea": "The key assumption is that the {{residual|residual}}, roughly the mismatch left over when the flow is put into the fluid equations, fades to zero, along with all its derivatives, as one approaches the trouble point at time $1$. An auxiliary result in the code then supplies a force $F$ that is smooth even at time $1$, where its derivatives take the limiting values given by the construction. The listed consequences follow from the basic properties of this force and flow, and the rapid decay of $F$ comes from the way it was built. Finally, the speed at the central point tends to infinity, and this forces the $\\dot H^3$ norm to tend to infinity too, because for the flows considered here a bounded norm would keep the speed bounded (a fact of the type called a {{sobolev_embedding|Sobolev embedding}}). The blueprint stresses that nothing is assumed in advance about the resulting force, the equations at all times, or the Sobolev embedding.",
+   "src": "7837ad09b238",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "7b764b115e4e",
+   "why": "Adding up the building blocks is not enough by itself: one must also know that the result is a genuine repeating-in-space flow whose {{external_force|external force}} stays perfectly {{smooth_function|smooth}} and fades fast at late times, even though the flow itself blows up as time approaches $1$. This result supplies exactly that final step, so the assembly lemma only has to produce suitable blocks from its starting flow and corrections, and can then read off the smooth force and the unbounded growth of the {{sobolev_norm|$\\dot H^3$ norm}}.",
+   "_dw": "94843f410902"
+  },
+  "CandidateProperties": {
+   "t": "Checklist for a fluid flow that blows up",
+   "lay": "This is a checklist for a fluid that starts completely at rest, is pushed by a smooth {{force|external force}} $f$ that acts only in a limited region and for a limited time, beginning after time $0$, and obeys the {{navier_stokes|Navier–Stokes equations}} of fluid motion with {{viscosity|viscosity}} $\\nu$ up to time $1$. Before time $1$ the flow $u$ and its {{pressure|pressure}} $p$ must be {{smooth|smooth}}, {{divergence_free|divergence-free}} in the case of $u$ (no fluid is created or destroyed), and zero outside one fixed bounded region $K$, with the total {{kinetic_energy|kinetic energy}} never exceeding some fixed finite amount $E$; <b>yet the top speed grows beyond every limit as time $1$ approaches</b> (a {{blowup|blowup}}), which is possible because very fast motion can be squeezed into a very tiny volume and so carry little energy.",
+   "idea": null,
+   "src": "95dae5662812",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d62bc9fa98df",
+   "why": "It gathers into one precise list everything a flow must satisfy to count as a genuine {{blowup|blowup}} from rest under a {{smooth|smooth}} {{force|external force}}, so that the main breakdown theorem can be stated clearly and without loopholes. The results that use it then have a definite target: for every {{viscosity|viscosity}} $\\nu>0$, find a force and a flow that tick every box, and show in addition that no smooth flow with bounded {{kinetic_energy|kinetic energy}} can last for all time under that same force.",
+   "_dw": "45e95c45a80f"
+  },
+  "corrected_tail_cone": {
+   "t": "The tail stress stays inside the cone",
+   "lay": "On the stretch covered by this lemma, from the endpoint of the given tail data to half a unit past the start of the tail, the {{stress|stress}} of the leading {{profile|profile}} lands in the allowed region, called the admissible cone, provided a list of constants is small enough and the radius $X_R$ is large enough. Concretely, a certain source term $Q_s$ is positive, a companion quantity $B_s$ is zero, and the key number $A$ is above $2$, at most $4$, and strictly below the {{cone_bound|cone bound}}, a threshold computed from two numbers $p_1>2$ and $p_2$ that the construction supplies at that radius.",
+   "idea": "First, the smallness conditions are used to bound the {{corrected_amplitude|corrected amplitude}} of the {{pulse|pulse}} and its energy along the tail, and to show that the source stays positive. What remains is to show that $A$ is below the cone bound, whose formula contains a square root. The earlier lemma on testing the cone without square roots replaces this by simpler checks: $p_1>2$, $A<p_1$ and $(A-2)p_2^2<2(p_1-A)^2$. The smallness conditions also supply bounds on $p_1$ and $p_2$, and these are what make the checks succeed.",
+   "src": "a5608043a353",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "5e5c14cf079f",
+   "why": "To know that one radius threshold keeps the {{stress|stress}} in its allowed region along the whole outgoing stretch, every part of that stretch has to be covered, and this result takes care of the part around the start of the tail, up to half a unit past it. It shows that there, once the listed constants are small enough and the radius $X_R$ is large enough, the key number $A$ stays above $2$ and strictly below the {{cone_bound|cone bound}}, so the stress does not leave the admissible cone on that part.",
+   "_dw": "060d54048df5"
+  },
+  "exists_repair_cone": {
+   "t": "The stress condition holds on the repair ring",
+   "lay": "The construction uses a {{profile|profile}} that is adjusted by a few tunable settings, called a control, which comes with its own length scale (its radius $r$). The lemma says that if the radius is large enough and the leftover errors and their rates of change are small enough, then the adjusted profile satisfies a relaxed form of the required {{cone_bound|cone bound}} on its {{stress|stress}} at every point of a ring-shaped zone where the remaining “debt” is small. This zone runs from $r\\,e^{-8}$ to $r\\,e^{-5}$, so for $r=10000$ it would go from about $3.4$ to about $67$.",
+   "idea": "The blueprint's argument is a change of scale. Dividing the distance $x$ by the control's radius $r$ turns the ring, whose position depends on $r$, into the fixed interval from $e^{-8}$ to $e^{-5}$, the same for every control. In these rescaled terms the claim becomes a version already stated in logarithmic form in the Lean code, with the same smallness threshold $\\delta$ and the same minimum radius $R_0$. The blueprint does not retell the proof of that logarithmic version; for it, one has to look at the Lean code.",
+   "src": "3910d5004cc2",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "4a823cbb389e",
+   "why": "Adjusting the {{profile|profile}} could spoil the required {{cone_bound|cone bound}} on the {{stress|stress}} in the ring-shaped zone where the remaining “debt” is small, and this lemma shows that, with a large enough radius and small enough errors, a relaxed form of the bound still holds there. That covers one stretch of the active zone, which the certificate for every prepared profile needs because it must guarantee at least the relaxed bound throughout that zone, with no gaps.",
+   "_dw": "75e15240a5d4"
+  },
+  "exists_entranceProfile": {
+   "t": "Entrance profiles exist at every large scale",
+   "lay": "An {{entrance_profile|entrance profile}} is one of the building blocks of the construction: a {{profile|profile}} that depends on some fixed starting data, on a scale $\\Lambda$ and on a constant $C$. The lemma says that, under suitable conditions on the starting data, there is a threshold $M>0$ such that an entrance profile exists for every scale $\\Lambda\\ge M$ and every constant $C$ that is at least a certain minimum size (the <em>entrance normalisation</em>, which may depend on $\\Lambda$); a bit like a recipe guaranteed to work in any pot above a certain size, provided you also use at least the minimum amount of flour for that pot.",
+   "idea": "The proof finds two thresholds for the scale and takes the larger one. The first comes from a {{fixed_point|fixed-point theorem}}, a tool that produces a solution as an object left unchanged by a certain operation: it supplies the coefficient profiles, the ingredients of the entrance profile, for all large scales, with one threshold that works for all the normalisations at once. The second comes from showing that a quantity called the actual source stays above a lower bound once the scale is large; this uses the earlier lemma that the {{axis_profile|leading axis profile}} is positive. With $M$ the larger of the two thresholds, both facts hold whenever $\\Lambda\\ge M$, and the entrance profile can be built for every allowed $C$.",
+   "src": "334794369de7",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "ab3ba33fcf19",
+   "why": "The result on keeping the reference path under control has to pick an {{entrance_profile|entrance profile}} once the scale $\\Lambda$ and the constant $C$ have been chosen large enough, and this lemma guarantees that there is always one to pick. Without it, the promised size limits on the guiding curve could be empty talk, because the building block they rely on might not exist at the scales needed.",
+   "_dw": "6a02ee72a819"
+  },
+  "exists_restricted_actual_bounds": {
+   "t": "One starting band for all covariance bounds",
+   "lay": "The construction uses rapidly oscillating {{pulse|pulses}} sorted into numbered families called {{band|bands}}, and the {{covariance|covariance}} of the pulses records, roughly, the average push they produce together. Under a suitable condition on the main flow, and for two plane vectors that do not point along the same line, this lemma says that one can pick a single band $N$, as late as the given data require, and three fixed constants $g>0$, $e\\ge 1$ and $\\ell>0$, so that the basic size bounds comparing this covariance with its target hold for every pulse label in band $N$ and every relevant point. It is like finding one safety setting that works for every machine in a workshop, instead of adjusting each machine separately.",
+   "idea": "An earlier lemma in the Lean code already gives these bounds, with fixed constants, for the full collection of pulses once the band number is large enough. That lemma relies on two facts explained before: the square-root-free test for the {{cone_bound|cone bound}}, and the exact agreement between the forward {{stress|stresses}} and those of the {{profile|profile}}. One then chooses a late enough band $N$ and keeps only the data from there on. Discarding the earlier bands changes nothing for the labels that survive: each keeps its representative point, its carrier (the region where it lives) and its phase (the position in its oscillation). So the covariance is the same as before, and the same constants still work.",
+   "src": "111cf38174f7",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "829bb654f210",
+   "why": "The complete {{pulse|pulse}} kit has to come with a single guarantee covering every pulse label in its {{band|band}}, and this lemma supplies the key ingredient: one band $N$ and three fixed constants $g$, $e$ and $\\ell$ that work for all those labels and all relevant points at once. Without it, the size bounds comparing the {{covariance|covariance}} with its target might need different constants for different pulses, and the kit could not be offered with uniform bounds.",
+   "_dw": "6df1bac10bd1"
+  },
+  "exists_corrected_pulse_threshold": {
+   "t": "One smallness threshold works for every pulse",
+   "lay": "The construction has a small adjustable number $\\lambda$, and during each {{pulse|pulse}} (a stretch of oscillation) the {{stress|stress}} must satisfy the {{pulse_cone|pulse cone}} condition, meaning roughly that it stays within an allowed range of directions. This lemma says that once the parameters $P$, $m$ and $K$ are fixed, there is a single cutoff $\\lambda_0>0$ such that every $\\lambda$ below it works (with $h$ at least $100000$ times smaller than $\\lambda$), at every moment of the pulse and for every $\\eta$ between $-1$ and $1$. It is like one speed limit that is safe for every car and every bend on a road, rather than a separate limit for each.",
+   "idea": "The previous lemma already shows that the stress stays in the cone, provided certain numerical conditions hold. Those conditions follow from three requirements: one on the overall budget of the pulse, one on the rate at which its {{corrected_amplitude|corrected amplitude}} changes, and one on the size of an error in the angular direction. Each requirement is met once $\\lambda$ is below some positive threshold, so the proof takes $\\lambda_0$ to be the smallest of the three, which is still positive. Below $\\lambda_0$ all the conditions hold together and the previous lemma applies. The thresholds do not depend on which particular admissible data (the “reset witness”) is used, nor on where $\\eta$ lies in its range, so the same $\\lambda_0$ serves all cases.",
+   "src": "5fff2b27720b",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "05b5f92e9c73",
+   "why": "To show that a suitable outgoing {{profile|profile}} exists, one has to fix a single value of the small number $\\lambda$ that keeps the {{stress|stress}} in its allowed region throughout the whole {{pulse|pulse}}, not a value that changes from moment to moment or with $\\eta$. This lemma supplies a cutoff that works for all of them at once, so $\\lambda$ can be chosen small once and for all, with $h$ much smaller still, and the {{pulse_cone|pulse cone}} requirement is then met everywhere in the pulse.",
+   "_dw": "dec4125fcbf8"
+  },
+  "prepared": {
+   "t": "Choosing one complete pulse construction kit",
+   "lay": "This definition fixes, once and for all, one complete package of ingredients for building the {{pulse|pulses}} (the rapidly oscillating pieces added to the main flow): a {{smooth|smooth}} base flow obtained by summing up corrections, the representatives that go with it, and the geometry of the pulses. A lemma guarantees that at least one such package exists for the given settings (among them a size condition: twice the right edge of the active region is at most the radius of the surrounding box), and the definition simply picks one using the {{axiom_of_choice|axiom of choice}}, a bit like being told that a drawer is not empty and taking out one item to use from then on, without saying which.",
+   "idea": null,
+   "src": "d99f47f2fb45",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "86062bb57096",
+   "why": "Knowing that a suitable construction kit exists is not enough to work with it: later arguments need one definite kit, with its base flow, representatives and pulse geometry all fixed together, so that every statement refers to the same objects. This definition supplies that kit, and the result on uniform size bounds relies on it when it finds three constants that control the {{covariance|covariance}} of the {{pulse|pulses}} and the {{stress|stress}} it should match, for every pulse label in the kit's {{band|band}} at once.",
+   "_dw": "3d47e97c22e8"
+  },
+  "step": {
+   "t": "One full round of the repair process",
+   "lay": "The construction repairs an approximate solution in repeated rounds, called {{correction_cycle|correction cycles}}. This lemma says that if the current approximation meets the required conditions (including that a smallness exponent $\\sigma$ is at least $\\frac15$ and a small parameter $\\kappa$ is at most $\\frac1{100000}$), then one round can be carried out in full: it delivers the next corrected state together with all the estimates recorded about it, rather like a workshop returning a repaired part along with its complete inspection sheet.",
+   "idea": "First, the waves used in this round are built by combining three kinds of building blocks, called the particular, tangent and curl blocks. Next, one works out how much these waves improve the averaged part of the error. That improvement is exactly what the earlier lemma on one correction cycle provides: the {{order|order}} of the averaged error, which measures how small it is, rises by $\\frac1{10}$ once the {{temporal_alias|temporal alias term}} is set aside in the axial direction. The other parts of the result, namely the {{pressure|pressure}}, the remaining defects and the changes made to the solution, are then assembled from this. The blueprint only outlines this assembly and does not spell out the individual estimates.",
+   "src": "4463a50a83aa",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "ed7a2c39f1c6",
+   "why": "This is the single step that gets repeated: it guarantees that whenever the current approximation meets the required conditions, one more {{correction_cycle|correction cycle}} can actually be completed, with all its estimates recorded. The result that uses it relies on this to pass from each round to the next, showing that the {{run_invariant|run invariant}} (the full list of requirements) still holds after any number of rounds, much as each falling domino must be shown to knock over the next.",
+   "_dw": "b3cbee23765d"
+  },
+  "initialVelocity_rate": {
+   "t": "How large the initial velocity can get",
+   "lay": "The {{initial_velocity|initial velocity}} in this construction, together with its {{derivative|derivatives}} up to any chosen order $m$, has its size controlled, roughly speaking, by a constant times $Q^{-\\ell}$. Here $Q$ is a physical quantity used as a measuring stick, and the exponent $\\ell$, called the <b>initial loss</b>, is computed from the input data and is the same whatever $m$ is. To get a feel for such a bound, if $\\ell$ were $\\tfrac12$, then at $Q=\\tfrac1{100}$ the factor $Q^{-\\ell}$ would be $10$.",
+   "idea": "The initial velocity is made of a wave part and parts coming from three averaged (\"mean\") inputs, and each is bounded separately. Each mean input comes with its own starting scale, called its first-band scale, and the proof works with the smallest of the three so that the estimates for all three can be used together. The contributions are spread over infinitely many bands, so what remains is an endless sum. The earlier lemma on tails of an {{infinite_series|infinite sum}} with halving weights shows that this sum is finite and controlled by its first factor. Putting the separate bounds together gives the single exponent $-\\ell$.",
+   "src": "7732308a421b",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "052a4ca659a7",
+   "why": "The flow is built by adding corrections in stages, and this result supplies the size bound for the starting point: it says how large the {{initial_velocity|initial velocity}} and its {{derivative|derivatives}} can be, at a cost $\\ell$ that stays the same however many derivatives are taken. The step that bundles the separate estimates into one stage record can then rely on a single known starting cost when it works out its “gain minus loss” bounds.",
+   "_dw": "7b8c737ea3f4"
+  },
+  "exists_candidate_witness_of_finite_stages": {
+   "t": "Assembling the pieces into one blow-up candidate",
+   "lay": "Suppose you have a starting flow and an endless list of corrections to it, each with its own {{pressure_field|pressure}}, all satisfying suitable size and {{smooth_function|smoothness}} conditions. The lemma says the corrections can be switched on according to a well-chosen timetable (a whole number $a(0), a(1), a(2), \\dots$ for each step), so that everything adds up to one {{velocity_field|velocity}}, one pressure and one smooth {{external_force|external force}}, where a measure of the flow's size and roughness (its {{sobolev_norm|$\\dot H^3$ norm}}) grows without limit as time approaches $1$, while the force fades very fast at late times. It is a bit like layering infinitely many coats of paint: if each coat is confined to a small enough region, the finished result is still well defined.",
+   "idea": "First, the size estimates assumed for each stage are used to select the timetable $a$, with the aim of keeping the {{infinite_series|infinite sum}} of corrections under control. Next, the starting flow and all the stages are added up with this timetable, giving the combined velocity and pressure. One then checks that these combined fields are smooth, that the flow is {{divergence_free|divergence-free}} (fluid is neither created nor destroyed), and that the {{residual|residual}}, the leftover error in the fluid equations, vanishes together with its {{derivative|derivatives}} at the {{singular_time|singular time}} $t=1$, in the sense the next step needs. These are the ingredients required by the earlier result “A smooth force driving a fluid to blow-up”, which then supplies the force and all the stated conclusions.",
+   "src": "ae18cec17938",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "96312369c3d6",
+   "why": "This is the assembly step: it guarantees that, once a starting flow and an endless list of corrections meet the right conditions, they can be combined into a single {{velocity_field|velocity}}, {{pressure_field|pressure}} and smooth {{external_force|external force}} whose {{sobolev_norm|$\\dot H^3$ norm}} grows without limit as time approaches $1$. The result that uses it then only has to supply actual parts meeting those conditions in order to conclude that a complete blow-up candidate really exists.",
+   "_dw": "8c12f0ccbd80"
+  },
+  "breakdownStatement": {
+   "t": "What the main breakdown theorem claims",
+   "lay": "This is the precise wording of the claim, not its proof: however thick or runny the fluid (that is, for every {{viscosity|viscosity}} $\\nu>0$), one can choose a smooth {{force|external force}} $f$, acting only in a limited region and for a limited time, that drives a fluid starting at rest into a {{blowup|blowup}}, with a {{velocity_field|velocity}} $u$ and {{pressure|pressure}} $p$ that obey the {{navier_stokes|Navier–Stokes equations}} before time $1$ while the top speed grows beyond every limit as time $1$ approaches. It also says that <b>no other flow can rescue the situation</b>: for that same $\\nu$ and $f$, no flow starting from rest stays {{smooth|smooth}} for all time while keeping its total {{kinetic_energy|kinetic energy}} below a fixed limit, a bit like a recipe for stirring a still tank that no perfectly well-behaved fluid motion could follow forever.",
+   "idea": null,
+   "src": "1e10973a1c85",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "6ed033dc9f91",
+   "why": "This result pins down exactly what has to be proved, so that the main theorem has a precise target: a {{force|force}} that drives a fluid from rest into a {{blowup|blowup}}, together with the guarantee that no {{smooth|smooth}} flow with limited {{kinetic_energy|kinetic energy}} exists for all time under that same force. Spelling this out separately lets a reader see exactly what is being claimed about the {{navier_stokes|Navier–Stokes equations}}, without having to follow the proof.",
+   "_dw": "3f307eb46dbb"
+  },
+  "clean_cone_of_components": {
+   "t": "One radius threshold keeps the whole stretch safe",
+   "lay": "The construction follows a {{profile|profile}} along a line of positions, and at each position its {{stress|stress}} must land in an allowed region called the admissible cone, a bit like a car having to stay within its lane for a whole journey. This lemma says that, provided a list of constants is suitably small and the {{pulse_cone|pulse cone}} condition holds throughout the pulse, then for any chosen left end $\\ell\\le 0$ the stress stays in its lane on the whole outgoing stretch starting at $\\ell$, as soon as the radius $X_R$ exceeds some threshold $X_{R,0}$ (which may depend on $\\ell$).",
+   "idea": "The stretch is cut in two at a point called the endpoint. Before the endpoint, an earlier lemma supplies a criterion on the source term, and a compactness argument (roughly, on a closed and bounded range, conditions that hold with room to spare at each point can be met all at once) turns it into the cone condition for every large enough radius. After the endpoint, the earlier result that the tail stress stays inside the cone does the job, again for every large enough radius. Taking $X_{R,0}$ to be the larger of the two thresholds makes both parts work together, and the pieces join up. The same reset and the same amplitude serve throughout, so nothing has to be chosen again.",
+   "src": "786e9683c0a7",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "91a99ead56d2",
+   "why": "To show that a suitable outgoing {{profile|profile}} exists, one must know that its {{stress|stress}} stays inside the allowed region along the whole outgoing stretch, not just at a few positions. This result supplies that guarantee in one go: once the constants are suitably small and the {{pulse_cone|pulse cone}} condition holds, taking the radius $X_R$ large enough for the chosen left end $\\ell$ is all that is needed.",
+   "_dw": "98ea47826909"
+  },
+  "exists_reference_bounds": {
+   "t": "Keeping the reference path under control",
+   "lay": "The construction follows a guiding curve, the <em>reference path</em>, and this lemma says that the required size limits on it (the <em>reference bounds</em>) hold throughout a certain stretch called the holding interval. More precisely, under suitable conditions on the starting data, for every large enough scale $\\Lambda$ and then every large enough constant $C$, one can find an {{entrance_profile|entrance profile}} and a small cutoff $r>0$ such that the limits hold for every positive time parameter $\\delta$ smaller than $r$; it is a bit like promising that a car stays in its lane on a given stretch of road, provided the settings are chosen in the right order.",
+   "idea": "The proof combines several ingredients, each of which works once some quantity is large enough or small enough. Earlier lemmas in the code bound the reference path together with its {{derivative|derivatives}}, and give a threshold for a source term $Q$ that works uniformly; another lemma supplies the {{entrance_profile|entrance profile}}. The scale threshold $M$ is taken to be the largest of the thresholds found, so that all the requirements on the scale hold at once. The order of the choices matters: first the scale $\\Lambda$, then the threshold for normalising the {{pressure|pressure}}, then $C$, and last of all a short cutoff time. The blueprint also points out that no estimates on the source, the stock or the cone are assumed as inputs, so the argument does not rely on them in advance.",
+   "src": "8ce82449e911",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "0ae7a56140ac",
+   "why": "To continue the construction beyond its opening piece, the {{entrance_profile|entrance profile}}, one needs to know that the guiding curve it follows does not drift outside its allowed limits along the way. This lemma supplies that guarantee on the holding interval, with the settings chosen in a compatible order (first the scale $\\Lambda$, then the constant $C$, then the profile), so that the next stage, where new ingredients are gradually switched on, has a reliable guide to build around.",
+   "_dw": "8ead6ad8ee82"
+  },
+  "exists_constructed_bounds": {
+   "t": "One pulse kit with uniform size bounds",
+   "lay": "Under a suitable condition on the main flow's {{stress|stress}}, and for two plane vectors that do not point along the same line, one can choose a complete construction kit for the rapidly oscillating {{pulse|pulses}}, together with three fixed constants $g>0$, $e\\ge 1$ and $\\ell>0$, so that the basic size bounds hold for every pulse label in the kit's {{band|band}} and every relevant point. These bounds concern the {{covariance|covariance}} of the pulses (roughly, the average push they produce together) and the stress it is meant to match; it is like buying a toolbox that comes with one guarantee covering every tool in it, rather than a separate guarantee for each.",
+   "idea": "The proof assembles two earlier results. First, take the complete pulse construction kit that was already shown to exist for the given settings. Next, use the earlier lemma that supplies one late enough starting {{band|band}} and three constants that work for all labels and relevant points at once. Finally, restrict the kit to that band, so that the bounds hold for everything left in it. The blueprint stresses that the geometry comes entirely from the main flow's {{profile|profile}}: facts such as how far a certain {{determinant|determinant}} stays from zero are not extra assumptions.",
+   "src": "3727c4256970",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "e021c92d9887",
+   "why": "The construction runs through endlessly many rounds and uses a great many {{pulse|pulses}}, so it needs size limits that do not get worse from one pulse or {{band|band}} to the next. This result supplies one fixed kit with the same three constants throughout, which the later steps rely on to start the {{correction_cycle|correction cycles}}, keep them under control, and combine all the stages into the final candidate flow.",
+   "_dw": "6b30158ca6bd"
+  },
+  "exists_prepared": {
+   "t": "A suitable outgoing profile really exists",
+   "lay": "The larger construction needs a starting {{profile|profile}} for its outgoing stretch that meets a whole list of requirements at once, including that its {{stress|stress}} always stays inside an allowed region (the “clean cone” condition). This lemma says that at least one such profile exists, so the list of requirements is not self-contradictory, much as producing one finished house shows that a demanding set of building rules can all be met together.",
+   "idea": "The key is to choose the constants in the right order, so that no later choice spoils an earlier one. First comes a number $M$, called the reset bound, together with thresholds for the cone condition; then $P$ is taken to be the larger of $2$ and a threshold that depends only on $M$. Next, for each $K>0$, the cone thresholds supply a cap that limits the exponent from the start, so the exponent never has to be changed afterwards. The profile is then built with these choices. Two earlier results supply the main properties: one keeps the stress in its allowed region along the outgoing stretch, and the other gives the estimates needed during each {{pulse|pulse}}.",
+   "src": "dce8767606f0",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "b81a9c848e57",
+   "why": "The next step of the construction picks one outgoing {{profile|profile}}, together with its accompanying data, and keeps it fixed from then on, but you can only pick something if at least one exists. This lemma supplies that guarantee for the profile itself, including the demanding condition that its {{stress|stress}} always stays inside the allowed region, so the later choice is not a choice from an empty collection.",
+   "_dw": "17a1fe076212"
+  },
+  "exists_activation_continuation": {
+   "t": "Continuing the construction past its entrance",
+   "lay": "The construction starts from an {{entrance_profile|entrance profile}}, a suitable opening piece, and this lemma says that, under suitable conditions on the starting data, the opening piece can always be continued through the next stage, in which new ingredients are gradually switched on (the <em>activation</em>). The settings are chosen in a strict order: first any large enough scale $\\Lambda$, then any large enough constant $C$, and then one entrance profile that works for every {{order|order}} $N$ and every error tolerance $\\varepsilon>0$, however small; it is like laying a single foundation on which the next floor can be built to any precision requested later.",
+   "idea": "First, the reference fields (the guiding objects that the construction follows) are prepared, with the scale and the normalisation of the {{pressure|pressure}} fixed before any small parameter is chosen. This gives the threshold $M$ and then, for each $\\Lambda$, the threshold $C_0$, a constant $K$ and the entrance profiles. Next, for each $C$, $N$ and $\\varepsilon$, one builds a single shared schedule, made of a cutoff, an activation and two ramps, and assembles the required continuation (the <em>witness</em>) from it. The blueprint refers to lemmas in the code for the details of both steps, and it stresses that no estimate on the source, the stock or the cone is assumed as an input.",
+   "src": "6ca47783e83e",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "23b44501c6c8",
+   "why": "It supplies the continuation step for the result that one opening piece meets every matching demand: it guarantees that a single {{entrance_profile|entrance profile}}, fixed in advance, can be carried through the activation stage for every {{order|order}} $N$ and every error tolerance $\\varepsilon>0$. Without it, the opening piece might have to be changed each time a higher order or a smaller error was requested, and the later result needs one opening piece that works for all such requests.",
+   "_dw": "5309a5d264b4"
+  },
+  "exists_ordered_matching_continuation": {
+   "t": "One opening piece meets every matching demand",
+   "lay": "The construction begins with an {{entrance_profile|entrance profile}}, an opening piece that is then continued through a next stage with adjustable settings (the <em>controls</em>). This lemma says that, if the starting parameter $j$ is small enough and the scale $\\Lambda$ and then the constant $C$ are chosen large enough, a single entrance profile can be continued to any {{order|order}} and any error tolerance requested later, always with controls that meet the conditions needed for the pieces to fit together and with only a small leftover mismatch (the <em>matching debt</em>); it is like cutting one key blank that can later be filed as finely as anyone asks, and always fits the lock.",
+   "idea": "The proof combines two earlier results. First, a matching lemma, which the blueprint cites from the Lean code without reproducing its argument, supplies the small number $\\varepsilon$ and tells us how large the scale must be. Next, the lemma on continuing the construction past its entrance supplies the continuations, all built on the same entrance profile. The key point is that the size requirements in the matching lemma hold for every later choice of controls that satisfies a certain estimate on their logarithms, not just for one particular choice. So when someone asks for a smaller tolerance, only the continuation changes: the opening piece never has to be chosen again.",
+   "src": "87af1eb3c1a9",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "507f1de86b81",
+   "why": "To fix the construction's settings one after another without ever going back, the opening piece must be chosen before anyone knows which {{order|order}} or error tolerance will be asked for later. This lemma makes that possible: it guarantees that one {{entrance_profile|entrance profile}}, chosen once, can be continued to meet every such later request, with controls that still satisfy the conditions for the pieces to fit together.",
+   "_dw": "f974b36b2d59"
+  },
+  "exists_ordered_prepared_continuation": {
+   "t": "Choosing the construction's settings in the right order",
+   "lay": "The construction has several adjustable settings, and this lemma says they can be fixed one after another, each chosen knowing only the earlier ones, so that a single {{entrance_profile|entrance profile}} (the opening piece) can be continued to any {{order|order}} and any error tolerance requested later, with the resulting controls always staying within bounds fixed in advance. It is like a recipe in which each quantity depends only on the steps before it: you never have to go back and change the oven temperature because of the icing you pick at the end.",
+   "idea": "The proof first fixes a quantitative grip on certain correction terms, the <em>reset coefficients</em>: it controls their sizes together with those of their {{derivative|derivatives}}. From that grip it picks a <em>repair tolerance</em> $\\tau$, the allowance for error used in the rest of the argument. It then applies the earlier lemma saying that one opening piece meets every matching demand, whose thresholds (first for $j$, then for the scale $\\Lambda$, then for the constant $C$) are chosen in the same order as here. What remains is to check that the controls supplied by that lemma satisfy the required bounds.",
+   "src": "a7ca7d48537e",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "421fc11ad7de",
+   "why": "To supply a full set of compatible parts for any requested level, tolerance and minimum radius, one must be sure that no later choice forces an earlier one to be changed. This lemma gives a safe order for making the choices, so the opening piece, the {{entrance_profile|entrance profile}}, can be fixed once and then continued to whatever {{order|order}} and precision are asked for, with the controls staying within bounds set in advance.",
+   "_dw": "707044b3d14a"
+  },
+  "preparedWitness_exists": {
+   "t": "All the construction's ingredients can be chosen together",
+   "lay": "Start from an outgoing {{profile|profile}} (a fixed shape describing how the flow looks as it moves outward) whose size parameter $P$ is at least $2$ and whose small parameter $h$ is at most $\\frac{1}{1000}$. The lemma says that, whatever level $N\\ge1$, tolerance $\\delta>0$ and minimum radius you ask for, a complete package of compatible choices exists, and making these choices does not spoil the {{cone_bound|cone condition}} already known for the incoming part; it is like being assured that a full set of matching parts can be supplied for any specification you send in.",
+   "idea": "The proof picks the ingredients one at a time, in an order where each choice depends only on earlier ones. First, the earlier lemma on choosing settings in the right order supplies a number $\\rho$ and an upper limit $j_{\\mathrm{cap}}$. Then $j$ is taken to be the smaller of $j_{\\mathrm{cap}}/2$ and $\\frac{1}{2000}$, which keeps it under the limit and makes $h$ and $j$ small enough for the construction. Next the region near the central axis is prepared with some room to spare, using a lemma from the code that the blueprint does not spell out. Finally the scale $\\Lambda$ and the normalising constant $C$ are chosen large enough, and the same earlier lemma provides the continuation that completes the package.",
+   "src": "d44235cffca9",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "2991186eec34",
+   "why": "Before anyone can certify that a prepared {{profile|profile}} obeys the {{cone_bound|cone bound}}, all the auxiliary choices in the construction have to exist together without conflicting. This lemma supplies that compatible package, and because it leaves the cone condition on the incoming part intact, the next result can build on it to complete any prepared outgoing profile into one carrying a full certificate for the {{stress|stress}}.",
+   "_dw": "a67b7037d4c7"
+  },
+  "exists_certificate": {
+   "t": "Every prepared profile comes with a cone certificate",
+   "lay": "Start from any prepared outgoing {{profile|profile}} (a suitably set-up shape describing how the flow looks as it moves outward). The lemma says it can always be completed to a full package of choices that carries a “certificate”: a guarantee that the {{stress|stress}} obeys the required {{cone_bound|cone bound}} in its strict form on a short starting window and on the outgoing region, and at least in a relaxed form throughout the whole active zone, a bit like a bridge whose inspection report covers the entire span, with a stricter test passed at certain key sections.",
+   "idea": "The proof is an assembly of earlier results. One earlier lemma supplies the full package of compatible choices that continues the prepared profile outward. Another shows that the relaxed cone condition holds on the ring-shaped zone where the profile is adjusted to repair leftover errors. Putting these together gives the package along with its certificate. The blueprint stresses that nothing is smuggled in: no extra assumption about the cone, or about the pieces matching up, is added to the prepared profile.",
+   "src": "aa470462f8c6",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "24ca0be179d5",
+   "why": "Before the construction can fix one leading {{profile|profile}} for good, it has to know that a suitable one, complete with a guarantee that its {{stress|stress}} obeys the {{cone_bound|cone bound}}, really exists. This result supplies that guarantee for any prepared outgoing profile, so the later choice is a selection from something known to be available rather than a wish.",
+   "_dw": "1867c4e854b5"
+  },
+  "profile": {
+   "t": "Fixing one leading profile for good",
+   "lay": "This definition picks, once and for all, a single package of data that the rest of the construction will use: an outgoing {{profile|profile}} (a shape describing how the flow looks as it moves outward), a certificate that its {{stress|stress}} obeys the required {{cone_bound|cone bound}}, and extra “loop” and {{modulation|modulation}} data that adjust the shape so that the adjusted stress weights lie in the full allowed region. Earlier results guarantee that at least one such package exists, and the {{axiom_of_choice|axiom of choice}} lets us select one without saying which, a bit like agreeing on one approved blueprint before deciding the size of the building, so that later decisions can depend on it but never change it.",
+   "idea": null,
+   "src": "5aa72cef8f2f",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "adeccf82be7e",
+   "why": "Every later step, from the starting state through each {{correction_cycle|correction cycle}} to the final blow-up candidate, has to work with the same outgoing {{profile|profile}} and the same adjusting data, so that size estimates proved in one place can be used in another. Fixing one package at the outset provides this shared foundation, and it means that later choices, such as how large the starting threshold $N_0$ must be, can depend on the package without ever changing it.",
+   "_dw": "f2a596b21c6b"
+  },
+  "initial_runInvariant": {
+   "t": "The starting point meets all the requirements",
+   "lay": "The construction improves an approximate flow through repeated {{correction_cycle|correction cycles}}, and it relies on a list of conditions, called the {{run_invariant|run invariant}}, that should hold at each stage. This lemma says that the very first state, before any cycle has been run, already meets those conditions, whatever whole numbers $B$ and $N_0$ are chosen; it is like checking that the first domino is properly in place before relying on the rest of the row.",
+   "idea": "The run invariant has three parts, and each is handled separately for the initial state. The first is the initial analytic invariant, stated at a particular starting exponent $\\sigma_0$; the second is called coherence, and the third is {{periodicity|periodicity}}, meaning that a pattern repeats at regular intervals. The blueprint says only that each part is already a lemma about the initial state in the Lean code, so the proof simply puts the three together. It does not retell the arguments behind those three lemmas.",
+   "src": "7dec655b8f09",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d615d17d45da",
+   "why": "To show that every {{correction_cycle|correction cycle}} keeps the required conditions, one argues step by step: each round starts from a state that is already in good order and passes on another one. This result supplies the first link of that chain, by showing that the state before any cycle satisfies the {{run_invariant|run invariant}}; without it, knowing that each round preserves the conditions would not tell us that they ever hold.",
+   "_dw": "89cace659db7"
+  },
+  "stageEstimates_of_component_bounds": {
+   "t": "Bundling separate bounds into one stage record",
+   "lay": "The flow is built in stages, each adding a correction, and this result packages separate size bounds for two ingredients, the potential (a field from which a velocity can be derived) and the {{pressure|pressure}}, into one combined record of estimates that later steps can use. It applies when these ingredients are {{smooth|smooth}} in the relevant region, the starting index $N_0$ is large enough, and the required physical data hold for every partial run of stages; the bounds say roughly that stage $j$ and its {{derivative|derivatives}} of order $m$ are controlled by a small quantity raised to the power “gain minus loss”, where the gain depends on the stage and the loss on $m$. For example, if the gain were $5$ and the loss $2$, then at $q=\\tfrac1{10}$ the controlling factor would be $q^{3}=\\tfrac1{1000}$.",
+   "idea": null,
+   "src": "56c9db7fea70",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d577783e35ef",
+   "why": "The complete size record for every stage has to cover both ingredients at once, the potential and the {{pressure|pressure}}, but their bounds are obtained separately. This result joins them into one record in a single shared format, so that the complete record can be assembled from it directly instead of handling two sets of estimates side by side.",
+   "_dw": "1db9d5e9ec6c"
+  },
+  "actual_data": {
+   "t": "Everything one correction cycle needs is in place",
+   "lay": "The construction improves an approximate fluid flow in repeated rounds, each called a {{correction_cycle|correction cycle}}, and this lemma says that if the current state $x$ obeys the required size estimates (the “analytic invariant” $H$, at a level $\\sigma\\ge\\frac15$), is {{periodic|periodic}}, and a starting threshold $N_0$ is large enough, then every item on the checklist for the next round holds. The checklist, called <b>Data</b>$(x,\\sigma)$, includes limits on the size of the {{pulse|pulses}} and of the {{pressure|pressure}}, {{smooth|smoothness}} of the coefficients involved, and the {{divergence_free|divergence-free}} property (fluid is neither created nor destroyed); it is a bit like a pre-flight checklist, where every box must be ticked before take-off.",
+   "idea": "The proof is an assembly job: each item on the checklist is proved as its own separate lemma, and this result gathers them together. According to the blueprint, those separate lemmas are derived from two sources: the estimates contained in the invariant $H$, and the geometry of the “carriers”, roughly the regions where the pulses live. The blueprint does not spell out the individual arguments here; it only says that each one is a separate lemma of the Lean code.",
+   "src": "92d6efd383fc",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "75244a7c30f6",
+   "why": "Each {{correction_cycle|correction cycle}} can only be carried out if a whole list of conditions holds at its start, and this lemma supplies that entire list at once from a few basic facts about the current state. The later results rely on it to run cycle after cycle without losing control of the sizes of the {{pulse|pulses}} and the {{pressure|pressure}}, which is what lets the stages be added up and the final blow-up candidate be built.",
+   "_dw": "bf4153aa7c2f"
+  },
+  "canonical_current_values": {
+   "t": "Pulse records agree with the current values",
+   "lay": "The construction attaches a {{label|label}} to each rapidly oscillating {{pulse|pulse}}, and stores that pulse's contribution in two ways: as a “canonical” record, written with {{complex_number|complex numbers}}, and as the “current” {{potential|potential}} and {{pressure|pressure}} used at the present stage, or {{band|band}}, of the construction. The lemma says that, at every point of the local map being used, the real part of the canonical record is exactly the current value, and that a label not active at that band has a canonical record of zero there, a bit like a master ledger that matches today's accounts for every open account and shows zero for every closed one.",
+   "idea": "The proof splits into two cases, depending on whether the point $w$ lies in the active region and a certain scale quantity $Q(w)$ is within a factor $2$ of the label's own reference scale. If both hold, the label has a local map (a {{chart|chart}}) containing $w$, and the two descriptions agree there because they were built to agree. If not, both descriptions are zero, so they agree again. The statement about inactive labels says that the whole complex value is zero, not just its real part; this is what allows inactive labels to be dropped from the complex sum before real parts are taken.",
+   "src": "45910a195932",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "c3c9f121f8a3",
+   "why": "The flow at each finite stage is put together from the stored records of the {{pulse|pulses}}, while estimates are made with the current {{potential|potential}} and {{pressure|pressure}} of the {{band|band}} at hand. This lemma lets the proof pass safely between the two descriptions, with nothing extra coming from inactive {{label|labels}}, which helps show that every finite stage meets the checklist needed to estimate the {{residual|residual}}.",
+   "_dw": "893435099aa6"
+  },
+  "state_runInvariant": {
+   "t": "Every correction cycle keeps the required conditions",
+   "lay": "The construction improves an approximate fluid flow in repeated rounds, called {{correction_cycle|correction cycles}}, and this lemma says that after any number $j$ of rounds the current state still meets the full list of requirements, the {{run_invariant|run invariant}}: its size estimates hold, its parts fit together consistently, and it is {{periodic|periodic}} (it repeats regularly in space). The estimates are measured by a number $\\sigma_j$ attached to round $j$, and the starting threshold $N_0$ must be large enough; it is like knowing that in an endless row of dominoes every single one falls, not just the first few.",
+   "idea": "The proof is by {{induction|induction}}, the domino principle: check the first case, then show that each case leads to the next. The first case, the state before any cycle has been run, was settled by an earlier lemma. For the next step, suppose state $j$ meets the requirements at level $\\sigma_j$; one cycle then produces both state $j+1$ and the new number $\\sigma_{j+1}$. Earlier results show that everything the cycle needs is in place and that the cycle can be carried out with all its estimates, and a preservation lemma built on them shows that the new state meets the requirements too. This uses the fact that every $\\sigma_j$ is admissible, meaning that it stays in the range where those earlier results apply.",
+   "src": "01ad9f45cdd9",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "c30cdc20c773",
+   "why": "The final flow is assembled from endlessly many {{correction_cycle|correction cycles}}, so the later steps need a guarantee that covers every cycle at once, not just the first few. This lemma supplies it: because the {{run_invariant|run invariant}} holds after any number of rounds, the later results can rely on the size limits at every stage, confirm that stopping at any finite stage gives a well-behaved flow and {{pressure|pressure}}, and then build the actual candidate for a flow that breaks down.",
+   "_dw": "9b80ff4f6148"
+  },
+  "actualStageEstimates": {
+   "t": "One complete size record for every stage",
+   "lay": "The flow is built in stages, each adding a correction to the velocity and the {{pressure|pressure}}, and this definition assembles one complete record of size estimates covering all of those stages, for both ingredients together. It does so under certain conditions: every state of the {{correction_cycle|correction cycle}} fits together consistently, the stages are represented exactly by the pieces actually constructed (which live on overlapping {{band|bands}} and are glued together), the scale $q_{\\mathrm{big}}$ is positive and small enough, the starting index $N_0$ is large enough, and the required physical data are available for the stages up to any point $J$. It is a bit like merging the inspection sheets for each part of a building into a single file that later work can consult.",
+   "idea": null,
+   "src": "b754b4fefb6d",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "ea1215272600",
+   "why": "The final assembly needs size limits on the velocity and {{pressure|pressure}} corrections at every stage of the construction, and this result gathers them into one record instead of leaving them scattered stage by stage. The size guarantees for the actual construction then draw on that record to state the limits for the specific candidate flow that was built.",
+   "_dw": "5a853f17da1a"
+  },
+  "physicalData": {
+   "t": "Every finite stage passes the physical checklist",
+   "lay": "The fluid flow is built by adding up stages numbered $0,1,2,\\dots$, with one {{correction_cycle|correction cycle}} after another improving the result. This lemma says that wherever you stop, say after cycle $J$, the flow and the {{pressure|pressure}} obtained by adding the first $J+1$ stages (for $J=2$, stages $0$, $1$ and $2$) satisfy a checklist called <b>PhysicalData</b>, which is what is needed to estimate the {{residual|residual}}, roughly the error still left in the fluid equations; this holds provided the starting threshold $N_0$ is large enough.",
+   "idea": "Stopping at cycle $J$ means that only finitely many pieces have been added together. Each piece is a genuine field in physical space, coming either from the construction of a stage or from its exterior part, and each is {{smooth|smooth}}, so their finite sum is smooth too. The required size bounds are then supplied by a separate lemma in the Lean code, which the blueprint mentions without giving its details. To use it, one needs to know that adding up the copies of the rapidly oscillating waves gives exactly the values in use at the current {{band|band}}, and this comes from the earlier result that the {{pulse|pulse}} records agree with the current values.",
+   "src": "fe1cda83734f",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "b043fd50c6d1",
+   "why": "The full record of size limits for the actual flow has to cover the construction at every stage, so one needs to know that stopping after any {{correction_cycle|correction cycle}} still leaves a flow and {{pressure|pressure}} that meet the basic requirements. This lemma supplies that guarantee, so that the {{residual|residual}} (roughly, the error still left in the fluid equations) can be estimated wherever one stops, once the starting threshold $N_0$ is large enough.",
+   "_dw": "9857fe1f1933"
+  },
+  "estimates": {
+   "t": "The size guarantees for the actual construction",
+   "lay": "The flow is built in stages, and this definition names the complete record of size limits for the candidate actually constructed: for each stage it bounds three ingredients, the {{potential|potential}} part, the direct part and the {{pressure|pressure}} part, along with their {{derivative|derivatives}} of every order (rates of change, rates of change of those, and so on). The limits hold at a scale called $q_{\\mathrm{big}}(B,N_0)$, set by two whole numbers $B$ and $N_0$ with $N_0$ large enough, and they are what the final assembly needs; it is a bit like the full specification sheet for a machine, listing a tolerance for every part, which the engineers must have in hand before putting it together.",
+   "idea": null,
+   "src": "1a61404566a1",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "65bf8ce62387",
+   "why": "To show that the candidate flow that breaks down really exists, one must know that the stages it is built from stay under control when they are put together, including their {{derivative|derivatives}} of every order. This definition gathers all those size limits into one package, so the existence result can draw on it to assemble the exact {{velocity_field|velocity}}, {{pressure_field|pressure}} and {{external_force|external force}} with the properties the main theorem needs.",
+   "_dw": "7bf16d322934"
+  },
+  "witness": {
+   "t": "The blow-up candidate really exists",
+   "lay": "For every whole number $B$ and every whole number $N_0$ that is large enough, there really is a complete candidate for a fluid flow that breaks down: a chosen timetable for switching on the corrections, the exact {{velocity_field|velocity}} and {{pressure_field|pressure}} built from that timetable, and an {{external_force|external force}} with all the properties the main theorem needs. It is like moving from “if all the parts meet the specification, the machine can be assembled” to “here are the parts, they meet it, and here is the machine”.",
+   "idea": "The hard work has been done earlier, so this proof is a matter of fitting things together. A previous lemma says that a starting flow and an endless list of corrections can be assembled into one candidate, provided they meet certain conditions. Here that lemma is applied to the ingredients actually constructed: the starting and later {{potential|potentials}} (auxiliary fields from which parts of the velocity are obtained), the “direct” parts of the flow, and the starting and later pressures. The size limits it asks for come from the record of estimates already established for each stage. The remaining conditions concern where the pieces are non-zero, how they extend, and how they behave at the central axis, and they are supplied along with the estimates.",
+   "src": "9817ba8ce3b5",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d552db126605",
+   "why": "The breakdown theorem claims that a smooth push can drive a fluid from rest to a {{blowup|blowup}}, and this result supplies the actual flow, {{pressure_field|pressure}} and {{external_force|external force}} on which that claim rests. Without it, one would only know what such an example should look like, not that one exists.",
+   "_dw": "72087f72378c"
+  },
+  "theorem_1_1_with_initial_rest": {
+   "t": "Breakdown at every viscosity, starting from rest",
+   "lay": "However thick or thin the fluid (honey or water, that is, any {{viscosity|viscosity}} $\\nu>0$), there is a smooth {{external_force|external force}}, acting only in a limited region and for a limited time, that drives a fluid initially at rest to a {{blowup|blowup}}: its top speed grows beyond every limit as time $1$ approaches, and <b>no smooth flow with bounded {{kinetic_energy|kinetic energy}} can exist for all time under that same force</b>. In addition, the flow $u$ and its {{pressure|pressure}} $p$ can be chosen to be exactly zero at all times $t$ with $|t|\\le\\tfrac38$, so nothing moves at first.",
+   "idea": "Start with the flow already constructed for viscosity $1$, which is at rest for $|t|\\le\\tfrac38$ and blows up at time $1$. To reach another viscosity $\\nu$, stretch space and speeds by the same factor, $u_\\nu(t,x)=\\sqrt{\\nu}\\,u(t,x/\\sqrt{\\nu})$, and rescale the pressure and force in a matching way; the new flow obeys the {{navier_stokes|Navier–Stokes equations}} with viscosity $\\nu$ and keeps all the required properties, inside a region stretched by $\\sqrt{\\nu}$. If a {{smooth|smooth}}, finite-energy flow existed for all time under the new force, undoing the stretching would give one for viscosity $1$ under the original force. But any such flow, also starting from rest, would have to agree with the constructed one before time $1$, and that one's speed grows without limit, which a flow staying smooth through time $1$ cannot match. Finally, the stretching does not touch the clock and turns zero into zero, so the initial period of rest is preserved.",
+   "src": "7bb8bbc96cd7",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "bc845a8bd715",
+   "why": "This is the engine behind both headline results: it supplies, for every {{viscosity|viscosity}}, a fluid starting at rest that is driven to {{blowup|blowup}}, which gives the main theorem in ordinary space and is the starting point for the version in a repeating world (the {{torus|torus}}). The perfectly still opening period matters too: while the flow and its {{pressure|pressure}} are zero the {{external_force|external force}} must be zero as well, so the motion switches on smoothly from true rest, with no sudden jolt at time $0$.",
+   "_dw": "f050c3094767"
+  },
+  "periodic_corollary": {
+   "t": "Breakdown in a world that repeats itself",
+   "lay": "Imagine space tiled by identical unit cubes, with the fluid doing exactly the same thing in every cube (mathematicians call this living on a {{torus|torus}}, like a video game where leaving on the right brings you back on the left). For every {{viscosity|viscosity}} $\\nu>0$ there is a {{smooth|smooth}} repeating {{external_force|external force}}, zero up to time $0$ and zero again after some later time, that drives a fluid initially at rest to a {{blowup|blowup}}: its speed grows beyond every limit as time $1$ approaches, and <b>no smooth repeating flow starting from rest can exist for all time under that same force</b>.",
+   "idea": "Start from the earlier example in unlimited space, where the motion stays inside a limited region and nothing moves at first. Shrink it, rescaling time along with space in the way that suits the {{navier_stokes|Navier–Stokes equations}}, until all the motion fits strictly inside one unit cube; because the fluid is at rest early on, the clock can be shifted so that the blowup still happens exactly at time $1$. Then copy this small picture into every cube: the copies never touch, so they do not disturb each other, and the repeated flow still solves the equations and still blows up. Finally, a smooth repeating flow lasting for all time, with the same force and the same start from rest, would have to agree with the constructed one before time $1$, which is impossible because the constructed one has unbounded speed there.",
+   "src": "441544e6ee2c",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "6f7858fdf03c",
+   "why": "This result supplies the concrete example behind alternative (D): choosing the fluid at rest as the starting flow $u_0$ and the {{external_force|external force}} built here as the push $f$ gives, for every {{viscosity|viscosity}} $\\nu>0$, a repeating world in which no {{smooth|smooth}} repeating flow can last for all time. Because the force is smooth and switches off completely after some later time, it counts as an allowed, rapidly fading push, so what remains is essentially to match this example to the Clay Institute's wording.",
+   "_dw": "45e88736d5bc"
+  },
+  "theorem_1_1": {
+   "t": "The main theorem: smooth fluid flow can break down",
+   "lay": "However thick or runny the fluid (honey or water, that is, for every {{viscosity|viscosity}} $\\nu>0$), there is a smooth {{force|external force}} $f$, acting only in a limited region and for a limited time, that drives a fluid starting at rest into a {{blowup|blowup}}: the top speed grows beyond every limit as time $1$ approaches. Moreover, <b>no alternative flow escapes the problem</b>: under that same force, no {{smooth|smooth}} flow starting from rest can obey the {{navier_stokes|Navier–Stokes equations}} for all time while keeping its total {{kinetic_energy|kinetic energy}} below a fixed limit.",
+   "idea": "All the hard work has been done earlier, so this proof is a single step. The preceding theorem already gives everything claimed here, plus one extra fact: the flow and its {{pressure|pressure}} can be chosen to be exactly zero at all times $t$ with $|t|\\le\\tfrac38$. Dropping that extra fact leaves precisely the main theorem. It is like having shown that a number is even and greater than $10$: you may then simply state that it is even.",
+   "src": "ccdd08170697",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "a8a4141b6c2c",
+   "why": "This result does essentially all the work for the whole-space statement (alternative C of the Clay problem): it supplies a specific {{force|outside push}} under which a fluid starting at rest can have no {{smooth|smooth}} flow that lasts for all time with bounded {{kinetic_energy|energy of motion}}. What remains is mostly to match it to the wording of that statement, by noting that a fluid at rest is an allowed starting flow and that a smooth push limited in space and time certainly counts as rapidly fading.",
+   "_dw": "0b4fe46c424d"
+  },
+  "navier_stokes_breakdown_R3": {
+   "t": "Smooth fluid flow can fail in whole space",
+   "lay": "However thick or runny the fluid (for every {{viscosity|viscosity}} $\\nu>0$), one can choose a {{smooth|smooth}}, rapidly fading starting flow $u_0$ and a smooth, rapidly fading outside push $f$ for which the {{navier_stokes|Navier–Stokes equations}} in all of space have <b>no solution</b> that stays smooth for all time and keeps its total {{kinetic_energy|energy of motion}} below a fixed limit. This is the statement listed as alternative C in the Clay Mathematics Institute's description of its Navier–Stokes prize problem; in the proof, the fluid simply starts at rest, like a perfectly still pool, and the push does all the work.",
+   "idea": "The hard work is done in the paper's main theorem, which supplies a {{force|force}} that no smooth, finite-energy flow starting from rest can follow for all time. What remains is a careful translation, because the paper and the Clay problem word their definitions differently. First, a fluid at rest is an allowed starting state: zero velocity is smooth, has no net flow in or out anywhere, and certainly fades far away. Second, the paper's force is allowed: it is smooth and is exactly zero outside a limited region and a limited span of time, so it has {{rapid_decay|rapid decay}}. Finally, if a solution in the Clay sense existed for this start and this force, it would also be a solution for all time in the paper's sense, which the main theorem rules out.",
+   "src": "a8882edc83bd",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "7d3ed8a0a405",
+   "why": "This is a final goal of the blueprint: it answers, in the form of alternative C of the Clay Mathematics Institute's prize problem, the question of whether the {{navier_stokes|Navier–Stokes equations}} in all of space always have a {{smooth|smooth}} solution with bounded {{kinetic_energy|energy of motion}} when the starting flow and the outside push are smooth and fade rapidly. It matters because it says the answer is no when such a push is allowed: even a fluid starting at rest can be driven so that no such solution lasts for all time, however large or small its {{viscosity|viscosity}}.",
+   "_dw": "9f3aff23189d"
+  },
+  "navier_stokes_breakdown_periodic": {
+   "t": "Fluid breakdown in a repeating world",
+   "lay": "Picture a fluid in a world that repeats like wallpaper: space is cut into unit cubes and the same thing happens in each one (a {{torus|torus}}). For every {{viscosity|viscosity}} $\\nu>0$ (how thick or syrupy the fluid is), there are an allowed {{smooth|smooth}} starting flow $u_0$ and an allowed smooth, rapidly fading {{external_force|outside push}} $f$, both {{periodic|periodic}}, for which the {{navier_stokes|Navier–Stokes equations}} have <b>no smooth periodic solution lasting for all time</b>; this is the alternative labelled (D) in the Clay Institute's description of its Navier–Stokes prize problem.",
+   "idea": "The hard work is done in an earlier result, the periodic corollary, which supplies a repeating push that drives a fluid initially at rest to a {{blowup|blowup}} and shows that no smooth repeating flow from rest can exist for all time under that push. What remains is mostly a matter of translation, matching that result to the exact wording of the Clay problem. First, one checks that the starting flow (no motion at all) and the push meet the official conditions: for instance, the push is zero after some later time, so it certainly fades fast enough. Then one argues by contradiction: a solution in the official sense would in particular be a smooth repeating flow lasting for all time, which is exactly what the corollary rules out.",
+   "src": "5c9c8d71857f",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "0aa8c94f9887",
+   "why": "This is a final result: it states one of the four alternatives, labelled (D), in the Clay Institute's description of its {{navier_stokes|Navier–Stokes}} prize problem, which asks whether {{smooth|smooth}} fluid flows always stay smooth. It matters because it says that, in a repeating world and with a suitable smooth {{external_force|outside push}}, the answer is no: however syrupy the fluid is, the equations that describe it can fail to have a smooth repeating solution lasting for all time.",
+   "_dw": "524acbab3157"
+  }
+ },
+ "glossary": {
+  "force": {
+   "name": "External force",
+   "d": "A push applied to the fluid from outside, such as stirring or gravity, as opposed to the pushes that parts of the fluid exert on each other. It is written $f(x,t)$ because its strength and direction can vary with the place $x$ and the time $t$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "20b721408fef"
+  },
+  "smooth": {
+   "name": "Smooth function",
+   "d": "A function with no jumps, kinks or other rough spots, however closely you look: you can take its rate of change, then the rate of change of that, and so on forever. For example, $x^2$ and $\\sin x$ are smooth, but $|x|$ is not, because its graph has a corner at $0$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "fc430c2b0bed"
+  },
+  "derivative": {
+   "name": "Derivative (rate of change)",
+   "d": "A measure of how fast a quantity changes as you move in space or let time pass; for a graph, it is the slope. For example, the derivative of position with respect to time is velocity, and the derivative of $x^2$ is $2x$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "30a4a7189979"
+  },
+  "rapid_decay": {
+   "name": "Rapid decay (faster than any power)",
+   "d": "Fading towards zero so quickly that the quantity eventually drops below $1/r$, $1/r^2$, $1/r^3$ and every other such power, where $r$ measures how far out you are in space or time. For example, $e^{-r}$ decays rapidly, but $1/r^{10}$ does not. In the conditions used here, the derivatives must fade in this way too.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "6cdf82535ee1"
+  },
+  "navier_stokes": {
+   "name": "Navier–Stokes equations",
+   "d": "The standard laws of motion for a fluid such as water, essentially Newton's “force equals mass times acceleration” applied to every small piece of the fluid. They relate the fluid's velocity to its pressure, its viscosity (internal friction) and any external force, and here they also require that the fluid is never compressed.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "a923ffc4e88b"
+  },
+  "kinetic_energy": {
+   "name": "Kinetic energy",
+   "d": "The energy something has because it is moving: $\\frac{1}{2}mv^2$ for an object of mass $m$ and speed $v$. For a fluid, you add up the contributions of all its small pieces, which amounts to adding up the squared speed over all of space, apart from a constant factor.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "05b21f23a497"
+  },
+  "initial_velocity": {
+   "name": "Initial velocity",
+   "d": "The speed and direction of the fluid at every point at the starting time $t=0$, written $u_0(x)$. For example, $u_0=0$ everywhere means that the fluid starts completely at rest.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "2c3d2f7fdb44"
+  },
+  "divergence_free": {
+   "name": "Divergence-free",
+   "d": "Describes a flow in which fluid is neither squeezed nor spread out: for any fixed region, exactly as much flows in as flows out. Water behaves very nearly this way, since it is extremely hard to compress.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "3c5ebbbaf7a3"
+  },
+  "pressure": {
+   "name": "Pressure",
+   "d": "How hard the fluid pushes at each point and time, written $p$. Differences in pressure drive the fluid from high pressure towards low pressure, and in the equations used here the pressure adjusts so that the fluid is never compressed.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d10629758c93"
+  },
+  "viscosity": {
+   "name": "Viscosity",
+   "d": "A number, written $\\nu$, measuring a fluid's internal friction, that is, how strongly neighbouring layers moving at different speeds drag on each other. Honey has a much higher viscosity than water.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "1b31882fbcc9"
+  },
+  "periodic": {
+   "name": "Periodic in space",
+   "d": "Repeating exactly when you shift by a fixed distance in each of the coordinate directions, like a wallpaper pattern. For example, $\\sin(2\\pi x)$ is periodic because replacing $x$ by $x+1$ changes nothing.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "6262fab1f4fb"
+  },
+  "torus": {
+   "name": "Torus",
+   "d": "The space you get from a box by treating opposite sides as the same place, so that anything leaving through one side re-enters through the opposite one, as in some video games. In two dimensions it can be pictured as the surface of a doughnut; here the three-dimensional version describes a fluid whose motion repeats periodically in space.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "85d6d155abc9"
+  },
+  "external_force": {
+   "name": "External force",
+   "d": "A push applied to the fluid from outside, such as stirring, rather than one arising within the fluid from pressure or friction. It is usually written $f$ and may vary from place to place and from moment to moment.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "4018c2468341"
+  },
+  "velocity_field": {
+   "name": "Velocity field",
+   "d": "A rule, such as $u(t,x)$, that assigns to each time $t$ and place $x$ the speed and direction in which the fluid is moving there. You can picture it as an arrow at every point, like the arrows on a wind map.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "74abba069608"
+  },
+  "blowup": {
+   "name": "Blowup",
+   "d": "A breakdown in which some quantity grows beyond every limit as a finite time is approached, as $1/(1-t)$ does when $t$ approaches $1$. Here the quantity is the fluid's speed: whatever limit you name, it is exceeded somewhere in the fluid at times as close as you like before time $1$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "252a100e738d"
+  },
+  "cone_bound": {
+   "name": "Cone bound",
+   "d": "A threshold calculated from two numbers $P$ and $J$ by a formula containing a square root. The construction needs a certain key number to stay below this threshold, and a lemma replaces that awkward test by simpler inequalities.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "8580fed5335e"
+  },
+  "stress": {
+   "name": "Stress",
+   "d": "The internal push or drag that neighbouring parts of a fluid exert on each other, including effects that act like friction. It has several parts, each linking two directions: for example, one part describes how motion in one direction is carried or dragged along another.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "02855c5ec820"
+  },
+  "similarity_variables": {
+   "name": "Similarity variables",
+   "d": "Rescaled coordinates, here $w=(w_1,w_2)$, that zoom in on the flow as the critical time approaches. They are chosen so that a pattern which shrinks and speeds up in ordinary coordinates keeps a manageable size and shape, like a camera zooming in at just the right rate.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "809bf998169f"
+  },
+  "axial_profile": {
+   "name": "Axial profile",
+   "d": "A function describing the shape of the part of the main flow that runs lengthwise, along the central axis. It is expressed in rescaled coordinates, so it records how this lengthwise motion varies from point to point in the zoomed-in picture.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d0e6534b2d1f"
+  },
+  "axial_lag": {
+   "name": "Axial lag",
+   "d": "A quantity in the construction associated with the lengthwise (axial) direction of the main flow, and one of the ingredients in the formulas for its stress. Its exact meaning is fixed by a formula in the blueprint, so the name is best read as a label rather than as an everyday “delay”.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "092deb14e19a"
+  },
+  "pulse": {
+   "name": "Pulse",
+   "d": "A rapidly oscillating piece of motion added to the main flow, like a fine ripple on top of a large wave. Its back-and-forth motion largely cancels on average, but products of its velocity components need not, so pulses can have a lasting average effect on the flow.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d0cc66ea2625"
+  },
+  "covariance": {
+   "name": "Covariance",
+   "d": "A record of how the different components of a fluctuating motion vary together, found by averaging their products. For example, $\\sin t$ averages to $0$ over a full cycle, but $\\sin t\\cdot\\sin t$ averages to $\\frac{1}{2}$; in the same way, oscillating pulses can exert a net average push.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "0ce0f1ddba04"
+  },
+  "correction_cycle": {
+   "name": "Correction cycle",
+   "d": "One round of a repeated repair process: take an approximate flow, look at the error that remains, and add adjustments, such as rapidly oscillating pulses, designed to reduce it. Roughly, repeating such rounds improves the approximation step by step.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "aa4e762cc73c"
+  },
+  "radial_direction": {
+   "name": "Radial direction",
+   "d": "The direction pointing straight out from a central axis, like the spokes of a wheel. Moving radially changes your distance from the axis, but not your angle around it or your position along it.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "4af0ff3092fc"
+  },
+  "angular_direction": {
+   "name": "Angular direction",
+   "d": "The direction going around a central axis, like the motion of a point on the rim of a spinning wheel. Moving this way changes your angle, but not your distance from the axis or your position along it.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "460860fc40be"
+  },
+  "angular_profile": {
+   "name": "Angular profile",
+   "d": "A function describing the shape of the part of the flow that goes around the central axis, like water circling a drain. It says how strong this swirling part is at each point of the template, once the overall scale has been set aside.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "b86802cdf271"
+  },
+  "angular_lag": {
+   "name": "Angular lag",
+   "d": "An auxiliary quantity attached to the swirling (angular) part of the flow, used as an ingredient in the formula for the stress. As the name suggests, it can be thought of roughly as an offset or delay in the swirling part; its exact meaning is fixed by the formula that defines it in the construction.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "141ef44f6933"
+  },
+  "length_function": {
+   "name": "Length function",
+   "d": "A function that gives a length scale, meaning a typical size, depending on the point or parameter considered. It works like a map whose scale changes from place to place: the function tells you which ruler to use where.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "a69ddcc3dfd3"
+  },
+  "partial_derivative": {
+   "name": "Partial derivative",
+   "d": "The rate of change of a quantity that depends on several variables when only one of them moves and the others are held fixed. For example, if $f(x,y)=x^2y$, the partial derivative with respect to $x$ is $2xy$, because $y$ is treated as a constant.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "69f8ae306706"
+  },
+  "linear_map": {
+   "name": "Linear map",
+   "d": "A rule turning inputs into outputs that respects adding and scaling: $B(x+y)=B(x)+B(y)$ and $B(tx)=tB(x)$ for every number $t$. For example, $B(x)=3x$ is linear, while $x\\mapsto x^2$ is not. It is reversible when each output comes from exactly one input, so that the rule can be undone.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "b882ff32f003"
+  },
+  "quadratic_error": {
+   "name": "Quadratic error",
+   "d": "An extra term in an equation whose size is controlled by the square of the size of the unknown. Such a term is very small when the unknown is small: if the unknown has size $0.01$, its square is only $0.0001$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "2a9af6c2cab7"
+  },
+  "norm": {
+   "name": "Norm",
+   "d": "A way of measuring the size of an object, such as a vector or a function, by a single number that is never negative, written $\\|x\\|$. It behaves like length: only zero has size $0$, doubling $x$ doubles its size, and $\\|x+y\\|\\le\\|x\\|+\\|y\\|$. For example, the arrow $(3,4)$ has ordinary length $5$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "2b7c506fd4cb"
+  },
+  "invariant_ball": {
+   "name": "Invariant ball",
+   "d": "The set of all points within a certain distance of a centre, chosen so that a given rule never sends a point of the set outside it. If you start with a guess in the ball and apply the rule again and again, every new guess stays in the ball.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "7189014491ee"
+  },
+  "profile": {
+   "name": "Profile",
+   "d": "A fixed template, given by one or more functions, that describes the shape of a flow. The actual flow is obtained from it by steps such as stretching, shrinking and rescaling, much as one drawing can be printed at many sizes.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "080585fef436"
+  },
+  "continuous": {
+   "name": "Continuous function",
+   "d": "A function with no sudden jumps: small enough changes in the input produce changes in the output as small as you like. So if two continuous functions agree at all points inside a region, they also agree at any edge point that can be approached from inside, provided both are continuous there.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "382758f1cbd2"
+  },
+  "singular_time": {
+   "name": "Singular time",
+   "d": "The particular moment at which the flow being built is designed to stop being smooth. Before that moment the flow is well behaved, and the difficulty is to control what happens as the moment is approached.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "837e885f3375"
+  },
+  "axis_profile": {
+   "name": "Leading axis profile",
+   "d": "The main term in the description of the flow's shape near its central axis, before smaller corrections are added. Here it is a function of two numbers, $\\chi$ and $Y$, and it matters that it stays safely above zero in the range used.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "86f16f24d6a6"
+  },
+  "bessel_function": {
+   "name": "Bessel-type function",
+   "d": "A member of, or close relative of, a classical family of functions that often appear in problems with circular symmetry, such as the vibrations of a round drum. They can be written as endless sums of powers; one example is $J_0(x)=1-\\frac{x^2}{4}+\\frac{x^4}{64}-\\cdots$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "50293757afc3"
+  },
+  "entrance_profile": {
+   "name": "Entrance profile",
+   "d": "One of the building blocks of the construction: a template for the shape of the flow that depends on some fixed starting data, on a scale $\\Lambda$ and on a constant $C$. Part of the work is to show that such a template exists whenever the scale is large enough.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "26856e573cb7"
+  },
+  "slow_coefficient": {
+   "name": "Slow coefficient",
+   "d": "One of a list of functions, numbered by order $1,2,3,\\dots$, that serve as successive corrections to the base profile. “Slow” contrasts them with the rapidly oscillating pulses added later: they belong to the smooth, gently varying main flow.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "fbb303d51f2b"
+  },
+  "base_profile": {
+   "name": "Base profile",
+   "d": "The starting template for the flow near the axis, before any corrections are made. The slow coefficients are added to it one after another, rather like adding further decimal places to a first rough value.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "c42d51d70115"
+  },
+  "recursion": {
+   "name": "Recursion",
+   "d": "A way of building a list step by step, where each new item is made from earlier ones by a fixed recipe. For example, starting from $1$ and doubling each time gives $1,2,4,8,\\dots$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "758b944b0a79"
+  },
+  "corrected_amplitude": {
+   "name": "Corrected amplitude",
+   "d": "The number or function that sets how strong a pulse's oscillation is, after an adjustment has been made to a simpler first choice. Amplitude is the height of a wave, like the loudness of a sound; the correction fine-tunes it to meet the needs of the construction.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "53fb19ab6910"
+  },
+  "pulse_cone": {
+   "name": "Pulse cone",
+   "d": "The set of allowed values for the stress during a pulse, described by inequalities that compare its different parts. In a cone, what matters is proportion rather than overall size: multiplying an allowed value by a positive number gives another allowed value, as with the points $(x,y)$ satisfying $|y|\\le x$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "231b028bcd1a"
+  },
+  "infinite_series": {
+   "name": "Infinite series",
+   "d": "A sum with endlessly many terms. It has a finite value when the running totals settle down towards a single number, as with $\\frac12+\\frac14+\\frac18+\\cdots=1$; some series, such as $1+1+1+\\cdots$, have no finite value.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "8d4756effc07"
+  },
+  "monotone": {
+   "name": "Monotone function",
+   "d": "Here, a function that never decreases: if $m\\le n$, then $g(m)\\le g(n)$. It may stay level for a while, as in the list of values $1,1,2,5,5,\\dots$, but it never goes down.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "1a4393dbeacd"
+  },
+  "geometric_series": {
+   "name": "Geometric series",
+   "d": "A sum in which each term is the previous one multiplied by the same fixed number, called the ratio. With ratio $\\frac12$, for example, $\\frac12+\\frac14+\\frac18+\\cdots=1$; an endless geometric series has a finite value whenever the ratio lies strictly between $-1$ and $1$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "cdb45ca1a577"
+  },
+  "residual": {
+   "name": "Residual",
+   "d": "What is left over when an approximate solution is put into the equation it is supposed to satisfy; an exact solution has residual zero. For example, trying $x=1.4$ in $x^2-2=0$ leaves the residual $1.4^2-2=-0.04$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d48e28081f33"
+  },
+  "order": {
+   "name": "Order (of smallness)",
+   "d": "A number saying how small something is, measured as a power of a small quantity. If $q$ is small, something of size about $q^3$ has order $3$ and is much smaller than something of size about $q$; with $q=0.1$, compare $0.001$ with $0.1$. Raising the order of an error therefore means making it smaller.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "3a98780c1376"
+  },
+  "temporal_alias": {
+   "name": "Temporal alias term",
+   "d": "One of the error terms tracked in the correction cycles, linked to how the flow oscillates in time. The name recalls “aliasing”, where a fast oscillation shows up as a different, often slower one, as when a spinning wheel on film seems to turn slowly or backwards.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "e8ab57a9e9df"
+  },
+  "wave_block": {
+   "name": "Wave block",
+   "d": "One of the separate building blocks that are added together to make the rapidly varying part of a correction to the flow. Each block is a rapidly oscillating piece, a little like a single note in a chord, and what matters is both each piece and the average effect the pieces have when they interact.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "2b801bfa5818"
+  },
+  "pressure_field": {
+   "name": "Pressure field",
+   "d": "A rule giving the pressure of the fluid at every point of space and every moment of time. A weather map showing air pressure across a country is an everyday example, frozen at one instant. In the fluid equations, differences in pressure push the fluid from place to place.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "73d1160140b5"
+  },
+  "smooth_function": {
+   "name": "Smooth function",
+   "d": "A function with no jumps, corners or other rough spots: you can take its derivative (its rate of change), then the derivative of that, and so on for ever. For example, $\\sin x$ and $x^2$ are smooth, while $|x|$ is not, because it has a corner at $x=0$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "c6875a48dc2f"
+  },
+  "sobolev_norm": {
+   "name": "Sobolev norm",
+   "d": "A single number measuring the overall size of a function together with its derivatives up to a chosen order, using a kind of average over all of space. A low ripple with very rapid wiggles can have small height but a large Sobolev norm, because its slopes are steep.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "870daf2f372c"
+  },
+  "sobolev_embedding": {
+   "name": "Sobolev embedding",
+   "d": "A standard theorem which says, roughly, that if a function and enough of its derivatives are small in an averaged sense, then the function is small at every single point. It turns control of averages into control of the actual values; how many derivatives are needed depends on the dimension of the space.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "863b22d7a4ab"
+  },
+  "fixed_point": {
+   "name": "Fixed-point theorem",
+   "d": "A theorem guaranteeing that, under suitable conditions, some operation leaves at least one object unchanged. For example, repeatedly pressing the cosine key on a calculator (in radians) settles on a number $x\\approx 0.739$ with $\\cos x = x$. To solve an equation, one rewrites it so that its solutions are exactly the unchanged objects.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "56eb5a3a4247"
+  },
+  "band": {
+   "name": "Band",
+   "d": "One of the numbered families into which the rapidly oscillating pulses of the construction are sorted. The number, often written $N$, says which family a pulse belongs to, and some estimates are shown to work for all pulses of a band at once, with the same constants.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "bc3e9668b2f7"
+  },
+  "axiom_of_choice": {
+   "name": "Axiom of choice",
+   "d": "A basic principle of mathematics saying that, given any collection of non-empty sets, one can pick one element from each, even when no explicit rule for picking is given. Here it allows a proof that suitable ingredients exist to be turned into one definite selection of them, fixed once and for all.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "42ed8031eedd"
+  },
+  "run_invariant": {
+   "name": "Run invariant",
+   "d": "The list of conditions that the approximate flow should satisfy at each stage of the repeated correction process. It holds at the very first state, and each correction cycle is designed to preserve it, so the process can always continue.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "6a9b14d0d41e"
+  },
+  "determinant": {
+   "name": "Determinant",
+   "d": "A single number computed from a square table of numbers (a matrix); for the table with rows $a, b$ and $c, d$ it is $ad-bc$. If it is not zero, the corresponding system of linear equations has exactly one solution, and keeping it safely away from zero helps to keep that solution under control.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "fb1c1ec98a68"
+  },
+  "modulation": {
+   "name": "Modulation",
+   "d": "Varying a feature of a wave, such as its height, gradually compared with the wave's own rapid oscillation. AM radio is an everyday example: the strength of a fast radio wave is slowly varied to carry the sound.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d7f1f3f3d3ec"
+  },
+  "periodicity": {
+   "name": "Periodicity",
+   "d": "The property of repeating exactly after a fixed shift. For example, $\\sin x$ repeats every $2\\pi$, and a wallpaper pattern repeats across a wall; a flow that is periodic in space looks the same when you move by one full repeat length.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "6b99b4b2e7c9"
+  },
+  "label": {
+   "name": "Label",
+   "d": "An identifying tag attached to each rapidly oscillating pulse, so that the construction can tell the pulses apart and look up the data belonging to each one. It works rather like a catalogue number in a library.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "9fce1ab1060f"
+  },
+  "complex_number": {
+   "name": "Complex number",
+   "d": "A number of the form $a+bi$, where $a$ and $b$ are ordinary real numbers and $i^2=-1$; for example $3+2i$. Complex numbers are handy for describing waves, because one complex number can record both the height of a wave and its position in its cycle.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "f6db8f5361a7"
+  },
+  "potential": {
+   "name": "Potential",
+   "d": "An auxiliary field from which the velocity of the fluid is obtained by taking derivatives. Building the velocity this way, as the curl (a measure of local rotation) of a potential, automatically makes the flow incompressible, meaning that fluid is neither squeezed nor stretched in volume.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "3490fcf750f9"
+  },
+  "chart": {
+   "name": "Chart",
+   "d": "A local system of coordinates used to describe one region, much as a page of an atlas describes one part of the Earth. Working in a chart suited to the region and its scale can make the formulas and estimates there simpler.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "972faa9a6b69"
+  },
+  "induction": {
+   "name": "Induction",
+   "d": "A method for proving a statement for all whole numbers from some starting point: prove the first case, then prove that each case implies the next. It is like a row of dominoes, where knocking over the first makes all the others fall in turn.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "289a0ec3fe64"
+  },
+  "lean": {
+   "name": "Lean",
+   "d": "A computer program, called a proof assistant, in which mathematical definitions and proofs are written in a precise formal language. Lean checks that every step follows from the rules of logic and from what has already been established.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "3956712f1f7e"
+  }
+ },
+ "terms": {
+  "force": "External force",
+  "smooth": "Smooth function",
+  "derivative": "Derivative (rate of change)",
+  "rapid_decay": "Rapid decay (faster than any power)",
+  "initial_velocity": "Initial velocity",
+  "divergence_free": "Divergence-free",
+  "pressure": "Pressure",
+  "navier_stokes": "Navier–Stokes equations",
+  "viscosity": "Viscosity",
+  "kinetic_energy": "Kinetic energy",
+  "periodic": "Periodic in space",
+  "torus": "Torus",
+  "velocity_field": "Velocity field",
+  "blowup": "blowup",
+  "cone_bound": "cone bound",
+  "similarity_variables": "similarity variables",
+  "stress": "stress",
+  "axial_profile": "axial profile",
+  "axial_lag": "axial lag",
+  "radial_direction": "Radial direction",
+  "angular_direction": "Angular direction",
+  "angular_profile": "Angular profile",
+  "angular_lag": "Angular lag",
+  "length_function": "Length function",
+  "partial_derivative": "Partial derivative",
+  "linear_map": "linear map",
+  "quadratic_error": "quadratic error",
+  "norm": "norm",
+  "invariant_ball": "invariant ball",
+  "profile": "Profile",
+  "continuous": "Continuous function",
+  "singular_time": "Singular time",
+  "axis_profile": "leading axis profile",
+  "bessel_function": "Bessel-type function",
+  "slow_coefficient": "slow coefficient",
+  "base_profile": "base profile",
+  "recursion": "recursion",
+  "pulse": "Pulse",
+  "corrected_amplitude": "Corrected amplitude",
+  "pulse_cone": "Pulse cone",
+  "infinite_series": "Infinite series",
+  "monotone": "Monotone function",
+  "geometric_series": "Geometric series",
+  "correction_cycle": "Correction cycle",
+  "residual": "Residual",
+  "order": "Order (of smallness)",
+  "temporal_alias": "Temporal alias term",
+  "wave_block": "Wave block",
+  "covariance": "Covariance",
+  "pressure_field": "pressure field",
+  "smooth_function": "smooth function",
+  "external_force": "external force",
+  "sobolev_norm": "Sobolev norm",
+  "sobolev_embedding": "Sobolev embedding",
+  "entrance_profile": "Entrance profile",
+  "fixed_point": "Fixed-point theorem",
+  "band": "Band",
+  "axiom_of_choice": "Axiom of choice",
+  "determinant": "Determinant",
+  "modulation": "Modulation",
+  "run_invariant": "Run invariant",
+  "periodicity": "Periodicity",
+  "label": "Label",
+  "complex_number": "Complex number",
+  "potential": "Potential",
+  "chart": "Chart",
+  "induction": "Induction",
+  "lean": "Lean"
+ },
+ "chapters": [
+  {
+   "id": "smooth-fluid-flow-can-break-down-precise",
+   "title": "Smooth fluid flow can break down: precise statements",
+   "intro": "This chapter sets out exactly what is being claimed: for every {{viscosity|viscosity}} $\\nu>0$, there is a {{smooth|smooth}} {{external_force|outside push}} that drives a fluid starting at rest into a {{blowup|blowup}}, with its top speed growing beyond every limit as time $1$ approaches. It spells out which starting flows and pushes are allowed and what counts as a solution of the {{navier_stokes|Navier–Stokes equations}}, both in all of space and in a world that repeats like wallpaper (a {{torus|torus}}). It then states the <b>two breakdown theorems</b>, one for each setting: under the chosen push, no smooth flow starting from rest can last for all time, where in all of space this means no such flow whose {{kinetic_energy|kinetic energy}} also stays below a fixed limit. These theorems are the destination of the whole proof, and they lead to the alternatives labelled (C) and (D) in the Clay Mathematics Institute's description of its Navier–Stokes prize problem.",
+   "nodes": [
+    "navier_stokes_breakdown_R3",
+    "navier_stokes_breakdown_periodic",
+    "ForceConditionDecay",
+    "InitialVelocityConditionDecay",
+    "NavierStokesExistenceAndSmoothnessRn",
+    "ForceConditionPeriodic",
+    "InitialVelocityConditionPeriodic",
+    "NavierStokesExistenceAndSmoothnessPeriodic",
+    "periodic_corollary",
+    "theorem_1_1",
+    "breakdownStatement",
+    "theorem_1_1_with_initial_rest",
+    "GlobalFiniteEnergySolution",
+    "CandidateProperties",
+    "SpeedUnboundedAtOne"
+   ],
+   "source": "The problem and the two breakdown theorems"
+  },
+  {
+   "id": "building-a-leading-flow-with-controlled-",
+   "title": "Building a leading flow with controlled stress",
+   "intro": "This chapter builds the main approximate flow, called the leading {{profile|profile}}: a fixed template for how the fluid moves, both along an axis and swirling around it. The key requirement is that its {{stress|stress}}, roughly the internal friction-like push between neighbouring parts of the fluid, stays inside an allowed region described by the {{cone_bound|cone bound}}. The chapter defines the relevant stress coefficients, shows that suitable opening and outgoing pieces exist, and checks the stress condition on the different stretches of the flow, taking care that each setting is chosen using only the earlier ones. The outcome is one leading profile, fixed once and for all, that the rest of the construction can use and refine to whatever precision is requested later.",
+   "nodes": [
+    "true_cone_iff",
+    "axial",
+    "theta",
+    "correctionIteration_norm_le",
+    "profile",
+    "forward_stresses_eq_profile",
+    "exists_certificate",
+    "exists_prepared",
+    "preparedWitness_exists",
+    "clean_cone_of_components",
+    "exists_repair_cone",
+    "exists_ordered_prepared_continuation",
+    "corrected_tail_cone",
+    "exists_ordered_matching_continuation",
+    "exists_activation_continuation",
+    "exists_entranceProfile"
+   ],
+   "source": "The leading profile and its stress cone"
+  },
+  {
+   "id": "slow-corrections-and-bounds-near-the-axi",
+   "title": "Slow corrections and bounds near the axis",
+   "intro": "This chapter prepares the approximate flow near the axis. It builds a list of {{slow_coefficient|slow coefficients}}, one for each order $1, 2, 3, \\dots$, which successively correct a starting {{base_profile|base profile}} by a step-by-step {{recursion|recursion}}. It also supplies two safety guarantees: the guiding <em>reference path</em> stays within its required limits throughout a certain stretch, provided the settings are chosen in the right order, and the {{axis_profile|leading axis profile}} stays above $\\frac14$ whenever $0\\le\\chi\\le 1$ and $0\\le Y\\le 4.1$. Together, these results give the overall proof corrections at every order, along with explicit control on two of the basic objects of the construction.",
+   "nodes": [
+    "hierarchy",
+    "exists_reference_bounds",
+    "profile_gt_quarter"
+   ],
+   "source": "Correcting the base flow to every order"
+  },
+  {
+   "id": "choosing-pulses-with-uniform-size-guaran",
+   "title": "Choosing pulses with uniform size guarantees",
+   "intro": "This chapter sets up the {{pulse|pulses}}, the rapidly oscillating pieces that the construction adds to a main flow, and shows that their ingredients can be chosen together as one complete kit. It establishes two kinds of guarantee: for small enough parameters, the {{stress|stress}} stays within an allowed range of directions (the {{pulse_cone|pulse cone}}) at every moment of a pulse, and, under a suitable condition on the main flow, the {{covariance|covariance}} of the pulses (roughly, the average push they produce together) obeys basic size bounds comparing it with the stress it is meant to match. The key point is <em>uniformity</em>: a single cutoff $\\lambda_0>0$, a single starting {{band|band}} $N$ and fixed constants $g>0$, $e\\ge 1$ and $\\ell>0$ work for all the cases needed at once, rather than having to be readjusted for each pulse. Within the overall proof, this gives the construction one fixed set of pulses, with dependable bounds, to build on.",
+   "nodes": [
+    "exists_constructed_bounds",
+    "exists_restricted_actual_bounds",
+    "prepared",
+    "exists_corrected_pulse_threshold",
+    "corrected_pulse_cone"
+   ],
+   "source": "Oscillatory pulses and their momentum flux"
+  },
+  {
+   "id": "repeating-the-correction-cycle-and-contr",
+   "title": "Repeating the correction cycle and controlling every stage",
+   "intro": "The construction starts from an approximate fluid flow and repairs it in repeated rounds, called {{correction_cycle|correction cycles}}. This chapter shows that the starting state meets the required conditions, that each round can be carried out in full and passes those conditions on to the next, and that, under suitable technical conditions, a round makes the averaged part of the remaining error, the {{residual|residual}}, smaller in a precise sense (with one specific leftover piece set aside). It then gathers the size limits for the {{potential|potential}}, the velocity and the {{pressure|pressure}} at all stages into single records, alongside a simple rule for bounding the tail of an {{infinite_series|infinite sum}}. These records are what the final assembly needs when the separate stages are put together into one flow.",
+   "nodes": [
+    "weighted_tail_bound",
+    "estimates",
+    "state_runInvariant",
+    "actual_data",
+    "physicalData",
+    "initial_runInvariant",
+    "actualStageEstimates",
+    "step",
+    "mean_gain_from_waves_of_cross_defects",
+    "stageEstimates_of_component_bounds",
+    "canonical_current_values",
+    "initialVelocity_rate"
+   ],
+   "source": "Correction cycles, summation and the local field"
+  },
+  {
+   "id": "assembling-a-smoothly-forced-fluid-blow-",
+   "title": "Assembling a smoothly forced fluid blow-up",
+   "intro": "This chapter puts the separate pieces of the construction together into one complete candidate for a fluid flow that breaks down. It shows that a starting flow and an endless list of corrections, switched on according to a well-chosen timetable, add up to a single {{velocity_field|velocity}}, a single {{pressure_field|pressure}} and a {{smooth_function|smooth}} {{external_force|external force}} that fades very fast at late times. A measure of the flow's size and roughness, its {{sobolev_norm|$\\dot H^3$ norm}}, grows without limit as time approaches $1$, even though the force stays smooth. The chapter also shows that suitable ingredients really exist, so the candidate is an actual object with the properties the main theorem needs, not just a conditional recipe.",
+   "nodes": [
+    "witness",
+    "exists_candidate_witness_of_finite_stages",
+    "mixed_exists_force_with_consequences"
+   ],
+   "source": "Localisation, forcing and whole-space breakdown"
+  }
+ ],
+ "_dch": "fddf9af839ee",
+ "story": {
+  "intro": "This project proves that a perfectly smooth fluid, pushed by a perfectly smooth outside force, can break down in a finite time: its top speed can grow beyond every limit as the clock approaches time $1$. The fluid obeys the {{navier_stokes|Navier–Stokes equations}}, the standard mathematical description of how liquids and gases move, and the results are the alternatives labelled (C) and (D) in the Clay Mathematics Institute's description of its Navier–Stokes prize problem. It is interesting because it shows that, when such a push is allowed, these equations do not always have a well-behaved solution lasting for all time.",
+  "steps": [
+   [
+    "The question: can a smooth flow break?",
+    "Imagine a perfectly still pool that you begin to stir, gently at first and without any sudden jerks. The {{navier_stokes|Navier–Stokes equations}} predict how the water moves, and we ask whether the motion must stay {{smooth|smooth}} (free of jumps, corners and infinite speeds) for ever. The answer proved here is no: for every {{viscosity|viscosity}} $\\nu>0$, whether the fluid is thin like water or thick like honey, some smooth {{external_force|outside push}} drives the resting fluid into a {{blowup|blowup}}, with its top speed growing without limit as time $1$ approaches."
+   ],
+   [
+    "Two worlds, two theorems",
+    "The result comes in two versions. In the first, the fluid fills all of space, and no smooth solution can last for all time while keeping its {{kinetic_energy|energy of motion}} below a fixed limit. In the second, space repeats like wallpaper, the same in every unit cube (a {{torus|torus}}), and no smooth repeating solution lasts for all time. The strategy is to <em>build</em> a flow that breaks down, together with the push that produces it."
+   ],
+   [
+    "A template for the main flow",
+    "The construction begins with a leading {{profile|profile}}: a fixed template for fluid moving along an axis while swirling around it. Its {{stress|stress}}, roughly the internal push between neighbouring parts of the fluid, must stay inside an allowed region described by the {{cone_bound|cone bound}}. The settings are chosen one after another, each using only the earlier ones, much as you fix a building's foundations before its walls."
+   ],
+   [
+    "Fine-tuning near the axis",
+    "A template is only approximately right, so it needs corrections. Near the axis, a step-by-step {{recursion|recursion}} produces a list of {{slow_coefficient|slow coefficients}}, one for each order $1, 2, 3, \\dots$, rather like adding further decimal places to an approximation. The proof also keeps firm control of the basic ingredients: for example, the {{axis_profile|leading axis profile}} stays above $\\frac14$ throughout the stretch where it is needed."
+   ],
+   [
+    "Adding rapid ripples",
+    "Next come the {{pulse|pulses}}, rapidly oscillating pieces laid on top of the main flow. A single ripple goes back and forth, but the products of ripples need not average to zero: $\\sin x$ has average $0$, while $\\sin^2 x$ has average $\\frac12$. In this way many fast ripples can produce a steady average push, measured by their {{covariance|covariance}}, which is compared with the stress it is meant to match. The key point is that one fixed set of choices works for all the cases needed at once."
+   ],
+   [
+    "Repair, and repeat",
+    "The flow built so far still does not fit the equations as well as required, and the mismatch is called the {{residual|residual}}. The proof repairs it in repeated rounds, the {{correction_cycle|correction cycles}}, a little like sanding wood with finer and finer paper. Each round passes on the conditions the next one needs and, under suitable technical conditions, makes the averaged part of the error smaller in a precise sense, with one specific leftover piece set aside. Size limits for the velocity and {{pressure|pressure}} are recorded at every stage."
+   ],
+   [
+    "Assembling the breakdown",
+    "The starting flow and the endless list of corrections are now added together, with each correction switched on according to a carefully chosen timetable. The result is one velocity, one pressure and one outside push. The push stays smooth, yet a measure of the flow's size and roughness, its {{sobolev_norm|$\\dot H^3$ norm}}, grows without limit as time approaches $1$. This is the candidate from which the two breakdown theorems are reached."
+   ],
+   [
+    "Where the Lean formalisation stands",
+    "All 54 of the 54 results in the blueprint are fully formalised in {{lean|Lean}}, a computer program that checks mathematical proofs step by step. This includes both main results: the breakdown in all of space and the breakdown in a repeating world. No part is still open, so Lean has checked the whole argument."
+   ]
+  ],
+  "by": "claude-opus-5-5 (Claude Code)",
+  "_d": "4c2a1c29908d",
+  "_dp": "f889d5c7da31",
+  "figures": [
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Sketch graph of top speed against time: a fluid starting at rest under a smooth push speeds up without limit as time 1 approaches, while another flow's top speed stays finite.\"><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs><line x1=\"40\" y1=\"145\" x2=\"306\" y2=\"145\" stroke=\"ink\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"145\" x2=\"40\" y2=\"14\" stroke=\"ink\" stroke-width=\"1.5\"/><path d=\"M40,145C110,145 150,118 296,112\" fill=\"none\" stroke=\"mute\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"220\" y1=\"18\" x2=\"220\" y2=\"150\" stroke=\"acc\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><path d=\"M40,145C70,145 100,145 130,138C142,135.2 154,131.5 166,122C172,117.4 178,111.4 184,100C190,89 196,77.8 202,31.6\" fill=\"none\" stroke=\"teal\" stroke-width=\"3\"/><line x1=\"202\" y1=\"31.6\" x2=\"204\" y2=\"18\" stroke=\"acc\" stroke-width=\"2.5\" marker-end=\"url(#a)\"/><circle cx=\"40\" cy=\"145\" r=\"4\" fill=\"teal\"/><text x=\"47\" y=\"23\" font-size=\"11\" fill=\"ink\">top speed</text><text x=\"48\" y=\"132\" font-size=\"11\" fill=\"ink\">at rest</text><text x=\"80\" y=\"82\" font-size=\"11\" fill=\"teal\">smooth outside</text><text x=\"80\" y=\"96\" font-size=\"11\" fill=\"teal\">push</text><text x=\"229\" y=\"34\" font-size=\"13\" fill=\"acc\">blowup</text><text x=\"229\" y=\"50\" font-size=\"11\" fill=\"acc\">speed → ∞</text><text x=\"229\" y=\"86\" font-size=\"11\" fill=\"mute\">a flow that</text><text x=\"229\" y=\"100\" font-size=\"11\" fill=\"mute\">stays smooth</text><text x=\"40\" y=\"160\" font-size=\"11\" fill=\"ink\" text-anchor=\"middle\">0</text><text x=\"220\" y=\"161\" font-size=\"11\" fill=\"acc\" text-anchor=\"middle\">time 1</text><text x=\"280\" y=\"161\" font-size=\"11\" fill=\"ink\">time</text><text x=\"60\" y=\"169\" font-size=\"11\" fill=\"mute\">sketch, not real data</text></svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Left: a single swirl in endless space; right: the same swirl repeated in every cell of a grid, with one cell highlighted.\"><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"teal\"/></marker><marker id=\"c\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"mute\"/></marker></defs><text x=\"80\" y=\"21\" font-size=\"13\" text-anchor=\"middle\" fill=\"ink\">All of space</text><text x=\"240\" y=\"21\" font-size=\"13\" text-anchor=\"middle\" fill=\"ink\">Repeating space</text><g fill=\"none\" stroke=\"teal\" stroke-width=\"2\"><path d=\"M106,85a26,26 0 1 1 -26,-26\" marker-end=\"url(#b)\"/><path d=\"M93,85a13,13 0 1 1 -13,-13\" marker-end=\"url(#b)\"/></g><g fill=\"none\" stroke=\"mute\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"><line x1=\"116\" y1=\"85\" x2=\"136\" y2=\"85\" marker-end=\"url(#c)\"/><line x1=\"44\" y1=\"85\" x2=\"24\" y2=\"85\" marker-end=\"url(#c)\"/><line x1=\"80\" y1=\"49\" x2=\"80\" y2=\"34\" marker-end=\"url(#c)\"/><line x1=\"80\" y1=\"121\" x2=\"80\" y2=\"136\" marker-end=\"url(#c)\"/><line x1=\"106\" y1=\"59\" x2=\"119\" y2=\"46\" marker-end=\"url(#c)\"/><line x1=\"54\" y1=\"59\" x2=\"41\" y2=\"46\" marker-end=\"url(#c)\"/><line x1=\"106\" y1=\"111\" x2=\"119\" y2=\"124\" marker-end=\"url(#c)\"/><line x1=\"54\" y1=\"111\" x2=\"41\" y2=\"124\" marker-end=\"url(#c)\"/></g><g stroke=\"mute\" stroke-width=\"1\"><line x1=\"189\" y1=\"28\" x2=\"189\" y2=\"142\"/><line x1=\"223\" y1=\"28\" x2=\"223\" y2=\"142\"/><line x1=\"257\" y1=\"28\" x2=\"257\" y2=\"142\"/><line x1=\"291\" y1=\"28\" x2=\"291\" y2=\"142\"/><line x1=\"182\" y1=\"34\" x2=\"298\" y2=\"34\"/><line x1=\"182\" y1=\"68\" x2=\"298\" y2=\"68\"/><line x1=\"182\" y1=\"102\" x2=\"298\" y2=\"102\"/><line x1=\"182\" y1=\"136\" x2=\"298\" y2=\"136\"/></g><rect x=\"223\" y=\"68\" width=\"34\" height=\"34\" fill=\"soft\" stroke=\"acc\" stroke-width=\"2.5\"/><g fill=\"none\" stroke=\"teal\" stroke-width=\"1.5\"><path d=\"M215,51a9,9 0 1 1 -9,-9\" marker-end=\"url(#b)\"/><path d=\"M249,51a9,9 0 1 1 -9,-9\" marker-end=\"url(#b)\"/><path d=\"M283,51a9,9 0 1 1 -9,-9\" marker-end=\"url(#b)\"/><path d=\"M215,85a9,9 0 1 1 -9,-9\" marker-end=\"url(#b)\"/><path d=\"M283,85a9,9 0 1 1 -9,-9\" marker-end=\"url(#b)\"/><path d=\"M215,119a9,9 0 1 1 -9,-9\" marker-end=\"url(#b)\"/><path d=\"M249,119a9,9 0 1 1 -9,-9\" marker-end=\"url(#b)\"/><path d=\"M283,119a9,9 0 1 1 -9,-9\" marker-end=\"url(#b)\"/></g><path d=\"M249,85a9,9 0 1 1 -9,-9\" fill=\"none\" stroke=\"acc\" stroke-width=\"2\" marker-end=\"url(#a)\"/><text x=\"80\" y=\"153\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">no edges, no repeats</text><text x=\"240\" y=\"153\" font-size=\"11\" text-anchor=\"middle\" fill=\"acc\">same in every cube</text><text x=\"160\" y=\"169\" font-size=\"11\" text-anchor=\"middle\" fill=\"mute\">2D sketch; real flows are 3D</text></svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A template flow moves along an axis while swirling around it, its stress stays inside an allowed cone, and the settings are chosen one after another.\"><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker><marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"teal\"/></marker><marker id=\"c\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"ink\"/></marker></defs><text x=\"80\" y=\"20\" font-size=\"12\" text-anchor=\"middle\" fill=\"ink\">Template flow</text><path d=\"M112,98Q80,74 48,84M112,74Q80,50 48,60\" fill=\"none\" stroke=\"teal\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><line x1=\"80\" y1=\"126\" x2=\"80\" y2=\"30\" stroke=\"ink\" stroke-width=\"1.5\" marker-end=\"url(#c)\"/><path d=\"M48,108Q80,122 112,98M48,84Q80,98 112,74\" fill=\"none\" stroke=\"teal\" stroke-width=\"2.5\"/><path d=\"M48,60Q80,74 112,50\" fill=\"none\" stroke=\"teal\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/><text x=\"88\" y=\"38\" font-size=\"11\" fill=\"ink\">along</text><text x=\"118\" y=\"54\" font-size=\"11\" fill=\"teal\">swirl</text><text x=\"232\" y=\"20\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">Allowed cone (schematic)</text><path d=\"M188,44L232,126L276,44\" fill=\"soft\" stroke=\"teal\" stroke-width=\"1.5\"/><ellipse cx=\"232\" cy=\"44\" rx=\"44\" ry=\"9\" fill=\"card\" stroke=\"teal\" stroke-width=\"1.5\"/><line x1=\"232\" y1=\"126\" x2=\"232\" y2=\"88\" stroke=\"acc\" stroke-width=\"2\" marker-end=\"url(#a)\"/><circle cx=\"232\" cy=\"84\" r=\"4\" fill=\"acc\"/><text x=\"232\" y=\"72\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">stress</text><circle cx=\"280\" cy=\"90\" r=\"4\" fill=\"none\" stroke=\"mute\" stroke-width=\"1.5\"/><text x=\"279\" y=\"109\" font-size=\"11\" text-anchor=\"middle\" fill=\"mute\">ruled out</text><rect x=\"14\" y=\"142\" width=\"76\" height=\"22\" rx=\"4\" fill=\"soft\" stroke=\"teal\"/><rect x=\"122\" y=\"142\" width=\"76\" height=\"22\" rx=\"4\" fill=\"soft\" stroke=\"teal\"/><rect x=\"230\" y=\"142\" width=\"76\" height=\"22\" rx=\"4\" fill=\"soft\" stroke=\"teal\"/><text x=\"52\" y=\"157\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">setting 1</text><text x=\"160\" y=\"157\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">setting 2</text><text x=\"268\" y=\"157\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">setting 3</text><line x1=\"92\" y1=\"153\" x2=\"119\" y2=\"153\" stroke=\"acc\" stroke-width=\"2\" marker-end=\"url(#a)\"/><line x1=\"200\" y1=\"153\" x2=\"227\" y2=\"153\" stroke=\"acc\" stroke-width=\"2\" marker-end=\"url(#a)\"/></svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Left: a toy sum gets closer to its exact value as each order adds a smaller correction; right: a schematic leading profile stays above the floor one quarter.\"><text x=\"84\" y=\"22\" font-size=\"12\" text-anchor=\"middle\" fill=\"ink\">Add corrections</text><text x=\"18\" y=\"44\" font-size=\"11\" fill=\"mute\">exact value: 2</text><line x1=\"18\" y1=\"50\" x2=\"150\" y2=\"50\" stroke=\"ink\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><rect x=\"24\" y=\"90\" width=\"24\" height=\"40\" fill=\"teal\"/><rect x=\"56\" y=\"90\" width=\"24\" height=\"40\" fill=\"soft\" stroke=\"teal\" stroke-width=\"1\"/><rect x=\"56\" y=\"70\" width=\"24\" height=\"20\" fill=\"acc\"/><rect x=\"88\" y=\"70\" width=\"24\" height=\"60\" fill=\"soft\" stroke=\"teal\" stroke-width=\"1\"/><rect x=\"88\" y=\"60\" width=\"24\" height=\"10\" fill=\"acc\"/><rect x=\"120\" y=\"60\" width=\"24\" height=\"70\" fill=\"soft\" stroke=\"teal\" stroke-width=\"1\"/><rect x=\"120\" y=\"55\" width=\"24\" height=\"5\" fill=\"acc\"/><line x1=\"18\" y1=\"130\" x2=\"150\" y2=\"130\" stroke=\"ink\" stroke-width=\"1\"/><text x=\"36\" y=\"143\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">0</text><text x=\"68\" y=\"143\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">1</text><text x=\"100\" y=\"143\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">2</text><text x=\"132\" y=\"143\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">3</text><text x=\"84\" y=\"155\" font-size=\"11\" text-anchor=\"middle\" fill=\"mute\">order</text><text x=\"84\" y=\"169\" font-size=\"11\" text-anchor=\"middle\" fill=\"mute\">toy: 1 + ½ + ¼ + ⅛ + …</text><text x=\"246\" y=\"22\" font-size=\"12\" text-anchor=\"middle\" fill=\"ink\">Stay above ¼</text><rect x=\"190\" y=\"105\" width=\"110\" height=\"25\" fill=\"soft\"/><line x1=\"190\" y1=\"130\" x2=\"190\" y2=\"36\" stroke=\"ink\" stroke-width=\"1\"/><line x1=\"190\" y1=\"130\" x2=\"300\" y2=\"130\" stroke=\"ink\" stroke-width=\"1\"/><line x1=\"190\" y1=\"105\" x2=\"300\" y2=\"105\" stroke=\"acc\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"184\" y=\"109\" font-size=\"12\" text-anchor=\"end\" fill=\"ink\">¼</text><text x=\"184\" y=\"134\" font-size=\"11\" text-anchor=\"end\" fill=\"mute\">0</text><path d=\"M190,62C222,62 250,90 300,92\" fill=\"none\" stroke=\"teal\" stroke-width=\"2.5\"/><text x=\"250\" y=\"50\" font-size=\"11\" text-anchor=\"middle\" fill=\"teal\">leading profile</text><text x=\"246\" y=\"145\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">stretch needed</text><text x=\"246\" y=\"169\" font-size=\"11\" text-anchor=\"middle\" fill=\"mute\">schematic shape</text></svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The wave sin x has average 0, but multiplied by itself it becomes sin² x, which never goes negative and has average one half.\"><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs><path d=\"M20,52c19.1,-40 25.9,-40 45,0c19.1,40 25.9,40 45,0c19.1,-40 25.9,-40 45,0c19.1,40 25.9,40 45,0z\" fill=\"soft\" stroke=\"none\"/><line x1=\"20\" y1=\"52\" x2=\"204\" y2=\"52\" stroke=\"mute\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M20,52c19.1,-40 25.9,-40 45,0c19.1,40 25.9,40 45,0c19.1,-40 25.9,-40 45,0c19.1,40 25.9,40 45,0\" fill=\"none\" stroke=\"teal\" stroke-width=\"2\"/><text x=\"214\" y=\"36\" font-size=\"13\" fill=\"teal\">sin x</text><text x=\"214\" y=\"56\" font-size=\"12\" fill=\"mute\">average 0</text><line x1=\"36\" y1=\"90\" x2=\"36\" y2=\"114\" stroke=\"acc\" stroke-width=\"2\" marker-end=\"url(#a)\"/><text x=\"48\" y=\"106\" font-size=\"12\" fill=\"ink\">ripple × itself</text><text x=\"214\" y=\"106\" font-size=\"11\" fill=\"mute\">toy example</text><path d=\"M20,156c8.2,0 14.3,-30 22.5,-30c8.2,0 14.3,30 22.5,30c8.2,0 14.3,-30 22.5,-30c8.2,0 14.3,30 22.5,30c8.2,0 14.3,-30 22.5,-30c8.2,0 14.3,30 22.5,30c8.2,0 14.3,-30 22.5,-30c8.2,0 14.3,30 22.5,30z\" fill=\"soft\" stroke=\"none\"/><line x1=\"20\" y1=\"156\" x2=\"204\" y2=\"156\" stroke=\"mute\" stroke-width=\"1\"/><path d=\"M20,156c8.2,0 14.3,-30 22.5,-30c8.2,0 14.3,30 22.5,30c8.2,0 14.3,-30 22.5,-30c8.2,0 14.3,30 22.5,30c8.2,0 14.3,-30 22.5,-30c8.2,0 14.3,30 22.5,30c8.2,0 14.3,-30 22.5,-30c8.2,0 14.3,30 22.5,30\" fill=\"none\" stroke=\"teal\" stroke-width=\"2\"/><line x1=\"20\" y1=\"141\" x2=\"204\" y2=\"141\" stroke=\"acc\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"214\" y=\"127\" font-size=\"13\" fill=\"teal\">sin² x</text><text x=\"214\" y=\"146\" font-size=\"13\" fill=\"acc\">average ½</text></svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Bars for the averaged part of the error shrink after each repair round, while one leftover piece is set aside in a separate dashed box.\">\n<defs>\n<marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker>\n</defs>\n<text x=\"16\" y=\"24\" font-size=\"13\" fill=\"ink\">Averaged part of the error</text>\n<line x1=\"16\" y1=\"128\" x2=\"216\" y2=\"128\" stroke=\"mute\" stroke-width=\"1\"/>\n<rect x=\"24\" y=\"44\" width=\"32\" height=\"84\" fill=\"soft\" stroke=\"teal\" stroke-width=\"1.5\"/>\n<rect x=\"88\" y=\"86\" width=\"32\" height=\"42\" fill=\"soft\" stroke=\"teal\" stroke-width=\"1.5\"/>\n<rect x=\"152\" y=\"107\" width=\"32\" height=\"21\" fill=\"soft\" stroke=\"teal\" stroke-width=\"1.5\"/>\n<path d=\"M60,52 Q100,54 104,82\" fill=\"none\" stroke=\"acc\" stroke-width=\"1.8\" marker-end=\"url(#a)\"/>\n<path d=\"M124,94 Q162,86 168,103\" fill=\"none\" stroke=\"acc\" stroke-width=\"1.8\" marker-end=\"url(#a)\"/>\n<text x=\"94\" y=\"50\" font-size=\"11\" fill=\"acc\">repair</text>\n<text x=\"150\" y=\"82\" font-size=\"11\" fill=\"acc\">repair</text>\n<text x=\"203\" y=\"122\" font-size=\"15\" text-anchor=\"middle\" fill=\"mute\">…</text>\n<text x=\"40\" y=\"144\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">start</text>\n<text x=\"104\" y=\"144\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">round 1</text>\n<text x=\"168\" y=\"144\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">round 2</text>\n<rect x=\"232\" y=\"86\" width=\"64\" height=\"42\" fill=\"none\" stroke=\"mute\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n<text x=\"264\" y=\"111\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">leftover</text>\n<text x=\"264\" y=\"144\" font-size=\"11\" text-anchor=\"middle\" fill=\"mute\">set aside</text>\n<text x=\"16\" y=\"168\" font-size=\"11\" fill=\"mute\">Schematic: sizes are illustrative</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Schematic timeline: corrections switch on one after another as time approaches 1, while the flow's size shoots up and the outside push stays smooth.\"><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"5\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs><text x=\"10\" y=\"21\" font-size=\"11\" fill=\"ink\">starting flow</text><text x=\"10\" y=\"36\" font-size=\"11\" fill=\"ink\">correction 1</text><text x=\"10\" y=\"51\" font-size=\"11\" fill=\"ink\">correction 2</text><text x=\"10\" y=\"66\" font-size=\"11\" fill=\"ink\">correction 3</text><rect x=\"100\" y=\"13\" width=\"168\" height=\"8\" fill=\"teal\" stroke=\"teal\"/><rect x=\"154\" y=\"28\" width=\"114\" height=\"8\" fill=\"soft\" stroke=\"teal\"/><rect x=\"202\" y=\"43\" width=\"66\" height=\"8\" fill=\"soft\" stroke=\"teal\"/><rect x=\"234\" y=\"58\" width=\"34\" height=\"8\" fill=\"soft\" stroke=\"teal\"/><g fill=\"mute\"><circle cx=\"50\" cy=\"73\" r=\"1.2\"/><circle cx=\"50\" cy=\"78\" r=\"1.2\"/><circle cx=\"50\" cy=\"83\" r=\"1.2\"/></g><line x1=\"270\" y1=\"10\" x2=\"270\" y2=\"156\" stroke=\"mute\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line x1=\"96\" y1=\"156\" x2=\"278\" y2=\"156\" stroke=\"ink\" stroke-width=\"1\"/><path d=\"M100,138 C180,136 250,132 264,86\" fill=\"none\" stroke=\"acc\" stroke-width=\"2.5\" marker-end=\"url(#a)\"/><text x=\"100\" y=\"104\" font-size=\"11\" fill=\"acc\">flow size (Ḣ³) → ∞</text><path d=\"M100,148 C130,143 155,143 185,147 S240,151 270,147\" fill=\"none\" stroke=\"teal\" stroke-width=\"2\"/><text x=\"10\" y=\"151\" font-size=\"11\" fill=\"teal\">push: smooth</text><text x=\"284\" y=\"160\" font-size=\"11\" fill=\"ink\">time</text><text x=\"270\" y=\"170\" font-size=\"11\" fill=\"ink\" text-anchor=\"middle\">1</text><text x=\"100\" y=\"170\" font-size=\"11\" fill=\"mute\">schematic, not to scale</text></svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A grid of 54 ticked squares, one per blueprint result, with two highlighted squares pointing to the two main results: breakdown in all of space and in a repeating world.\">\n<defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"16\" y=\"24\" font-size=\"13\" fill=\"ink\">54 of 54 checked by Lean</text>\n<g fill=\"teal\" stroke=\"none\">\n<path d=\"M16 44h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12z\"/>\n<path d=\"M16 58h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12z\"/>\n<path d=\"M16 72h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12z\"/>\n<path d=\"M16 86h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12z\"/>\n<path d=\"M16 100h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12z\"/>\n<path d=\"M16 114h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12zm14 0h12v12h-12z\"/>\n</g>\n<rect x=\"128\" y=\"58\" width=\"12\" height=\"12\" fill=\"acc\"/>\n<rect x=\"128\" y=\"100\" width=\"12\" height=\"12\" fill=\"acc\"/>\n<g fill=\"none\" stroke=\"bg\" stroke-width=\"1.5\">\n<path d=\"M19 50l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6\"/>\n<path d=\"M19 64l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6\"/>\n<path d=\"M19 78l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6\"/>\n<path d=\"M19 92l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6\"/>\n<path d=\"M19 106l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6\"/>\n<path d=\"M19 120l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6m7 3l2 3l5 -6\"/>\n</g>\n<line x1=\"143\" y1=\"64\" x2=\"181\" y2=\"64\" stroke=\"acc\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/>\n<line x1=\"143\" y1=\"106\" x2=\"181\" y2=\"106\" stroke=\"acc\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/>\n<text x=\"246\" y=\"40\" font-size=\"11\" text-anchor=\"middle\" fill=\"acc\">Two main results</text>\n<rect x=\"184\" y=\"46\" width=\"124\" height=\"36\" rx=\"5\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"246\" y=\"61\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">Breakdown in</text>\n<text x=\"246\" y=\"75\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">all of space</text>\n<rect x=\"184\" y=\"88\" width=\"124\" height=\"36\" rx=\"5\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"246\" y=\"103\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">Breakdown in a</text>\n<text x=\"246\" y=\"117\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">repeating world</text>\n<text x=\"16\" y=\"148\" font-size=\"11\" fill=\"mute\">Each square: one blueprint result</text>\n<text x=\"16\" y=\"166\" font-size=\"11\" fill=\"ink\">Still open: 0</text>\n</svg>"
+  ],
+  "_dfig": "917fda8d2283"
+ },
+ "meta": {
+  "model": "claude-opus-5-5 (Claude Code)",
+  "audience": "a curious reader with high-school mathematics and no university mathematics",
+  "language": "English"
+ }
+}

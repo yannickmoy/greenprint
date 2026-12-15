@@ -1,0 +1,10 @@
+{
+ "title": "The mean gain of one cycle",
+ "statement": "Under the hypotheses of the code (the signed family is computed from this cycle's particular, tangent and curl blocks; zero-mode and support conditions on the oscillations; $0\\le\\kappa\\le\\frac1{100000}$; bounds on the operators, the base and the cumulative state; vanishing radial moments of the mean; residuals in the mean class of order $1+\\sigma$; defect bounds; moving-field conditions on the covariance and cross tensors; cross defects of order $1+\\sigma+\\frac{17}{100}+\\kappa$; scale, index-gap, rank-geometry and normalisation conditions), the corrections of the cycle improve the residual:\n\\begin{itemize}\n\\item after the signed waves, the angular and axial residuals are in the mean class of order $1+\\sigma-2\\kappa$ and the cumulative bounds hold;\n\\item the temporal and rank increments, and the change in pressure, are of order $1+\\sigma-2\\kappa$;\n\\item for the next state, the cumulative bounds and the defect bounds at $\\sigma+\\frac1{10}$ hold, the angular residual is of order $1+\\sigma+\\frac1{10}$, and so is the axial residual after removing the temporal alias term.\n\\end{itemize}",
+ "proof": "Represent the oscillation as the sum over labels of the wave blocks; the covariance increment of the assembled family lies in the right class, and its cross defects are of the assumed order. The particular, signed, temporal and rank corrections each cancel part of the residual; tracking the error of each step gives the stated classes, with the gain of $\\frac1{10}$ in $\\sigma$.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The clean outgoing cone",
+ "statement": "Let $d$ be tail data and $w$ a reset witness for $d$ with constant $K$, and assume: $K>0$; the waiting length is $60\\log(1/\\lambda)$; $\\lambda\\le\\frac1{120}$; the combined scale of the corrected pulse amplitude is at most $\\frac1{1000}$; the pulse source constant times $\\lambda^{29}$ is at most $\\frac18$; $h\\le\\frac1{100}$; $h\\le e^{-(s_{\\mathrm{hold}}+3/5)}/8$ (with $s_{\\mathrm{hold}}$ the start of the holding interval); the reset source error is at most $\\lambda/4$; the finite-cone constant times $\\lambda^{10}$ and the release-cone constant times $\\lambda^{29}$ are at most $\\frac12$; $h\\le\\lambda/4$; $e^{\\ell_{\\mathrm{drop}}+1}\\le P^2$; the drop speed is at most the drop threshold; $\\lambda$ times the square of the entrance ratio bound is at most $\\frac14$; the holding constant times the cone rate is at most $\\frac12$; and the pulse cone holds at every $(s_{\\mathrm{pulse}}+t,\\eta)$ with $|\\eta|\\le1$ and $0\\le t\\le$ the pulse length. Then for every $\\ell\\le0$ there is $X_{R,0}>0$ such that the clean outgoing cone holds for $w$, radius $X_R$ and left end $\\ell$, for every $X_R>X_{R,0}$. (All named quantities are those of the code.)",
+ "proof": "Before the endpoint, the source criterion holds by a lemma of the code; a compactness argument turns it into the cone on the pre-window for large radius. After the endpoint, \\ref{corrected_tail_cone} gives the cone on the tail. Joining the proved intervals, with $X_{R,0}$ the larger of the two radius thresholds, gives the clean cone without choosing another reset or amplitude.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

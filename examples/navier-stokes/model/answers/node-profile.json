@@ -1,0 +1,10 @@
+{
+ "title": "The leading profile",
+ "statement": "\\texttt{ActualPrimary.profile} is \\texttt{FinalSlowBase.actualProfile}: one record of profile data, chosen (by the axiom of choice) once and before the scale lower bound and the profile box. The record holds an outgoing profile, a nominal witness for it, a cone certificate for that witness (as in \\ref{exists_certificate}), loop data, a modulation witness for the loop data, and a proof that the modulated stress weights lie in the full true cone. Such a record exists because a nominal witness with a certificate exists (built from a prepared profile, \\ref{exists_prepared}) and every certified witness can be modulated (a lemma of the code).",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "proof": "",
+ "disagreements": []
+}

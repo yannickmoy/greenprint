@@ -1,0 +1,10 @@
+{
+ "title": "The main theorem (Theorem 1.1)",
+ "statement": "For every $\\nu>0$ there are $u$, $p$, $f$ and $K$ with the properties of \\ref{CandidateProperties} such that no global finite-energy solution (\\ref{GlobalFiniteEnergySolution}) exists for $\\nu$ and the same force $f$. (This is the proposition \\ref{breakdownStatement}.)",
+ "proof": "Forget the last conclusion of \\ref{theorem_1_1_with_initial_rest}.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

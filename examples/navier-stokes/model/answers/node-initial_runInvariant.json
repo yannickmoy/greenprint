@@ -1,0 +1,7 @@
+{
+ "title": "The initial state satisfies the invariant",
+ "statement": "For all $B,N_0\\in\\mathbb{N}$, the initial state of the cycle construction satisfies the run invariant at the exponent $\\sigma_0$: the initial analytic invariant, coherence and periodicity hold.",
+ "proof": "Each of the three parts is a lemma of the code about the initial state.",
+ "used_sources": [],
+ "disagreements": []
+}

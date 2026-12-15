@@ -1,0 +1,9 @@
+{
+ "title": "The candidate exists",
+ "statement": "For all $B,N_0\\in\\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry, the candidate witness \\texttt{Witness}$(B,N_0)$ of the code exists: the selected schedule, the exact mixed fields built from it, and a force with all the consequences required for the main theorem.",
+ "proof": "Apply \\ref{exists_candidate_witness_of_finite_stages} to the initial and positive potentials, direct data, initial and positive pressures, and the stage estimates \\ref{estimates}, together with their support, extension and axis conditions.",
+ "used_sources": [
+  "paper"
+ ],
+ "disagreements": []
+}

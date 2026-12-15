@@ -1,0 +1,9 @@
+{
+ "title": "Decaying initial velocity (Clay condition 4)",
+ "statement": "An initial velocity $u_0:\\mathbb{R}^n\\to\\mathbb{R}^n$ satisfies \\texttt{InitialVelocityConditionDecay} when it is smooth, divergence-free ($\\nabla\\cdot u_0=0$ everywhere), and all its derivatives decay faster than any power: for every $m\\in\\mathbb{N}$ and $K\\in\\mathbb{R}$ there is $C$ with $\\|\\partial^m u_0(x)\\|\\le C/(1+\\|x\\|)^K$ for all $x$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

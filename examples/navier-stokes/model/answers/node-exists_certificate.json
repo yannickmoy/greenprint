@@ -1,0 +1,9 @@
+{
+ "title": "A cone certificate for every prepared profile",
+ "statement": "For every prepared outgoing profile $d$ (a structure \\texttt{PreparedOutgoing.PreparedProfile} of the code) there is a nominal witness $W$ for its profile (\\texttt{NominalProfile.Witness}) with a cone certificate (\\texttt{Certificate}~$W$). The certificate has three parts: the profiles of $W$ are in the \\emph{relaxed} cone at every point $p$ with $\\mathrm{activeLeft}(W)<p_1<\\mathrm{activeRight}(W)$ and $p_2$ in the parameter domain; they are in the \\emph{true} cone on an initial window $0<y\\le t$ (for some $t>0$ not later than the activation time) of the chart at $\\mathrm{activeLeft}(W)$; and they are in the true cone on the outgoing region (from the start of the holding interval to the end of the tail) of the chart at the control radius.",
+ "proof": "A lemma of the code assembles, for each prepared profile, a witness together with its certificate; its ingredients are the prepared continuation (\\ref{preparedWitness_exists}) and the relaxed cone on the repair annulus (\\ref{exists_repair_cone}). No cone or matching assumption is added to the prepared profile.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

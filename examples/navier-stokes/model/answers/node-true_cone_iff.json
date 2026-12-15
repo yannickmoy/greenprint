@@ -1,0 +1,9 @@
+{
+ "title": "The cone test",
+ "statement": "Let $P,J,v\\in\\mathbb{R}$ with $v>2$. Then\n\\[\\bigl(P>2\\ \\text{and}\\ v<\\mathrm{coneBound}(P,J)\\bigr)\\iff\\bigl(v<P\\ \\text{and}\\ (v-2)J^2<2(P-v)^2\\bigr),\\]\nwhere $\\mathrm{coneBound}(P,J)=P+\\frac{J^2}{4}-\\rho(P,J)$ and $\\rho(P,J)\\ge0$ is the square root term of the code, with $\\rho^2$ given by the code's explicit formula (so that $\\mathrm{coneBound}(P,J)\\le P$ when $P>2$).",
+ "proof": "Forward: $v<\\mathrm{coneBound}(P,J)\\le P$; then $\\rho<P+J^2/4-v$, and multiplying $P+J^2/4-v-\\rho>0$ by $P+J^2/4-v+\\rho>0$ and using the formula for $\\rho^2$ gives the quadratic inequality. Backward: $P>v>2$, and the quadratic inequality gives $\\rho^2<(P+J^2/4-v)^2$ with $P+J^2/4-v>0$, hence $v<\\mathrm{coneBound}(P,J)$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

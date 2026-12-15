@@ -1,0 +1,9 @@
+{
+ "title": "Physical data for every prefix",
+ "statement": "For $B,N_0\\in\\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry and every $J$, the physical data of the cycle residual bounds (\\texttt{PhysicalData}) hold at band $B$ and the residual band of $(B,N_0)$ for the state of cycle $J$, the uncut velocity of the first $J+1$ stages (indices $0,\\dots,J$) and the pressure of the first $J+1$ stages.",
+ "proof": "All finite prefixes are physical fields built from the stage realisations and the exterior stages, all smooth; a lemma of the code provides their physical bounds, using that the copy sums of the signed waves take the current-band values (\\ref{canonical_current_values}).",
+ "used_sources": [
+  "paper"
+ ],
+ "disagreements": []
+}

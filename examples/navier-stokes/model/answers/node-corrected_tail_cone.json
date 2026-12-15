@@ -1,0 +1,9 @@
+{
+ "title": "The cone on the tail",
+ "statement": "Let $d$ be tail data and $w$ a reset witness with constant $K$, and assume: $K>0$; the waiting length is $60\\log(1/\\lambda)$; $\\lambda\\le\\frac1{120}$; the combined scale of the corrected pulse amplitude is at most $\\frac1{1000}$; the pulse source constant times $\\lambda^{29}$ is at most $\\frac18$; $h\\le\\frac1{100}$; $h\\le e^{-(s_{\\mathrm{hold}}+3/5)}/8$ (with $s_{\\mathrm{hold}}$ the start of the holding interval); the reset source error is at most $\\lambda/4$; the finite-cone constant times $\\lambda^{10}$ and the release-cone constant times $\\lambda^{29}$ are at most $\\frac12$. Let $X_R$ exceed the tail radius threshold, $|\\eta|\\le1$ and $y$ between the endpoint of $d$ and the tail start plus $\\frac12$. Then, with $a$ the corrected pulse amplitude, the source $Q_s>0$ at $(y,\\eta)$, the quantity $B_s=0$, $2<A(y,\\eta)\\le4$, $p_1>2$, and\n\\[A(y,\\eta)<\\mathrm{coneBound}\\bigl(p_1,p_2\\bigr),\\]\nwhere $p_1,p_2$ are the outgoing histories of $w$ and $a$ at radius $X_R$ (so the stress is in the admissible cone, by \\ref{true_cone_iff}).",
+ "proof": "Bound the corrected amplitude and its energy on the tail, and show that the source stays positive; then check the quadratic form of the cone test of \\ref{true_cone_iff} for $v=A$ with the bounds on $p_1$, $p_2$ supplied by the smallness conditions.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

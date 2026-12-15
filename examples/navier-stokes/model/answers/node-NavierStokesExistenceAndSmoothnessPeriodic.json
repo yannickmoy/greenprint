@@ -1,0 +1,9 @@
+{
+ "title": "A Clay solution on the torus",
+ "statement": "\\texttt{NavierStokesExistenceAndSmoothnessPeriodic} holds for $(\\nu,u_0,f,v,p)$ when $(v,p)$ satisfies the Navier–Stokes equations $\\partial_t v+(v\\cdot\\nabla)v=\\nu\\Delta v-\\nabla p+f$ for $t\\ge0$ (time derivative within $[0,\\infty)$), $\\nabla\\cdot v=0$ for $t\\ge0$, $v(\\cdot,0)=u_0$, $v$ and $p$ are smooth on $\\mathbb{R}^n\\times[0,\\infty)$, and both $v(\\cdot,t)$ and $p(\\cdot,t)$ are $1$-periodic in each space coordinate for every $t\\ge0$ (periodicity of the pressure follows the errata of the Clay statement). No energy bound is required.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

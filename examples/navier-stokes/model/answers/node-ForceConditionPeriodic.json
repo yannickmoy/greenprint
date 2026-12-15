@@ -1,0 +1,9 @@
+{
+ "title": "Periodic force (Clay conditions 8 and 9)",
+ "statement": "A force $f$ satisfies \\texttt{ForceConditionPeriodic} when it is smooth on $\\mathbb{R}^n\\times[0,\\infty)$, is $1$-periodic in each space coordinate at every time $t\\ge0$ ($f(x+e_i,t)=f(x,t)$), and its derivatives decay in time faster than any power: for every $m$ and $K$ there is $C$ with $\\|\\partial^m_{(x,t)}f(x,t)\\|\\le C/(1+t)^K$ for all $x$ and $t\\ge0$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

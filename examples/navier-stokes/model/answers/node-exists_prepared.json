@@ -1,0 +1,9 @@
+{
+ "title": "A prepared outgoing profile exists",
+ "statement": "There exists a prepared outgoing profile: the type \\texttt{PreparedOutgoing.PreparedProfile} of the code is nonempty. Such a profile is an outgoing profile with a reset bound and an exponent chosen together, satisfying the clean-cone condition and the other requirements listed in that structure.",
+ "proof": "First obtain a reset bound $M$ with ordered cone thresholds from the code, then take $P=\\max(2,\\text{amplitude threshold}(M))$. For each $K>0$ choose a cap from the cone thresholds, which bounds the exponent; this ordering means that no exponent is changed later. Construct the profile with these choices; its clean outgoing cone follows from \\ref{clean_cone_of_components}, and the pulse estimates from \\ref{exists_corrected_pulse_threshold}.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

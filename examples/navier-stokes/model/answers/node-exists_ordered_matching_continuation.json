@@ -1,0 +1,9 @@
+{
+ "title": "Matching with an ordered continuation",
+ "statement": "Let $F$ be an outgoing profile, $N\\in\\mathbb{N}$ and $0<\\rho\\le$ the radius of the reset solver. There is $\\varepsilon\\in(0,1]$ such that for every $j$ with $|j|\\le\\varepsilon$ for which $(h,j)$ are small parameters, every axis preparation and every $\\nu>0$ satisfying the cutoff condition, there is $\\Lambda_0\\ge1$ such that for every $\\Lambda\\ge\\Lambda_0$ there are $T>0$ and $C_0\\ge1$ such that for every $C\\ge C_0$: $\\Lambda$ and $C$ exceed the preparation's thresholds, there is an entrance profile $E$, and for every $J$ and $\\epsilon>0$ there is a continuation witness of order $\\max(N,J)$ and tolerance $\\min(\\varepsilon,\\epsilon)$ whose controls satisfy the matching bounds with $N$ and $\\rho$, and have small matching debt at every $\\eta\\in[-1,1]$.",
+ "proof": "Take $\\varepsilon$ and the scale threshold from the code's matching-threshold lemma, then the continuation from \\ref{exists_activation_continuation}, chosen with the same entrance profile; the thresholds of the matching lemma hold for every later choice of controls satisfying its log-control estimate, so no new profile is chosen when a smaller tolerance is required.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

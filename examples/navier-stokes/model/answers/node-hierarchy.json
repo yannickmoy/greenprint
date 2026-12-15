@@ -1,0 +1,9 @@
+{
+ "title": "The slow hierarchy along the axis",
+ "statement": "For $T>0$, $\\delta>0$ with $2\\delta<$ the ramp limit of the reference path, $\\kappa\\in\\mathbb{R}$, a smooth $P_0$ and $C\\in\\mathbb{R}$, \\texttt{ActualSlowAxis.hierarchy} is the local hierarchy of slow coefficients of every positive order, built by the recursion of the code (\\texttt{buildLocalHierarchy}) on the axis domain of radius determined by $N$ and $\\delta$, starting from the base profile of the entrance data at $(T,\\delta,\\kappa,P_0,C)$.",
+ "used_sources": [
+  "paper"
+ ],
+ "proof": "",
+ "disagreements": []
+}

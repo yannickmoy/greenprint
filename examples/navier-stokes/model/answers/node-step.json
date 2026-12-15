@@ -1,0 +1,9 @@
+{
+ "title": "The analytic correction step",
+ "statement": "Given static data $D$ for a geometry $G$, the cycle analytic invariant $H$ at exponent $\\sigma\\ge\\frac15$, $\\kappa\\le\\frac1{100000}$, and step data $d$ for these, the analytic step produces a \\texttt{StepResult}: the next correction state with all its estimates (covariance estimates, finite-head cross defects, temporal and rank reconstruction, error bookkeeping), as packaged by the code.",
+ "proof": "Build the signed wave family of the cycle from its particular, tangent and curl blocks and assemble its mean gain; the measured mean gain is \\ref{mean_gain_from_waves_of_cross_defects}; the remaining parts of the result (pressure, defects, increments) are assembled from it.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

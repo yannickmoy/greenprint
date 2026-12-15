@@ -1,0 +1,9 @@
+{
+ "title": "The stage estimates of the candidate",
+ "statement": "For $B,N_0\\in\\mathbb{N}$ with $N_0$ at least the geometric threshold of the carrier geometry, \\texttt{ActualCandidateAssembly.estimates} is the record of mixed stage estimates (\\texttt{StageEstimates}) for the potential, direct and pressure stages of the constructed candidate, at the scale $q_{\\mathrm{big}}(B,N_0)$: rates for every stage and every derivative order, as required by the final assembly.",
+ "proof": "It is built by \\ref{actualStageEstimates} from the run data of the cycle, the mean-cycle input, the signed inputs, the coherence of every state (part of \\ref{state_runInvariant}), and the physical data of every finite prefix (\\ref{physicalData}).",
+ "used_sources": [
+  "paper"
+ ],
+ "disagreements": []
+}

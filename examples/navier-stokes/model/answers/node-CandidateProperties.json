@@ -1,0 +1,9 @@
+{
+ "title": "Properties of the constructed solution",
+ "statement": "For $\\nu$, a velocity $u$, a pressure $p$, a force $f$ (fields on $\\mathbb{R}\\times\\mathbb{R}^3$, time first) and a set $K\\subseteq\\mathbb{R}^3$, \\texttt{CandidateProperties} means:\n\\begin{itemize}\n\\item $u$ and $p$ are smooth on $[0,1)\\times\\mathbb{R}^3$; $K$ is compact and contains the supports of $u(t,\\cdot)$ and $p(t,\\cdot)$ for every $t\\in[0,1)$;\n\\item $f$ is smooth on $\\mathbb{R}\\times\\mathbb{R}^3$, has compact support, and that support lies in $\\{t>0\\}$;\n\\item $u(0,\\cdot)=0$; $\\nabla\\cdot u(t,\\cdot)=0$ for $t\\in[0,1)$; $\\partial_tu+(u\\cdot\\nabla)u-\\nu\\Delta u+\\nabla p=f$ for $t\\in(0,1)$;\n\\item the energy is uniformly bounded on $[0,1)$: there is $E\\ge0$ such that for every $t\\in[0,1)$, $\\|u(t,\\cdot)\\|^2$ is integrable and $\\tfrac12\\int_{\\mathbb{R}^3}\\|u(t,x)\\|^2\\,dx\\le E$;\n\\item the speed is unbounded at time one (\\ref{SpeedUnboundedAtOne}).\n\\end{itemize}",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

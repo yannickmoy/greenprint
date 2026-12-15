@@ -1,0 +1,9 @@
+{
+ "title": "Speed unbounded at time one",
+ "statement": "A velocity $u$ has \\emph{unbounded speed at time one} when for every $M>0$ and every $\\delta>0$ there are $t\\in(0,1)$ with $t>1-\\delta$ and $x\\in\\mathbb{R}^3$ such that $\\|u(t,x)\\|>M$. For fields with continuous, compactly supported space slices, this is the blowup of $\\|u(t,\\cdot)\\|_{L^\\infty}$ as $t\\to1^-$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

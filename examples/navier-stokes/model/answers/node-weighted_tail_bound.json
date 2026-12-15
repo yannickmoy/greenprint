@@ -1,0 +1,9 @@
+{
+ "title": "A geometric tail bound",
+ "statement": "Let $g:\\mathbb{N}\\to\\mathbb{R}$ be monotone, $L\\in\\mathbb{R}$, $0<q\\le1$ and $J\\in\\mathbb{N}$. Then the series $\\sum_{n\\ge0}2^{-(J+1+n)}q^{g(J+1+n)/2-L}$ converges, and\n\\[\\sum_{n\\ge0}2^{-(J+1+n)}\\,q^{g(J+1+n)/2-L}\\le 2^{-J}\\,q^{g(J+1)/2-L}.\\]",
+ "proof": "Since $g$ is monotone and $q\\le1$, each power $q^{g(J+1+n)/2-L}$ is at most $q^{g(J+1)/2-L}$. The series is therefore dominated by $q^{g(J+1)/2-L}\\sum_n2^{-(J+1+n)}=2^{-J}q^{g(J+1)/2-L}$, a convergent geometric series; the terms are nonnegative, so the comparison gives both summability and the bound.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

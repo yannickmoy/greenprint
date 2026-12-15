@@ -1,0 +1,9 @@
+{
+ "title": "One threshold for the pulse cone",
+ "statement": "For all $P>0$, $m$ and $K>0$ there is $\\lambda_0>0$ such that for all tail data $d$ with amplitude parameter $P$, parameter $m$, waiting length $60\\log(1/\\lambda)$, $\\lambda<\\lambda_0$ and $h\\le\\lambda/100000$, every reset witness $w$ for $d$ with constant $K$, and all $\\eta,y$ with $|\\eta|\\le1$ and $0\\le y\\le$ the pulse length, the pulse cone holds for $w$ and the corrected pulse amplitude at $(s_{\\mathrm{pulse}}+y,\\eta)$.",
+ "proof": "Choose $\\lambda_0$ as the minimum of thresholds for the pulse budget, for the amplitude rate and for the angular error constant (lemmas of the code), so that the numerical conditions of \\ref{corrected_pulse_cone} hold; then apply it. The threshold is uniform over the reset witnesses and the parameter band.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

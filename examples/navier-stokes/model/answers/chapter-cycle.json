@@ -1,0 +1,3 @@
+{
+ "intro": "The pulses leave new, smaller errors behind. So the proof runs cycles of corrections, one after another. Each cycle adds mean corrections, signed waves and pressure adjustments, and each one makes the error smaller by a fixed amount while keeping all the bounds. The cycle invariant is proved by induction, and the estimates for every finite stage are collected so that all the corrections can be summed. The sum is a smooth, divergence-free local flow that still blows up at time $1$. In the paper, this is the mean corrections, the residual improvement and the local field."
+}

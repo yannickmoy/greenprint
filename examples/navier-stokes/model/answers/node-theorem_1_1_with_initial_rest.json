@@ -1,0 +1,10 @@
+{
+ "title": "Theorem 1.1, with rest at the start",
+ "statement": "For every $\\nu>0$ there are $u$, $p$, $f$ and $K$ such that \\texttt{CandidateProperties}$(\\nu,u,p,f,K)$ holds, there is no global finite-energy solution for $\\nu$ and $f$, and $u(t,x)=0$ and $p(t,x)=0$ for all $x$ and all $t$ with $|t|\\le\\tfrac38$.",
+ "proof": "Take the candidate built for viscosity one in the code (\\ref{witness} and the localisation of the following chapters), which vanishes for $|t|\\le\\tfrac38$. Rescale it to viscosity $\\nu$: $u_\\nu(t,x)=\\sqrt\\nu\\,u(t,x/\\sqrt\\nu)$, and similarly for the pressure and the force, with $K$ replaced by $\\sqrt\\nu K$; the rescaled fields have all the properties for $\\nu$. A global finite-energy solution for $\\nu$ and the rescaled force would rescale back to one for viscosity one and the original force, which the construction excludes (any smooth finite-energy solution with the same force and zero datum agrees with the constructed one before time one, where the latter blows up). Rest for $|t|\\le\\tfrac38$ is preserved by the scaling.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

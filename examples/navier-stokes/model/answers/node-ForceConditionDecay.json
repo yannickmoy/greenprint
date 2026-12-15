@@ -1,0 +1,9 @@
+{
+ "title": "Decaying force (Clay condition 5)",
+ "statement": "A force $f:\\mathbb{R}^n\\times\\mathbb{R}\\to\\mathbb{R}^n$ satisfies \\texttt{ForceConditionDecay} when it is smooth on $\\mathbb{R}^n\\times[0,\\infty)$ and all its space-time derivatives decay faster than any power: for every order $m\\in\\mathbb{N}$ and every $K\\in\\mathbb{R}$ there is $C$ with\n\\[\\bigl\\|\\partial^m_{(x,t)}f(x,t)\\bigr\\|\\le\\frac{C}{(1+\\|x\\|+t)^K}\\qquad\\text{for all }x\\text{ and all }t\\ge0,\\]\nthe derivatives being taken within $\\mathbb{R}^n\\times[0,\\infty)$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

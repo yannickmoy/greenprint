@@ -1,0 +1,3 @@
+{
+ "intro": "A symmetric flow cannot cancel the leftover stress on its own. The proof therefore adds many small fast oscillations, called pulses. Each pulse draws energy from the shearing of the background flow and is then damped by viscosity. Their amplitudes are tuned so that their averaged momentum flux equals the stress that must be removed. This chapter gathers the bounds that make the pulses do exactly that, uniformly over all scales. In the paper, this is the auxiliary torus and the oscillatory pulses."
+}

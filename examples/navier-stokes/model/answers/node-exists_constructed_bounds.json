@@ -1,0 +1,10 @@
+{
+ "title": "Zero-order bounds for the constructed pulses",
+ "statement": "Assume that the leading stress weights of $v$ lie in the full admissible cone (\\texttt{FullTrueCone}~$v$). Let $\\text{upper}\\in\\mathbb{R}$, $B\\in\\mathbb{N}$, $r_0>0$ with twice the active right edge at most the box radius at $\\text{upper}$, $N_0\\in\\mathbb{N}$, and two plane vectors $v_r,v_t$ with $v_{r,1}v_{t,2}-v_{r,2}v_{t,1}\\neq0$. Then there are a prepared datum $a$ (of type \\texttt{Prepared}$(H,v,\\text{upper},B,r_0,N_0)$) and constants $g>0$ (determinant gap), $e\\ge1$ (entry bound) and $\\ell>0$ (inverse lower bound) such that for every index $L$ of the band $a.N$ and every slow point $p$ in the positive part of the reference set and in the carrier of $L$, the zero-order bounds (\\texttt{ZeroOrderBounds}) hold at scale $\\sqrt{S(\\text{band of }L)}$ with constants $g,e,\\ell$, for the moving weight at $p$, the prepared covariance of the pulses at $(L,p)$, and the actual target stress at $p$.",
+ "proof": "Take the prepared datum of \\ref{prepared}, then the final band threshold of \\ref{exists_restricted_actual_bounds}, and restrict the datum to that band. The source profile supplies the whole geometry; no target orientation, determinant, inverse weight or ODE error is an input.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

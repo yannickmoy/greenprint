@@ -1,0 +1,9 @@
+{
+ "title": "Positivity of the axis profile",
+ "statement": "For all $\\chi\\in[0,1]$ and $Y\\in[0,\\frac{41}{10}]$, the leading axis profile satisfies $\\mathrm{profile}(\\chi,Y)>\\frac14$.",
+ "proof": "The profile is a Bessel-type function, and a lemma of the code gives the lower bound $\\frac14$ on the range of its argument, which is checked from $0\\le\\chi\\le1$ and $0\\le Y\\le\\frac{41}{10}$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

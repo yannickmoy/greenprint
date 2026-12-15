@@ -1,0 +1,3 @@
+{
+ "intro": "The construction starts from a single model flow. It rotates around an axis and concentrates at the origin as time approaches $1$, with a thin core and an increasing swirl. Written in rescaled (\"similarity\") variables, this flow almost solves the equations. What is left over is the divergence of a stress that lives in a ring around the axis and points in an allowed range of directions: the \"cone\". This chapter fixes that leading profile. It also proves the algebraic cone test and assembles the certificates showing that the stress stays inside the cone along the whole construction. In the paper, this is the outline section, the section on the leading profile and the three appendices."
+}

@@ -1,0 +1,9 @@
+{
+ "title": "Data for the particular cycle",
+ "statement": "Given the analytic invariant $H$ at exponent $\\sigma\\ge\\frac15$ for a state $x$, its periodicity, and $N_0$ at least the geometric threshold, all fields of the particular-cycle data \\texttt{Data}$(x,\\sigma)$ hold: amplitude and pressure bounds, smoothness of the coefficients (pressure and Gaussian coefficients included), the solenoidal property, and the other fields of the structure.",
+ "proof": "Each field is a separate lemma of the code derived from $H$ and the carrier geometry.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

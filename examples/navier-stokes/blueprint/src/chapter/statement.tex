@@ -1,0 +1,178 @@
+\chapter{The problem and the two breakdown theorems}
+\label{chapter:statement}
+
+This chapter states what is proved. The Navier--Stokes equations describe how a viscous, incompressible fluid moves under a force. The question is whether a smooth flow that starts calm can develop infinite speed in finite time. The Lean code states two versions. On the whole space $\mathbb{R}^3$, for every viscosity $\nu>0$, it builds a force that is smooth and switched on only for a bounded stretch of time and space, together with a flow that starts at rest and keeps bounded energy, yet whose speed becomes unbounded as time approaches $1$; it follows that no smooth global solution with bounded energy exists for that force. On the periodic cube (the torus), it compresses and repeats the same construction, which rules out a smooth periodic solution. The code also restates the problem in the format of the Clay Millennium Prize problem (the "comparator" statements), so that the result can be compared with the official wording.
+
+\begin{theorem}[Breakdown on the whole space (Clay alternative C)]
+\label{navier_stokes_breakdown_R3}
+\lean{NavierStokes.Comparator.navier_stokes_breakdown_R3}
+\leanok
+\uses{ForceConditionDecay, InitialVelocityConditionDecay, NavierStokesExistenceAndSmoothnessRn}
+For every viscosity $\nu>0$ there are an initial velocity $u_0:\mathbb{R}^3\to\mathbb{R}^3$ satisfying \ref{InitialVelocityConditionDecay} and a force $f:\mathbb{R}^3\times\mathbb{R}\to\mathbb{R}^3$ satisfying \ref{ForceConditionDecay} such that there are no velocity $v$ and pressure $p$ forming a solution in the sense of \ref{NavierStokesExistenceAndSmoothnessRn}, that is, a smooth solution on $\mathbb{R}^3\times[0,\infty)$ of the Navier–Stokes equations with this datum and force whose velocity is square-integrable at each time with uniformly bounded energy.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{theorem_1_1}
+This is the Clay formulation of the paper's main theorem. The code passes through an adapter (\texttt{ComparatorBridge}) that translates the paper's statement \ref{theorem_1_1}, written with its own definitions, into the reference definitions: the zero initial velocity satisfies the initial conditions, the paper's force (smooth, compactly supported in space and in positive times) satisfies the decay conditions, and a Clay solution with this datum and force would give a global finite-energy solution in the paper's sense, which \ref{theorem_1_1} excludes.
+\end{proof}
+
+\begin{theorem}[Breakdown on the torus (Clay alternative D)]
+\label{navier_stokes_breakdown_periodic}
+\lean{NavierStokes.Comparator.navier_stokes_breakdown_periodic}
+\leanok
+\uses{ForceConditionPeriodic, InitialVelocityConditionPeriodic, NavierStokesExistenceAndSmoothnessPeriodic}
+For every viscosity $\nu>0$ there are an initial velocity $u_0:\mathbb{R}^3\to\mathbb{R}^3$ satisfying \ref{InitialVelocityConditionPeriodic} and a force $f$ satisfying \ref{ForceConditionPeriodic} such that there is no solution $(v,p)$ in the sense of \ref{NavierStokesExistenceAndSmoothnessPeriodic}: no smooth solution on $\mathbb{R}^3\times[0,\infty)$, with velocity and pressure $1$-periodic in each space direction, of the Navier–Stokes equations with this datum and force.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{periodic_corollary}
+Through an adapter of the code, as for the whole space, from the periodic corollary \ref{periodic_corollary}: its periodic datum and force satisfy the reference conditions, and a periodic Clay solution would give a global smooth periodic solution, which the corollary excludes.
+\end{proof}
+
+\begin{definition}[Decaying force (Clay condition 5)]
+\label{ForceConditionDecay}
+\lean{NavierStokes.Comparator.ForceConditionDecay}
+\leanok
+A force $f:\mathbb{R}^n\times\mathbb{R}\to\mathbb{R}^n$ satisfies \texttt{ForceConditionDecay} when it is smooth on $\mathbb{R}^n\times[0,\infty)$ and all its space-time derivatives decay faster than any power: for every order $m\in\mathbb{N}$ and every $K\in\mathbb{R}$ there is $C$ with
+\[\bigl\|\partial^m_{(x,t)}f(x,t)\bigr\|\le\frac{C}{(1+\|x\|+t)^K}\qquad\text{for all }x\text{ and all }t\ge0,\]
+the derivatives being taken within $\mathbb{R}^n\times[0,\infty)$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Decaying initial velocity (Clay condition 4)]
+\label{InitialVelocityConditionDecay}
+\lean{NavierStokes.Comparator.InitialVelocityConditionDecay}
+\leanok
+An initial velocity $u_0:\mathbb{R}^n\to\mathbb{R}^n$ satisfies \texttt{InitialVelocityConditionDecay} when it is smooth, divergence-free ($\nabla\cdot u_0=0$ everywhere), and all its derivatives decay faster than any power: for every $m\in\mathbb{N}$ and $K\in\mathbb{R}$ there is $C$ with $\|\partial^m u_0(x)\|\le C/(1+\|x\|)^K$ for all $x$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A Clay solution on the whole space]
+\label{NavierStokesExistenceAndSmoothnessRn}
+\lean{NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessRn}
+\leanok
+For $\nu$, $u_0$, $f$, a velocity $v:\mathbb{R}^n\times\mathbb{R}\to\mathbb{R}^n$ and a pressure $p:\mathbb{R}^n\times\mathbb{R}\to\mathbb{R}$, \texttt{NavierStokesExistenceAndSmoothnessRn} holds when:
+\begin{itemize}
+\item for all $x$ and $t\ge0$, ${}^{}$$\partial_t v+(v\cdot\nabla)v=\nu\Delta v-\nabla p+f$ at $(x,t)$, with the time derivative taken within $[0,\infty)$ (one-sided at $t=0$);
+\item $\nabla\cdot v(\cdot,t)=0$ for all $t\ge0$, and $v(x,0)=u_0(x)$ for all $x$;
+\item $v$ and $p$ are smooth on $\mathbb{R}^n\times[0,\infty)$;
+\item $v(\cdot,t)\in L^2$ for every $t\ge0$, and there is $E$ with $\int_{\mathbb{R}^n}\|v(x,t)\|^2\,dx<E$ for all $t\ge0$.
+\end{itemize}
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Periodic force (Clay conditions 8 and 9)]
+\label{ForceConditionPeriodic}
+\lean{NavierStokes.Comparator.ForceConditionPeriodic}
+\leanok
+A force $f$ satisfies \texttt{ForceConditionPeriodic} when it is smooth on $\mathbb{R}^n\times[0,\infty)$, is $1$-periodic in each space coordinate at every time $t\ge0$ ($f(x+e_i,t)=f(x,t)$), and its derivatives decay in time faster than any power: for every $m$ and $K$ there is $C$ with $\|\partial^m_{(x,t)}f(x,t)\|\le C/(1+t)^K$ for all $x$ and $t\ge0$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Periodic initial velocity (Clay condition 8)]
+\label{InitialVelocityConditionPeriodic}
+\lean{NavierStokes.Comparator.InitialVelocityConditionPeriodic}
+\leanok
+An initial velocity $u_0$ satisfies \texttt{InitialVelocityConditionPeriodic} when it is smooth, divergence-free, and $1$-periodic in each coordinate: $u_0(x+e_i)=u_0(x)$ for all $x$ and each unit vector $e_i$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A Clay solution on the torus]
+\label{NavierStokesExistenceAndSmoothnessPeriodic}
+\lean{NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessPeriodic}
+\leanok
+\texttt{NavierStokesExistenceAndSmoothnessPeriodic} holds for $(\nu,u_0,f,v,p)$ when $(v,p)$ satisfies the Navier–Stokes equations $\partial_t v+(v\cdot\nabla)v=\nu\Delta v-\nabla p+f$ for $t\ge0$ (time derivative within $[0,\infty)$), $\nabla\cdot v=0$ for $t\ge0$, $v(\cdot,0)=u_0$, $v$ and $p$ are smooth on $\mathbb{R}^n\times[0,\infty)$, and both $v(\cdot,t)$ and $p(\cdot,t)$ are $1$-periodic in each space coordinate for every $t\ge0$ (periodicity of the pressure follows the errata of the Clay statement). No energy bound is required.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Breakdown on the torus (Corollary 10.6)]
+\label{periodic_corollary}
+\lean{NavierStokes.PeriodicPaper.periodic_corollary}
+\leanok
+For every $\nu>0$ there are a velocity $u$, a pressure $p$, a force $f$ (fields on $\mathbb{R}\times\mathbb{R}^3$, time first) and a compact set $K$ contained in the open cube $\{x:|x_i|<\tfrac12\}$ such that:
+\begin{itemize}
+\item $u$ and $p$ are smooth on $[0,1)\times\mathbb{R}^3$ and $1$-periodic in each space coordinate for $t\in[0,1)$; $f$ is smooth on $\mathbb{R}\times\mathbb{R}^3$ and $1$-periodic in space for $t\ge0$;
+\item for $t\in[0,1)$, the parts of the supports of $u(t,\cdot)$ and $p(t,\cdot)$ that lie in the closed cube $\{|x_i|\le\tfrac12\}$ are contained in $K$;
+\item $u(0,\cdot)=0$; $f(t,x)=0$ for $t\le0$, and there is $T\ge0$ with $f(t,x)=0$ for all $t\ge T$;
+\item $\nabla\cdot u=0$ for $t\in[0,1)$, and $\partial_tu+(u\cdot\nabla)u-\nu\Delta u+\nabla p=f$ for $t\in(0,1)$;
+\item the speed is unbounded at time one (\ref{SpeedUnboundedAtOne});
+\end{itemize}
+and there is no global smooth periodic solution for $\nu$ and $f$: no velocity and pressure smooth on $[0,\infty)\times\mathbb{R}^3$, $1$-periodic in space for $t\ge0$, with zero initial velocity, divergence-free for $t\ge0$, solving the equations with force $f$ for $t>0$. No energy bound enters either part.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{theorem_1_1_with_initial_rest}
+Take the whole-space construction of \ref{theorem_1_1_with_initial_rest}, which vanishes for $|t|\le\tfrac38$. Choose a parabolic compression scale for which its support fits strictly inside the unit cube, and compress it; an affine change of the time variable keeps the singular time at exactly $1$, using the initial rest. Periodise the compressed velocity, pressure and force. The periodised fields solve the equations and blow up at time one, and a global smooth periodic solution with the same force and zero datum is excluded (a lemma of the code: it would have to agree with the constructed fields before time one).
+\end{proof}
+
+\begin{definition}[A global finite-energy solution]
+\label{GlobalFiniteEnergySolution}
+\lean{NavierStokesR3.ProblemStatement.GlobalFiniteEnergySolution}
+\leanok
+For $\nu$ and a force $f$ on space-time $\mathbb{R}\times\mathbb{R}^3$ (time first), a \emph{global finite-energy solution} consists of a velocity $v$ and a pressure $p$, both smooth on $[0,\infty)\times\mathbb{R}^3$, such that $v(0,\cdot)=0$, $\nabla\cdot v(t,\cdot)=0$ for $t\ge0$, the Navier–Stokes equations $\partial_tv+(v\cdot\nabla)v-\nu\Delta v+\nabla p=f$ hold for $t>0$, and the energy is uniformly bounded on $[0,\infty)$: there is $E\ge0$ such that for every $t\ge0$, $\|v(t,\cdot)\|^2$ is integrable and $\tfrac12\int_{\mathbb{R}^3}\|v(t,x)\|^2\,dx\le E$. Nothing is assumed about supports, periodicity or growth of the pressure.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Properties of the constructed solution]
+\label{CandidateProperties}
+\lean{NavierStokesR3.ProblemStatement.CandidateProperties}
+\leanok
+\uses{SpeedUnboundedAtOne}
+For $\nu$, a velocity $u$, a pressure $p$, a force $f$ (fields on $\mathbb{R}\times\mathbb{R}^3$, time first) and a set $K\subseteq\mathbb{R}^3$, \texttt{CandidateProperties} means:
+\begin{itemize}
+\item $u$ and $p$ are smooth on $[0,1)\times\mathbb{R}^3$; $K$ is compact and contains the supports of $u(t,\cdot)$ and $p(t,\cdot)$ for every $t\in[0,1)$;
+\item $f$ is smooth on $\mathbb{R}\times\mathbb{R}^3$, has compact support, and that support lies in $\{t>0\}$;
+\item $u(0,\cdot)=0$; $\nabla\cdot u(t,\cdot)=0$ for $t\in[0,1)$; $\partial_tu+(u\cdot\nabla)u-\nu\Delta u+\nabla p=f$ for $t\in(0,1)$;
+\item the energy is uniformly bounded on $[0,1)$: there is $E\ge0$ such that for every $t\in[0,1)$, $\|u(t,\cdot)\|^2$ is integrable and $\tfrac12\int_{\mathbb{R}^3}\|u(t,x)\|^2\,dx\le E$;
+\item the speed is unbounded at time one (\ref{SpeedUnboundedAtOne}).
+\end{itemize}
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[The main theorem (Theorem 1.1)]
+\label{theorem_1_1}
+\lean{NavierStokesR3.theorem_1_1}
+\leanok
+\uses{breakdownStatement}
+For every $\nu>0$ there are $u$, $p$, $f$ and $K$ with the properties of \ref{CandidateProperties} such that no global finite-energy solution (\ref{GlobalFiniteEnergySolution}) exists for $\nu$ and the same force $f$. (This is the proposition \ref{breakdownStatement}.)
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{theorem_1_1_with_initial_rest}
+Forget the last conclusion of \ref{theorem_1_1_with_initial_rest}.
+\end{proof}
+
+\begin{definition}[Speed unbounded at time one]
+\label{SpeedUnboundedAtOne}
+\lean{NavierStokesR3.ProblemStatement.SpeedUnboundedAtOne}
+\leanok
+A velocity $u$ has \emph{unbounded speed at time one} when for every $M>0$ and every $\delta>0$ there are $t\in(0,1)$ with $t>1-\delta$ and $x\in\mathbb{R}^3$ such that $\|u(t,x)\|>M$. For fields with continuous, compactly supported space slices, this is the blowup of $\|u(t,\cdot)\|_{L^\infty}$ as $t\to1^-$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The statement of Theorem 1.1]
+\label{breakdownStatement}
+\lean{NavierStokesR3.ProblemStatement.breakdownStatement}
+\leanok
+\uses{CandidateProperties, GlobalFiniteEnergySolution}
+\texttt{breakdownStatement} is the proposition: for every $\nu>0$ there are a velocity $u$, a pressure $p$, a force $f$ and a set $K$ such that \texttt{CandidateProperties}$(\nu,u,p,f,K)$ holds (\ref{CandidateProperties}) and there is no global finite-energy solution for $\nu$ and $f$ (\ref{GlobalFiniteEnergySolution}).
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Theorem 1.1, with rest at the start]
+\label{theorem_1_1_with_initial_rest}
+\lean{NavierStokesR3.theorem_1_1_with_initial_rest}
+\leanok
+\uses{CandidateProperties, GlobalFiniteEnergySolution}
+For every $\nu>0$ there are $u$, $p$, $f$ and $K$ such that \texttt{CandidateProperties}$(\nu,u,p,f,K)$ holds, there is no global finite-energy solution for $\nu$ and $f$, and $u(t,x)=0$ and $p(t,x)=0$ for all $x$ and all $t$ with $|t|\le\tfrac38$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{witness}
+Take the candidate built for viscosity one in the code (\ref{witness} and the localisation of the following chapters), which vanishes for $|t|\le\tfrac38$. Rescale it to viscosity $\nu$: $u_\nu(t,x)=\sqrt\nu\,u(t,x/\sqrt\nu)$, and similarly for the pressure and the force, with $K$ replaced by $\sqrt\nu K$; the rescaled fields have all the properties for $\nu$. A global finite-energy solution for $\nu$ and the rescaled force would rescale back to one for viscosity one and the original force, which the construction excludes (any smooth finite-energy solution with the same force and zero datum agrees with the constructed one before time one, where the latter blows up). Rest for $|t|\le\tfrac38$ is preserved by the scaling.
+\end{proof}

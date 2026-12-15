@@ -1,0 +1,9 @@
+{
+ "title": "The statement of Theorem 1.1",
+ "statement": "\\texttt{breakdownStatement} is the proposition: for every $\\nu>0$ there are a velocity $u$, a pressure $p$, a force $f$ and a set $K$ such that \\texttt{CandidateProperties}$(\\nu,u,p,f,K)$ holds (\\ref{CandidateProperties}) and there is no global finite-energy solution for $\\nu$ and $f$ (\\ref{GlobalFiniteEnergySolution}).",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

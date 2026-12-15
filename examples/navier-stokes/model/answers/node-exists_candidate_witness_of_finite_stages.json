@@ -1,0 +1,9 @@
+{
+ "title": "From finite stages to a candidate",
+ "statement": "Fix a nominal witness with a cone certificate $H$ and a modulation witness $v$ (section data of the code). Form the potential series whose term $0$ is the final slow-base potential (determined by $H$, $v$, $\\text{upper}$ and the band floor) plus a given initial velocity, and whose term $j+1$ is a given stage $j$; form the pressure series in the same way from the final slow-base pressure, an initial pressure and pressure stages. Given $\\text{upper}$, a band floor, $q_{\\mathrm{big}}>0$, the initial velocity and velocity stages, angular diagonal data $D$, initial and stage pressures, the mixed stage estimates for these series (with the direct angular series of $D$), shrinking support on the sublevel sets for all of them, one-sided extensions of every term of the three series at every point $x$ with $x_3\\neq0$ and $\\mathrm{endpointRoot}(2h,x_3)<q_{\\mathrm{big}}$ (points near the plane $x_3=0$ but off it), and vanishing near the axis $x_1=x_2=0$ (inside the local domain) for the initial velocity and the stages: there is a selected schedule $a:\\mathbb{N}\\to\\mathbb{N}$ such that the series summed with this schedule give a velocity, pressure and force $F$ with the conclusions of \\ref{mixed_exists_force_with_consequences}: the candidate properties and the consequences of the code, smoothness of $F$, blow-up of the $\\dot H^3$ norm as $t\\to1^-$, decay of every derivative of $F$ faster than any power of $1+t$, and the values of the derivatives of $F$ at $t=1$.",
+ "proof": "Select the schedule from the stage estimates, form the mixed fields, check smoothness, divergence-freeness and the vanishing of the residual jets at the singular time, and apply \\ref{mixed_exists_force_with_consequences}.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

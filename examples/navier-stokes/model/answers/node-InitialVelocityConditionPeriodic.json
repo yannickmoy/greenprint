@@ -1,0 +1,9 @@
+{
+ "title": "Periodic initial velocity (Clay condition 8)",
+ "statement": "An initial velocity $u_0$ satisfies \\texttt{InitialVelocityConditionPeriodic} when it is smooth, divergence-free, and $1$-periodic in each coordinate: $u_0(x+e_i)=u_0(x)$ for all $x$ and each unit vector $e_i$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

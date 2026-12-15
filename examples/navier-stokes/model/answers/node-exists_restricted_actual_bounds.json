@@ -1,0 +1,9 @@
+{
+ "title": "One band threshold for the covariance bounds",
+ "statement": "Assume \\texttt{FullTrueCone}~$v$, let $a$ be a prepared datum, $v_r,v_t$ plane vectors with $v_{r,1}v_{t,2}-v_{r,2}v_{t,1}\\neq0$, and $r_0>0$. There are $N\\ge a.N$ and constants $g>0$, $e\\ge1$, $\\ell>0$ such that for every index $L$ of band $N$ and every slow point $p$ in the positive part of the reference set and in the carrier of $L$, the zero-order bounds hold at scale $\\sqrt{S(\\text{band of }L)}$ with $g,e,\\ell$, for the moving weight at $p$, the prepared covariance of the datum restricted to band $N$ at $(L,p)$, and the actual target at $p$.",
+ "proof": "The bounds for the unrestricted datum hold beyond some band by a lemma of the code (which uses the cone test \\ref{true_cone_iff} and the identification of stresses \\ref{forward_stresses_eq_profile}); restriction to a later band keeps the representative, carrier and phase of each surviving label, so the covariance is unchanged and the same constants work.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

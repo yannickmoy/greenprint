@@ -1,0 +1,9 @@
+{
+ "title": "Stage estimates from component bounds",
+ "statement": "Assume the particular potential and pressure stages are smooth on the physical sublevel set at $q_{\\mathrm{big}}$ and satisfy, for every stage $j$ and derivative order $m$, rate bounds with exponents $\\mathrm{gain}(h,j+1)-L_A(m)$ and $\\mathrm{gain}(h,j+1)-L_P(m)$; that $q_{\\mathrm{big}}>0$; that $N_0$ is at least the geometric threshold; and that the physical data of every prefix hold at band $N+1$. Then the mixed stage record \\texttt{StageEstimates}$(h,q_{\\mathrm{big}},A,B_{\\mathrm{direct}},P)$ follows.",
+ "proof": "Represent the raw bounds through the exact representations, which gives constants for the potential, direct and pressure parts; the initial velocity has its rate by \\ref{initialVelocity_rate}. The residual floor is fixed to the next band, and only exact physical realisations of finite prefixes enter the residual part.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

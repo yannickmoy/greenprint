@@ -1,0 +1,9 @@
+{
+ "title": "Ordered choice of the continuation",
+ "statement": "Let $F$ be an outgoing profile, $N\\ge1$, $\\delta>0$ and a radius floor be given. There are $\\rho>0$ and $j_{\\mathrm{cap}}\\in(0,1]$ such that for every $j$ with $|j|\\le j_{\\mathrm{cap}}$ for which $(h,j)$ are small parameters, every axis preparation and every $\\nu>0$ for which the cutoff condition holds (for $\\eta\\in[-1,1]$, $|Z(\\eta)|\\le\\nu$ implies $\\chi(\\eta)>\\frac{99}{100}$), there is $\\Lambda_0\\ge1$ such that for every $\\Lambda\\ge\\Lambda_0$ there are $T>0$ and $C_0\\ge1$ such that for every $C\\ge C_0$: $\\Lambda$ and $C$ exceed the preparation's thresholds, there is an entrance profile $E$, and for every $J$ and $\\varepsilon>0$ there are a tolerance in $(0,\\varepsilon]$ and a continuation witness of order $\\max(N,J)$ for which the resulting controls satisfy the prepared bounds with $N$, $\\rho$, $\\delta$ and the radius floor.",
+ "proof": "Fix the jet control of the reset coefficients and choose the repair tolerance $\\tau$ from it; then apply \\ref{exists_ordered_matching_continuation}, whose thresholds are chosen in the same order, and check the prepared bounds for its controls.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

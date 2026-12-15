@@ -1,0 +1,3 @@
+{
+ "intro": "The last chapter makes the construction global. The local flow is cut off in space and time. Whatever remains of its error is declared to be the force, and the code proves that this force is smooth, has compact support and decays with all its derivatives. Two facts complete the proof. The energy of the constructed flow stays bounded. Any other smooth solution with the same force, starting at rest and with bounded energy, would have to coincide with the constructed flow before time $1$, which is impossible because the constructed flow blows up there. In the paper, this is the localisation and forcing section."
+}

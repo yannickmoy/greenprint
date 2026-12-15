@@ -1,0 +1,9 @@
+{
+ "title": "The relaxed cone on the repair annulus",
+ "statement": "For every profile $F$ there are $\\delta>0$ and $R_0>0$ such that for every axis stage $A$ of $F$, every control $c$ of $A$ with separation at most $e^{-8}$ whose endpoint error and reset coefficients have first-order jet bounds $\\delta$ on $[-1,1]$ and whose radius is at least $R_0$, and every point $p=(p_1,p_2)$ with $p_1\\in[c.r\\,e^{-8},c.r\\,e^{-5}]$, $p_2\\in[-1,1]$ and small debt at $p_2$: the profiles of $c$ are relaxed at $p$ (\\texttt{IsRelaxed}, the relaxed form of the admissible cone).",
+ "proof": "This is the logarithmic version of the code (with the same $\\delta$ and $R_0$) after the change of variable $x\\mapsto x/c.r$, which sends the annulus to $[e^{-8},e^{-5}]$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

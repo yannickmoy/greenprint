@@ -1,0 +1,212 @@
+\chapter{The leading profile and its stress cone}
+\label{chapter:leading}
+
+The construction starts from a single model flow. It rotates around an axis and concentrates at the origin as time approaches $1$, with a thin core and an increasing swirl. Written in rescaled ("similarity") variables, this flow almost solves the equations. What is left over is the divergence of a stress that lives in a ring around the axis and points in an allowed range of directions: the "cone". This chapter fixes that leading profile. It also proves the algebraic cone test and assembles the certificates showing that the stress stays inside the cone along the whole construction. In the paper, this is the outline section, the section on the leading profile and the three appendices.
+
+\begin{lemma}[The cone test]
+\label{true_cone_iff}
+\lean{NavierStokes.ConeAlgebra.true_cone_iff}
+\leanok
+Let $P,J,v\in\mathbb{R}$ with $v>2$. Then
+\[\bigl(P>2\ \text{and}\ v<\mathrm{coneBound}(P,J)\bigr)\iff\bigl(v<P\ \text{and}\ (v-2)J^2<2(P-v)^2\bigr),\]
+where $\mathrm{coneBound}(P,J)=P+\frac{J^2}{4}-\rho(P,J)$ and $\rho(P,J)\ge0$ is the square root term of the code, with $\rho^2$ given by the code's explicit formula (so that $\mathrm{coneBound}(P,J)\le P$ when $P>2$).
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Forward: $v<\mathrm{coneBound}(P,J)\le P$; then $\rho<P+J^2/4-v$, and multiplying $P+J^2/4-v-\rho>0$ by $P+J^2/4-v+\rho>0$ and using the formula for $\rho^2$ gives the quadratic inequality. Backward: $P>v>2$, and the quadratic inequality gives $\rho^2<(P+J^2/4-v)^2$ with $P+J^2/4-v>0$, hence $v<\mathrm{coneBound}(P,J)$.
+\end{proof}
+
+\begin{definition}[The axial stress coefficient]
+\label{axial}
+\lean{NavierStokes.LeadingStress.axial}
+\leanok
+For a parameter $h$ and a point $w=(w_1,w_2)$ of the similarity variables,
+\[\mathrm{axial}(h,w)=\sqrt{2w_1}\,\Bigl(\partial_XU(w)+\frac{\mathrm{axialLag}(h,w)}{2L(h,w_2)}\Bigr),\]
+where $P$ is any profile family of the code (a section variable), $U$ its axial profile, $\mathrm{axialLag}$ its axial lag term and $L$ the code's length function. It is the coefficient of the axial radial stress of the leading flow.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The angular stress coefficient]
+\label{theta}
+\lean{NavierStokes.LeadingStress.theta}
+\leanok
+For a parameter $h$ and a point $w=(w_1,w_2)$,
+\[\theta(h,w)=\frac{f(w)\,w_1\,\mathrm{angularLag}(h,w)}{L(h,w_2)}+2w_1\,\partial_Xf(w),\]
+where $P$ is any profile family of the code (a section variable), $f=P.f$ its angular profile, $\mathrm{angularLag}$ its angular lag term and $L$ the code's length function. It is the coefficient of the angular radial stress of the leading flow.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[An invariant ball for moment repair]
+\label{correctionIteration_norm_le}
+\lean{NavierStokes.MomentRepair.correctionIteration_norm_le}
+\leanok
+Let $E$ be a real normed space, $B:E\to E$ a continuous linear isomorphism, $Q:E\to E$, $d\in E$, and $\beta,K,r\ge0$. Assume $\|B^{-1}x\|\le\beta\|x\|$ for all $x$, $\|Q(x)\|\le K\|x\|^2$ whenever $\|x\|\le r$, $4\beta Kr\le1$ and $2\beta\|d\|\le r$. Then for every $c$ with $\|c\|\le r$, the correction iterate $T(c)$ satisfies $\|T(c)\|\le r$, where $T(c)=B^{-1}(d-Q(c))$ is the map \texttt{correctionIteration} of the code.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+$\|T(c)\|\le\beta\|d-Q(c)\|\le\beta(\|d\|+Kr^2)\le\frac r2+\frac r4\le r$, using $\|Q(c)\|\le K\|c\|^2\le Kr^2$ and the two smallness conditions.
+\end{proof}
+
+\begin{definition}[The leading profile]
+\label{profile}
+\lean{NavierStokes.CorrectionInitialization.ActualPrimary.profile}
+\leanok
+\uses{exists_certificate, exists_prepared}
+\texttt{ActualPrimary.profile} is \texttt{FinalSlowBase.actualProfile}: one record of profile data, chosen (by the axiom of choice) once and before the scale lower bound and the profile box. The record holds an outgoing profile, a nominal witness for it, a cone certificate for that witness (as in \ref{exists_certificate}), loop data, a modulation witness for the loop data, and a proof that the modulated stress weights lie in the full true cone. Such a record exists because a nominal witness with a certificate exists (built from a prepared profile, \ref{exists_prepared}) and every certified witness can be modulated (a lemma of the code).
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation); Finite time blowup for Navier–Stokes (paper) (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[A cone certificate for every prepared profile]
+\label{exists_certificate}
+\lean{NavierStokes.NominalConeAssembly.exists_certificate}
+\leanok
+\uses{correctionIteration_norm_le}
+For every prepared outgoing profile $d$ (a structure \texttt{PreparedOutgoing.PreparedProfile} of the code) there is a nominal witness $W$ for its profile (\texttt{NominalProfile.Witness}) with a cone certificate (\texttt{Certificate}~$W$). The certificate has three parts: the profiles of $W$ are in the \emph{relaxed} cone at every point $p$ with $\mathrm{activeLeft}(W)<p_1<\mathrm{activeRight}(W)$ and $p_2$ in the parameter domain; they are in the \emph{true} cone on an initial window $0<y\le t$ (for some $t>0$ not later than the activation time) of the chart at $\mathrm{activeLeft}(W)$; and they are in the true cone on the outgoing region (from the start of the holding interval to the end of the tail) of the chart at the control radius.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{exists_repair_cone, preparedWitness_exists}
+A lemma of the code assembles, for each prepared profile, a witness together with its certificate; its ingredients are the prepared continuation (\ref{preparedWitness_exists}) and the relaxed cone on the repair annulus (\ref{exists_repair_cone}). No cone or matching assumption is added to the prepared profile.
+\end{proof}
+
+\begin{lemma}[A prepared outgoing profile exists]
+\label{exists_prepared}
+\lean{NavierStokes.PreparedOutgoing.exists_prepared}
+\leanok
+There exists a prepared outgoing profile: the type \texttt{PreparedOutgoing.PreparedProfile} of the code is nonempty. Such a profile is an outgoing profile with a reset bound and an exponent chosen together, satisfying the clean-cone condition and the other requirements listed in that structure.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{clean_cone_of_components, correctionIteration_norm_le, exists_corrected_pulse_threshold}
+First obtain a reset bound $M$ with ordered cone thresholds from the code, then take $P=\max(2,\text{amplitude threshold}(M))$. For each $K>0$ choose a cap from the cone thresholds, which bounds the exponent; this ordering means that no exponent is changed later. Construct the profile with these choices; its clean outgoing cone follows from \ref{clean_cone_of_components}, and the pulse estimates from \ref{exists_corrected_pulse_threshold}.
+\end{proof}
+
+\begin{lemma}[Prepared witnesses for outgoing profiles]
+\label{preparedWitness_exists}
+\lean{NavierStokes.MatchingConeBounds.preparedWitness_exists}
+\leanok
+\uses{correctionIteration_norm_le}
+Let $F$ be an outgoing profile with amplitude parameter $P\ge2$ and $h\le\frac1{1000}$, let $N\ge1$, $\delta>0$ and a radius floor be given. Then the type \texttt{PreparedWitness}$(F,N,\delta,\text{radius floor})$ of the code is nonempty: the final $j$, the axis preparation, the scale, the normalisation and the continuation can be chosen, in this order, so that the incoming cone witness is kept.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{exists_ordered_prepared_continuation}
+Take $\rho$ and $j_{\mathrm{cap}}$ from \ref{exists_ordered_prepared_continuation}, and set $j=\min(j_{\mathrm{cap}}/2,\frac1{2000})$, so that $(h,j)$ are small parameters. Prepare the axis with a cutoff margin (a lemma of the code), then choose the scale $\Lambda$ and the normalisation $C$ large enough, and the continuation provided by the ordered continuation theorem.
+\end{proof}
+
+\begin{lemma}[The forward stresses are those of the profile]
+\label{forward_stresses_eq_profile}
+\lean{NavierStokes.TerminalHistoryBridge.forward_stresses_eq_profile}
+\leanok
+Let $F$ be a profile satisfying the outgoing specification with bound $B$, and $w$ a compensation witness for $F$ with radius $X_R$ and constant $C$. For every $y$ with $y$ at least the terminal start of $F$ and every $\eta$ in the parameter domain of the heated outgoing profile:
+\begin{enumerate}
+\item the forward angular stress at $(y,\eta)$ equals the profile's angular stress at the corresponding profile point,
+\item the forward axial stress equals the profile's axial stress,
+\item the radial quantity $A$ of the heat switch equals the profile speed,
+\end{enumerate}
+all computed with the normalisation and shift attached to $(F,X_R)$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The identities hold on the open set $\{y>\text{terminal start}\}\times(-1,1)$ by a lemma of the code (agreement of forward and backward histories in the interior). Both sides are continuous on the closed log-domain, and the closed set $\{y\ge\text{terminal start}\}\times[-1,1]$ lies in the closure of the open one, so the identities extend to it, including the switch point and the parameter endpoints, without evaluating anything at the singular time.
+\end{proof}
+
+\begin{lemma}[Ordered choice of the continuation]
+\label{exists_ordered_prepared_continuation}
+\lean{NavierStokes.MatchingConeBounds.exists_ordered_prepared_continuation}
+\leanok
+Let $F$ be an outgoing profile, $N\ge1$, $\delta>0$ and a radius floor be given. There are $\rho>0$ and $j_{\mathrm{cap}}\in(0,1]$ such that for every $j$ with $|j|\le j_{\mathrm{cap}}$ for which $(h,j)$ are small parameters, every axis preparation and every $\nu>0$ for which the cutoff condition holds (for $\eta\in[-1,1]$, $|Z(\eta)|\le\nu$ implies $\chi(\eta)>\frac{99}{100}$), there is $\Lambda_0\ge1$ such that for every $\Lambda\ge\Lambda_0$ there are $T>0$ and $C_0\ge1$ such that for every $C\ge C_0$: $\Lambda$ and $C$ exceed the preparation's thresholds, there is an entrance profile $E$, and for every $J$ and $\varepsilon>0$ there are a tolerance in $(0,\varepsilon]$ and a continuation witness of order $\max(N,J)$ for which the resulting controls satisfy the prepared bounds with $N$, $\rho$, $\delta$ and the radius floor.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{exists_ordered_matching_continuation}
+Fix the jet control of the reset coefficients and choose the repair tolerance $\tau$ from it; then apply \ref{exists_ordered_matching_continuation}, whose thresholds are chosen in the same order, and check the prepared bounds for its controls.
+\end{proof}
+
+\begin{lemma}[The clean outgoing cone]
+\label{clean_cone_of_components}
+\lean{NavierStokes.OutgoingCone.clean_cone_of_components}
+\leanok
+Let $d$ be tail data and $w$ a reset witness for $d$ with constant $K$, and assume: $K>0$; the waiting length is $60\log(1/\lambda)$; $\lambda\le\frac1{120}$; the combined scale of the corrected pulse amplitude is at most $\frac1{1000}$; the pulse source constant times $\lambda^{29}$ is at most $\frac18$; $h\le\frac1{100}$; $h\le e^{-(s_{\mathrm{hold}}+3/5)}/8$ (with $s_{\mathrm{hold}}$ the start of the holding interval); the reset source error is at most $\lambda/4$; the finite-cone constant times $\lambda^{10}$ and the release-cone constant times $\lambda^{29}$ are at most $\frac12$; $h\le\lambda/4$; $e^{\ell_{\mathrm{drop}}+1}\le P^2$; the drop speed is at most the drop threshold; $\lambda$ times the square of the entrance ratio bound is at most $\frac14$; the holding constant times the cone rate is at most $\frac12$; and the pulse cone holds at every $(s_{\mathrm{pulse}}+t,\eta)$ with $|\eta|\le1$ and $0\le t\le$ the pulse length. Then for every $\ell\le0$ there is $X_{R,0}>0$ such that the clean outgoing cone holds for $w$, radius $X_R$ and left end $\ell$, for every $X_R>X_{R,0}$. (All named quantities are those of the code.)
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{corrected_tail_cone}
+Before the endpoint, the source criterion holds by a lemma of the code; a compactness argument turns it into the cone on the pre-window for large radius. After the endpoint, \ref{corrected_tail_cone} gives the cone on the tail. Joining the proved intervals, with $X_{R,0}$ the larger of the two radius thresholds, gives the clean cone without choosing another reset or amplitude.
+\end{proof}
+
+\begin{lemma}[Matching with an ordered continuation]
+\label{exists_ordered_matching_continuation}
+\lean{NavierStokes.MatchingDebtBounds.exists_ordered_matching_continuation}
+\leanok
+\uses{correctionIteration_norm_le}
+Let $F$ be an outgoing profile, $N\in\mathbb{N}$ and $0<\rho\le$ the radius of the reset solver. There is $\varepsilon\in(0,1]$ such that for every $j$ with $|j|\le\varepsilon$ for which $(h,j)$ are small parameters, every axis preparation and every $\nu>0$ satisfying the cutoff condition, there is $\Lambda_0\ge1$ such that for every $\Lambda\ge\Lambda_0$ there are $T>0$ and $C_0\ge1$ such that for every $C\ge C_0$: $\Lambda$ and $C$ exceed the preparation's thresholds, there is an entrance profile $E$, and for every $J$ and $\epsilon>0$ there is a continuation witness of order $\max(N,J)$ and tolerance $\min(\varepsilon,\epsilon)$ whose controls satisfy the matching bounds with $N$ and $\rho$, and have small matching debt at every $\eta\in[-1,1]$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{exists_activation_continuation}
+Take $\varepsilon$ and the scale threshold from the code's matching-threshold lemma, then the continuation from \ref{exists_activation_continuation}, chosen with the same entrance profile; the thresholds of the matching lemma hold for every later choice of controls satisfying its log-control estimate, so no new profile is chosen when a smaller tolerance is required.
+\end{proof}
+
+\begin{lemma}[The activation continuation]
+\label{exists_activation_continuation}
+\lean{NavierStokes.ActivationContinuation.exists_activation_continuation}
+\leanok
+Let $d$ be analytic inputs for $(h,j,\sigma,P_0)$ with $(h,j)$ small parameters, $\sigma>0$, $P_0$ smooth, $\nu>0$, and assume the cutoff condition (for $\eta\in[-1,1]$, $|Z_{h,j,P_0}(\eta)|\le\nu$ implies $\chi_{h,j,\sigma}(\eta)>\frac{99}{100}$). There is $M\ge1$ such that for every $\Lambda\ge M$ there is $C_0\ge1$ such that for every $C\ge C_0$ there is an entrance profile $E$ for $(d,\Lambda,C)$ such that for every $N$ and every $\varepsilon>0$ a continuation witness of order $N$ and tolerance $\varepsilon$ exists.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{exists_reference_bounds, true_cone_iff}
+Prepare the reference fields with the scale and pressure normalisation chosen before any small parameter (a lemma of the code), which gives $M$; for each $\Lambda$ this provides $C_0$, a constant $K$ and entrance profiles. For each $C$, $N$ and $\varepsilon$, construct a single shared cutoff, activation and two-ramp schedule (a lemma of the code) and assemble the witness from it. No source, stock or cone estimate is an input.
+\end{proof}
+
+\begin{lemma}[The cone on the tail]
+\label{corrected_tail_cone}
+\lean{NavierStokes.TailCone.corrected_tail_cone}
+\leanok
+Let $d$ be tail data and $w$ a reset witness with constant $K$, and assume: $K>0$; the waiting length is $60\log(1/\lambda)$; $\lambda\le\frac1{120}$; the combined scale of the corrected pulse amplitude is at most $\frac1{1000}$; the pulse source constant times $\lambda^{29}$ is at most $\frac18$; $h\le\frac1{100}$; $h\le e^{-(s_{\mathrm{hold}}+3/5)}/8$ (with $s_{\mathrm{hold}}$ the start of the holding interval); the reset source error is at most $\lambda/4$; the finite-cone constant times $\lambda^{10}$ and the release-cone constant times $\lambda^{29}$ are at most $\frac12$. Let $X_R$ exceed the tail radius threshold, $|\eta|\le1$ and $y$ between the endpoint of $d$ and the tail start plus $\frac12$. Then, with $a$ the corrected pulse amplitude, the source $Q_s>0$ at $(y,\eta)$, the quantity $B_s=0$, $2<A(y,\eta)\le4$, $p_1>2$, and
+\[A(y,\eta)<\mathrm{coneBound}\bigl(p_1,p_2\bigr),\]
+where $p_1,p_2$ are the outgoing histories of $w$ and $a$ at radius $X_R$ (so the stress is in the admissible cone, by \ref{true_cone_iff}).
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{true_cone_iff}
+Bound the corrected amplitude and its energy on the tail, and show that the source stays positive; then check the quadratic form of the cone test of \ref{true_cone_iff} for $v=A$ with the bounds on $p_1$, $p_2$ supplied by the smallness conditions.
+\end{proof}
+
+\begin{lemma}[The relaxed cone on the repair annulus]
+\label{exists_repair_cone}
+\lean{NavierStokes.RepairConeBounds.exists_repair_cone}
+\leanok
+\uses{correctionIteration_norm_le}
+For every profile $F$ there are $\delta>0$ and $R_0>0$ such that for every axis stage $A$ of $F$, every control $c$ of $A$ with separation at most $e^{-8}$ whose endpoint error and reset coefficients have first-order jet bounds $\delta$ on $[-1,1]$ and whose radius is at least $R_0$, and every point $p=(p_1,p_2)$ with $p_1\in[c.r\,e^{-8},c.r\,e^{-5}]$, $p_2\in[-1,1]$ and small debt at $p_2$: the profiles of $c$ are relaxed at $p$ (\texttt{IsRelaxed}, the relaxed form of the admissible cone).
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+This is the logarithmic version of the code (with the same $\delta$ and $R_0$) after the change of variable $x\mapsto x/c.r$, which sends the annulus to $[e^{-8},e^{-5}]$.
+\end{proof}
+
+\begin{lemma}[Entrance profiles exist]
+\label{exists_entranceProfile}
+\lean{NavierStokes.NaturalEntrance.exists_entranceProfile}
+\leanok
+Let $d$ be analytic inputs for $(h,j,\sigma,P_0)$, with $(h,j)$ in the parameter range, $\sigma>0$, $P_0$ smooth, $\delta>0$, and assume the cutoff condition (for $\eta\in[-1,1]$, $|Z_{h,j,P_0}(\eta)|\le\delta$ implies $\chi_{h,j,\sigma}(\eta)>\frac{99}{100}$). There is $M>0$ such that for every $\Lambda\ge M$ and every $C$ at least the entrance normalisation of $(d,\Lambda,\delta)$, an entrance profile for $(d,\Lambda,C)$ exists.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{profile_gt_quarter}
+A fixed-point theorem of the code gives the coefficient profiles for all large scales, uniformly over the normalisations; a lower bound for the actual source, which uses the positivity of the leading axis profile (\ref{profile_gt_quarter}), gives a second threshold. With $M$ the larger of the two, the entrance profile is built for every admissible $C$.
+\end{proof}

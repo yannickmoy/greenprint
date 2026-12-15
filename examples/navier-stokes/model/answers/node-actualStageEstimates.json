@@ -1,0 +1,9 @@
+{
+ "title": "Stage estimates from the glued bands",
+ "statement": "Given coherence of every state of the cycle, $0<q_{\\mathrm{big}}\\le Q(N)$, $N_0$ at least the geometric threshold, velocity stages $A,B_{\\mathrm{direct}}$ and pressure stages $P$ with an exact representation of them (\\texttt{ActualRepresentations}), and for every $J$ the physical data of the prefixes, \\texttt{actualStageEstimates} gives the complete mixed stage record \\texttt{StageEstimates}$(h,q_{\\mathrm{big}},A,B_{\\mathrm{direct}},P)$.",
+ "proof": "Apply \\ref{stageEstimates_of_component_bounds} to the current-band potential and pressure, with their smoothness and rate bounds derived from the glued current-band rates and the native signed and mean data. No physical derivative estimate is a premise.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

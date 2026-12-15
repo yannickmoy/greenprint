@@ -1,0 +1,9 @@
+{
+ "title": "An invariant ball for moment repair",
+ "statement": "Let $E$ be a real normed space, $B:E\\to E$ a continuous linear isomorphism, $Q:E\\to E$, $d\\in E$, and $\\beta,K,r\\ge0$. Assume $\\|B^{-1}x\\|\\le\\beta\\|x\\|$ for all $x$, $\\|Q(x)\\|\\le K\\|x\\|^2$ whenever $\\|x\\|\\le r$, $4\\beta Kr\\le1$ and $2\\beta\\|d\\|\\le r$. Then for every $c$ with $\\|c\\|\\le r$, the correction iterate $T(c)$ satisfies $\\|T(c)\\|\\le r$, where $T(c)=B^{-1}(d-Q(c))$ is the map \\texttt{correctionIteration} of the code.",
+ "proof": "$\\|T(c)\\|\\le\\beta\\|d-Q(c)\\|\\le\\beta(\\|d\\|+Kr^2)\\le\\frac r2+\\frac r4\\le r$, using $\\|Q(c)\\|\\le K\\|c\\|^2\\le Kr^2$ and the two smallness conditions.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,10 @@
+{
+ "title": "Breakdown on the whole space (Clay alternative C)",
+ "statement": "For every viscosity $\\nu>0$ there are an initial velocity $u_0:\\mathbb{R}^3\\to\\mathbb{R}^3$ satisfying \\ref{InitialVelocityConditionDecay} and a force $f:\\mathbb{R}^3\\times\\mathbb{R}\\to\\mathbb{R}^3$ satisfying \\ref{ForceConditionDecay} such that there are no velocity $v$ and pressure $p$ forming a solution in the sense of \\ref{NavierStokesExistenceAndSmoothnessRn}, that is, a smooth solution on $\\mathbb{R}^3\\times[0,\\infty)$ of the Navier–Stokes equations with this datum and force whose velocity is square-integrable at each time with uniformly bounded energy.",
+ "proof": "This is the Clay formulation of the paper's main theorem. The code passes through an adapter (\\texttt{ComparatorBridge}) that translates the paper's statement \\ref{theorem_1_1}, written with its own definitions, into the reference definitions: the zero initial velocity satisfies the initial conditions, the paper's force (smooth, compactly supported in space and in positive times) satisfies the decay conditions, and a Clay solution with this datum and force would give a global finite-energy solution in the paper's sense, which \\ref{theorem_1_1} excludes.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

@@ -22,7 +22,9 @@ from pathlib import Path
 from .explain import DryRunBackend, Explainer
 from .llm import BackendError, NAMES, availability, choose, make_backend, DEFAULT_MODELS
 from .lean import LeanIndex, git_head, web_url
-from .parse import is_formalised, parse_blueprint
+from .parse import parse_blueprint
+from .status import ORDER, SHORT, summary
+from .explain import PARTS
 from .sites import SiteError, read_site
 from .render import build_page
 
@@ -212,10 +214,13 @@ def cmd_check(a):
           + (f" (from {cfg['url_source']})" if cfg.get("url_source") else "")
           + (f"; home page {cfg['home']}" if cfg.get("home") else "")
           + (f"; API docs {cfg['dochome']}" if cfg.get("dochome") else ""))
-    status = (f"{sum(1 for x in n if is_formalised(x, bp.source_kind))}"
-              if any(x.stmt_ok is not None for x in n) else "not recorded by this source")
-    print(f"Marked formalised: {status}; "
-          f"with Lean names: {sum(1 for x in n if x.lean)}.")
+    prog = summary(bp)
+    if prog["known"]:
+        parts = ", ".join(f"{prog['counts'][s]} {SHORT[s]}" for s in ORDER if prog["counts"][s])
+        print(f"Formalised in Lean: {prog['done']} of {prog['total']} ({parts}).")
+    else:
+        print("Formalisation status: not recorded by this source.")
+    print(f"With Lean names: {sum(1 for x in n if x.lean)}.")
     index = LeanIndex(cfg["repo_dir"], cfg["repo_url"], cfg["commit"], overrides=cfg["lean_overrides"])
     res = []
     for x in n:
@@ -292,9 +297,10 @@ def cmd_explain(a):
         print(f"Using the {NAMES[kind]} ({ch.reason}): {backend.label}.")
     workers = a.workers or cfg["workers"] or getattr(backend, "default_workers", 4)
     ex = Explainer(bp, cfg["explanations"], backend, audience=cfg["audience"], language=cfg["language"],
-                   workers=workers, force=a.force, figures=cfg["figures"] and not a.no_figures)
+                   workers=workers, force=a.force, figures=cfg["figures"] and not a.no_figures,
+                   redo=a.redo or ())
     if not a.dry_run and not a.yes:
-        todo = sum(1 for k, n in bp.nodes.items() if a.force or ex.store["nodes"].get(k, {}).get("src") != n.digest())
+        todo = sum(1 for k, n in bp.nodes.items() if ex.again("nodes") or ex.store["nodes"].get(k, {}).get("src") != n.digest())
         print(f"{todo} of {len(bp.nodes)} results need (re)writing; a full run from scratch makes about "
               f"{ex.estimate()} calls{' (each CLI call takes several seconds)' if kind.endswith('cli') else ''}.")
         if input("Go ahead? [y/N] ").strip().lower() not in ("y", "yes"):
@@ -352,6 +358,9 @@ def main(argv=None):
     p.set_defaults(f=cmd_backends)
     p = sub.add_parser("explain", parents=[common], help="draft the plain-language layers with Claude or Codex")
     p.add_argument("--force", action="store_true", help="redo machine-written text too (human edits are still kept)")
+    p.add_argument("--redo", action="append", choices=PARTS, metavar="PART",
+                   help="rewrite only this part's machine-written text, e.g. --redo story "
+                        f"(one of {', '.join(PARTS)}; repeat for several; human edits are still kept)")
     p.add_argument("--dry-run", metavar="DIR", help="write the prompts to DIR instead of calling the model")
     p.add_argument("--provider", choices=["auto", "claude", "codex"], help="which model family (default from config: auto)")
     p.add_argument("--via", choices=["auto", "api", "cli"], help="API or local CLI (default: API if a key is set)")

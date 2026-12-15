@@ -102,7 +102,7 @@ def test_verso_site():
     assert bp.problems == ["ghost_label is used by 1 result (lemma:pyth-triples) but is not a result of this blueprint"]
     # status from the captured assessment (manifest.nodes), which wins over declaration-level status
     assert (sq.stmt_ok, sq.proof_ok) == (True, True)
-    assert (bp.nodes["mul_self"].stmt_ok, bp.nodes["mul_self"].proof_ok) == (True, True)       # "waiting" counts
+    assert (bp.nodes["mul_self"].stmt_ok, bp.nodes["mul_self"].proof_ok) == (True, False)      # "unfinished"
     assert (bp.nodes["lemma:pyth-triples"].stmt_ok, bp.nodes["lemma:pyth-triples"].proof_ok) == (False, False)
     assert (bp.nodes["sq_def"].stmt_ok, bp.nodes["sq_def"].proof_ok) == (True, True)          # implementation slot
 
@@ -216,6 +216,83 @@ def test_cli_with_site(tmp_path, monkeypatch, capsys):
     main(["check"])
     out = capsys.readouterr().out
     assert "published Verso Blueprint site" in out and "5 results" in out and "2 chapters" in out
-    assert "Marked formalised: 4" in out
+    assert "Formalised in Lean: 2 of 5 (2 formalised, 1 proof done, prerequisites open, 1 proof not finished, 1 not started)." in out
     main(["build"])
     assert (tmp_path / "greenprint" / "index.html").stat().st_size > 15_000
+
+
+def test_verso_status_in_plain_words():
+    from greenprint.status import summary
+    bp = read_site(str(VERSO))
+    s = summary(bp)
+    assert s["known"] and (s["done"], s["total"]) == (2, 5)
+    st = s["nodes"]
+    assert st["sq_nonneg"]["state"] == "waiting" and st["sq_nonneg"]["open_deps"] == ["mul_self"]
+    assert "depends on" in st["sq_nonneg"]["detail"]
+    assert st["mul_self"]["state"] == "proof_open"
+    assert st["lemma:pyth-triples"]["state"] == "not_started" and st["lemma:pyth-triples"]["open_below"] == 2
+    assert st["SquareStruct"]["state"] == "formalised" and st["sq_def"]["state"] == "formalised"
+    assert "definition included" in st["sq_def"]["detail"]
+
+
+def test_page_shows_progress(tmp_path):
+    bp = read_site(str(VERSO))
+    from greenprint.render import build_page
+    cfg = dict(docs_url="https://leanprover-community.github.io/mathlib4_docs", repo_dir=None, repo_url=None,
+               commit=None, title=None, audience="x", home=None, dochome=None, lean_links=None)
+    html = build_page(bp, {}, cfg)
+    data = json.loads(re.search(r"const DATA=(.*?);</script>", html, re.S).group(1).replace("<\\/", "</"))
+    assert data["progress"]["counts"]["waiting"] == 1 and data["progress"]["done"] == 2
+    n = next(v for v in data["nodes"].values() if v["st"] == "waiting")
+    assert n["open_deps"] and n["st_label"] == "Proof done in Lean, waiting on prerequisites"
+
+
+def test_verso_standings_words():
+    from greenprint.status import state
+    bp = read_site(str(VERSO))
+    n = bp.nodes["mul_self"]
+    n.standings = {"statement": "unassessed", "implementation": None, "proof": None}
+    assert state(n, "verso") == ("unknown", "The blueprint doesn't say how far its formalisation has gone: its statement is not assessed yet.")
+    n.standings = {"statement": "complete", "implementation": None, "proof": "stub"}
+    assert state(n, "verso")[0] == "proof_open"
+
+
+def verso11(tmp_path):
+    """The fixture as an older (schema 11) site: statuses on the graph, no nodes table."""
+    site = tmp_path / "site11"
+    shutil.copytree(VERSO, site)
+    p = site / "-verso-data" / "blueprint-manifest.json"
+    raw = json.loads(p.read_text())
+    m = raw.get("manifest", raw)
+    m.pop("nodes")
+    m["vbpInternalSchemaVersion"] = 11
+    ok = {"leanOnlyNoStatement": False, "missingExternalDecl": False, "unknownRef": False}
+    def gn(label, s, pr, **kw):
+        return dict(label=label, title=kw.pop("title", label), displayLabel=label, kind=kw.pop("kind", "lemma"),
+                    statementStatus=s, proofStatus=pr, warnings=dict(ok, **kw.pop("warnings", {})),
+                    statementUses=kw.pop("statementUses", []), proofUses=[], visual={})
+    m["graphs"] = [dict(key="graph:#<1>", nodes=[
+        gn("sq_def", "formalized", "formalizedWithAncestors", kind="definition"),
+        gn("sq_nonneg", "formalized", "formalized"),
+        gn("mul_self", "formalized", "incomplete"),
+        gn("«lemma:pyth-triples»", "blocked", "none", kind="theorem"),
+        gn("SquareStruct", "mathlib", "formalizedWithAncestors", kind="definition",
+           warnings={"leanOnlyNoStatement": True}),
+        gn("ghost_label", "blocked", "none", warnings={"unknownRef": True}),
+        gn("phantom", "ready", "ready"),
+    ], edges=[])]
+    p.write_text(json.dumps(raw))
+    return site
+
+
+def test_verso_schema_11_statuses(tmp_path):
+    from greenprint.status import summary
+    bp = read_site(str(verso11(tmp_path)))
+    assert not any("schema" in p for p in bp.problems)
+    st = {k: v["state"] for k, v in summary(bp)["nodes"].items()}
+    assert st == {"sq_def": "formalised", "sq_nonneg": "waiting", "mul_self": "proof_open",
+                  "lemma:pyth-triples": "not_started", "SquareStruct": "mathlib"}
+    assert "stated in Lean only" in bp.nodes["SquareStruct"].statement_html
+    assert "ghost_label" not in bp.nodes          # Verso's own unknown reference is not a result
+    assert any("ghost_label" in p for p in bp.problems)
+    assert "phantom" not in bp.nodes and any("left out 1 label" in p and "phantom" in p for p in bp.problems)

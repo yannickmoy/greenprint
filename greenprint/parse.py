@@ -181,6 +181,7 @@ class Node:
     number: str | None = None
     lean_urls: dict = field(default_factory=dict)   # links the published blueprint gives for its Lean names
     lean_refs: list = field(default_factory=list)   # Lean declarations it depends on directly (Verso)
+    standings: dict = field(default_factory=dict)   # Verso's captured assessment: statement/implementation/proof
 
     def digest(self) -> str:
         return hashlib.sha1((self.statement + "\0" + (self.proof or "")).encode()).hexdigest()[:12]
@@ -237,10 +238,9 @@ class Blueprint:
 
 
 def is_formalised(node, source_kind: str = "latex") -> bool:
-    """Statement and proof both formalised (a statement-only result needs only its statement)."""
-    if source_kind == "verso":               # Verso: a null proof slot means no proof is expected
-        return bool(node.stmt_ok) and node.proof_ok is not False
-    return bool(node.stmt_ok and (node.proof_ok or node.proof is None))
+    """Fully formalised (or in Mathlib): see greenprint.status for the full set of states."""
+    from .status import is_done
+    return is_done(node, source_kind)
 
 
 REF_CMDS = r"(?:ref|cref|Cref|autoref|eqref|nameref)"

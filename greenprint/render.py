@@ -11,6 +11,7 @@ from importlib import resources
 from .figures import sanitize_svg
 from .lean import LeanIndex, lean_links, web_url
 from .parse import Blueprint, is_formalised
+from .status import SHORT, summary
 
 PALETTE = [("#0b5d63", "#4fc0c6"), ("#e0400f", "#ff6a3d"), ("#1d6fd1", "#71aaf5"), ("#b0307f", "#ec74bd"),
            ("#5b41b8", "#a796f2"), ("#8a6a00", "#e0b84a"), ("#2f7d32", "#79c77c"), ("#6c737c", "#a2abb4")]
@@ -166,6 +167,7 @@ def build_page(bp: Blueprint, store: dict, cfg: dict) -> str:
     chap_of = {k: c["id"] for c in chapters for k in c["nodes"]}
     pos, edges, gw, gh = layout(bp, titles, chap_of, cluster=bool(cfg.get("cluster_map", False)))
 
+    prog = summary(bp)
     index = cfg.get("_lean_index") or LeanIndex(cfg.get("repo_dir"), cfg.get("repo_url") or web_url(bp.github), cfg.get("commit"),
                                                  overrides=cfg.get("lean_overrides"))
     nodes = {}
@@ -182,7 +184,9 @@ def build_page(bp: Blueprint, store: dict, cfg: dict) -> str:
             lean=[l if l["url"] or l.get("saved") or nm not in n.lean_urls else
                   dict(l, url=n.lean_urls[nm], where="", note="link given by the published blueprint")
                   for nm, l in zip(n.lean, lean_links(n.lean, index))],
-            lean_refs=n.lean_refs, deps=n.deps, used_by=n.used_by, **pos[k])
+            lean_refs=n.lean_refs, deps=n.deps, used_by=n.used_by,
+            st=prog["nodes"][k]["state"], st_label=prog["nodes"][k]["label"], st_detail=prog["nodes"][k]["detail"],
+            open_deps=prog["nodes"][k]["open_deps"], open_below=prog["nodes"][k]["open_below"], **pos[k])
 
     roots = sorted(bp.roots(), key=lambda k: -len(bp.closure(k, "deps")))
     story = store.get("story") or {}
@@ -198,7 +202,8 @@ def build_page(bp: Blueprint, store: dict, cfg: dict) -> str:
         title=cfg.get("title") or bp.title or "Blueprint",
         intro=cfg.get("intro") or story.get("intro") or "",
         main=roots[0] if roots else None,
-        steps=steps, figs=figs, chapters=chapters, nodes=nodes, edges=edges, gw=gw, gh=gh,
+        steps=steps, figs=figs, chapters=chapters,
+        progress=dict(counts=prog["counts"], done=prog["done"], total=prog["total"], known=prog["known"], short=SHORT), nodes=nodes, edges=edges, gw=gw, gh=gh,
         glossary={k: dict(name=v["name"], d=v["d"]) for k, v in store.get("glossary", {}).items()},
         macros=bp.macros, problems=bp.problems,
         meta=dict(source=cfg.get("source_label"), repo_url=cfg.get("repo_url") or web_url(bp.github),

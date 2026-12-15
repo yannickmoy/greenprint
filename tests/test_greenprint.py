@@ -390,3 +390,39 @@ def test_config_url_overrides_blueprint(tmp_path, monkeypatch, capsys):
     open("greenprint.toml", "w").write(cfg)
     main(["check"])
     assert "Repository: https://github.com/o/override (from greenprint.toml)" in capsys.readouterr().out
+
+
+# ------------------------------------------------------- formalisation status
+def test_story_is_told_where_formalisation_stands(tmp_path):
+    bp, model, st = run(tmp_path)
+    story = next(p for p in model.prompts if "story of the whole proof" in p)
+    assert "FORMALISATION STATUS: 43 of 45 results are fully formalised in Lean" in story
+    assert "where the formalisation in Lean stands" in story
+    node = next(p for p in model.prompts if p.startswith("Explain this"))
+    assert "FORMALISATION STATUS:" in node
+    assert "_dp" in st["story"]
+
+
+def test_redo_only_the_story(tmp_path):
+    bp, _, st = run(tmp_path)
+    again = FakeModel()
+    Explainer(bp, tmp_path / "ex.json", again, audience="newcomers", log=lambda *a: None, redo=["story"]).run()
+    asked = {("story" if "story of the whole proof" in p else "figure" if p.startswith("Draw") else "other") for p in again.prompts}
+    assert asked == {"story", "figure"}          # new story, so new figures; nothing else is redone
+    with pytest.raises(ValueError):
+        Explainer(bp, tmp_path / "ex.json", again, audience="x", log=lambda *a: None, redo=["everything"])
+
+
+def test_story_refreshes_when_formalisation_moves_on(tmp_path):
+    bp, _, _ = run(tmp_path)
+    bp.nodes["FLT_regular"].proof_ok = False       # the blueprint now says something else
+    again = FakeModel()
+    Explainer(bp, tmp_path / "ex.json", again, audience="newcomers", log=lambda *a: None).run()
+    assert any("story of the whole proof" in p for p in again.prompts)
+    assert not any(p.startswith("Explain this") for p in again.prompts)
+
+
+def test_latex_status_states():
+    from greenprint.status import summary
+    s = summary(parse_blueprint(FLT))
+    assert s["known"] and s["counts"]["formalised"] == 43 and s["done"] == 43

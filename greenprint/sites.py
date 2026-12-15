@@ -26,7 +26,7 @@ from .htmlfrag import El, parse_html, sanitize, to_text
 from .parse import Blueprint, Node
 
 USER_AGENT = "greenprint (https://github.com/; blueprint explainer)"
-VERSO_TESTED_SCHEMAS = {31}
+VERSO_TESTED_SCHEMAS = {11, 31}
 
 
 # --------------------------------------------------------------- fetching
@@ -446,6 +446,49 @@ def read_verso(site: Site) -> Blueprint:
             bodyless[lab] = meta or {"label": row["label"]}
             order_of.setdefault(lab, len(order_of))
 
+    # older sites (schema 11, before Verso's captured assessments) record each result's status on
+    # the dependency graph instead: statementStatus blocked|ready|formalized|mathlib and proofStatus
+    # none|ready|incomplete|formalized|formalizedWithAncestors. A graph node marked unknownRef is
+    # a reference Verso could not resolve either, so it is not a result.
+    graph_nodes: dict[str, dict] = {}
+    on_edges: set[str] = set()
+    for g in manifest.get("graphs") or []:
+        for e in (g.get("edges") or []) if isinstance(g, dict) else []:
+            if isinstance(e, dict):
+                on_edges.update(_label(e.get(k)) for k in ("source", "target") if e.get(k) is not None)
+    stray: list[str] = []
+    for g in manifest.get("graphs") or []:
+        for gn in (g.get("nodes") or []) if isinstance(g, dict) else []:
+            if not isinstance(gn, dict) or "label" not in gn or (gn.get("warnings") or {}).get("unknownRef"):
+                continue
+            lab = authored.get(_label(gn["label"])) or _label(gn["label"])
+            graph_nodes.setdefault(lab, gn)
+            if not assessments and lab not in blocks and lab not in bodyless:
+                lean_only = bool((gn.get("warnings") or {}).get("leanOnlyNoStatement"))
+                if not (lean_only or gn.get("statementUses") or gn.get("proofUses") or _label(gn["label"]) in on_edges):
+                    if lab not in stray:      # no text, no page, no Lean, no dependencies: nothing to show
+                        stray.append(lab)
+                    continue
+                bodyless[lab] = {"label": gn["label"], "kind": gn.get("kind"), "title": gn.get("title"),
+                                 "href": gn.get("href"), "statementUses": gn.get("statementUses"),
+                                 "proofUses": gn.get("proofUses"),
+                                 "leanOnly": bool((gn.get("warnings") or {}).get("leanOnlyNoStatement"))}
+                order_of.setdefault(lab, len(order_of))
+
+    if stray:
+        problems.append(f"left out {len(stray)} label(s) that appear on the site's graph with no text, page, Lean "
+                        f"code or dependencies: {', '.join(stray)}")
+
+    def graph_status(lab: str, n: Node) -> None:
+        gn = graph_nodes.get(lab)
+        if lab in assessments or not gn or not isinstance(gn.get("statementStatus"), str):
+            return
+        s, p = gn["statementStatus"], gn.get("proofStatus")
+        n.stmt_ok = s in ("formalized", "mathlib")
+        n.mathlib_ok = s == "mathlib"
+        n.proof_ok = p in ("formalized", "formalizedWithAncestors")
+        n.standings = {"graph_statement": s, "graph_proof": p}
+
     def node_uses(uses, lean_refs):
         out = []
         for u in _use_labels(uses):
@@ -488,6 +531,8 @@ def read_verso(site: Site) -> Blueprint:
                  statement="", proof=None, lean=names,
                  stmt_ok=stmt_ok, proof_ok=proof_ok, mathlib_ok=False, not_ready=False,
                  uses=uses, proof_uses=proof_uses, proof_refs=[])
+        n.standings = {k: assessments[lab].get(k) for k in ("statement", "implementation", "proof")} if lab in assessments else {}
+        graph_status(lab, n)
         n.lean_urls = {d["name"]: d["url"] for d in decls if d.get("url") and re.match(r"https?://", d["url"])}
         n.lean_refs = list(dict.fromkeys(lean_refs))
         n.number = head.get("displayLabel")
@@ -506,7 +551,7 @@ def read_verso(site: Site) -> Blueprint:
     for lab, meta in bodyless.items():
         lean_refs: list[str] = []
         kind = meta.get("kind")
-        kind = kind if isinstance(kind, str) else "definition"
+        kind = (kind if isinstance(kind, str) else (next(iter(kind)) if isinstance(kind, dict) and kind else "definition"))
         a = assessments.get(lab, {})
         proof_ok = _standing_ok(a.get("proof"))
         if proof_ok is None:
@@ -519,9 +564,15 @@ def read_verso(site: Site) -> Blueprint:
                  uses=node_uses(meta.get("statementUses"), lean_refs), proof_uses=node_uses(meta.get("proofUses"), lean_refs),
                  proof_refs=[])
         n.lean_refs = lean_refs
-        n.statement_html = ('<p><em>The blueprint gives no written statement for this one: '
-                            'it is stated in Lean only.</em></p>')
-        n.statement = "(no written statement in the blueprint: stated in Lean only)"
+        n.standings = {k: a.get(k) for k in ("statement", "implementation", "proof")} if a else {}
+        graph_status(lab, n)
+        if meta.get("leanOnly", True):
+            n.statement_html = ('<p><em>The blueprint gives no written statement for this one: '
+                                'it is stated in Lean only.</em></p>')
+            n.statement = "(no written statement in the blueprint: stated in Lean only)"
+        else:
+            n.statement_html = '<p><em>The published blueprint has no text for this one.</em></p>'
+            n.statement = "(no text in the published blueprint)"
         nodes[lab] = n
     nodes = dict(sorted(nodes.items(), key=lambda kv: kv[1].order))
     _finish(nodes, problems)

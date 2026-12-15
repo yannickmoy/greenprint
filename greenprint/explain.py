@@ -25,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .figures import sanitize_svg
+from .status import DONE, LABEL, SHORT, ORDER, summary
 from .llm import BackendError
 from .parse import Blueprint
 
@@ -61,6 +62,7 @@ def system_prompt(audience: str, language: str) -> str:
 
 Rules:
 - Be accurate. Simplify, but never say something false; when you leave out a hypothesis or detail, the wording must still be true ("roughly", "in the cases needed here").
+- Never say or imply that a result is checked, verified or formalised in Lean unless the supplied formalisation status says so.
 - Use only what the blueprint text and the supplied context say, plus standard, well-known mathematics. Never invent results, names, dates or numbers. If the blueprint gives no proof, say so rather than guessing one.
 - Plain language first. Prefer a concrete example or an everyday analogy to jargon; when jargon is unavoidable, mark it as a glossary term.
 - Mathematics goes between single dollar signs, in standard LaTeX that KaTeX can render ($x^p+y^p=z^p$). No other markup except <em>…</em> for emphasis and <b>…</b> for a key name the reader should remember.
@@ -68,8 +70,10 @@ Rules:
 - Write in {language}. Answer with a single JSON object and nothing else."""
 
 
-def node_prompt(bp: Blueprint, nid: str, done: dict, keys: dict) -> str:
+def node_prompt(bp: Blueprint, nid: str, done: dict, keys: dict, status: dict | None = None) -> str:
     n = bp.nodes[nid]
+    st = (status or {}).get(nid)
+    st_line = f"\nFORMALISATION STATUS: {st['label']}. {st['detail']}\n" if st and st["state"] != "unknown" else ""
     deps = []
     for d in n.deps:
         e = done.get(d) or {}
@@ -82,7 +86,7 @@ STATEMENT (LaTeX):
 
 PROOF IN THE BLUEPRINT (LaTeX):
 {n.proof if n.proof is not None else '(none given)'}
-
+{st_line}
 IT DEPENDS ON (already explained):
 {chr(10).join(deps) or '(nothing else in the blueprint)'}
 
@@ -136,6 +140,32 @@ def chapter_prompt(title: str, items: list[tuple[str, str]]) -> str:
 Return JSON: {{"title": "a plain, specific chapter title (at most 8 words)", "intro": "2-4 sentences saying what this chapter establishes and how it fits the overall proof"}}"""
 
 
+def progress_brief(bp: Blueprint, done: dict, chapters: list) -> str:
+    """Where the formalisation stands, in facts the story can quote."""
+    s = summary(bp)
+    if not s["known"]:
+        return ("FORMALISATION STATUS: the blueprint does not record it. Say nothing about how much is "
+                "formalised in Lean.")
+    c = s["counts"]
+    parts = ", ".join(f"{c[k]} {SHORT[k]}" for k in ORDER if c[k])
+    roots = sorted(bp.roots(), key=lambda k: -len(bp.closure(k, "deps")))[:3]
+    lines = [f"FORMALISATION STATUS: {s['done']} of {s['total']} results are fully formalised in Lean ({parts})."]
+    for r in roots:
+        lines.append(f"- main result \"{done.get(r, {}).get('t', r)}\": {s['nodes'][r]['label'][:1].lower() + s['nodes'][r]['label'][1:]}"
+                     + (f", with {s['nodes'][r]['open_below']} unfinished results below it" if s['nodes'][r]['open_below'] else ""))
+    for ch in chapters:
+        ks = ch.get("nodes", [])
+        if ks:
+            d = sum(1 for k in ks if s["nodes"].get(k, {}).get("state") in DONE)
+            lines.append(f"- chapter \"{ch.get('title')}\": {d} of {len(ks)} formalised")
+    open_ = [k for k, v in s["nodes"].items() if v["state"] not in DONE and v["state"] != "unknown"]
+    open_.sort(key=lambda k: -len(bp.closure(k, "used_by")))
+    if open_:
+        lines.append("- most important unfinished results (by how much depends on them): " + "; ".join(
+            f"\"{done.get(k, {}).get('t', k)}\" ({s['nodes'][k]['label'][:1].lower() + s['nodes'][k]['label'][1:]})" for k in open_[:6]))
+    return "\n".join(lines)
+
+
 def story_prompt(bp: Blueprint, done: dict, chapters: list) -> str:
     roots = sorted(bp.roots(), key=lambda k: -len(bp.closure(k, "deps")))[:4]
     main = "\n".join(f"- {done.get(r, {}).get('t', r)}: {done.get(r, {}).get('lay', '')}\n  statement: {bp.nodes[r].statement[:600]}" for r in roots)
@@ -146,7 +176,10 @@ def story_prompt(bp: Blueprint, done: dict, chapters: list) -> str:
 Its chapters:
 {chs}
 
-Write the story of the whole proof for a newcomer: 5-9 short steps, each a heading and 2-4 sentences, from what is being proved, through the key ideas in order, to how the pieces fit together. Use concrete examples and analogies. Use {{{{key|text}}}} glossary markup for technical terms (reuse the keys given in earlier answers where possible; new keys are fine).
+{progress_brief(bp, done, chapters)}
+
+Write the story of the whole proof for a newcomer: 5-9 short steps, each a heading and 2-4 sentences, from what is being proved, through the key ideas in order, to how the pieces fit together.
+The last step must say plainly where the formalisation in Lean stands, using the status above: how much is formalised, whether the main result is, and which parts are still open (by name, in plain words). If everything is formalised, say that Lean has checked the whole argument. If the status is not recorded, end with the mathematics instead. Use concrete examples and analogies. Use {{{{key|text}}}} glossary markup for technical terms (reuse the keys given in earlier answers where possible; new keys are fine).
 Also write "intro": one paragraph (2-3 sentences) saying what the project proves and why it is interesting.
 Return JSON: {{"intro": "...", "steps": [["heading", "text"], ...], "terms": {{"key": "display name"}}}}"""
 
@@ -184,13 +217,21 @@ def parse_json(text: str):
     return json.loads(text[start:])
 
 
+PARTS = ("nodes", "roles", "glossary", "chapters", "story", "figures")
+
+
 class Explainer:
     def __init__(self, bp: Blueprint, store_path: Path, backend, audience: str, language: str = "English",
-                 workers: int = 4, force: bool = False, log=print, figures: bool = True):
+                 workers: int = 4, force: bool = False, log=print, figures: bool = True, redo=()):
         self.bp, self.path, self.backend = bp, Path(store_path), backend
         self.sys = system_prompt(audience, language)
         self.audience, self.language = audience, language
         self.workers, self.force, self.log, self.figures = workers, force, log, figures
+        self.redo = set(redo)
+        bad = self.redo - set(PARTS)
+        if bad:
+            raise ValueError(f"unknown part(s) to redo: {', '.join(sorted(bad))}; choose from {', '.join(PARTS)}")
+        self.status = summary(bp)["nodes"]
         self.store = json.loads(self.path.read_text()) if self.path.exists() else {}
         self.store.setdefault("nodes", {})
         self.store.setdefault("glossary", {})
@@ -199,6 +240,10 @@ class Explainer:
         self._lock, self._stop = threading.Lock(), threading.Event()
 
     # -- helpers
+    def again(self, part: str) -> bool:
+        """Whether machine-written text for this part should be rewritten (human edits always stay)."""
+        return self.force or part in self.redo
+
     def save(self):
         if isinstance(self.backend, DryRunBackend):
             return
@@ -251,7 +296,7 @@ class Explainer:
             for k in level:
                 n, r = self.bp.nodes[k], recs.get(k)
                 src = n.digest()
-                if r and (self.human(r, NODE_FIELDS) or (not self.force and r.get("src") == src)):
+                if r and (self.human(r, NODE_FIELDS) or (not self.again("nodes") and r.get("src") == src)):
                     continue
                 todo.append(k)
             if not todo:
@@ -261,7 +306,7 @@ class Explainer:
             def one(k):
                 def check(o):
                     assert isinstance(o.get("t"), str) and isinstance(o.get("lay"), str)
-                out = self.ask(node_prompt(self.bp, k, recs, keys), check)
+                out = self.ask(node_prompt(self.bp, k, recs, keys, self.status), check)
                 return k, out
             with ThreadPoolExecutor(self.workers) as ex:
                 for k, out in ex.map(one, todo):
@@ -285,7 +330,7 @@ class Explainer:
     def roles_pass(self):
         recs = self.store["nodes"]
         todo = [k for k in self.bp.nodes if k in recs and not self.role_human(recs[k])
-                and (self.force or "_dw" not in recs[k])]
+                and (self.again("roles") or "_dw" not in recs[k])]
 
         def one(k):
             out = self.ask(role_prompt(self.bp, k, recs), lambda o: o["why"].strip())
@@ -308,7 +353,7 @@ class Explainer:
             for k, shown in re.findall(r"\{\{(\w+)\|([^}]*)\}\}", t):
                 used.setdefault(k, []).append(re.sub(r"\{\{\w+\|([^}]*)\}\}", r"\1", t)[:220])
         todo = {k: dict(name=terms.get(k, k.replace('_', ' ')), ctx=" … ".join(v[:2]))
-                for k, v in used.items() if k not in g or (self.force and not self.human(g[k], ("name", "d")))}
+                for k, v in used.items() if k not in g or (self.again("glossary") and not self.human(g[k], ("name", "d")))}
         items = list(todo.items())
         for i in range(0, len(items), 25):
             batch = dict(items[i:i + 25])
@@ -323,7 +368,7 @@ class Explainer:
     def chapters_pass(self, mode: str):
         chs = self.store.get("chapters")
         edited = chs and (self.store.get("chapters_by") == "human" or self.store.get("_dch") != self.chapters_digest())
-        if chs and (not self.force or edited):
+        if chs and (not self.again("chapters") or edited):
             have = {k for c in self.store["chapters"] for k in c["nodes"]}
             missing = [k for k in self.bp.nodes if k not in have]
             gone = have - set(self.bp.nodes)
@@ -393,7 +438,10 @@ class Explainer:
         st = self.store.get("story")
         edited = st and (st.get("by") == "human" or st.get("_d") != digest(st.get("intro"), st.get("steps"))
                          or ("_dfig" in st and st["_dfig"] != digest(st.get("figures"))))   # a person's figure keeps its story
-        if st and (not self.force or edited):
+        brief = digest(progress_brief(self.bp, self.store["nodes"], self.store["chapters"]))
+        if st and not edited and not self.again("story") and st.get("_dp") not in (None, brief):
+            self.log("  the formalisation has moved on since the story was written: rewriting the story")
+        elif st and (not self.again("story") or edited):
             return
         out = self.ask(story_prompt(self.bp, self.store["nodes"], self.store["chapters"]),
                        lambda o: [(h, t) for h, t in o["steps"]] and o["intro"], max_tokens=4000)
@@ -402,6 +450,7 @@ class Explainer:
                 self.store["terms"].setdefault(tk, tv)
         self.store["story"] = dict(intro=out["intro"], steps=out["steps"], by=self.who)   # old figures go with the old story
         self.store["story"]["_d"] = digest(out["intro"], out["steps"])
+        self.store["story"]["_dp"] = brief
         self.save()
         self.log("  story written")
 
@@ -413,11 +462,11 @@ class Explainer:
         figs = st.get("figures")
         edited = figs is not None and (st.get("by") == "human" and "_dfig" not in st
                                        or ("_dfig" in st and st["_dfig"] != digest(figs)))
-        if edited or (figs is not None and len(figs) == len(steps) and all(figs) and not self.force):
+        if edited or (figs is not None and len(figs) == len(steps) and all(figs) and not self.again("figures")):
             return
         figs = list(figs or []) + [None] * (len(steps) - len(figs or []))
         figs = figs[:len(steps)]
-        todo = [i for i in range(len(steps)) if self.force or not figs[i]]
+        todo = [i for i in range(len(steps)) if self.again("figures") or not figs[i]]
 
         def one(i):
             prompt = figure_prompt(self.bp.title or "", steps, i)

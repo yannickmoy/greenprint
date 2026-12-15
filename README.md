@@ -59,9 +59,31 @@ greenprint tells the formats apart by itself. The LaTeX sources and the website 
 
 **Which input to use.** A published site is the easiest: there's nothing to clone, and it's the blueprint exactly as its authors published it, dependency graph included. The LaTeX sources add a little: full bibliography entries for `\cite` (a site shows only the short key) and the repair of a few `\uses{}` typos. Either way, linking Lean names to their exact source lines needs a local checkout of the project (`repo_dir`); see "Links to the Lean code". Without one, greenprint uses the links the published blueprint gives, when there are any.
 
-**About Verso Blueprint sites.** greenprint reads the data files that Verso Blueprint publishes with every site: the manifest of nodes, dependencies and Lean declarations, and the HTML of each statement and proof. Verso Blueprint documents these files as private to each build, so greenprint checks their schema version. It was written against version 31, the one used by the current reference blueprints ([verso-flt](https://leanprover.github.io/verso-blueprint/reference-blueprints/v4.35.0/verso-flt/), [verso-sphere-packing](https://ejgallego.github.io/verso-sphere-packing/)), and `greenprint check` says when a site uses a version it hasn't seen. From a Verso site, greenprint also takes each result's formalisation status: the site's captured assessment of the statement, implementation and proof (a role counts as formalised once its local Lean checks pass, that is, standing `waiting`, `linked` or `complete`), falling back to the recorded proof status of its Lean declarations when no assessment was captured. It also takes the links Verso gives to the declarations' source, and the chapter titles from the site's contents list. Labels are shown as their authors wrote them (Lean's `«…»` quoting is removed), a dependency on a Lean declaration rather than on another result is listed as such instead of being reported as a problem, and results stated in Lean only (Verso's "bodyless" nodes) appear with a note that the blueprint gives no written statement.
+**About Verso Blueprint sites.** greenprint reads the data files that Verso Blueprint publishes with every site: the manifest of nodes, dependencies and Lean declarations, and the HTML of each statement and proof. Verso Blueprint documents these files as private to each build, so greenprint checks their schema version. It reads versions 11 (sites built from late October to November 2026, such as [verso-flt](https://leanprover.github.io/verso-blueprint/reference-blueprints/v4.35.0/verso-flt/)) and 31 (such as [verso-sphere-packing](https://ejgallego.github.io/verso-sphere-packing/)), and `greenprint check` says when a site uses a version it hasn't seen. A dependency that Verso itself could not resolve (drawn as an unknown reference on the site's own graph) is reported as a problem in the blueprint. From a Verso site, greenprint also takes each result's formalisation status: the site's captured assessment of the statement, implementation and proof, falling back to the recorded proof status of its Lean declarations when no assessment was captured (see [Formalisation status](#formalisation-status)). It also takes the links Verso gives to the declarations' source, and the chapter titles from the site's contents list. Labels are shown as their authors wrote them (Lean's `«…»` quoting is removed), a dependency on a Lean declaration rather than on another result is listed as such instead of being reported as a problem, and results stated in Lean only (Verso's "bodyless" nodes) appear with a note that the blueprint gives no written statement.
 
 Everything taken from a website is cleaned before it goes on the page: scripts, event handlers, styles, images, embedded frames and outside resources are removed, and only plain text formatting, maths and links remain.
+
+## Formalisation status
+
+A large formalisation is rarely finished, so the page shows where it stands, in plain words, wherever a reader might look:
+
+- **In the header**, "X of N formalised in Lean" and a bar split by status.
+- **On the map**, each box's border shows whether the statement is in Lean and its fill whether the proof is, with a legend. A "Show" menu picks out what's left to formalise, or what's fully formalised, and works together with the chapter focus.
+- **On each card**, a status line under the title, and a "Formalisation" section that says what the status means and lists the unfinished results it relies on directly (with links), and how many unfinished results lie below it in all.
+- **In the story**, the model is given the counts, the status of the main results, each chapter's progress and the most important unfinished results, and the last step says where the formalisation stands. It is told never to claim that something is checked in Lean unless the blueprint says so.
+
+Every result gets one of these states:
+
+| State | From leanblueprint | From Verso Blueprint (current sites) | From older Verso sites (schema 11) |
+|---|---|---|---|
+| In Mathlib | `\mathlibok` | | statement `mathlib` |
+| Formalised in Lean | `\leanok` on the statement and on the proof (or on a definition) | statement and proof (or implementation, for a definition) `complete` or `linked` | proof `formalizedWithAncestors` |
+| Proof done in Lean, waiting on prerequisites | | proof `waiting`: its own Lean checks pass but some results it uses are not finished | proof `formalized` |
+| Statement formalised, proof not finished | `\leanok` on the statement only | statement done, proof `unfinished`, `stub` or `missing` | statement `formalized`, proof `incomplete`, `ready` or `none` |
+| Not started | no `\leanok` | statement `missing`, `stub` or `unfinished` | statement `ready` or `blocked` |
+| Status unknown | | the site records nothing for it (`unassessed`, `awaiting-review`, `review-out-of-date` are described in words on the card) | |
+
+`greenprint check` prints the same breakdown. When the formalisation moves on, running `greenprint explain` again rewrites the story (and its illustrations) so that its last step stays true, unless you edited the story yourself; the explanations of individual results are kept. To rewrite one part on purpose, use `--redo PART`, for example `greenprint explain --redo story` (parts: `nodes`, `roles`, `glossary`, `chapters`, `story`, `figures`; repeat for several). As with `--force`, your own edits are kept.
 
 ## Choosing the model: Claude or Codex, API or CLI
 

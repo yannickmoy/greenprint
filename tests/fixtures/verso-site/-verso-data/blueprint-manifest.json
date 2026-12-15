@@ -18,7 +18,7 @@
    "assessment": {
     "statement": "complete",
     "implementation": null,
-    "proof": "complete",
+    "proof": "waiting",
     "axiomLike": false
    },
    "realizations": {}
@@ -28,7 +28,7 @@
    "assessment": {
     "statement": "complete",
     "implementation": null,
-    "proof": "waiting",
+    "proof": "unfinished",
     "axiomLike": false
    },
    "realizations": {}
@@ -36,7 +36,7 @@
   {
    "label": "«lemma:pyth-triples»",
    "assessment": {
-    "statement": "unfinished",
+    "statement": "stub",
     "implementation": null,
     "proof": "missing",
     "axiomLike": false

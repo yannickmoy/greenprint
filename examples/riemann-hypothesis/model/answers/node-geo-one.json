@@ -1,0 +1,10 @@
+{
+ "title": "The weight-one geometric realization",
+ "statement": "The geometric statement \\texttt{GeoOne} of the code holds. In outline (its hypotheses are long): for CM fields $E$, primes $\\ell$, odd $a$ and automorphic representations of the unitary group $U_a(\\mathbb{A}_E)$ satisfying its hypotheses at the given places and sets of places, suitable $\\ell$-adic Galois representations exist, with prescribed Frobenius behaviour at good split places away from $\\ell$ and crystalline conditions above $\\ell$.",
+ "proof": "A theorem of the code derives \\texttt{GeoOne} from a holomorphic Lefschetz fixed-point formula for finite étale correspondences on smooth projective varieties; another theorem of the code proves that formula.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

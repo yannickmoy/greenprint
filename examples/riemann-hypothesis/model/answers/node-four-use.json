@@ -1,0 +1,9 @@
+{
+ "title": "Combining the counts",
+ "statement": "Assume \\texttt{LiteratureRankNHypothesis}, that $\\mathrm{LemmaK}(C_K)$ holds for some $C_K$, and the counting statements \\texttt{CountI}, \\texttt{CountII}, \\texttt{CountIII}, \\texttt{CountV}. Then \\texttt{VWin} holds.",
+ "proof": "From the package take Poitou--Tate duality and the local finiteness and duality statements. \\ref{tower-window-from-lemma-k}, with the Ferrero--Washington theorem \\ref{tower-class-rank}, gives tower constants $K$ with $\\mathrm{ThmBab}(K,C_t)$ for all $C_t\\ge1$, in particular for $C_t=401$. The remaining inputs of \\ref{counts-window} are a freeness statement \\texttt{ThmBcFree} (from the package) and the count \\texttt{CountZ} (a theorem of the code); apply it.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

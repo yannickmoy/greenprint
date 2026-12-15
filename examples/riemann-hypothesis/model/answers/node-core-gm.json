@@ -1,0 +1,9 @@
+{
+ "title": "From the height discrepancy to the prime sum",
+ "statement": "For every level $\\mathcal{L}$, all reals $e_D,e_L,K,c,e_K,C$ and every $\\varepsilon>0$, there is $x_1$ such that for every $x\\ge x_1$, every frame $\\varphi$ with host axioms $H$ and every finite set $T$ of indices of $\\varphi$: if the attachment condition $\\mathrm{EAtH}(\\mathcal{L},H,T,x,\\varepsilon,C)$ and the core condition $\\mathrm{CoreAtH}(H,T,e_D,e_L,K,c,e_K,\\varepsilon,x)$ hold, then\n\\[G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon},\\]\nwith $G_{\\mathcal{L}}$ the centred prime sum of \\ref{g-m}. (\\texttt{EAtH} and \\texttt{CoreAtH} are packages of identifications, sizes, scales and error bounds defined in the code.)",
+ "proof": "Choose $x_1$ as the maximum of three thresholds: the one of \\ref{ch-core} for the parameters of the level (with the weight $1/(3o+1)$, whose absolute value is at most $1$), one making the size conditions of the family hold, and one making $x^\\varepsilon\\ge1+4o$. Unpack the core condition into its identification, size, window and error components. \\ref{ch-top} bounds the discrepancy at each index of the unit set; \\ref{ch-core} averages these bounds over characters to bound $G_{\\mathcal{L}}(x)$ by $x^{1/2+(C'+3)\\varepsilon}$ plus a remainder; the remaining steps absorb the remainder and the level-dependent constants into the factor $x^{(e_D+e_L+7)\\varepsilon}$ for large $x$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

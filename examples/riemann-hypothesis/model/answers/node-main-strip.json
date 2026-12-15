@@ -1,0 +1,9 @@
+{
+ "title": "Dirichlet GRH in the critical strip",
+ "statement": "The proposition of \\ref{stmt-strip} holds: for every integer $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$, one has $\\operatorname{Re}(s)=\\tfrac12$.",
+ "proof": "Take the second component of the conjunction \\ref{claim-all}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

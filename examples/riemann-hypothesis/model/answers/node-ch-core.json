@@ -1,0 +1,9 @@
+{
+ "title": "Averaging over characters",
+ "statement": "Let $C\\ge0$, $\\varepsilon>0$ and $C_E,K_o,c,M$ be reals with $|c|\\le1$. There is $x_1$ such that for every $x\\ge x_1$, every finite abelian group $H$, every arithmetic datum $D$ on $H$ with host facts for a set $S$, and all data $m,\\ell,N,T,T_2,a,w,b,b',k,a_E,\\eta,X',\\theta$, a subgroup $A_0\\le H$ and a finite set $K_p$ of additive characters, the following holds. If $b>0$, $a_E\\ge0$, $k>0$, $m\\le x^{1/2+\\varepsilon/2}$, $xm\\le k$, the size conditions \\texttt{SizesA}, the thin-scale condition \\texttt{ThinScales}, the cost windows \\texttt{CostWindows}, the remainder size \\texttt{RestSize}, $T_2\\subseteq A_0$, the character comparison \\texttt{CharsA} (with constants $c,M,K_o,C_E,\\varepsilon$), and for every $u\\in A_0$ the discrepancy bound\n\\[\\mathrm{gapA}(u)\\le x^{C\\varepsilon}\\,E(x,\\varepsilon,|H|,|T|,|T_2|,m,b,k,a_E)\\]\nhold, then\n\\[\\mathrm{GmA}(D,\\ell,K_p,c,x)\\le x^{1/2+(C+3)\\varepsilon}+\\mathrm{SigA}(D,\\ell,A_0,K_p,x).\\]",
+ "proof": "Fix the constant $C_d$ of an integral estimate for derivatives and take $x_1$ large enough that $x^{3\\varepsilon/8}\\ge26$ and $x^{1/4}$ exceeds an explicit combination of $C_d,K_o,M,C_E$. Combine the size and remainder conditions into the size windows at $x$. Then expand $\\mathrm{GmA}$ by orthogonality of the additive characters in $K_p$ over $A_0$, bound the contribution of each unit index by the assumed discrepancy bound, and collect the scale estimates: the main part is at most $x^{1/2+(C+3)\\varepsilon}$, and what is left is the term $\\mathrm{SigA}$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

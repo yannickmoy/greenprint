@@ -1,0 +1,3 @@
+{
+ "intro": "Nonvanishing right of $\\tfrac12$ is all that has to be proved, because the functional equations reflect any zero on the left to a zero on the right. For $\\zeta$ this is \\ref{rh-right}: the Gamma, power and cosine factors in the functional equation do not vanish at a nontrivial zero. For a primitive character the completed $L$-function relates $s$ to $1-s$ and $\\chi$ to $\\chi^{-1}$ (\\ref{prim-reflect}), and \\ref{strip} handles all characters by first passing to the primitive one. These deductions are classical and use only Mathlib's theory of $L$-functions."
+}

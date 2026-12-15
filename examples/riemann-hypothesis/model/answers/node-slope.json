@@ -1,0 +1,9 @@
+{
+ "title": "The lattice slope inequality",
+ "statement": "Assume $\\mathrm{SlopeLeMuMax}$: for every finite-dimensional real inner product space $E$, every discrete subgroup $L\\subseteq E$ (a $\\mathbb{Z}$-submodule with the discrete topology) and every nonzero submodule $N\\subseteq L$, $\\mathrm{slope}(N)\\le\\mu_{\\max}(L)$. Then $\\mathrm{SlopeInequality}$ holds: for finite-dimensional real inner product spaces $E,F$, discrete subgroups $L\\subseteq E$, $M\\subseteq F$ with $L\\neq0$, every injective $\\mathbb{Z}$-linear map $\\varphi:L\\to M$ and every $C$ with $\\|\\varphi(x)\\|\\le C\\|x\\|$ for all $x\\in L$,\n\\[\\mathrm{slope}(L)\\le\\mu_{\\max}(M)+\\log C.\\]\nHere $\\mathrm{slope}$ and $\\mu_{\\max}$ are the slope of a lattice and the maximal slope of its sublattices, as defined in the code.",
+ "proof": "Let $N=\\varphi(L)\\subseteq M$, a nonzero discrete subgroup isomorphic to $L$. A Gram determinant comparison shows that the covolume of $N$ is at most $C^{\\operatorname{rank}L}$ times that of $L$, so $\\mathrm{slope}(L)\\le\\mathrm{slope}(N)+\\log C$; and $\\mathrm{slope}(N)\\le\\mu_{\\max}(M)$ by the hypothesis.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

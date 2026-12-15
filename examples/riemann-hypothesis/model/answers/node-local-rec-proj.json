@@ -1,0 +1,9 @@
+{
+ "title": "The parameter field of the record",
+ "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then $\\mathrm{RecTExists}$ holds.",
+ "proof": "It is the second field of the record.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

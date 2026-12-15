@@ -1,0 +1,9 @@
+{
+ "title": "Applying the shape to a record",
+ "statement": "For all propositions $V$, $NR$, $G$ and every predicate $N$ on classes of families: if the shape statement $\\mathrm{TopShapeAlt}(V,NR,N,G)$ holds, and $V$ and $NR$ hold, and a hypothesis record of type $\\mathrm{HypsAlt}(N,\\mathrm{DefiniteSideCondition})$ is given, then $G$ holds.",
+ "proof": "This is \\ref{shape-fields}, with its arguments taken in the same order.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

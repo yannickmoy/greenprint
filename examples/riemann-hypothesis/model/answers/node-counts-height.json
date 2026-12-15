@@ -1,0 +1,9 @@
+{
+ "title": "The height estimate on windows",
+ "statement": "Assume global Poitou--Tate duality (\\texttt{PoitouTateDuality}), local finiteness (\\texttt{LocalFinitenessK}) and local Tate duality (\\texttt{LocalTateDualityK}), $\\mathrm{LemmaK}(C_K)$, and \\texttt{CountI}, \\texttt{CountII}, \\texttt{CountIII}, \\texttt{CountV}, \\texttt{CountZ}. Then for all tower constants $K$ and every $C_t>0$, $\\mathrm{ThmHV}(K,C_t)$ holds.",
+ "proof": "A lemma of the code specialises the pointwise estimate \\ref{counts-pointwise} to the windows.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

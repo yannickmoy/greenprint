@@ -1,0 +1,9 @@
+{
+ "title": "The centred prime sum of a level",
+ "statement": "Let $\\Lambda$ denote the von Mangoldt function. For $x>0$ put\n\\[S(x)=\\sum_{1\\le n\\le x}\\Lambda(n)\\Bigl(\\frac{x}{n}-1\\Bigr),\\qquad G(x)=S(x)-x\\log x+(1+\\gamma)\\,x,\\]\nwhere $\\gamma$ is Euler's constant, and for a nontrivial Dirichlet character $\\chi$ put\n\\[g_\\chi(x)=\\sum_{1\\le n\\le x}\\Lambda(n)\\chi(n)\\Bigl(\\frac{x}{n}-1\\Bigr)+x\\,\\frac{L'}{L}(1,\\chi)\\]\n(for the trivial character, $g_\\chi=G$).\n\nA \\emph{level} $\\mathcal{L}$ carries a finite set of primitive characters (its kept characters), possibly a distinguished one $\\psi_{\\mathcal{L}}$, and a natural number $o$. Its centred prime sum is\n\\[G_{\\mathcal{L}}(y)=G(y)+\\sum_{\\psi}w(\\psi)\\,\\operatorname{Re} g_\\psi(y),\\]\nthe sum running over the kept characters other than the trivial one, with weight $w(\\psi)=1$ if $\\psi=\\psi_{\\mathcal{L}}$ and $w(\\psi)=1/(3o+1)$ otherwise.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

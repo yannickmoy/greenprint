@@ -1,0 +1,9 @@
+{
+ "title": "The window from the rank-N package",
+ "statement": "If the rank-$N$ package \\texttt{LiteratureRankNHypothesis} holds, then \\texttt{VWin} holds.",
+ "proof": "This is \\ref{patch-window}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

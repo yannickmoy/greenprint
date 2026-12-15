@@ -1,0 +1,9 @@
+{
+ "title": "A nonzero integer for one character orbit",
+ "statement": "If the eigensystem count \\texttt{NumberU3U\\_s} and the single-character bound \\texttt{OneCharU\\_s} hold, then \\texttt{PropGK} holds.\n\nIn outline (the atlas's description), \\texttt{PropGK} provides, for a field $K$, a twist, a level and an admissible auxiliary prime, a nonzero integer with a logarithmic size bound whose valuations bound the local lengths at the other eligible primes.",
+ "proof": "Fix $K$. If $K$ is not an imaginary quadratic field, the conclusion holds vacuously (with constants $0$ and the integer $1$), since the relevant characters live on imaginary quadratic fields. Otherwise apply the eigensystem count to $K$, and for each admissible twist, level and prime (not dividing $30N$ or the discriminant) combine it with the single-character bound.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

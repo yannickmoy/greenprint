@@ -1,0 +1,9 @@
+{
+ "title": "Evaluating the first moment",
+ "statement": "$\\displaystyle\\lim_{U\\to\\infty}\\int_1^U\\frac{\\psi(u)-u}{u^2}\\,du=-1-\\gamma$; that is, \\ref{moment-target} holds.",
+ "proof": "This is \\ref{moment-calculation}, which is a private theorem of another file; this public theorem only restates it. No form of the Riemann Hypothesis is assumed.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

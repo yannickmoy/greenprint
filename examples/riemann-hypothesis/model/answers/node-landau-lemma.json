@@ -1,0 +1,9 @@
+{
+ "title": "Zero-free region from the window hypothesis",
+ "statement": "A \\emph{character family} $F$ is a finite set of indices $i$, each with a modulus $N_i\\ge1$, a Dirichlet character $\\chi_i$ modulo $N_i$ and a weight $a_i>0$, such that $\\chi_i\\neq1$ unless $N_i=1$. Its prime sum is $G_F(y)=\\sum_i a_i\\operatorname{Re}G_{\\chi_i}(y)$, where $G_\\chi$ is the centred sum $\\sum_{n\\le y}\\Lambda(n)\\chi(n)(y/n-1)$ completed by its main term ($-y\\log y+(1+\\gamma)y$ for the trivial character, $+\\,y\\,L'(1,\\chi)/L(1,\\chi)$ otherwise).\n\nLet $F$ be a character family, $0<\\theta<1$ and $\\delta>0$. Assume the window hypothesis: for every $\\eta>0$ and every $Y_0$ there are $Y\\ge Y_0$ and a function $R\\ge0$ on $[Y,Y^{1+\\delta}]$ with $G_F\\le R$ there, $R(y)y^{-\\theta-1}$ integrable there, and\n\\[\\int_Y^{Y^{1+\\delta}}R(y)\\,y^{-\\theta-1}\\,dy\\le Y^\\eta.\\]\nThen $L(s,\\chi_i)\\neq0$ for every $i$ and every $s$ with $\\operatorname{Re}s>\\theta$.",
+ "proof": "Take the pole data of \\ref{pole}. After the change of variables $y=e^u$ the hypothesis becomes the window hypothesis for $g(u)=G_F(e^u)$ on $[U,(1+\\delta)U]$, so \\ref{oscillation} shows that every point of the zero set $Z$ has real part at most $\\theta$. A zero of $L(\\cdot,\\chi_i)$ with $\\theta<\\operatorname{Re}s<1$ would lie in $Z$, and there are no zeros with $\\operatorname{Re}s\\ge1$ (a classical fact, proved in the code for each character of the family).",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

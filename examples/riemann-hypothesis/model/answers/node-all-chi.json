@@ -1,0 +1,10 @@
+{
+ "title": "Every character",
+ "statement": "For every integer $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$, $L(s,\\chi)\\neq0$, unless $\\chi$ is trivial and $s=1$. (This is the proposition \\texttt{UpperTheory.EveryCharacter}.)",
+ "proof": "This is \\ref{every}, under a shorter name.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

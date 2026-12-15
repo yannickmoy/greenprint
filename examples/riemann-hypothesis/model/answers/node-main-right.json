@@ -1,0 +1,9 @@
+{
+ "title": "Dirichlet L-functions do not vanish right of one half",
+ "statement": "The proposition of \\ref{stmt-right} holds: for every integer $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ with values in $\\mathbb{C}$, and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$, one has $L(s,\\chi)\\neq0$, unless $\\chi$ is the trivial character modulo $N$ and $s=1$.",
+ "proof": "This is \\ref{all-chi}: the proposition of \\ref{stmt-right} is literally the same as the statement proved there.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

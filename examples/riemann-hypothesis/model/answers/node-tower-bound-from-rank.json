@@ -1,0 +1,9 @@
+{
+ "title": "A bound for each tower",
+ "statement": "Assume global Poitou--Tate duality (\\texttt{PoitouTateDuality}), local finiteness (\\texttt{LocalFinitenessK}) and local Tate duality (\\texttt{LocalTateDualityK}). Let $\\ell$ be a prime, $L_0$ a number field and $R\\in\\mathbb{N}$ such that $(\\ell,L_0,R)$ is a tower (\\texttt{IsTower}). Then the tower bound $\\mathrm{ABound}(\\ell,R,L_0)$ holds.\n\nIn outline (the atlas's description), $\\mathrm{ABound}$ consists of a bound of the relevant cohomological lengths away from at most $R$ $\\ell$-adic centres, and a bound in terms of a fixed layer.",
+ "proof": "Choose a Galois element $\\gamma$ generating the cyclotomic direction at a suitable level $c$, with a primitive $\\ell^c$-th root of unity in $L_0$ (a lemma of the code); show that the twists descend along $\\gamma$; then apply \\ref{tower-operator-bound}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

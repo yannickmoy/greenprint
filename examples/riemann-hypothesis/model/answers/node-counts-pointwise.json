@@ -1,0 +1,9 @@
+{
+ "title": "The pointwise estimate",
+ "statement": "Under the hypotheses of \\ref{counts-height}, the pointwise estimate \\texttt{PointHV} holds.\n\nIn outline (the atlas's description), once the character and the layer index are fixed, one polynomial bound controls the positive cohomological sum on eligible hosts, up to a multiple of the layer budget.",
+ "proof": "Split the sum into primes inside and outside the exceptional set. \\ref{counts-inside} bounds the first part, using cases II and V, the strict-threshold case \\texttt{CountVs} (derived from duality and \\texttt{LemmaK}) and case IV (a theorem of the code); \\ref{counts-outside} bounds the second, using cases I, Z, II and III. A lemma of the code adds them.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

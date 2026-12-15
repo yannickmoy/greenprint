@@ -1,0 +1,10 @@
+{
+ "title": "From primitive to all characters",
+ "statement": "Assume \\texttt{ZeroFreeAll}: for every primitive Dirichlet character $\\psi$ (of conductor $\\ge1$) and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$, $L(s,\\psi)\\neq0$. Then for every $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$ and ($\\chi\\neq1$ or $s\\neq1$), $L(s,\\chi)\\neq0$.",
+ "proof": "Let $\\chi^*$ be the primitive character inducing $\\chi$. If $\\chi^*=1$ then $\\chi=1$, so the side condition gives $\\chi^*\\neq1$ or $s\\neq1$, and the change-of-level formula\n\\[L(s,\\chi)=L(s,\\chi^*)\\prod_{p\\mid N}\\bigl(1-\\chi^*(p)p^{-s}\\bigr)\\]\napplies. The first factor is nonzero by the hypothesis; each Euler factor is nonzero because $|\\chi^*(p)|\\le1$ and $|p^{-s}|<1$ (the code repeats this estimate rather than citing it).",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

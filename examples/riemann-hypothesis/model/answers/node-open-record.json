@@ -1,0 +1,10 @@
+{
+ "title": "The literature record",
+ "statement": "\\texttt{OpenLiteratureStatements} is the proposition, presented as a record with three fields, that:\n\\begin{enumerate}\n\\item the row statement \\texttt{Row} holds (field \\texttt{caraianiLocalGlobalDual});\n\\item $\\mathrm{RecTExists}$ holds (field \\texttt{localLanglandsExists});\n\\item the row statement \\texttt{Row} holds again (field \\texttt{galoisRepOfPolarizedPairLit}).\n\\end{enumerate}\nAs a proposition it is equivalent to $\\texttt{Row}\\wedge\\mathrm{RecTExists}$; \\texttt{Row} has the content of the Galois row $\\mathrm{Row0b}(\\mathrm{IsRecT})$ (\\ref{from-row} fills both row fields with the same proof).",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

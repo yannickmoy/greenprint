@@ -1,0 +1,9 @@
+{
+ "title": "Euler factors do not vanish",
+ "statement": "Let $\\psi$ be a Dirichlet character (any modulus), $p$ a prime and $s$ with $\\operatorname{Re}(s)>0$. Then $1-\\psi(p)\\,p^{-s}\\neq0$.",
+ "proof": "$|\\psi(p)|\\le1$ and $|p^{-s}|=p^{-\\operatorname{Re}(s)}<1$, so $|\\psi(p)p^{-s}|<1$ and the factor cannot vanish.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

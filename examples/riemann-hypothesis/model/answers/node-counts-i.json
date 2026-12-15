@@ -1,0 +1,9 @@
+{
+ "title": "Counting case I",
+ "statement": "Assume \\texttt{HypothesesH}$'$, $\\mathrm{LemmaK}(C_K)$ for some $C_K$, Kato's statement \\texttt{KatoTwoW}, and unramified automorphy of coefficients \\texttt{AutomorphyUnramifiedCoefficientsAlt}. Then \\texttt{CountI} holds.\n\nIn outline (the atlas's description), case I bounds, away from the exceptional set and when $\\ell-1$ does not divide twice the twist, the sum over any allowed finite set of coefficient primes by one polynomial bound.",
+ "proof": "Combine a count of rank-three eigensystems (from the classical theorems of the package) with a rigidity bound for a single character (from Kato's statement, unramified automorphy and further cohomological inputs) into the common-integer statement \\texttt{PropGK} by \\ref{counts-common-integer}, and derive \\texttt{CountI} from it.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

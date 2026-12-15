@@ -1,0 +1,9 @@
+{
+ "title": "Outside the exceptional set",
+ "statement": "If \\texttt{CountI}, \\texttt{CountZ}, \\texttt{CountII} and \\texttt{CountIII} hold, then \\texttt{SumOut} holds.\n\nIn outline (the atlas's description), with a common exponent and two auxiliary primes chosen before the host, the positive-part sum over any allowed finite set of non-exceptional odd primes is at most $(Nt)^C$.",
+ "proof": "Take the exponent and the auxiliary primes from case I and the constants of cases Z, II, III, and use $C_1+3\\max(C_Z,C_2,C_3)+4$. Case I bounds the contribution of primes with $\\ell-1\\nmid 2t$; for the remaining primes, $\\ell-1$ divides twice the twist, which bounds their number, and cases Z, II and III bound each contribution.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

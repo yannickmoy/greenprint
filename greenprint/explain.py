@@ -148,7 +148,7 @@ def progress_brief(bp: Blueprint, done: dict, chapters: list) -> str:
                 "formalised in Lean.")
     c = s["counts"]
     parts = ", ".join(f"{c[k]} {SHORT[k]}" for k in ORDER if c[k])
-    roots = sorted(bp.roots(), key=lambda k: -len(bp.closure(k, "deps")))[:3]
+    roots = bp.main_results()[:3]
     lines = [f"FORMALISATION STATUS: {s['done']} of {s['total']} results are fully formalised in Lean ({parts})."]
     for r in roots:
         lines.append(f"- main result \"{done.get(r, {}).get('t', r)}\": {s['nodes'][r]['label'][:1].lower() + s['nodes'][r]['label'][1:]}"
@@ -167,7 +167,7 @@ def progress_brief(bp: Blueprint, done: dict, chapters: list) -> str:
 
 
 def story_prompt(bp: Blueprint, done: dict, chapters: list) -> str:
-    roots = sorted(bp.roots(), key=lambda k: -len(bp.closure(k, "deps")))[:4]
+    roots = bp.main_results()[:4]
     main = "\n".join(f"- {done.get(r, {}).get('t', r)}: {done.get(r, {}).get('lay', '')}\n  statement: {bp.nodes[r].statement[:600]}" for r in roots)
     chs = "\n".join(f"- {c['title']}: {c['intro']}" for c in chapters)
     return f"""The blueprint is titled "{bp.title or 'untitled'}". Its main results:

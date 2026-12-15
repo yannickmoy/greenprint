@@ -1,0 +1,9 @@
+{
+ "title": "An isolated pole beats a window bound",
+ "statement": "Let $g:\\mathbb{R}\\to\\mathbb{R}$, $\\Phi:\\mathbb{C}\\to\\mathbb{C}$ and $Z\\subseteq\\mathbb{C}$ satisfy the conditions listed in \\ref{pole}: $g$ is measurable with $|g(u)|\\le Ce^{2u}$ for $u\\ge0$; $\\Phi(s)=\\int_0^\\infty g(u)e^{-su}\\,du$ for $\\operatorname{Re}s>2$; every point of $Z$ has positive real part, and $Z$ has no accumulation point in $\\operatorname{Re}s>0$; $\\Phi$ is holomorphic on $\\{\\operatorname{Re}s>0\\}\\setminus Z$; and at each $\\rho\\in Z$, $\\Phi$ has a simple pole with nonzero residue $c$, real and positive when $\\rho$ is real. Let $0<\\theta<1$, $\\delta>0$, and assume: for every $\\eta>0$ and every $U_0$ there are $U\\ge U_0$ and a function $R$ with $0\\le R$ and $g\\le R$ on $[U,(1+\\delta)U]$, such that $u\\mapsto R(u)e^{-\\theta u}$ is integrable on $[U,(1+\\delta)U]$ and\n\\[\\int_U^{(1+\\delta)U}R(u)\\,e^{-\\theta u}\\,du\\le e^{\\eta U}.\\]\nThen every $\\rho\\in Z$ has $\\operatorname{Re}\\rho\\le\\theta$.",
+ "proof": "Suppose some $\\rho_0\\in Z$ has $\\operatorname{Re}\\rho_0>\\theta$. Fix $\\sigma$ beyond the real parts of all points of $Z$ in the relevant region. Either there is a disc around $\\sigma$ free of $Z$ that reaches a point of $Z$ right of $\\theta$, or the point of $Z$ with largest real part is real; in both cases choose a point $\\rho$ of $Z$ nearest to a point $z=\\sigma+i\\gamma$. Compare two estimates for the high derivatives $\\Phi^{(k)}(z)$: the pole at $\\rho$ with nonzero residue forces $|\\Phi^{(k)}(z)|$ to grow like $k!\\,|c|/d^{k+1}$, with $d=|z-\\rho|$; Cauchy's estimate on the $Z$-free disc, together with the window bound (which controls the Laplace integral from above on long windows), forces a smaller growth. For large $k$ these are incompatible.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

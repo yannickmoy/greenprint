@@ -1,0 +1,10 @@
+{
+ "title": "The local theta package",
+ "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then \\texttt{ThetaLocalInputs} holds: a record of about fifty propositions named after published local results (Green series, Linnik's theorem, complex multiplication, cuspidal mirabolic restriction, Weyl branching, irreducibility of unitary products after Bernstein, Zelevinsky's polynomial ring, Flath factorisation, Weil--Siegel formulas, local zeta integrals of the doubling method, Stone--von Neumann, Casselman--Wallach, existence of the Weil representation, and others).",
+ "proof": "Each field is filled by a lemma of the code that derives the corresponding statement from the record.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

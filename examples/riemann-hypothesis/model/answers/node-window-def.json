@@ -1,0 +1,9 @@
+{
+ "title": "Chebyshev inequality at a window scale",
+ "statement": "Fix a type of families $\\mathrm{Fam}(\\varepsilon)$ indexed by $\\varepsilon>0$, a map sending a family to its core (which carries a set $W\\subseteq\\mathbb{R}$ of admissible points, its \\emph{windows}), and a relation $\\mathrm{Tied}(F;e_D,e_L,K,c,e_K,C,x)$. For $\\lambda\\in\\mathbb{R}$ and a level $\\mathcal{L}$ (\\ref{g-m}), the proposition $\\mathrm{ChebyshevInequalityAtWindowScale}(\\lambda,\\mathcal{L})$ says: there are $e_D,e_L$ and $\\varepsilon_1>0$ such that for every $\\varepsilon\\in(0,\\varepsilon_1)$ there is a family $F$ of parameter $\\varepsilon$ with\n\\begin{itemize}\n\\item its core attached to $\\mathcal{L}$ (the condition \\texttt{EFamC});\n\\item whole windows at scale $\\lambda$: for every $y$ there is $Y\\ge y$ with $[Y,Y^\\lambda]\\subseteq W$;\n\\item the tied inequality on windows: there are $K,c,e_K,C,x_0$ such that $\\mathrm{Tied}(F;e_D,e_L,K,c,e_K,C,x)$ holds for every $x\\ge x_0$ in $W$.\n\\end{itemize}\nThe exponents $e_D,e_L$ do not depend on $\\varepsilon$; the family may.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

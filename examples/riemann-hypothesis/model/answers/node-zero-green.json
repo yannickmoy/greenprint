@@ -1,0 +1,10 @@
+{
+ "title": "Zero-free for primitive characters from three inputs",
+ "statement": "Assume the proposition \\texttt{Green} (the parametrisation of cuspidal characters of $\\mathrm{GL}_d(\\mathbb{F}_g)$ by prime labels, with their degrees), the window property \\texttt{VWin} of \\ref{vwin-def} for every primitive Dirichlet character, and that the hypothesis records \\texttt{HypsAlt} for the family condition ``\\texttt{Closed} $\\mathcal{C}$ with \\texttt{LinkN}'' and the condition \\texttt{DefiniteSideCondition} form a nonempty type. Then \\texttt{ZeroFreeAll} holds: $L(s,\\psi)\\neq0$ for every primitive Dirichlet character $\\psi$ and every $s$ with $\\operatorname{Re}s>\\tfrac12$.",
+ "proof": "Take a record from the nonempty type. \\ref{shape} turns \\texttt{Green} into the shape statement used by \\ref{goal-shape}, which, fed with the record, yields the statement \\texttt{TopG}. Apply \\ref{zero-top} with window scale $\\lambda=\\tfrac32$; the hosts it needs for each primitive $\\psi$ come from \\ref{supply} applied to \\texttt{VWin} at $\\psi$.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

@@ -185,10 +185,11 @@ def build_page(bp: Blueprint, store: dict, cfg: dict) -> str:
                   dict(l, url=n.lean_urls[nm], where="", note="link given by the published blueprint")
                   for nm, l in zip(n.lean, lean_links(n.lean, index))],
             lean_refs=n.lean_refs, deps=n.deps, used_by=n.used_by,
+            sources=tex2html(n.sources, titles, bp.bib, bp.aliases) if n.sources else "",
             st=prog["nodes"][k]["state"], st_label=prog["nodes"][k]["label"], st_detail=prog["nodes"][k]["detail"],
             open_deps=prog["nodes"][k]["open_deps"], open_below=prog["nodes"][k]["open_below"], **pos[k])
 
-    roots = sorted(bp.roots(), key=lambda k: -len(bp.closure(k, "deps")))
+    roots = bp.main_results()
     story = store.get("story") or {}
     steps = [list(s[:2]) for s in story.get("steps", [])]
     raw_figs = list(story.get("figures") or [])
@@ -206,6 +207,7 @@ def build_page(bp: Blueprint, store: dict, cfg: dict) -> str:
         progress=dict(counts=prog["counts"], done=prog["done"], total=prog["total"], known=prog["known"], short=SHORT), nodes=nodes, edges=edges, gw=gw, gh=gh,
         glossary={k: dict(name=v["name"], d=v["d"]) for k, v in store.get("glossary", {}).items()},
         macros=bp.macros, problems=bp.problems,
+        notice=tex2html(bp.notice, {}, bp.bib, bp.aliases) if bp.notice else "",
         meta=dict(source=cfg.get("source_label"), repo_url=cfg.get("repo_url") or web_url(bp.github),
                   commit=cfg.get("commit"), home=cfg.get("home") or bp.home, dochome=cfg.get("dochome") or bp.dochome,
                   model=store.get("meta", {}).get("model"), audience=store.get("meta", {}).get("audience"),

@@ -1,0 +1,9 @@
+{
+ "title": "A second deduction of RH",
+ "statement": "Assume \\texttt{EveryCharacter} (for all $N\\ge1$, $\\chi$ modulo $N$ and $\\operatorname{Re}(s)>\\tfrac12$: $L(s,\\chi)\\neq0$ unless $\\chi=1$ and $s=1$). Then Mathlib's \\texttt{RiemannHypothesis} holds.",
+ "proof": "Let $s$ be a zero as in the Riemann Hypothesis and suppose $\\operatorname{Re}(s)\\neq\\tfrac12$. If $\\operatorname{Re}(s)>\\tfrac12$, the hypothesis gives $\\zeta(s)\\neq0$ (through the modulus-one character). If $\\operatorname{Re}(s)<\\tfrac12$, the hypothesis gives $\\zeta(1-s)\\neq0$; writing $\\zeta(s)$ as completed zeta divided by $\\Gamma_{\\mathbb{R}}(s)$, either completed zeta vanishes at $s$, hence at $1-s$ by symmetry, forcing $\\zeta(1-s)=0$, or $\\Gamma_{\\mathbb{R}}(s)=0$, which makes $s$ zero or a trivial zero; both are excluded. This argument is an alternative to the deduction that the main theorems use.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

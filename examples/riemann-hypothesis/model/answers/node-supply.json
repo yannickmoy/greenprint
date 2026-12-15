@@ -1,0 +1,9 @@
+{
+ "title": "Hosts for every primitive character",
+ "statement": "For every primitive Dirichlet character $\\psi$: if the window property $\\mathrm{VWinAt}(\\psi,401)$ of \\ref{vwin-def} holds, then hosts exist at scale $\\tfrac32$ for the requirement attached to $\\psi$. Here ``hosts exist at scale $\\lambda$'' (\\texttt{HostExW}) means: for every $\\varepsilon\\in(0,\\tfrac1{52})$ there are constants $C_{T2}\\in\\mathbb{R}$, $C_8\\ge1$, $C_5>0$, $c_6>0$, $C_b>0$, a threshold $x_0$ and a family of scales of width $\\lambda$ such that every scale $s$ of the family with parameter $\\varepsilon$ and $s.x\\ge x_0$ carries ranks, a host $H$ and an integer $q_0$ with the expected ranks, the constant $C_{T2}$, the goodness conditions with $C_8,C_5,c_6,C_b$, and the requirement of $\\psi$.",
+ "proof": "A lemma of the code reduces host existence for $\\psi$ to the window property together with the admissibility of the twisted character classes on all large scales; the latter is supplied, for each $\\varepsilon\\in(0,\\tfrac1{52})$, by another lemma of the code with its own threshold $x_0$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

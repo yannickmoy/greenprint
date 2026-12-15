@@ -1,0 +1,9 @@
+{
+ "title": "The three endpoint claims together",
+ "statement": "The following three propositions hold.\n\\begin{enumerate}\n\\item (Half-plane) For all $N\\ge1$, all Dirichlet characters $\\chi$ modulo $N$ and all $s$ with $\\operatorname{Re}(s)>\\tfrac12$ and ($\\chi\\neq1$ or $s\\neq1$): $L(s,\\chi)\\neq0$.\n\\item (Strip) For all $N\\ge1$, all $\\chi$ modulo $N$ and all $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$: $\\operatorname{Re}(s)=\\tfrac12$.\n\\item (Zeta) Every $s\\in\\mathbb{C}$ with $\\zeta(s)=0$, $s\\neq-2(n+1)$ for all $n\\in\\mathbb{N}$ and $s\\neq1$ has $\\operatorname{Re}(s)=\\tfrac12$.\n\\end{enumerate}",
+ "proof": "The half-plane statement is \\ref{all-chi}. The strip statement follows from it by \\ref{strip}, and the zeta statement by \\ref{bundle-zeta}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

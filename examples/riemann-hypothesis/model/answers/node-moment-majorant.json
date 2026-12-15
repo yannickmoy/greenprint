@@ -1,0 +1,9 @@
+{
+ "title": "A remainder bound for each character",
+ "statement": "Let $q\\ge1$ and let $\\chi$ be a Dirichlet character modulo $q$. Put $m=1$ if $\\chi$ is trivial and $m=0$ otherwise. There are $K$ and $x_1>1$ such that for all $t\\ge x_1$\n\\[\\Bigl|\\sum_{1\\le n\\le t}\\Lambda(n)\\chi(n)-m\\,t\\Bigr|\\le\\frac{K\\,t}{(\\log t)^2}.\\]",
+ "proof": "By the Siegel--Walfisz theorem (in the code, in the form: for $q\\le\\log t$, the error is at most $Ct\\,e^{-c\\sqrt{\\log t}}$), applied once $t$ is large enough that $q\\le\\log t$; and $e^{-c\\sqrt{\\log t}}\\le 24/(c^4\\log^2t)$, which follows from $e^{u}\\ge u^4/24$ with $u=c\\sqrt{\\log t}$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

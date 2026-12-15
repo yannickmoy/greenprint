@@ -1,0 +1,9 @@
+{
+ "title": "Counting case V",
+ "statement": "Assume \\texttt{HypothesesH}$'$, $\\mathrm{LemmaK}(C_K)$ for some $C_K$, and the core statement \\texttt{ThmS6Core\\_s}. Then \\texttt{CountV} holds.",
+ "proof": "A rank-three inertia argument of the code gives case V from a reduced unitary lift (obtained from the core statement), local and global finiteness, duality and Euler-characteristic statements of the package, and a vanishing bound for hosts derived from \\texttt{LemmaK}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

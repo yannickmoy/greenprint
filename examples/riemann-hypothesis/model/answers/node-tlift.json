@@ -1,0 +1,10 @@
+{
+ "title": "Theta lifts exist in high rank",
+ "statement": "The theta-lift statement $\\mathrm{TLiftK}$ of \\ref{tlift-def} holds.",
+ "proof": "It is the theorem \\texttt{tLift\\_holds\\_k} of the code, whose statement \\texttt{TLift\\_k} has the same text as $\\mathrm{TLiftK}$, so Lean accepts it after unfolding. That theorem is proved from a package of tools (which includes a Siegel--Weil formula) and a stability statement.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

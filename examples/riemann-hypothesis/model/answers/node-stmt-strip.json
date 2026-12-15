@@ -1,0 +1,9 @@
+{
+ "title": "Zeros in the strip on the line",
+ "statement": "$\\texttt{DirichletLZerosOnLine}$ is the proposition: for all integers $N\\ge1$, all Dirichlet characters $\\chi$ modulo $N$ and all $s\\in\\mathbb{C}$, if $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$, then $\\operatorname{Re}(s)=\\tfrac12$.\n\nNo condition is put on $\\chi$: imprimitive characters, including the trivial one, are covered.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

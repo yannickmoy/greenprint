@@ -1,0 +1,10 @@
+{
+ "title": "Galois representations from theta lifts",
+ "statement": "If the theta-lift statement $\\mathrm{TLiftK}$ of \\ref{tlift-def} holds, then $\\mathrm{Row0b}(\\mathrm{recT})$ of \\ref{row-def} holds.",
+ "proof": "A theorem of the code derives $\\mathrm{Row0b}(\\mathrm{recT})$ from two inputs: the geometric statement \\texttt{GeoOne} and $\\mathrm{TLiftK}$. The first is supplied by \\ref{geo-one}, so only $\\mathrm{TLiftK}$ remains as a hypothesis.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

@@ -65,6 +65,28 @@ greenprint tells the formats apart by itself. The LaTeX sources and the website 
 
 Everything taken from a website is cleaned before it goes on the page: scripts, event handlers, styles, images, embedded frames and outside resources are removed, and only plain text formatting, maths and links remain.
 
+## A blueprint for a Lean project that has none
+
+Some large formalisations come without a blueprint. `greenprint blueprint` writes one, in leanblueprint's LaTeX, so that the rest of greenprint (and leanblueprint itself) can use it. Its rule is that the structure comes from the Lean code and only the prose comes from a model:
+
+```sh
+greenprint blueprint skeleton.json -o blueprint/src     # Lean analysis, model calls, LaTeX
+greenprint init blueprint/src/web.tex                   # then as usual
+greenprint check && greenprint explain && greenprint build
+```
+
+The input is a *skeleton*, a JSON file that says which results deserve a node (each tied to a Lean declaration by file and line), how they group into chapters, which dependencies are known, and fragments of text that people have written about the proof, each with its source, licence and authority (`author`, `community`, `community-ai` for a write-up produced with an AI assistant, or `machine`). The format is described at the top of `greenprint/blueprint.py`; a skeleton is usually made by a short script from whatever maps of the proof exist (see `examples/riemann-hypothesis/prepare.py`).
+
+What greenprint does with it:
+
+- **Reads the Lean source** (no build needed): finds each declaration at its line, works out its full name from the enclosing namespaces, separates its statement from its proof, and looks for `sorry`, `admit`, `native_decide` and `axiom`. A declaration with any of these gets no `\leanok`.
+- **Checks the dependencies against the code.** Every result a declaration mentions is found in its text, following Lean's name resolution (namespaces, `open`, `_root_.`, projections such as `h.1`); a bare name only counts where Lean would resolve it, so `Gm` in one namespace is not taken for an unrelated `X.Gm`. Dependencies the skeleton missed are added. Links the skeleton claims but the code does not show are kept as *related* results, mentioned to the writer but not drawn as uses. Dot notation (`L.Gm` for a variable `L`) cannot be resolved without types, so a claimed link is confirmed when the code shows `.Gm`.
+- **Asks a model for the prose** of each node: an informal statement that must say exactly what the Lean statement says, and a proof sketch that follows the Lean proof, from the Lean text and the fragments about it. The Lean is authoritative: the writer is told to follow it where a text disagrees, and to list each disagreement. Texts are paraphrased, never copied.
+- **Back-checks every statement.** A second call, which sees only the Lean statement and the informal one, says whether they match. The verdict goes into the blueprint.
+- **Writes leanblueprint LaTeX** (`web.tex`, `content.tex`, one file per chapter), with `\lean`, `\leanok` and `\uses`, an introduction for each chapter, and two macros greenprint reads: `\provenance{...}` on each node (the sources its text came from, the back-check verdict, and any verification evidence the skeleton records), shown on its card as "Written from", and `\blueprintnotice{...}`, shown at the top of the page, which says that the blueprint is machine-written.
+
+`greenprint blueprint --analyse-only` stops after the Lean checks and prints what it found. The model is chosen as for `explain` (`--provider`, `--via`, `--model`). With `--answers FOLDER`, no model is called: each prompt is written to `FOLDER/prompts/<name>.md` and its answer read from `FOLDER/answers/<name>.json`, so the prompts can be answered by hand or by a model used elsewhere, and the back-check can be given to a different model from the writer. Answers are kept in `blueprint-store.json` next to the output; a rerun only asks for what is missing (`--force` rewrites answers whose prompt changed).
+
 ## Formalisation status
 
 A large formalisation is rarely finished, so the page shows where it stands, in plain words, wherever a reader might look:
@@ -220,6 +242,8 @@ Theorem-like environments (`theorem`, `lemma`, `proposition`, `corollary`, `defi
 `examples/flt-regular/` contains the blueprint of [flt-regular](https://github.com/leanprover-community/flt-regular) (Fermat's Last Theorem for regular primes), with explanations written and checked by hand. Run `greenprint build` there to produce the page; it is [published online](https://yannickmoy.github.io/greenprint/examples/flt-regular/). Its `entry` can also be set to the published blueprint, `https://leanprover-community.github.io/flt-regular/blueprint/`: the explanations are keyed by the blueprint's labels, so they work with either input.
 
 The test fixtures hold the same blueprint in both forms: its LaTeX sources (`tests/fixtures/flt-regular`, from that project, Apache 2.0, at the last commit before its blueprint folder was removed) and the website leanblueprint builds from them (`tests/fixtures/flt-regular-site`). A test checks that both give the same results, dependencies, Lean names and formalisation status.
+
+`examples/riemann-hypothesis/` is a blueprint written by `greenprint blueprint` for the Lean code of the proof of the Riemann Hypothesis announced on 20 November 2026, which has none: 107 results in 14 chapters, every statement checked against its Lean statement, with the page built from it ([online](https://yannickmoy.github.io/greenprint/examples/riemann-hypothesis/)). Its README says how it was made and from which sources.
 
 ### Example pages on GitHub Pages
 

@@ -1,0 +1,9 @@
+{
+ "title": "From counts to the window",
+ "statement": "Assume global Poitou--Tate duality (\\texttt{PoitouTateDuality}), local finiteness (\\texttt{LocalFinitenessK}) and local Tate duality (\\texttt{LocalTateDualityK}), $\\mathrm{LemmaK}(C_K)$, $\\mathrm{ThmBab}(K,401)$ for tower constants $K$, the freeness statement \\texttt{ThmBcFree}, and \\texttt{CountI}, \\texttt{CountII}, \\texttt{CountIII}, \\texttt{CountV}, \\texttt{CountZ}. Then \\texttt{VWin} holds.",
+ "proof": "\\ref{counts-joint} gives the joint window \\texttt{JointWin} at exponent $401$; \\texttt{ThmBcFree} is equivalent to the negative-part bound at that exponent; a lemma of the code combines the two into \\texttt{VWin}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

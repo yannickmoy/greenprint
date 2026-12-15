@@ -1,0 +1,10 @@
+{
+ "title": "RH from nonvanishing right of one half",
+ "statement": "Suppose $\\zeta(s)\\neq0$ for every $s\\in\\mathbb{C}$ with $\\operatorname{Re}(s)>\\tfrac12$ and $s\\neq1$. Then Mathlib's \\texttt{RiemannHypothesis} holds: every zero $s\\neq1$ of $\\zeta$ outside $\\{-2,-4,\\dots\\}$ has $\\operatorname{Re}(s)=\\tfrac12$.",
+ "proof": "Let $s$ be such a zero and compare $\\operatorname{Re}(s)$ with $\\tfrac12$. If $\\operatorname{Re}(s)>\\tfrac12$, the hypothesis is contradicted. If $\\operatorname{Re}(s)<\\tfrac12$, then $s\\neq0$ (as $\\zeta(0)=-\\tfrac12$), $1-s\\neq1$, $1-s$ is not a non-positive integer and $\\operatorname{Re}(1-s)>\\tfrac12$. The functional equation in the form\n\\[\\zeta(1-s)=2\\,(2\\pi)^{-s}\\,\\Gamma(s)\\cos\\!\\big(\\tfrac{\\pi s}{2}\\big)\\,\\zeta(s),\\]\napplied at $1-s$, expresses $\\zeta(s)$ through $\\zeta(1-s)\\neq0$ times factors $2(2\\pi)^{-(1-s)}$, $\\Gamma(1-s)$ (nonzero since $\\operatorname{Re}(1-s)>0$) and $\\cos(\\pi(1-s)/2)$; the cosine vanishes only when $s$ is a non-positive even integer, which is excluded ($s=0$ is not a zero, and the others are trivial zeros). So $\\zeta(s)\\neq0$, a contradiction. Hence $\\operatorname{Re}(s)=\\tfrac12$.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

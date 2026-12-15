@@ -1,0 +1,9 @@
+{
+ "title": "The prime-sum inequality on chained families",
+ "statement": "Recall that for a level $\\mathcal{L}$ and a notion of families with windows and a ``tied'' relation (as in \\ref{window-def}), the \\emph{Chebyshev inequality on windows} for $\\mathcal{L}$ says: for all $e_D,e_L$, all $\\varepsilon>0$ and every family $F$ of parameter $\\varepsilon$ attached to $\\mathcal{L}$ that satisfies the tied relation at all large points of its window set $W$ (with some constants $K,c,e_K,C$), there is $x_1$ such that\n\\[G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}\\quad\\text{for all }x\\ge x_1\\text{ in }W.\\]\n\nFor every level $\\mathcal{L}$, the Chebyshev inequality on windows holds for the families of type \\texttt{FamP}, with their cores, and with the tied relation \\texttt{ChainTied}.",
+ "proof": "Apply \\ref{artin-window}; its hypothesis, that the tied relation yields the constant bounds of the family core, is a lemma of the code for \\texttt{ChainTied}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

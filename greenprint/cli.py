@@ -41,6 +41,7 @@ entry = "{entry}"
 
 [project]
 # title = "..."              # defaults to the blueprint's \\title
+# main = "label"             # the main result; by default the final result with the most below it
 {repo_dir_line}
 {repo_url_line}
 {commit_line}
@@ -111,7 +112,7 @@ def load_config(path: Path) -> dict:
         entry=(bp.get("entry", "blueprint/src/web.tex") if is_site_url(bp.get("entry", ""))
                else base / bp.get("entry", "blueprint/src/web.tex")),
         bib=(base / bp["bib"]) if bp.get("bib") else None,
-        title=pr.get("title"), repo_dir=repo_dir, repo_url=web_url(pr.get("repo_url")) or None,
+        title=pr.get("title"), main=pr.get("main"), repo_dir=repo_dir, repo_url=web_url(pr.get("repo_url")) or None,
         home=pr.get("home"), dochome=pr.get("dochome"),
         commit=pr.get("commit") or (git_head(repo_dir) if repo_dir else None), commit_set=bool(pr.get("commit")),
         lean_overrides=load_links(base / pr.get("lean_links", "greenprint/lean-links.json")),
@@ -202,6 +203,11 @@ def parsed(cfg):
             sys.exit(f"Blueprint entry file not found: {cfg['entry']}")
         bp = parse_blueprint(cfg["entry"], bib=cfg["bib"])
     cfg["url_source"] = "greenprint.toml" if cfg["repo_url"] else None
+    if cfg.get("main"):
+        if cfg["main"] in bp.nodes:
+            bp.main = cfg["main"]
+        else:
+            bp.problems.append(f"main = {cfg['main']!r} in greenprint.toml is not a label of this blueprint")
     if not cfg["repo_url"] and bp.github:
         cfg["repo_url"], cfg["url_source"] = web_url(bp.github), "the blueprint's \\github"
     elif not cfg["repo_url"] and bp.source_kind != "latex":
@@ -371,6 +377,44 @@ def cmd_build(a):
     print(f"Wrote {out} ({out.stat().st_size // 1024} KB). Open it in a browser, or publish it with the blueprint.")
 
 
+def cmd_blueprint(a):
+    from .blueprint import SkeletonError, Writer, analyse, load_skeleton, write_latex
+    from .llm import FolderBackend
+    try:
+        sk = load_skeleton(Path(a.skeleton))
+        if a.lean_root:
+            sk["root"] = Path(a.lean_root).resolve()
+        decls, deps, rep = analyse(sk)
+    except (SkeletonError, OSError, ValueError, KeyError) as e:
+        raise SystemExit(f"Could not read the skeleton: {e}")
+    out = Path(a.output)
+    if a.analyse_only:
+        print("\n".join(rep.lines()))
+        return
+    if a.answers:
+        backend = checker = FolderBackend(a.answers)
+        print(f"Answers are read from {a.answers}/answers; missing prompts are written to {a.answers}/prompts.")
+    else:
+        cfg = load_config(Path(a.config)) if Path(a.config).exists() else {"provider": "auto", "via": "auto",
+                                                                           "models": {}, "cli": {}}
+        choice = choose(a.provider or cfg["provider"], a.via or cfg["via"], exes=cfg["cli"])
+        backend = checker = make_backend(choice.kind, a.model or cfg["models"].get(choice.kind), exes=cfg["cli"])
+        print(f"Using {NAMES[choice.kind]} ({choice.reason}).")
+    store = Path(a.store) if a.store else out.parent / "blueprint-store.json"
+    w = Writer(sk, store, backend, checker, force=a.force)
+    try:
+        w.run(decls, deps, rep)
+    except SkeletonError as e:
+        raise SystemExit(str(e))
+    if w.pending:
+        print(f"{len(w.pending)} prompt(s) are waiting for an answer in {a.answers}/prompts "
+              f"(answer each in {a.answers}/answers/<same name>.json, then run this again).")
+        return
+    files = write_latex(sk, decls, deps, w.store, out)
+    print("\n".join(rep.lines()))
+    print(f"Wrote {len(files)} files under {out}. Next: greenprint init {out / 'web.tex'}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="greenprint", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-c", "--config", default="greenprint.toml", help="config file (default: greenprint.toml)")
@@ -406,6 +450,20 @@ def main(argv=None):
     p.add_argument("-o", "--output")
     p.add_argument("--refresh", action="store_true", help="ignore the existing links file and search again")
     p.set_defaults(f=cmd_links)
+    p = sub.add_parser("blueprint", help="write a leanblueprint blueprint for a Lean project, from a skeleton")
+    p.add_argument("skeleton", help="skeleton JSON: nodes tied to Lean declarations, edges, texts (see README)")
+    p.add_argument("-o", "--output", default="blueprint/src", help="folder for the LaTeX (default blueprint/src)")
+    p.add_argument("--lean-root", help="the Lean project's folder, if not the one the skeleton names")
+    p.add_argument("--store", help="where to keep the model's answers (default: next to the output)")
+    p.add_argument("--answers", help="read answers from this folder instead of calling a model; "
+                                     "missing prompts are written to its prompts/ subfolder")
+    p.add_argument("--analyse-only", action="store_true", help="only check the skeleton against the Lean code")
+    p.add_argument("--provider", choices=["auto", "claude", "codex"])
+    p.add_argument("--via", choices=["auto", "api", "cli"])
+    p.add_argument("--model")
+    p.add_argument("--force", action="store_true", help="rewrite answers whose prompt changed")
+    p.set_defaults(f=cmd_blueprint)
+
     p = sub.add_parser("build", parents=[common], help="write the HTML page")
     p.add_argument("-o", "--output")
     p.add_argument("--explanations", help="explanations file to use instead of the one greenprint.toml names")

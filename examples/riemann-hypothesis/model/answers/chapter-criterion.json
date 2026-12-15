@@ -1,0 +1,3 @@
+{
+ "intro": "A localised form of Landau's theorem: if the prime sum of a positive family stays below $Cy^\\theta$ on arbitrarily late windows $[Y,Y^{1+\\delta}]$, no $L$-function of the family vanishes right of $\\theta$ (\\ref{landau}). The proof compares high derivatives of the transform at a point near the nearest pole, which the window bound controls from above, with the growth that the pole forces (\\ref{oscillation}); the positivity of residues at real points is what lets a one-sided bound suffice. \\ref{form-b} applies the criterion to levels. The author describes the final estimate as a smoothed positivity statement obtained by iterating Parseval."
+}

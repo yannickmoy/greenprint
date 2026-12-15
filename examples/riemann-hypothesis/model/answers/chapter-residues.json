@@ -1,0 +1,3 @@
+{
+ "intro": "The Laplace transform of the family sum $u\\mapsto G_F(e^u)$ is meromorphic in $\\operatorname{Re}s>0$ with simple poles exactly at the zeros of the $L$-functions of the family (or of their conjugates), with residues that do not cancel because the weights are positive (\\ref{pole}). This is the bridge from prime sums to zeros."
+}

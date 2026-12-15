@@ -1,0 +1,10 @@
+{
+ "title": "A nonempty definite-side record",
+ "statement": "Assume \\texttt{UnitaryGroupThirdPlaceHypotheses}, \\texttt{ThetaLocalInputs}, \\texttt{ThetaIntegralsAgree}, \\texttt{LocalMatching}, \\texttt{CovolumeBoundOfX} and $\\mathrm{RecTExists}$, and assume that for every real $c$ the slot norm condition for ``\\texttt{Closed} $\\mathcal{C}$ \\texttt{BoundAtTwoThreeFamilyFonAlt}'' holds on the data linked at the parameter of dependence $c$. Then the type of hypothesis records $\\mathrm{HypsAlt}(\\mathrm{S0.NL},\\mathrm{DefiniteSideCondition})$ is nonempty.",
+ "proof": "Build a record field by field. Separation of functionals comes from the unramified Howe duality and the convergence of the Siegel--Weil integral; rationality of the rows from the assembly of test vectors; the fit of constant functions from the Fourier-coefficient grid; then the evaluation grid, the linked bundles, and the remaining fields from the packages and the covolume bound, with a single threshold taken as the maximum of two thresholds.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,10 @@
+{
+ "title": "The window from three automorphic inputs",
+ "statement": "Assume the open-image record \\texttt{OpenImageCondition}, isobaric base change \\texttt{BaseChangeIsobaricN}, and $\\mathrm{RowT}$ (the Galois row $\\mathrm{Row0b}(\\mathrm{IsRecT})$). Then \\texttt{VWin} holds.",
+ "proof": "Apply \\ref{depth-window}, adding the CM inputs on abelian varieties, which a lemma of the code derives from the open-image record.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

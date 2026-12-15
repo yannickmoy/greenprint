@@ -1,0 +1,10 @@
+{
+ "title": "RH from the nonvanishing of all L-functions",
+ "statement": "Assume that for every $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$ one has $L(s,\\chi)\\neq0$ unless $\\chi=1$ and $s=1$ (the proposition \\texttt{EveryCharacter}). Then Mathlib's \\texttt{RiemannHypothesis} holds.",
+ "proof": "By \\ref{rh-right} it suffices to show $\\zeta(s)\\neq0$ when $\\operatorname{Re}(s)>\\tfrac12$ and $s\\neq1$. Apply the hypothesis with $N=1$ and $\\chi$ the unique character modulo $1$, using $s\\neq1$ for the side condition; Mathlib identifies the $L$-function of this character with $\\zeta$.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

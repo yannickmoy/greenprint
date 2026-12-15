@@ -1,0 +1,9 @@
+{
+ "title": "Controlling the local divisibility loss",
+ "statement": "Let $\\varepsilon>0$ and let $F$ be a family of type \\texttt{FamP} with parameter $\\varepsilon$ whose core satisfies \\texttt{HypV}, which satisfies the link \\texttt{LinkN} and the rank equality \\texttt{SmallLevelRankEq}. Then $F$ satisfies the divisibility bound \\texttt{DIVinN} (for some constant and threshold).",
+ "proof": "Take the thresholds of the three hypotheses and one beyond which $(\\log x)^2\\le x^\\varepsilon$. At a point $x$ beyond all of them and an index $i$, \\texttt{HypV} gives the bound \\texttt{VVle} for the host; \\ref{vv-sum} turns it into finiteness of the relevant Tate--Shafarevich lengths and a bound on the summed local losses. With the constant $|C|+1$, $C$ being the constant of \\texttt{LinkN}, a local lemma of the code then gives the divisibility bound at $(x,i)$ from \\texttt{LinkN}, this bound, the rank equality, and the inequality $(\\log x)^2\\le x^\\varepsilon$ (after rewriting the scale and parameter of the family at $x$).",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

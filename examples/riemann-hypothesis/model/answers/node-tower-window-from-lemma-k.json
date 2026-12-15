@@ -1,0 +1,9 @@
+{
+ "title": "Tower constants from duality",
+ "statement": "Assume global Poitou--Tate duality (\\texttt{PoitouTateDuality}), local finiteness (\\texttt{LocalFinitenessK}) and local Tate duality (\\texttt{LocalTateDualityK}), the Ferrero--Washington statement, and that $\\mathrm{LemmaK}(C_K)$ holds for some $C_K$. Then there are tower constants $K$ (\\texttt{BConst}) such that $\\mathrm{ThmBab}(K,C_t)$ holds for every $C_t\\ge1$.",
+ "proof": "The duality statements give the tower bound \\texttt{ABound} for every tower by \\ref{tower-bound-from-rank}. Together with Ferrero--Washington, this yields the inputs \\texttt{FixedIn} (fixed odd primes) and \\texttt{TwoIn} (two-adic bases), and \\ref{tower-window-constants} concludes.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,3 @@
+{
+ "intro": "This chapter turns arithmetic information into the bound on the prime sum. A finite Fourier argument on a group of characters (\\ref{ch-core}) and a bound for a geometric discrepancy at each index (\\ref{ch-top}) give $G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}$ for large $x$ (\\ref{core-gm}), once the host data at $x$ satisfy the attachment and core conditions; \\ref{artin-window} and \\ref{prime-bound} package this for the families used later. The square root comes from balancing two costs in the discrepancy, one growing like $x/m$ and one like $m$. The author's note mentions an integral structure glued across Hecke characters, a relative trace formula and a Cauchy--Schwarz step at this point."
+}

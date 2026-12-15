@@ -1,0 +1,9 @@
+{
+ "title": "Power windows exclude zeros",
+ "statement": "A \\emph{character family} $F$ is a finite set of indices $i$, each with a modulus $N_i\\ge1$, a Dirichlet character $\\chi_i$ modulo $N_i$ and a weight $a_i>0$, such that $\\chi_i\\neq1$ unless $N_i=1$. Its prime sum is $G_F(y)=\\sum_i a_i\\operatorname{Re}G_{\\chi_i}(y)$, where $G_\\chi$ is the centred sum $\\sum_{n\\le y}\\Lambda(n)\\chi(n)(y/n-1)$ completed by its main term ($-y\\log y+(1+\\gamma)y$ for the trivial character, $+\\,y\\,L'(1,\\chi)/L(1,\\chi)$ otherwise).\n\nLet $F$ be a character family, $0<\\theta<1$, $\\delta>0$ and $C\\in\\mathbb{R}$. Suppose that for every $Y_0$ there is $Y\\ge Y_0$ with $G_F(y)\\le C\\,y^\\theta$ for all $y\\in[Y,Y^{1+\\delta}]$. Then $L(s,\\chi_i)\\neq0$ for every $i$ and every $s$ with $\\operatorname{Re}s>\\theta$.",
+ "proof": "Such a one-sided bound on arbitrarily late windows implies the integrated window hypothesis of \\ref{landau-lemma} (with $R$ a multiple of $y^\\theta$, the weighted integral over $[Y,Y^{1+\\delta}]$ grows only like $\\log Y$, hence is eventually below $Y^\\eta$); then apply \\ref{landau-lemma}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

@@ -167,6 +167,36 @@ class CodexCLI(_CLI):
         return text
 
 
+# ------------------------------------------------------------ by hand
+class Pending(Exception):
+    """The answer to a prompt is not in the answers folder yet."""
+
+
+class FolderBackend:
+    """Answers come from files, for working without a model or with a model used by hand.
+
+    Each prompt is written to ``<folder>/prompts/<key>.md`` (system message first); its answer is
+    read from ``<folder>/answers/<key>.json`` (or ``.txt``). A missing answer raises ``Pending``,
+    after the prompt is written, so a run can collect every missing prompt and stop."""
+
+    def __init__(self, folder: str | Path):
+        self.folder = Path(folder)
+        self.waiting: list[str] = []
+
+    def complete(self, system: str, user: str, max_tokens: int | None = None, key: str | None = None) -> str:
+        import hashlib
+        key = key or hashlib.sha256((system + "\0" + user).encode()).hexdigest()[:16]
+        for ext in (".json", ".txt"):
+            ans = self.folder / "answers" / (key + ext)
+            if ans.exists():
+                return ans.read_text(encoding="utf-8")
+        p = self.folder / "prompts" / (key + ".md")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(f"<!-- system -->\n{system}\n\n<!-- prompt -->\n{user}\n", encoding="utf-8")
+        self.waiting.append(key)
+        raise Pending(key)
+
+
 # ------------------------------------------------------------- selection
 @dataclass
 class Choice:

@@ -1,0 +1,9 @@
+{
+ "title": "The bound for the reference layer",
+ "statement": "If \\texttt{LiteratureRankNHypothesis} holds, then $\\mathrm{LemmaK}(C_K)$ holds for some $C_K$.\n\nIn outline, $\\mathrm{LemmaK}(C_K)$ says: for every prime $\\ell$, every totally complex number field $L$ containing a primitive $\\ell$-th root of unity, or a primitive fourth root of unity if $\\ell=2$ (\\texttt{HasMuQ}), every algebraic closure, every local datum and every twist $e\\ge1$, the group $H^2$ of $\\mathbb{Z}_\\ell(e+1)$ is finite and\n\\[\\log\\bigl|H^2\\bigr|\\le\\exp\\Bigl((2e\\,[L:\\mathbb{Q}])^{C_K}\\,\\log\\bigl(2\\,|\\mathrm{disc}\\,L|\\bigr)\\Bigr).\\]",
+ "proof": "A reduction of the code from the rank-$N$ package, applied with an estimate for the rank of odd-degree integral homology.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

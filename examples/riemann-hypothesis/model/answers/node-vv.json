@@ -1,0 +1,9 @@
+{
+ "title": "Weighted lengths of local--global kernels",
+ "statement": "Let $E$ be a number field, $t\\in\\mathbb{N}$ and $B\\in\\mathbb{R}$. $\\mathrm{VVle}(E,t,B)$ is the proposition: for every algebraic closure $\\Omega$ of $E$ and every choice $\\ell\\mapsto\\mathrm{ld}_\\ell$ of local data (\\texttt{LData}) for the primes $\\ell$,\n\\begin{enumerate}\n\\item for every prime $\\ell$ and every $e$ with $0<e<t$, the length $\\mathrm{sha}(\\mathrm{ld}_\\ell,e)$ (a Tate--Shafarevich-type length, an extended natural number) is finite;\n\\item for every finite set $S$ of primes,\n\\[\\sum_{\\ell\\in S}\\log\\ell\\sum_{1\\le e<t}\\mathrm{sha}(\\mathrm{ld}_\\ell,e)\\le B.\\]\n\\end{enumerate}",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

@@ -1,0 +1,10 @@
+{
+ "title": "The window from four inputs",
+ "statement": "Assume \\texttt{OpenImageCondition}, \\texttt{BaseChangeIsobaricN}, $\\mathrm{RowT}$ and the CM hypothesis \\texttt{LiteratureCMHypothesis} (a record of statements on abelian varieties with complex multiplication). Then \\texttt{VWin} holds.",
+ "proof": "Form the rank-$N$ package \\texttt{LiteratureRankNHypothesis} from local inputs, automorphic inputs and Galois-cohomological inputs (each derived from the hypotheses by lemmas of the code) and the CM hypothesis, and apply \\ref{lit-window}.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

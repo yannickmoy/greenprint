@@ -1,0 +1,9 @@
+{
+ "title": "Inside the exceptional set",
+ "statement": "If \\texttt{CountII}, \\texttt{CountV}, \\texttt{CountVs} and \\texttt{CountIV} hold, then \\texttt{SumIn} holds.\n\nIn outline (the atlas's description), for a fixed character, exceptional coefficient prime and layer index, the positive-part sum at that prime is at most $(Nt)^C+C\\,B$ when the fixed layer has budget $B$.",
+ "proof": "Take the constants $C_2,C_5,C_6$ of cases II, V and Vs for the character and $C_4$ of case IV for the prime and layer, and let $C_m=\\max(C_2,C_5,C_6)$. The constant $C_4+2C_m+9+\\ell N$ works: twist one is handled by cases V and Vs according to the threshold, higher twists by case II or, in the odd-order branch, by case IV with the layer bound.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

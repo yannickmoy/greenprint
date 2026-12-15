@@ -1,0 +1,9 @@
+{
+ "title": "Assembling the cyclic levels",
+ "statement": "Let $Q$ be a property of primitive characters and $\\lambda>1$. Suppose that for every primitive $\\psi$ with $Q(\\psi)$, the cyclic level of $\\psi$ satisfies the Chebyshev inequality on windows (for given families, cores and tied relation), the analytic criterion \\texttt{FormB}, and the Chebyshev inequality at window scale $\\lambda$ of \\ref{window-def}. Then $L(s,\\psi)\\neq0$ for every primitive $\\psi$ with $Q(\\psi)$ and every $s$ with $\\operatorname{Re}s>\\tfrac12$.",
+ "proof": "A primitive character belongs to its own cyclic level, so \\ref{tied} applies with that level and $\\lambda$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

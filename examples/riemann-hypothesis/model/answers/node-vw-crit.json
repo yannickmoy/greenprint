@@ -1,0 +1,9 @@
+{
+ "title": "Reflecting a zero of a primitive L-function",
+ "statement": "Assume \\texttt{EveryCharacter} (for all $N\\ge1$, $\\chi$ modulo $N$ and $\\operatorname{Re}(s)>\\tfrac12$: $L(s,\\chi)\\neq0$ unless $\\chi=1$ and $s=1$). Let $\\chi$ be a primitive Dirichlet character modulo $N\\ge1$ and $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$. Then $\\operatorname{Re}(s)=\\tfrac12$.",
+ "proof": "Suppose not. If $\\operatorname{Re}(s)>\\tfrac12$, the hypothesis applied to $\\chi$ at $s$ (with $s\\neq1$) is contradicted. If $\\operatorname{Re}(s)<\\tfrac12$: writing $L(s,\\chi)=\\Lambda(s,\\chi)/\\gamma_\\chi(s)$ with the completed $L$-function $\\Lambda$ and the gamma factor $\\gamma_\\chi$, which does not vanish for $\\operatorname{Re}(s)>0$ by \\ref{gamma}, we get $\\Lambda(s,\\chi)=0$. The functional equation for primitive characters relates $\\Lambda(1-s,\\chi^{-1})$ to $\\Lambda(s,\\chi)$ by a nonzero factor, so $\\Lambda(1-s,\\chi^{-1})=0$ and hence $L(1-s,\\chi^{-1})=0$ (note $\\chi^{-1}$ is primitive, with the same conductor). Since $\\operatorname{Re}(1-s)>\\tfrac12$ and $1-s\\neq1$, this contradicts the hypothesis applied to $\\chi^{-1}$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

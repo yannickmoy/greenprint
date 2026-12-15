@@ -1,0 +1,10 @@
+{
+ "title": "The window from the Galois row",
+ "statement": "If the Galois row $\\mathrm{Row0b}(\\mathrm{IsRecT})$ (\\ref{row-def}) holds, then \\texttt{VWin} holds (\\ref{vwin-def}).",
+ "proof": "Apply \\ref{window-inputs} to the open-image record made from the row, the base-change theorem \\texttt{BaseChangeIsobaricN} (a theorem of the code), and the row itself.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

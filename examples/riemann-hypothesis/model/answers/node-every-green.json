@@ -1,0 +1,10 @@
+{
+ "title": "Every character from three inputs",
+ "statement": "Assume:\n\\begin{enumerate}\n\\item the proposition \\texttt{Green}, a statement about the cuspidal characters of $\\mathrm{GL}_d(\\mathbb{F}_g)$ for primes $g$: they are parametrised, injectively and exhaustively, by prime labels (monic irreducible polynomials over $\\mathbb{F}_g$ of degree $d$ with nonzero constant term), with the classical degree $\\prod_{i=1}^{d-1}(g^i-1)$;\n\\item the window property \\texttt{VWin} of \\ref{vwin-def} for every primitive Dirichlet character;\n\\item that the type of hypothesis records \\texttt{HypsAlt}, for the family condition ``\\texttt{Closed} $\\mathcal{C}$ with the bound \\texttt{LinkN}'' and the definite-side condition \\texttt{DefiniteSideCondition}, is nonempty.\n\\end{enumerate}\nThen \\texttt{EveryCharacter} holds: for all $N\\ge1$, all Dirichlet characters $\\chi$ modulo $N$ and all $s$ with $\\operatorname{Re}(s)>\\tfrac12$, $L(s,\\chi)\\neq0$ unless $\\chi=1$ and $s=1$.",
+ "proof": "\\ref{zero-green} turns the three inputs into \\texttt{ZeroFreeAll}: $L(s,\\psi)\\neq0$ for every primitive $\\psi$ and $\\operatorname{Re}(s)>\\tfrac12$. Then \\ref{imprimitive} extends this to all characters.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

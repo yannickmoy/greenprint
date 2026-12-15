@@ -1,0 +1,9 @@
+{
+ "title": "Critical line for primitive characters",
+ "statement": "Let $N\\ge1$, let $\\chi$ be a primitive Dirichlet character modulo $N$, and let $s\\in\\mathbb{C}$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$. Then $\\operatorname{Re}(s)=\\tfrac12$.",
+ "proof": "Apply \\ref{vw-crit}, which reflects a zero through the functional equation of a primitive $L$-function, to the nonvanishing right of $\\tfrac12$ given by \\ref{all-chi}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

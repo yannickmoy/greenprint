@@ -1,0 +1,9 @@
+{
+ "title": "The first moment, computed",
+ "statement": "$\\displaystyle\\lim_{U\\to\\infty}\\int_1^U\\frac{\\psi(u)-u}{u^2}\\,du=-1-\\gamma$ (\\ref{moment-target}).",
+ "proof": "Let $r(t)=\\psi(t)-t$. By \\ref{moment-majorant} at the modulus one, $|r(t)|\\le Kt/\\log^2t$ for large $t$. For real $\\sigma>1$, partial summation and the Dirichlet series of $\\Lambda$ give\n\\[\\sigma\\int_1^\\infty r(t)\\,t^{-\\sigma-1}\\,dt=-\\Bigl(\\frac{\\zeta'(\\sigma)}{\\zeta(\\sigma)}+\\frac1{\\sigma-1}\\Bigr)-1.\\]\nAs $\\sigma\\to1^+$, the left side tends to $\\int_1^\\infty r(t)\\,t^{-2}\\,dt$ by \\ref{moment-dominated}, and the right side tends to $-\\gamma-1$ by \\ref{moment-laurent}. The improper integral thus equals $-1-\\gamma$, and it is the limit of the truncated integrals because the integrand is integrable.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

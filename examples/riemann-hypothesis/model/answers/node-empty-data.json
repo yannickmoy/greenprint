@@ -1,0 +1,9 @@
+{
+ "title": "A constant period weight",
+ "statement": "Consider the data of the code: a base $B$, the successive packages up to a ``real pack'' $W$ satisfying all family conditions (\\texttt{AllFamilyConditions}), a word $u$, and a geometric family $a$ for $W$ and $u$ that satisfies \\texttt{Is} and \\texttt{True}. For every index $j$ with $j+2\\le m$ (the rank $m$ of $B$) there is a nonzero complex number $v$ such that, for every $t$, every quadratic extension datum $J$ for $a$ and $t$ that \\texttt{Reads}, and every $\\alpha$,\n\\[\\mathrm{volLev}\\bigl(\\mathrm{vol}_j,\\,U_j(\\iota_j\\alpha)\\bigr)\\cdot\\mathrm{wt}_j(\\alpha)=v,\\]\nwhere $\\mathrm{volLev}$ is the volume of a level subgroup for the measure of the $j$-th stage and $\\mathrm{wt}_j$ the weight of $J$.",
+ "proof": "A geometric step of the code provides a subgroup $U_p$ attached to the stage $j$. For every admissible $J$ and $\\alpha$, the level subgroup $U_j(\\iota_j\\alpha)$ and $U_p$ are compared through a relative index that factors as a product over places; the representatives of the unitary double cosets and the archimedean volume computation then show that the product of the volume and the weight equals the volume of $U_p$, and that both factors are nonzero. If some admissible $J$ with a nonempty character set exists, $v=\\mathrm{volLev}(\\mathrm{vol}_j,U_p)$ works and is nonzero. If none exists, the statement is vacuous and the proof takes $v=1$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

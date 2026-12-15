@@ -1,0 +1,9 @@
+{
+ "title": "From the half-plane to the strip",
+ "statement": "Assume that for every $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$ and ($\\chi\\neq1$ or $s\\neq1$), $L(s,\\chi)\\neq0$. Then for every $N\\ge1$, every $\\chi$ modulo $N$ and every $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$, one has $\\operatorname{Re}(s)=\\tfrac12$.",
+ "proof": "Let $s$ be such a zero. If $\\operatorname{Re}(s)>\\tfrac12$, the hypothesis is contradicted directly (here $s\\neq1$). If $\\operatorname{Re}(s)<\\tfrac12$: by \\ref{prim-zero} the $L$-function of the primitive character $\\chi^*$ inducing $\\chi$ also vanishes at $s$ (the Euler factors removed by passing to $\\chi^*$ do not vanish for $\\operatorname{Re}(s)>0$); by \\ref{prim-reflect}, $L(1-s,(\\chi^*)^{-1})=0$. As $\\operatorname{Re}(1-s)>\\tfrac12$ and $1-s\\neq1$, this contradicts the hypothesis at the conductor of $\\chi$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,10 @@
+{
+ "title": "Seven inputs for every character",
+ "statement": "Assume: the unitary-group package \\texttt{UnitaryGroupThirdPlaceHypotheses} ($P$), the local theta package \\texttt{ThetaLocalInputs} ($F$), \\texttt{ThetaIntegralsAgree}, \\texttt{LocalMatching}, the covolume bound \\texttt{CovolumeBoundOfX}, $\\mathrm{RecTExists}$, and the window property \\texttt{VWin}. Then \\texttt{EveryCharacter} holds.",
+ "proof": "Apply \\ref{every-green}. Its first input, \\texttt{Green}, comes from \\ref{green} applied to the regular-character field of $P$; its second is \\texttt{VWin}; its third, a nonempty type of hypothesis records, is \\ref{definite} applied to the first six inputs and to the bounds at $2$ and $3$, which \\ref{linked-two-three} provides at every parameter (using the field \\texttt{nLink} of $P$).",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

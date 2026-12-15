@@ -1,0 +1,113 @@
+{
+ "nodes": {
+  "stmt-zeta": {
+   "t": "The Riemann Hypothesis, written out in full",
+   "lay": "This names a statement, the famous <b>Riemann Hypothesis</b>: whenever the {{zeta|Riemann zeta function}} equals zero at a {{complex_number|complex number}} $s$, then $s$ has {{real_part|real part}} exactly $\\tfrac12$, unless $s$ is one of the well-understood {{trivial_zero|trivial zeros}} $-2, -4, -6, \\dots$ (the point $s=1$ is also set aside). For example, one zero lies near $\\tfrac12 + 14.13\\,i$, which fits the pattern; the definition only spells out what the hypothesis says and does not claim that it is true.",
+   "idea": null,
+   "src": "a988fc2dda16",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "304a3448837c"
+  },
+  "stmt-right": {
+   "t": "No zeros right of the one-half line",
+   "lay": "This names a statement, without claiming it is true: no {{dirichlet_l_function|Dirichlet L-function}} $L(s,\\chi)$ (a function of a {{complex_number|complex number}} $s$, built from a repeating pattern of numbers $\\chi$ called a {{dirichlet_character|Dirichlet character}}) ever equals zero when the {{real_part|real part}} of $s$ is greater than $\\tfrac12$, leaving aside only the point $s=1$ for the simplest (“trivial”) patterns, where the function blows up to infinity. For example, the simplest pattern of all, $1,1,1,\\dots$, gives the famous {{riemann_zeta|Riemann zeta function}}, and the statement for all patterns together is a form of the {{grh|generalised Riemann hypothesis}}, a famous unsolved problem.",
+   "idea": null,
+   "src": "7b46b2ebef5d",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "a18f92e51bec"
+  },
+  "stmt-strip": {
+   "t": "The generalised Riemann hypothesis, as a precise statement",
+   "lay": "This gives a name to a famous claim, without asserting that it is true. Each {{dirichlet_character|Dirichlet character}} $\\chi$ (a repeating pattern of numbers attached to the integers, compatible with multiplication) has an {{l_function|L-function}} $L(s,\\chi)$, and the claim is that whenever this function equals zero at a {{complex_number|complex number}} $s$ whose {{real_part|real part}} is strictly between $0$ and $1$, that real part is exactly $\\tfrac12$. For example, when $N=1$ the function is the {{riemann_zeta|Riemann zeta function}} and the claim is the well-known <b>Riemann hypothesis</b>; here the same is asked for every $N\\ge 1$ and every character, with no exceptions.",
+   "idea": null,
+   "src": "3135dbb38007",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "3fb0db072167"
+  },
+  "stmt-prim": {
+   "t": "The Riemann Hypothesis for primitive Dirichlet characters",
+   "lay": "This gives a name to a precise statement, without claiming that it is true: a version of the <b>Generalised Riemann Hypothesis</b>, a famous unsolved problem. A {{dirichlet_character|Dirichlet character}} is a repeating pattern of numbers that respects multiplication, such as $1, 0, -1, 0, 1, 0, -1, 0, \\dots$, and it is {{primitive_character|primitive}} if it does not come from a pattern with a shorter natural period; each one has an {{l_function|L-function}}, which for this example begins $1-\\frac{1}{3^s}+\\frac{1}{5^s}-\\frac{1}{7^s}+\\cdots$. The statement says that whenever such a function equals zero at a {{complex_number|complex number}} $s$ whose {{real_part|real part}} is strictly between $0$ and $1$, that real part is exactly $\\tfrac12$, so all these zeros lie on one vertical line.",
+   "idea": null,
+   "src": "0058b542bc78",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "eeaf97f5b254"
+  },
+  "rh-right": {
+   "t": "Checking one side is enough",
+   "lay": "The {{zeta|zeta function}} $\\zeta(s)$ takes a {{complex_number|complex number}} $s$ as input and returns another, and the {{riemann_hypothesis|Riemann Hypothesis}} says that, apart from the {{trivial_zeros|trivial zeros}} at $-2,-4,-6,\\dots$, it equals zero only at points whose {{real_part|real part}} is exactly $\\tfrac12$. This lemma says you only need to look to the right of that line: if $\\zeta$ is never zero at points with real part greater than $\\tfrac12$ (setting aside the special point $s=1$), then the whole Riemann Hypothesis follows.",
+   "idea": "The key is a mirror-like rule, the {{functional_equation|functional equation}}, which links the value of $\\zeta$ at $s$ to its value at $1-s$; for example, a point with real part $0.3$ is paired with one with real part $0.7$. Suppose there were a zero, not one of the trivial ones, with real part less than $\\tfrac12$. Its partner $1-s$ has real part greater than $\\tfrac12$, so by assumption $\\zeta(1-s)\\neq0$. The rule writes $\\zeta(s)$ as $\\zeta(1-s)$ times some explicit factors, and here these could vanish only when $s$ is $0,-2,-4,\\dots$; but $\\zeta(0)=-\\tfrac12$ is not zero, and the other points are the trivial zeros already set aside. So $\\zeta(s)$ would be a product of nonzero numbers, a contradiction, and since zeros on the right are ruled out by assumption, the real part must be exactly $\\tfrac12$.",
+   "src": "62a9c5d636f2",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "ff9b714dc1b8"
+  },
+  "gamma": {
+   "t": "The gamma factor is never zero here",
+   "lay": "Every {{dirichlet_character|Dirichlet character}} $\\chi$ (a repeating pattern of numbers that respects multiplication) comes with a companion function called its {{gamma_factor|gamma factor}}, built from $\\pi$ and the {{gamma_function|Gamma function}}, which extends factorials beyond whole numbers. This lemma says that at any {{complex_number|complex number}} $s$ whose {{real_part|real part}} is positive, the gamma factor is not zero, so it is always safe to divide by it there; for example, for an even character at $s=2$ it equals $\\pi^{-1}\\Gamma(1)=1/\\pi$.",
+   "idea": "There are two cases, depending on the {{parity|parity}} of the character: even if $\\chi(-1)=1$, odd if $\\chi(-1)=-1$. In the even case the gamma factor is $\\Gamma_{\\mathbb{R}}(s)$, and in the odd case it is $\\Gamma_{\\mathbb{R}}(s+1)$, where $\\Gamma_{\\mathbb{R}}(s)=\\pi^{-s/2}\\,\\Gamma(s/2)$. Since $s$ has positive real part, so does $s+1$, so in both cases we feed $\\Gamma_{\\mathbb{R}}$ a number with positive real part. The proof then uses the known fact that $\\Gamma_{\\mathbb{R}}$ has no zeros there: a power of $\\pi$ is never zero, and neither is the Gamma function at such points.",
+   "src": "9d538fdd2367",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "309f7b69d44b"
+  },
+  "prim-reflect": {
+   "t": "Zeros in the strip come in mirrored pairs",
+   "lay": "A {{dirichlet_character|Dirichlet character}} $\\psi$ is a repeating pattern of numbers that respects multiplication, and it has an associated function $L(s,\\psi)$, its {{l_function|L-function}}, whose input $s$ is a {{complex_number|complex number}}. The lemma says that if $\\psi$ is {{primitive_character|primitive}} and $L(s,\\psi)=0$ at a point $s$ in the {{critical_strip|critical strip}} (real part strictly between $0$ and $1$), then the L-function of the inverse character $\\psi^{-1}$ is zero at $1-s$: for example, a zero with real part $0.3$ gives a partner zero with real part $0.7$.",
+   "idea": "Multiplying an L-function by a suitable {{gamma_factor|gamma factor}} gives a <em>completed</em> version with a neat symmetry, called the {{functional_equation|functional equation}}. Since $L(s,\\psi)$ is the completed function divided by the gamma factor, and that factor is not zero when the real part of $s$ is positive, a zero of $L(s,\\psi)$ must come from a zero of the completed function. The inverse character $\\psi^{-1}$ is also primitive, so the symmetry applies: its completed function at $1-s$ is a multiple of the completed function of $\\psi$ at $s$, and a multiple of zero is zero. Dividing by the gamma factor at $1-s$, which is allowed because $1-s\\neq 0$, gives $L(1-s,\\psi^{-1})=0$.",
+   "src": "e3d8b8377147",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "ee935db8f34b"
+  },
+  "alternate-rh": {
+   "t": "A second route to the Riemann Hypothesis",
+   "lay": "The {{riemann_hypothesis|Riemann Hypothesis}} says that every zero of the {{zeta|Riemann zeta function}} $\\zeta(s)$, apart from the well-understood {{trivial_zero|trivial zeros}} at $-2,-4,-6,\\dots$, has {{real_part|real part}} exactly $\\tfrac12$. This lemma says: <em>if</em> we assume that zeta and all its close relatives, the {{l_function|Dirichlet L-functions}} $L(s,\\chi)$, are never zero when the real part of $s$ is greater than $\\tfrac12$ (setting aside the special point $s=1$ for the {{trivial_character|trivial character}}), then the Riemann Hypothesis follows.",
+   "idea": "Suppose a non-trivial zero $s$ had real part different from $\\tfrac12$. If it lay to the right of $\\tfrac12$, it would contradict the assumption at once, because zeta is itself one of the L-functions covered (the one for the {{dirichlet_character|character}} modulo $1$). If it lay to the left, we use a mirror: the {{completed_zeta|completed zeta function}}, which is zeta multiplied by an extra {{gamma_factor|Gamma factor}}, takes the same value at $s$ and at $1-s$, so a zero on the left is reflected to a zero of zeta on the right, which is again forbidden. The only way to escape the mirror is for the Gamma factor to misbehave at $s$, and that happens only at $s=0$ or at the trivial zeros, both of which are ruled out. The blueprint notes that this is an alternative argument, not the one its main theorems use.",
+   "src": "8fcff6b5011e",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "d3e540d08cb7"
+  },
+  "factor": {
+   "t": "Euler factors are never zero",
+   "lay": "A {{dirichlet_character|Dirichlet character}} $\\psi$ is a repeating rule that gives each whole number a value, which is either $0$ or a {{complex_number|complex number}} of size exactly $1$. For each prime $p$, the lemma looks at the {{euler_factor|Euler factor}} $1-\\psi(p)\\,p^{-s}$ and says it is never zero, as long as the {{real_part|real part}} of $s$ is positive. For example, with $p=2$, $s=1$ and $\\psi(2)=-1$, the factor is $1+\\frac12=\\frac32$.",
+   "idea": "The only way $1-\\psi(p)\\,p^{-s}$ could be zero is if $\\psi(p)\\,p^{-s}$ were exactly $1$, so it is enough to show that this product is too small. The {{absolute_value|size}} of $\\psi(p)$ is at most $1$. The size of $p^{-s}$ is $p^{-\\operatorname{Re}(s)}$, which is less than $1$ because $p$ is at least $2$ and $\\operatorname{Re}(s)$ is positive. Multiplying the two gives a number of size strictly less than $1$, which therefore cannot equal $1$. So the factor is not zero.",
+   "src": "9b61c0962b30",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "29696fdabae8"
+  },
+  "imprimitive": {
+   "t": "Zero-free for primitive characters means for all",
+   "lay": "A {{dirichlet_character|Dirichlet character}} is a repeating pattern of numbers attached to the integers, and each one has an {{l_function|L-function}}, a function of a complex number $s$; the {{primitive_character|primitive}} characters are the basic patterns that do not come from a pattern with a shorter period. The lemma says that <em>if</em> no primitive character's L-function is ever zero when the real part of $s$ is greater than $\\tfrac12$ (an assumption here, not something this lemma proves), then the same holds for every character, leaving aside only the point $s=1$ for the {{trivial_character|trivial characters}}, the simplest patterns, whose values are only $0$ and $1$.",
+   "idea": "Every character $\\chi$ modulo $N$ comes from a unique primitive character $\\chi^*$, much as a repeating pattern can be traced back to its most basic version. Their L-functions differ only by finitely many correction factors, called {{euler_factor|Euler factors}}: one factor $1-\\chi^*(p)p^{-s}$ for each prime $p$ dividing $N$. The L-function of $\\chi^*$ is not zero, by assumption. No correction factor is zero either: $\\chi^*(p)$ has size at most $1$ and $p^{-s}$ has size less than $1$, so their product has size less than $1$ and cannot equal $1$. A product of finitely many nonzero numbers is nonzero, so the L-function of $\\chi$ is not zero; the excluded case, $s=1$ with a trivial character, is set aside because the formula linking the two L-functions is not applied there.",
+   "src": "75aed9c1cef2",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "df6f7e3aa3c6"
+  }
+ },
+ "glossary": {},
+ "terms": {
+  "zeta": "Riemann zeta function",
+  "complex_number": "complex number",
+  "real_part": "real part",
+  "trivial_zero": "trivial zeros",
+  "dirichlet_l_function": "Dirichlet L-function",
+  "dirichlet_character": "Dirichlet character",
+  "riemann_zeta": "Riemann zeta function",
+  "grh": "Generalised Riemann hypothesis",
+  "l_function": "L-function",
+  "primitive_character": "Primitive character",
+  "riemann_hypothesis": "Riemann Hypothesis",
+  "trivial_zeros": "Trivial zeros",
+  "functional_equation": "Functional equation",
+  "gamma_factor": "gamma factor",
+  "gamma_function": "Gamma function",
+  "parity": "parity (even or odd character)",
+  "critical_strip": "critical strip",
+  "trivial_character": "trivial character",
+  "completed_zeta": "completed zeta function",
+  "euler_factor": "Euler factor",
+  "absolute_value": "Absolute value (size) of a complex number"
+ },
+ "meta": {
+  "model": "claude-opus-5-5 (Claude Code)",
+  "audience": "a curious reader with high-school mathematics and no university mathematics",
+  "language": "English"
+ }
+}

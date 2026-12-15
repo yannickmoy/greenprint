@@ -1,0 +1,10 @@
+{
+ "title": "Every character from the Galois row",
+ "statement": "If the Galois row $\\mathrm{Row0b}$ of \\ref{row-def} holds for the local compatibility notion \\texttt{IsRecT}, then \\texttt{EveryCharacter} holds.",
+ "proof": "Let $h$ be the Galois row. Build a proof of \\texttt{OpenLiteratureStatements} from $h$, the existence of local parameters \\ref{rec}, and $h$ again (the record has two fields of the row's type, and one of local parameters). From $h$, \\ref{vwin-row} gives the window property \\texttt{VWin}. Then \\ref{lit} gives \\texttt{EveryCharacter}.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

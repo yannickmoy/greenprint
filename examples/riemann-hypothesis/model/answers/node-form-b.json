@@ -1,0 +1,9 @@
+{
+ "title": "The analytic criterion for a level",
+ "statement": "For every level $\\mathcal{L}$, every $\\lambda>1$ and every $\\theta\\in(0,1)$: if the set $\\{x:\\ G_{\\mathcal{L}}(x)\\le x^\\theta\\}$ contains windows $[Y,Y^\\lambda]$ with $Y$ arbitrarily large, then $L(s,\\psi)\\neq0$ for every kept character $\\psi$ of $\\mathcal{L}$ and every $s$ with $\\operatorname{Re}s>\\theta$. Here $G_{\\mathcal{L}}$ is the centred prime sum of \\ref{g-m}.",
+ "proof": "A level corresponds to a character family with the same prime sum and the same characters (a lemma of the code). Apply \\ref{landau} to that family with $\\delta=\\lambda-1$ and $C=1$; the window hypothesis is exactly the one given.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

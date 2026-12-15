@@ -1,0 +1,10 @@
+{
+ "title": "The cohomological window",
+ "statement": "For a primitive Dirichlet character $\\psi$ and $C_t\\in\\mathbb{R}$, $\\mathrm{VWinAt}(\\psi,C_t)$ is the proposition: for every $\\varepsilon\\in(0,\\tfrac1{52})$ and every function $e:\\mathbb{R}\\to\\mathbb{N}$ with $x^{2+8\\varepsilon}\\le2^{e(x)}\\le2x^{2+8\\varepsilon}$ for all $x\\ge1$, there are $J\\ge1$ and $X_0$ such that for all $X\\ge X_0$ and all $q,d\\in\\mathbb{N}$ forming a window pair (\\texttt{WinPair}$(\\varepsilon,X^{1/J},q,d)$) there is $Y$ with $X^{1/J}\\le Y$, $Y^2\\le X$, and, for every $x\\in[Y,Y^2]$ and every number field $E$ that is a $\\psi$-field for $(e(x),q,d)$ (\\texttt{IsChiField}),\n\\[\\mathrm{VVle}\\Bigl(E,\\ \\lfloor x^{C_t}\\rfloor,\\ \\sqrt{\\exp(x^{\\varepsilon})}\\Bigr)\\]\n(\\ref{vv}). The window property \\texttt{VWin} is $\\mathrm{VWinAt}(\\psi,401)$ for every primitive $\\psi$.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

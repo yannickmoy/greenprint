@@ -1,0 +1,9 @@
+{
+ "title": "GRH for primitive characters",
+ "statement": "The proposition of \\ref{stmt-prim} holds: for every integer $N\\ge1$, every primitive Dirichlet character $\\chi$ modulo $N$ and every $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$, one has $\\operatorname{Re}(s)=\\tfrac12$.",
+ "proof": "This is \\ref{crit-all}, read as a statement about all $N$, $\\chi$ and $s$ at once.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

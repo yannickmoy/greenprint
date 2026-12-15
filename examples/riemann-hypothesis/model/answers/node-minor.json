@@ -1,0 +1,9 @@
+{
+ "title": "A minor divisible by a square root of p",
+ "statement": "Let $A$ be a commutative ring, $p$ a prime, $w\\in A$ with $w^2=p$, and $k,e\\in\\mathbb{N}$. Let $u,u'\\in A^{k+1}$ and $M,N'$ be $(k+1)\\times(k+1)$ matrices over $A$ with $M_{ba}^{p^e}\\equiv N'_{ba}\\pmod p$ for all $b,a$, and suppose $w$ divides $u_b$ and $u'_b$ for every $b\\neq0$. Then for every column $c$,\n\\[w\\ \\Big|\\ \\Bigl(\\sum_b u'_bN'_{bc}\\Bigr)\\Bigl(\\sum_b u_bM_{b0}\\Bigr)^{p^e}-\\Bigl(\\sum_b u'_bN'_{b0}\\Bigr)\\Bigl(\\sum_b u_bM_{bc}\\Bigr)^{p^e}.\\]",
+ "proof": "Work modulo $w$. Then $p=w^2\\equiv0$, so $M_{0a}^{p^e}\\equiv N'_{0a}$; and $\\sum_bx_bQ_{ba}\\equiv x_0Q_{0a}$ whenever $w\\mid x_b$ for $b\\neq0$. The expression becomes $u'_0N'_{0c}\\,u_0^{p^e}N'_{00}-u'_0N'_{00}\\,u_0^{p^e}N'_{0c}=0$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

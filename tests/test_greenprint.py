@@ -444,3 +444,11 @@ def test_pages_site(tmp_path):
     assert (tmp_path / "site" / "examples" / "flt" / "index.html").exists()
     assert 'href="examples/flt/"' in land and "45 results" in land and "https://github.com/me/greenprint" in land
     assert "empty" not in land
+
+
+def test_main_result_can_be_chosen():
+    bp = parse_blueprint(FLT)
+    default = bp.main_results()[0]
+    other = bp.main_results()[-1]
+    bp.main = other
+    assert bp.main_results()[0] == other and default in bp.main_results()

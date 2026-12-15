@@ -1,0 +1,18 @@
+{"schema": "greenprint-skeleton/1", "title": "Mini", "notice": "Machine-written test blueprint.",
+ "lean": {"root": ".", "repo_url": "https://github.com/example/mini", "commit": "abc", "url_prefix": ""},
+ "sources": [{"id": "notes", "title": "Notes on Mini", "author": "someone", "licence": "CC0", "authority": "community", "reuse": "paraphrase"}],
+ "chapters": [{"id": "basics", "title": "Basics"}, {"id": "uses", "title": "Uses"}],
+ "nodes": [
+  {"id": "sq", "decl": "Mini.sq", "file": "Mini/Basic.lean", "line": 4, "chapter": "basics"},
+  {"id": "sq-nonneg", "decl": "Mini.sq_nonneg", "file": "Mini/Basic.lean", "line": 6, "chapter": "basics", "kind": "lemma"},
+  {"id": "gm", "decl": "Mini.Level.Gm", "file": "Mini/Basic.lean", "line": 11, "chapter": "basics"},
+  {"id": "two-sq", "decl": "two_sq", "file": "Mini/Use.lean", "line": 5, "chapter": "uses", "kind": "theorem"},
+  {"id": "both", "decl": "both", "file": "Mini/Use.lean", "line": 8, "chapter": "uses"},
+  {"id": "first", "decl": "first_part", "file": "Mini/Use.lean", "line": 11, "chapter": "uses"},
+  {"id": "level", "decl": "level_bound", "file": "Mini/Use.lean", "line": 13, "chapter": "uses"},
+  {"id": "unfinished", "decl": "unfinished", "file": "Mini/Use.lean", "line": 15, "chapter": "uses"},
+  {"id": "other", "decl": "Other.uses_local_gm", "file": "Other/Gm.lean", "line": 5, "chapter": "uses"}
+ ],
+ "edges": [{"from": "two-sq", "to": "sq-nonneg", "kind": "proof"}, {"from": "level", "to": "gm", "kind": "statement"}],
+ "fragments": [{"source": "notes", "nodes": ["sq"], "text": "Squares are never negative."},
+               {"source": "notes", "chapters": ["basics"], "text": "The basic definitions."}]}

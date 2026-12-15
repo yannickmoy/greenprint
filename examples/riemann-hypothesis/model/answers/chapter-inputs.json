@@ -1,0 +1,3 @@
+{
+ "intro": "Below \\texttt{EveryCharacter}, the proof splits into two parts: the Galois row of the previous chapter, and an arithmetic theorem with seven inputs (\\ref{seven}): a unitary-group package, a local theta package, agreement of theta integrals, local matching, a covolume bound, local Langlands parameters and the window property. \\ref{from-row} builds all of them from the Galois row and the local parameters of \\ref{rec}. The packages are records of statements named after published results; each is derived inside the code from the record \\ref{open-record}. Such a name is where verification of what the code proves should start, not evidence of it."
+}

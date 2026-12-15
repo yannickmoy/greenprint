@@ -1,0 +1,9 @@
+{
+ "title": "Counting cases II and III",
+ "statement": "Assume \\texttt{HypothesesH}$'$, $\\mathrm{LemmaK}(C_K)$ for some $C_K$, and the density of symplectic images \\texttt{SymplecticFourImageDense}. Then \\texttt{CountII} and \\texttt{CountIII} hold.",
+ "proof": "Both follow from one rank-four symplectic theorem of the code, given symplectic rigidity, an eigensystem count, a residual Bernoulli nonvanishing statement, and, for each coefficient prime, the bounds derived from \\texttt{LemmaK}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

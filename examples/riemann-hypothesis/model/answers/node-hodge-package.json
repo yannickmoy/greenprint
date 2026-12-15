@@ -1,0 +1,10 @@
+{
+ "title": "The Hodge-bundle package",
+ "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then \\texttt{PublishedHodgeBundleTheorems} holds: a record of about thirty propositions named after published results in arithmetic geometry (toroidal compactifications, volume inequalities, nef volumes, arithmetic intersection calculus, the de Rham theory of abelian schemes, ray class fields, semistable reduction, strong approximation, Green series, Chern--Weil, and others).",
+ "proof": "Each field is filled by a lemma of the code that derives the corresponding statement from the record.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

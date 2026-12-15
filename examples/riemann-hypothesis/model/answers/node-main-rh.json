@@ -1,0 +1,10 @@
+{
+ "title": "The Riemann Hypothesis",
+ "statement": "Mathlib's proposition \\texttt{RiemannHypothesis} holds: for every $s\\in\\mathbb{C}$ with $\\zeta(s)=0$, $s\\notin\\{-2,-4,-6,\\dots\\}$ and $s\\neq 1$, one has $\\operatorname{Re}(s)=\\tfrac12$.\n\nHere $\\zeta$ is Mathlib's \\texttt{riemannZeta}, defined on all of $\\mathbb{C}$; at the pole $s=1$ Mathlib gives it a finite value, which is why $s\\neq1$ is among the hypotheses.",
+ "proof": "This is \\ref{rh-all}.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

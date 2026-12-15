@@ -1,0 +1,9 @@
+{
+ "title": "From the half-plane to zeta",
+ "statement": "Assume that for every $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$ and ($\\chi\\neq1$ or $s\\neq1$), $L(s,\\chi)\\neq0$. Then every $s\\in\\mathbb{C}$ with $\\zeta(s)=0$, $s\\neq-2(n+1)$ for all $n\\in\\mathbb{N}$, and $s\\neq1$ has $\\operatorname{Re}(s)=\\tfrac12$.",
+ "proof": "Note $s\\neq0$ since $\\zeta(0)\\neq0$. If $0<\\operatorname{Re}(s)<1$, apply \\ref{strip} with $N=1$ and the trivial character, whose $L$-function is $\\zeta$. If $\\operatorname{Re}(s)\\ge1$, $\\zeta(s)\\neq0$ by the classical nonvanishing on $\\operatorname{Re}(s)\\ge1$ (in Mathlib), a contradiction. If $\\operatorname{Re}(s)\\le0$: $\\Gamma_{\\mathbb{R}}(s)\\neq0$ because $s$ is neither $0$ nor a trivial zero, so the completed zeta function vanishes at $s$; by its symmetry under $s\\mapsto1-s$, $\\zeta(1-s)=0$ with $\\operatorname{Re}(1-s)\\ge1$, again a contradiction.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

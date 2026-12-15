@@ -1,0 +1,10 @@
+{
+ "title": "Theta integrals agree and local data match",
+ "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then \\texttt{ThetaIntegralsAgree} and \\texttt{LocalMatching} hold. In outline: \\texttt{LocalMatching} provides, for each admissible configuration of a unitary dual pair over a CM extension, local data at every place whose Weil representations have matching quotients onto one irreducible representation; \\texttt{ThetaIntegralsAgree} says that two matched global theta integrals into the same unitary group are proportional with a nonzero constant.",
+ "proof": "A theorem of the code (``Theorem K'') derives both from an Eisenstein-series statement and a Siegel--Weil formula, which are derived from the record by lemmas of the code.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

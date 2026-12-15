@@ -1,0 +1,9 @@
+{
+ "title": "One set of tower constants",
+ "statement": "If $\\mathrm{LemmaK}(C_K)$ holds for some $C_K$, and \\texttt{FixedIn} and \\texttt{TwoIn} hold, then there are tower constants $K$ such that $\\mathrm{ThmBab}(K,C_t)$ holds for every $C_t\\ge1$.\n\nIn outline (the atlas's description), $\\mathrm{ThmBab}$ asks for windows of scales avoiding the forbidden ranges of finitely many exceptional twists, with lengths bounded through the tower constants.",
+ "proof": "Replace $C_K$ by $\\max(C_K,1)$ (\\texttt{LemmaK} is monotone). Choose the two-adic rank $R_0$ from \\texttt{TwoIn} and, for each prime $\\ell$ and abelian field, a rank $R_\\ell$ from \\texttt{FixedIn} when one exists; these define $K$. For given $C_t\\ge1$, the remaining work collects the exceptional twists and finds one interval of scales avoiding all their forbidden ranges.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

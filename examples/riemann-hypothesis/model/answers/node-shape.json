@@ -1,0 +1,9 @@
+{
+ "title": "Green's theorem gives the shape",
+ "statement": "If the proposition \\texttt{Green} holds (the parametrisation of cuspidal characters of $\\mathrm{GL}_d(\\mathbb{F}_g)$ by prime labels), then $\\mathrm{TopShapeAlt}(\\mathrm{True},\\mathrm{True},N,\\mathrm{TopG})$ holds, where $N(\\mathcal{C})$ is the property ``\\texttt{Closed} $\\mathcal{C}$ \\texttt{LinkN}'' and $\\mathrm{TopG}$ is the statement used in \\ref{zero-top}. In words: from the fields of any hypothesis record for this $N$ one can derive $\\mathrm{TopG}$.\n\nHere, for a class $\\mathcal{C}$ of families and a property $P$, ``\\texttt{Closed} $\\mathcal{C}$ $P$'' means: there is $\\varepsilon_1>0$ such that for every $\\varepsilon\\in(0,\\varepsilon_1]$ there are thresholds beyond which every family of $\\mathcal{C}$ with parameter $\\varepsilon$ satisfies $P$.",
+ "proof": "Introduce all the fields of the record and the data of $\\mathrm{TopG}$ (a scale $\\lambda>1$, a requirement $G$ with hosts at scale $\\lambda$, and the hypothesis \\texttt{HypV} on its class). Derive from them the global link, the remaining bounds, and closedness statements for the class of designs of the record (nonnegativity of sizes, one map per selection, and so on), using \\texttt{Green} for the link at the base. Then apply \\ref{family-design} with the constants $C_{\\mathrm{abs}}=2$, $C_0=3$ and the loss exponents $e_D=2$, $e_L=0$, which yields the connectedness of the class, that is, $\\mathrm{TopG}$ for this requirement.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

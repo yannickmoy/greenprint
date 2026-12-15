@@ -1,0 +1,10 @@
+{
+ "title": "Green's parametrisation from regular characters",
+ "statement": "Assume \\texttt{GreenRegularCharacters}: for every prime $g$, every $d>0$ and the degree-$d$ extension $K$ of $\\mathbb{F}_g$, there is a map $\\theta\\mapsto\\tau_\\theta$ from characters of $K^\\times$ to class functions on $\\mathrm{GL}_d(\\mathbb{F}_g)$ such that $\\tau_\\theta$ is cuspidal of degree $\\prod_{i=1}^{d-1}(g^i-1)$ (with its value formula) for regular $\\theta$ (the conjugates $\\theta^{g^i}$, $0\\le i<d$, are distinct), with the injectivity and exhaustion properties of Green's theory. Then \\texttt{Green} holds: for every prime $g$, label datum $L$ and $d>0$ there is a map $P\\mapsto\\tau_P$ from polynomials over $\\mathbb{F}_g$ to functions on $\\mathrm{GL}_d(\\mathbb{F}_g)$ such that for every prime label $P$ (monic irreducible of degree $d$ with nonzero constant term) $\\tau_P$ is a cuspidal character attached to $L$ and $P$ of degree $\\prod_{i=1}^{d-1}(g^i-1)$, the map is injective on prime labels, and every cuspidal character is some $\\tau_P$.",
+ "proof": "Send a prime label $P$ to $\\tau_\\theta$ for $\\theta$ the character attached by $L$ to a root of $P$. A root of a prime label generates $K$, so its character is regular; this gives cuspidality and the degree. The value formula of $\\tau_\\theta$ on elements with given characteristic polynomial gives the required values; injectivity on labels and exhaustion follow from those of $\\theta\\mapsto\\tau_\\theta$, since the Frobenius conjugates of a root give the same label.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "Through the descent hypotheses",
+ "statement": "If \\texttt{LiteratureRankNHypothesis} holds, then \\texttt{VWin} holds.",
+ "proof": "A lemma of the code produces the hypothesis package \\texttt{HypothesesH}$'$ from the rank-$N$ package by patching, using a weak descent theorem of the code; then apply \\ref{four-produce}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

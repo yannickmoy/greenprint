@@ -1,0 +1,9 @@
+{
+ "title": "Summing the local losses",
+ "statement": "Let $D$ be a datum of the code (type \\texttt{D7}) and $B\\in\\mathbb{R}$. If the bound $\\mathrm{VVle}(E,t,B)$ of \\ref{vv} holds for the field $E$ and the integer $t$ of $D$, then for every prime $p$ and every $e$ with $0<e<t$ the length $\\mathrm{sha}(\\mathrm{ld}_p,e)$ of $D$ is finite (\\texttt{ShaFinOdd}; despite the name, all degrees $0<e<t$), the series $\\sum_\\ell\\mathrm{vvTerm}_D(\\ell)$ converges, and its sum is at most $B$.",
+ "proof": "\\texttt{VVle} gives finiteness of the lengths and a bound for the partial sums over primes. Each term $\\mathrm{vvTerm}_D(\\ell)$ is nonnegative, and for prime $\\ell$ it is at most $\\log\\ell$ times the sum of the lengths in degrees $1\\le e<t$; a nonnegative series with bounded partial sums converges, with sum at most the bound.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

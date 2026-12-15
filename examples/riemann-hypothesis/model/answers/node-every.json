@@ -1,0 +1,10 @@
+{
+ "title": "Every character",
+ "statement": "\\texttt{EveryCharacter} holds: for every $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and every $s$ with $\\operatorname{Re}(s)>\\tfrac12$, $L(s,\\chi)\\neq0$ unless $\\chi=1$ and $s=1$.",
+ "proof": "Apply \\ref{from-row}, which derives \\texttt{EveryCharacter} from the Galois row $\\mathrm{Row0b}(\\mathrm{IsRecT})$, to \\ref{row-prod}, which proves that row. This is where the proof divides into its two large parts: the Galois row on one side, the analytic and cohomological argument on the other.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

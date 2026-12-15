@@ -59,6 +59,7 @@ header p{color:#d5ecec;font-size:17px}
   <div>
    <h1 id="title"></h1>
    <p id="intro"></p>
+   <div id="notice" hidden></div>
    <div id="stats"></div>
    <div id="progress" hidden><div id="pbar" role="img"></div><div id="pkey"></div></div>
   </div>
@@ -67,6 +68,9 @@ header p{color:#d5ecec;font-size:17px}
 </header>
 
 <style>
+#notice{margin:14px 0 4px;max-width:64ch;padding:10px 14px;border:1.5px solid #ffd59a;border-radius:10px;background:#ffffff14;font-size:15px;color:#fff}
+#notice p{margin:0}
+.prov{margin-top:8px;font-size:13.5px;color:var(--mute)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
 nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
 nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
@@ -223,6 +227,7 @@ const cvar=id=>{const c=chap[id].color;return `--c:light-dark(${c[0]},${c[1]})`}
 
 // header
 $('#title').textContent=D.title;
+if(D.notice){const nb=$('#notice');nb.innerHTML=D.notice;nb.hidden=false}
 $('#intro').innerHTML=txt(D.intro)||'A layered guide to this blueprint, from a short plain-language story down to the original statements and their Lean code.';
 const m=D.meta;
 
@@ -305,6 +310,7 @@ function card(id){const n=D.nodes[id];
    <div class="lbl">Statement <span class="mute">· label <code>${esc(n.label)}</code></span></div>${n.stmt}
    ${n.has_proof?`<div class="lbl">Proof</div>${n.proof||'<p class="none">Empty in the blueprint.</p>'}`:'<p class="none">The blueprint gives no proof text.</p>'}
    <div class="lean">${leanLine(n)}${n.lean_refs&&n.lean_refs.length?` It also relies directly on ${n.lean_refs.map(x=>`<code>${esc(x)}</code>`).join(', ')}.`:''}</div>
+   ${n.sources?`<div class="prov"><b>Written from:</b> ${n.sources}</div>`:''}
   </div></details>
  </div></details>`}
 $('#chapters').innerHTML=D.chapters.map(c=>`<div class="band chap" id="ch-${c.id}" style="${cvar(c.id)}"><div class="wrap"><h2><span class="dot"></span>${txt(c.title)}</h2>${c.intro?`<p>${txt(c.intro)}</p>`:''}<div class="cards">${c.nodes.map(card).join('')}</div></div></div>`).join('');

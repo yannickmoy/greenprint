@@ -1,0 +1,9 @@
+{
+ "title": "From levels to characters",
+ "statement": "Let $Q$ be a property of primitive characters. Suppose that for every primitive $\\psi$ with $Q(\\psi)$ there are a level $\\mathcal{L}$ containing $\\psi$ among its kept characters and $\\lambda>1$ such that $\\mathcal{L}$ satisfies the Chebyshev inequality on windows, the analytic criterion \\texttt{FormB}, and the Chebyshev inequality at window scale $\\lambda$ (\\ref{window-def}). Then $L(s,\\psi)\\neq0$ for every such $\\psi$ and every $s$ with $\\operatorname{Re}s>\\tfrac12$.",
+ "proof": "For each $\\psi$, \\ref{window-consumer} shows that every kept character of the level, in particular $\\psi$, has no zero right of $\\tfrac12$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

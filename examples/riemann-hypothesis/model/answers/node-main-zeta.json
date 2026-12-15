@@ -1,0 +1,9 @@
+{
+ "title": "RH in expanded form",
+ "statement": "The proposition of \\ref{stmt-zeta} holds: every $s\\in\\mathbb{C}$ with $\\zeta(s)=0$ that is not of the form $-2(n+1)$ with $n\\in\\mathbb{N}$ and is not $1$ has real part $\\tfrac12$.",
+ "proof": "The same proof term as for the Riemann Hypothesis in Mathlib's form, namely \\ref{rh-all}: the proposition of \\ref{stmt-zeta} unfolds to Mathlib's \\texttt{RiemannHypothesis}, so Lean accepts the proof of one as a proof of the other.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

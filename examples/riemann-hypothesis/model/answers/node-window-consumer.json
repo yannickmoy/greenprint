@@ -1,0 +1,9 @@
+{
+ "title": "Choosing epsilon after a candidate zero",
+ "statement": "Let $\\mathcal{L}$ be a level and $\\lambda\\in\\mathbb{R}$. Assume the Chebyshev inequality on windows for $\\mathcal{L}$, the analytic criterion at scale $\\lambda$ (for every $\\theta\\in(0,1)$: if $\\{x: G_{\\mathcal{L}}(x)\\le x^\\theta\\}$ contains windows $[Y,Y^\\lambda]$ with $Y$ arbitrarily large, no kept $L$-function vanishes right of $\\theta$), and the Chebyshev inequality at window scale $\\lambda$ of \\ref{window-def}. Then no kept character of $\\mathcal{L}$ has an $L$-function vanishing at any $s$ with $\\operatorname{Re}s>\\tfrac12$.",
+ "proof": "Let $s$ have $\\operatorname{Re}s>\\tfrac12$ and put $\\mu=\\min(\\operatorname{Re}s-\\tfrac12,\\tfrac12)$. Choose $\\varepsilon\\in(0,\\varepsilon_1)$ so small that $(e_D+e_L+7)\\varepsilon<\\mu/2$, with $e_D,e_L,\\varepsilon_1$ from the window-scale hypothesis, and take the family it provides. The Chebyshev inequality on windows gives $G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}\\le x^{1/2+\\mu/2}$ for large $x$ in the windows of that family, which contain arbitrarily late intervals $[Y,Y^\\lambda]$. The analytic criterion with $\\theta=\\tfrac12+\\mu/2<\\operatorname{Re}s$ then excludes a zero at $s$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

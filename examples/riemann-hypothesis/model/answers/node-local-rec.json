@@ -1,0 +1,9 @@
+{
+ "title": "Local parameters at the call site",
+ "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then $\\mathrm{RecTExists}$ holds (see \\ref{rec}).",
+ "proof": "A lemma of the code compares local correspondences: it produces $\\mathrm{RecTExists}$ from the parameter field of the record (\\ref{local-rec-proj}) together with statements derived from the record (local converse theorem for $\\mathrm{GL}_n$, depth-zero induction, Brauer, Chevalley units, global Artin reciprocity, Langlands exhaustion, multisegments).",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

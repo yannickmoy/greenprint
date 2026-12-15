@@ -1,0 +1,10 @@
+{
+ "title": "The Galois row holds",
+ "statement": "$\\mathrm{Row0b}(\\mathrm{recT})$ holds (\\ref{row-def}), where $\\mathrm{recT}$ is the local compatibility notion \\texttt{IsRecT}: Galois representations with the properties $\\mathrm{PropsB}$ exist for all regular algebraic polarized cuspidal representations of $\\mathrm{GL}_a$ over CM fields.",
+ "proof": "Apply \\ref{row-geo}, which proves $\\mathrm{Row0b}(\\mathrm{recT})$ from the theta-lift statement $\\mathrm{TLiftK}$, to the proof \\ref{tlift} of that statement.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

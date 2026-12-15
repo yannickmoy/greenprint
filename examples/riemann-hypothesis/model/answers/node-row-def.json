@@ -1,0 +1,10 @@
+{
+ "title": "The Galois row",
+ "statement": "Fix a notion $\\mathrm{Rc}$ of local compatibility (to a finite place $w$ of a number field, a valuation subring of an algebraic closure above $w$, and a map $rc$ from local representations to Weil--Deligne classes, it assigns a proposition). The proposition $\\mathrm{Row0b}(\\mathrm{Rc})$ says: for every CM number field $E$ with maximal real subfield $E^+$ and algebraic closure $\\Omega$, every prime $\\ell$, every ring isomorphism $\\iota:\\overline{\\mathbb{Q}}_\\ell\\cong\\mathbb{C}$, every $a\\ge1$, every cuspidal subrepresentation $\\pi$ of $\\mathrm{GL}_a(\\mathbb{A}_E)$ and every Hecke character $\\chi$ of $E^+$ such that $\\pi$ is regular algebraic and $(\\pi,\\chi)$ is a polarized pair, there exist a homomorphism $r:\\mathrm{Gal}(\\Omega/E)\\to\\mathrm{GL}_a(\\overline{\\mathbb{Q}}_\\ell)$, an integer $w$ and multisets of Hodge--Tate weights $HT_\\tau$ (one for each embedding $\\tau:E\\to\\overline{\\mathbb{Q}}_\\ell$) satisfying the list of properties $\\mathrm{PropsB}(\\mathrm{Rc},\\pi,\\iota,r,w,HT)$ of the code (continuity, semisimplicity, local--global compatibility in the sense of $\\mathrm{Rc}$, and the relations between weights).",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

@@ -1,0 +1,9 @@
+{
+ "title": "Feeding the record into the shape",
+ "statement": "Let $V$, $NR$, $G$ be propositions and $N$ a predicate on classes of families. Given a proof of $\\mathrm{TopShapeAlt}(V,NR,N,G)$, proofs of $V$ and $NR$, and a record $h$ of type $\\mathrm{HypsAlt}(N,\\mathrm{DefiniteSideCondition})$, the proposition $G$ holds.",
+ "proof": "$\\mathrm{TopShapeAlt}(V,NR,N,G)$ is a long implication whose premises are, in order, the fields of such a record (a class $\\mathcal{A}$ of families, constants, existence of designs, a selection of families with its spectral condition, base level, definite heights, columns and bundles, rank and twist bounds, divisibility inputs, period and local data, and further bounds), together with $V$ and $NR$. The proof applies it to the fields of $h$, reshaping a few of them (the selection is unpacked into its components, and one divisibility field is converted by an equivalence of the code).",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

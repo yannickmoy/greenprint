@@ -1,0 +1,9 @@
+{
+ "title": "The window inequality from host data",
+ "statement": "Recall that for a level $\\mathcal{L}$ and a notion of families with windows and a ``tied'' relation (as in \\ref{window-def}), the \\emph{Chebyshev inequality on windows} for $\\mathcal{L}$ says: for all $e_D,e_L$, all $\\varepsilon>0$ and every family $F$ of parameter $\\varepsilon$ attached to $\\mathcal{L}$ that satisfies the tied relation at all large points of its window set $W$ (with some constants $K,c,e_K,C$), there is $x_1$ such that\n\\[G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}\\quad\\text{for all }x\\ge x_1\\text{ in }W.\\]\n\nLet families, cores and a tied relation be given, and suppose the tied relation implies the constant bounds of the core: whenever $\\mathrm{Tied}(F;e_D,e_L,K,c,e_K,C,x)$ holds, the core of $F$ satisfies \\texttt{FamCoreConstantBounds} at $x$ with the same constants (in the code: for some index $i$, the core condition \\texttt{CoreAtH} for the host attached to $x$ and $i$). Then for every level $\\mathcal{L}$, the Chebyshev inequality on windows holds.",
+ "proof": "Given $e_D,e_L,\\varepsilon$, a family $F$ attached to $\\mathcal{L}$ and its tied constants, take $x_1$ from \\ref{core-gm} for these constants. For $x$ in the window set beyond $x_1$, the tied threshold and the threshold of the attachment condition, the hypothesis provides an index $i$ satisfying the core condition at $x$; the attachment condition gives the matching \\texttt{EAtH}; \\ref{core-gm} then gives $G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

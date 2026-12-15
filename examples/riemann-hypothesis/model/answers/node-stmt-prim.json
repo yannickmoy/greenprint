@@ -1,0 +1,9 @@
+{
+ "title": "Zeros for primitive characters",
+ "statement": "$\\texttt{PrimitiveDirichletLZerosOnLine}$ is the proposition: for all integers $N\\ge1$ and all primitive Dirichlet characters $\\chi$ modulo $N$, every $s\\in\\mathbb{C}$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$ has $\\operatorname{Re}(s)=\\tfrac12$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

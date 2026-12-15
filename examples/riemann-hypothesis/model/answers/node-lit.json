@@ -1,0 +1,10 @@
+{
+ "title": "Every character from the literature record and windows",
+ "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) and the window property \\texttt{VWin} (\\ref{vwin-def} for every primitive character) hold, then \\texttt{EveryCharacter} holds.",
+ "proof": "Apply \\ref{seven} to seven inputs, all built from the record $O$ except the last: the unitary-group package \\ref{eigen-package}, the local theta package \\ref{theta-package}, the two halves of \\ref{theta-match}, the covolume bound \\ref{covol} (whose geometric hypotheses are themselves derived from $O$ by lemmas of the code, the Hodge-bundle ones through \\ref{hodge-package}), the local parameters \\ref{local-rec}, and \\texttt{VWin}.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

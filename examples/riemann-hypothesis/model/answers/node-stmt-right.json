@@ -1,0 +1,9 @@
+{
+ "title": "Nonvanishing right of one half",
+ "statement": "$\\texttt{DirichletLNonvanishingRightOfHalf}$ is the proposition: for all integers $N\\ge1$, all Dirichlet characters $\\chi$ modulo $N$ (values in $\\mathbb{C}$) and all $s\\in\\mathbb{C}$, if $\\operatorname{Re}(s)>\\tfrac12$ and ($\\chi\\neq1$ or $s\\neq1$), then $L(s,\\chi)\\neq0$.\n\nHere $L(s,\\chi)$ is Mathlib's \\texttt{DirichletCharacter.LFunction}, the meromorphic continuation, and $1$ is the trivial character modulo $N$; the condition excludes only the pole of $L(s,1)$ at $s=1$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

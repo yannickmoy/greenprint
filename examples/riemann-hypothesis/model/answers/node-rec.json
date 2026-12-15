@@ -1,0 +1,10 @@
+{
+ "title": "Local Langlands parameters exist",
+ "statement": "$\\mathrm{RecTExists}$ holds: for every number field $E$, algebraic closure $\\Omega$ of $E$, valuation subring $A$ of $\\Omega$ and finite place $w$ of $E$ with $A$ lying over $w$, there is a map $rc$ from irreducible representations of the groups $\\mathrm{GL}_n(E_w)$ to Weil--Deligne classes satisfying \\texttt{IsRecT}: there is a local Artin map for which $rc$ satisfies the list of laws \\texttt{LawsT} (dimension, compatibility with characters, twists, and the other properties of a local Langlands correspondence listed in the code).",
+ "proof": "Take a local Artin map $a$ (a lemma of the code). Define $rc$ first on cuspidal representations, using a lemma that provides a map with the required properties there, and extend it to all irreducible representations by the Langlands classification (another lemma: extension from cuspidal representations, using exhaustion and multisegments). The extension agrees with the cuspidal map on cuspidals; the laws are then checked one by one, the dimension and twist laws by lemmas of the code, the character law through the cuspidal map.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

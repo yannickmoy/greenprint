@@ -1,0 +1,9 @@
+{
+ "title": "Zeros of zeta on the line",
+ "statement": "$\\texttt{RiemannZetaZerosOnLine}$ is the proposition: for all $s\\in\\mathbb{C}$, if $\\zeta(s)=0$, if there is no $n\\in\\mathbb{N}$ with $s=-2(n+1)$, and if $s\\neq1$, then $\\operatorname{Re}(s)=\\tfrac12$.\n\nIt has the same content as Mathlib's \\texttt{RiemannHypothesis}, written out.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

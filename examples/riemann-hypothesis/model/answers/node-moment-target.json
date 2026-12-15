@@ -1,0 +1,9 @@
+{
+ "title": "The first moment of the Chebyshev error",
+ "statement": "$\\mathrm{PsiZeroConst}$ is the proposition\n\\[\\lim_{U\\to\\infty}\\int_1^U\\frac{\\psi(u)-u}{u^2}\\,du=-1-\\gamma,\\]\nwhere $\\psi(u)=\\sum_{1\\le n\\le u}\\Lambda(n)$ is Chebyshev's function and $\\gamma$ is Euler's constant.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

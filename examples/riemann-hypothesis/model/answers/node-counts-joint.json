@@ -1,0 +1,9 @@
+{
+ "title": "One interval for both bounds",
+ "statement": "Under the hypotheses of \\ref{counts-window} except \\texttt{ThmBcFree}, the joint window statement $\\mathrm{JointWin}(401)$ holds.",
+ "proof": "Apply the height estimate \\ref{counts-height} with the same tower constants on the interval chosen by $\\mathrm{ThmBab}(K,401)$; a lemma of the code turns the two into the joint window.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

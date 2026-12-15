@@ -1,0 +1,3 @@
+{
+ "intro": "The Galois row $\\mathrm{Row0b}$ (\\ref{row-def}) asserts the existence of $\\ell$-adic Galois representations attached to regular algebraic polarized cuspidal representations of $\\mathrm{GL}_a$ over CM fields, with local--global compatibility. The code proves it (\\ref{row-prod}) from a theta-lift statement in high rank (\\ref{tlift-def}, \\ref{tlift}) and a geometric realization in weight one (\\ref{geo-one}). This is one of the two large parts of the proof; the statement resembles known theorems of the literature, but here it is proved inside the release."
+}

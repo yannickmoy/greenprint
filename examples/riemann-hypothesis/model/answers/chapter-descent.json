@@ -1,0 +1,3 @@
+{
+ "intro": "An imprimitive character differs from the primitive character inducing it by finitely many Euler factors $1-\\chi^*(p)p^{-s}$, which do not vanish for $\\operatorname{Re}s>0$ (\\ref{factor}). So zeros pass from a character to its primitive version (\\ref{prim-zero}), and nonvanishing for primitive characters gives it for all characters (\\ref{imprimitive}). The chapter also contains \\ref{every-green}, the point where the three large inputs of the argument (\\texttt{Green}, the window property \\texttt{VWin}, and a record of hypotheses) are turned into \\texttt{EveryCharacter}."
+}

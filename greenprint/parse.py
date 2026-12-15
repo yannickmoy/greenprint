@@ -182,6 +182,7 @@ class Node:
     lean_urls: dict = field(default_factory=dict)   # links the published blueprint gives for its Lean names
     lean_refs: list = field(default_factory=list)   # Lean declarations it depends on directly (Verso)
     standings: dict = field(default_factory=dict)   # Verso's captured assessment: statement/implementation/proof
+    sources: str = ""             # \provenance{...}: where the blueprint's own text came from
 
     def digest(self) -> str:
         return hashlib.sha1((self.statement + "\0" + (self.proof or "")).encode()).hexdigest()[:12]
@@ -200,6 +201,15 @@ class Blueprint:
     aliases: dict[str, str] = field(default_factory=dict)   # other labels (equations, extra \label) -> node id
     source_kind: str = "latex"     # latex | plastex | verso
     source: str = ""
+    notice: str = ""               # \blueprintnotice{...}: a note about the whole blueprint (e.g. machine-written)
+    main: str | None = None        # the main result, if the configuration names one
+
+    def main_results(self) -> list[str]:
+        """Final results, the configured main one first, then by how much lies below them."""
+        roots = sorted(self.roots(), key=lambda k: -len(self.closure(k, "deps")))
+        if self.main in self.nodes:
+            roots = [self.main] + [k for k in roots if k != self.main]
+        return roots
 
     def roots(self) -> list[str]:
         return [k for k, n in self.nodes.items() if not n.used_by]
@@ -244,6 +254,27 @@ def is_formalised(node, source_kind: str = "latex") -> bool:
 
 
 REF_CMDS = r"(?:ref|cref|Cref|autoref|eqref|nameref)"
+
+
+def take_macro(body: str, cmd: str) -> tuple[str, str]:
+    """Remove every \\cmd{...} (nested braces allowed) from body; return (body, joined arguments)."""
+    out, args, i = [], [], 0
+    pat = re.compile(r"\\" + cmd + r"\s*(?=\{)")
+    while True:
+        m = pat.search(body, i)
+        if not m:
+            out.append(body[i:])
+            break
+        try:
+            arg, end = braced(body, m.end())
+        except ValueError:
+            out.append(body[i:m.end()])
+            i = m.end()
+            continue
+        out.append(body[i:m.start()])
+        args.append(arg.strip())
+        i = end
+    return "".join(out), " ".join(args)
 
 
 def parse_blueprint(entry: Path, envs=THEOREM_ENVS, bib: Path | None = None) -> Blueprint:
@@ -311,6 +342,7 @@ def parse_blueprint(entry: Path, envs=THEOREM_ENVS, bib: Path | None = None) -> 
     alias: dict[str, str] = {}
     for order, m in enumerate(env_re.finditer(content)):
         kind, name, body = m.group(1), m.group(3), m.group(4)
+        body, sources = take_macro(body, "provenance")
         labels = arg_list("label", body)
         pm = proof_re.match(content, m.end())
         proof = pm.group(2) if pm else None
@@ -332,7 +364,7 @@ def parse_blueprint(entry: Path, envs=THEOREM_ENVS, bib: Path | None = None) -> 
             proof_ok=bool(proof and "\\leanok" in proof), mathlib_ok="\\mathlibok" in body,
             not_ready="\\notready" in body,
             uses=arg_list("uses", body), proof_uses=arg_list("uses", proof or ""),
-            proof_refs=[r for r in arg_list(REF_CMDS, proof or "")])
+            proof_refs=[r for r in arg_list(REF_CMDS, proof or "")], sources=sources)
 
     # labels of equations etc. inside statements also point at their node
     for nid, n in nodes.items():
@@ -366,4 +398,5 @@ def parse_blueprint(entry: Path, envs=THEOREM_ENVS, bib: Path | None = None) -> 
     for n in nodes.values():
         n.used_by = sorted((m.id for m in nodes.values() if n.id in m.deps), key=lambda k: nodes[k].order)
     return Blueprint(title=title, nodes=nodes, macros=macros, bib=bibmap, github=github,
-                     dochome=dochome, home=home, problems=problems, aliases=alias)
+                     dochome=dochome, home=home, problems=problems, aliases=alias,
+                     notice=take_macro(content, "blueprintnotice")[1])

@@ -1,0 +1,9 @@
+{
+ "title": "The bounds at 2 and 3 on linked data",
+ "statement": "Assume the hypothesis package \\texttt{Hypotheses}$_2$ and $\\mathrm{RecTExists}$, and let $p$ be a parameter of the type the code attaches to $\\mathrm{RecTExists}$. Then the slot norm condition, for the family property ``\\texttt{Closed} $\\mathcal{C}$ \\texttt{BoundAtTwoThreeFamilyFonAlt}'', holds on the data linked at $p$ (\\texttt{LinkedAt}).",
+ "proof": "A lemma of the code links such a bound at every parameter once it holds for every family; the bound at $2$ and $3$ for each family is another lemma of the code, applied with \\texttt{Hypotheses}$_2$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The covolume bound",
+ "statement": "Assume the following named statements: resolution of singularities and principalisation in characteristic zero, the Poincaré--Lelong formula (in the form \\texttt{PoincareLelongInv}), the arithmetic Hilbert--Samuel statement \\texttt{HSUse}, Moriwaki's bigness statement, an exactness statement after Fargues, Zarhin's statement, a nef Riemann--Roch statement, Siegel's toroidal integral, toroidal compactifications for fans, seminegativity of semi-abelian Lie algebras, point separation, the arithmetic degree statement, the package \\texttt{PublishedHodgeBundleTheorems}, and Grothendieck's deformation statement. Then \\texttt{CovolumeBoundOfX} holds.",
+ "proof": "Assemble the hypotheses into the two packages the covolume theorem needs: geometric hypotheses (toroidal data, Green's parametrisation, obtained from \\ref{green} and the code's proof of the regular-character statement, point separation, and a Chow height formula) and height hypotheses (Siegel's integral, toroidal charts, the arithmetic degree). Then apply the code's covolume theorem, with a Chow form height comparison and an injectivity statement for small sections, and fields of the Hodge-bundle package.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

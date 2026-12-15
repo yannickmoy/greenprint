@@ -1,0 +1,3 @@
+{
+ "intro": "Here the arithmetic and the analysis meet, and the order of choices matters: the loss exponents are fixed first; given a would-be zero at $s$ with $\\operatorname{Re}s>\\tfrac12$, one picks $\\theta$ between $\\tfrac12$ and $\\operatorname{Re}s$, and only then $\\varepsilon$ small enough that $\\tfrac12+(e_D+e_L+7)\\varepsilon\\le\\theta$ (\\ref{window-consumer}). The arithmetic side must therefore supply, for every small $\\varepsilon$, families whose prime sums are at most $x^{1/2+(e_D+e_L+7)\\varepsilon}$ on arbitrarily late windows; the families may depend on $\\varepsilon$, the exponents may not. \\ref{zero-top} and \\ref{zero-green} assemble this for the cyclic level of every primitive character."
+}

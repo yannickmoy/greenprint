@@ -1,0 +1,9 @@
+{
+ "title": "Gamma factors do not vanish",
+ "statement": "Let $\\chi$ be a Dirichlet character modulo $N$ and $s\\in\\mathbb{C}$ with $\\operatorname{Re}(s)>0$. Then the gamma factor of $\\chi$ at $s$ is nonzero: $\\Gamma_{\\mathbb{R}}(s)\\neq0$ if $\\chi$ is even, and $\\Gamma_{\\mathbb{R}}(s+1)\\neq0$ if $\\chi$ is odd, where $\\Gamma_{\\mathbb{R}}(s)=\\pi^{-s/2}\\Gamma(s/2)$.",
+ "proof": "Split according to the parity of $\\chi$. In both cases the argument of $\\Gamma_{\\mathbb{R}}$ has positive real part, and $\\Gamma_{\\mathbb{R}}$ has no zeros there.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

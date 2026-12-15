@@ -1,0 +1,9 @@
+{
+ "title": "Euler's constant from the logarithmic derivative",
+ "statement": "As $s\\to1$ in $\\mathbb{C}\\setminus\\{1\\}$,\n\\[\\frac{\\zeta'(s)}{\\zeta(s)}+\\frac{1}{s-1}\\ \\longrightarrow\\ \\gamma.\\]",
+ "proof": "Let $g(s)=(s-1)\\zeta(s)$ for $s\\neq1$ and $g(1)=1$. Since $\\zeta$ has a simple pole with residue $1$ at $s=1$, $g$ is continuous at $1$, hence entire. Near $1$, $\\zeta'/\\zeta+1/(s-1)=g'/g$, and $g'/g$ tends to $g'(1)/g(1)=g'(1)$, and $g'(1)=\\gamma$ is computed from Mathlib's limit $\\zeta(s)-\\frac{1}{s-1}\\to\\gamma$ as $s\\to1$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

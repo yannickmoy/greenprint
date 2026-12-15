@@ -1,0 +1,9 @@
+{
+ "title": "A zero passes to the primitive character",
+ "statement": "Let $\\chi$ be a Dirichlet character modulo $N\\ge1$, with primitive inducing character $\\chi^*$ (of conductor $q\\ge1$), and let $s$ satisfy $0<\\operatorname{Re}(s)<1$ and $L(s,\\chi)=0$. Then $L(s,\\chi^*)=0$.",
+ "proof": "Since $s\\neq1$, Mathlib's change-of-level formula gives\n\\[L(s,\\chi)=L(s,\\chi^*)\\prod_{p\\mid N}\\bigl(1-\\chi^*(p)\\,p^{-s}\\bigr).\\]\nThe left side is zero; no factor of the product vanishes by \\ref{factor}; hence $L(s,\\chi^*)=0$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

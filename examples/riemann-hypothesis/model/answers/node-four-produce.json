@@ -1,0 +1,9 @@
+{
+ "title": "Producing the four counting bounds",
+ "statement": "If the hypothesis package \\texttt{HypothesesH}$'$ holds, then \\texttt{VWin} holds.",
+ "proof": "From the package: obtain the bound \\texttt{LemmaK} by \\ref{tower-fixed-growth}; obtain the descent endpoints; obtain cases II and III by \\ref{counts-ii-iii} (with the density of symplectic images); obtain case I by \\ref{counts-i} (with Kato's statement and unramified automorphy); obtain case V by \\ref{counts-v}. Then apply \\ref{four-use}.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

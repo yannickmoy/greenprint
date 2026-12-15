@@ -1,0 +1,9 @@
+{
+ "title": "Passing the Mellin integral to one",
+ "statement": "Let $a:\\mathbb{N}\\to\\mathbb{C}$ and $m\\in\\mathbb{C}$, and put $r(t)=\\sum_{1\\le k\\le t}a(k)-mt$. Suppose there are $K$ and $x_1>1$ with $|r(t)|\\le Kt/(\\log t)^2$ for $t\\ge x_1$. Then, as $\\sigma\\to1^+$ through real values,\n\\[\\sigma\\int_1^\\infty r(t)\\,t^{-\\sigma-1}\\,dt\\ \\longrightarrow\\ \\int_1^\\infty r(t)\\,t^{-2}\\,dt.\\]",
+ "proof": "The integrands are measurable and, for $\\sigma\\ge1$, bounded by $|r(t)|t^{-2}$, which is integrable on $(1,\\infty)$ thanks to the bound on $r$. Dominated convergence gives the limit of the integrals, and the factor $\\sigma$ tends to $1$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

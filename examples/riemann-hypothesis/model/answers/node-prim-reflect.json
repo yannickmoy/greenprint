@@ -1,0 +1,9 @@
+{
+ "title": "A strip zero moves to 1 - s",
+ "statement": "Let $\\psi$ be a primitive Dirichlet character modulo $M\\ge1$ and $s$ with $0<\\operatorname{Re}(s)<1$ and $L(s,\\psi)=0$. Then $L(1-s,\\psi^{-1})=0$.",
+ "proof": "Write $L(s,\\psi)$ as the completed $L$-function divided by the gamma factor; the gamma factor does not vanish since $\\operatorname{Re}(s)>0$, so the completed $L$-function vanishes at $s$. The character $\\psi^{-1}$ is primitive (same conductor), and the functional equation of the completed $L$-function of $\\psi^{-1}$ at $s$ gives that its value at $1-s$ is a multiple of the completed value of $\\psi$ at $s$, hence zero. Dividing by the gamma factor at $1-s$ (with $1-s\\neq0$) gives $L(1-s,\\psi^{-1})=0$.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

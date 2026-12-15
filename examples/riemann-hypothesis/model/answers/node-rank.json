@@ -1,0 +1,9 @@
+{
+ "title": "The geometric ranks",
+ "statement": "For a scale $s$ (with point $x$, parameter $\\varepsilon$ and auxiliary quantity $\\delta_1$) and ranks $R=(n,m,k,r,t,f,\\dots)$, $\\mathrm{RankVal}(s,R)$ means\n\\[x^{2+8\\varepsilon}\\le n\\le2x^{2+8\\varepsilon},\\qquad \\sqrt{x\\delta_1}\\le m\\le2\\sqrt{x\\delta_1},\\qquad x^{9/2+10\\varepsilon}\\le k\\le2x^{9/2+10\\varepsilon},\\]\nand $r+t=8fr+4+T(s)\\,n_W(R,s)$, with $T$ and $n_W$ functions of the code.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

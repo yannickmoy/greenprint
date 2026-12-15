@@ -1,0 +1,10 @@
+{
+ "title": "The theta-lift statement",
+ "statement": "$\\mathrm{TLiftK}$ is the proposition: for every CM number field $E$ with maximal real subfield $F=E^+$ and complex conjugation $c$, every base $B$ of $E/F$ satisfying the condition $\\mathrm{GoodK}(c,B)$, every $n\\ge1$ and every space $X$ of rank $n$ with Gram matrix $1$ that is hermitian for $(c,B)$, there is $d_0\\in\\mathbb{N}$ such that the following holds for every $d\\ge d_0$. For every space $W$ of rank $d$ with Gram matrix $\\delta\\cdot1$ ($\\delta\\in E$) that is skew-hermitian for $(c,B)$, all Hecke characters $\\chi_X,\\chi_W$ of $\\mathbb{A}_E^\\times$ whose restrictions to $\\mathbb{A}_F^\\times$ are the appropriate powers of the quadratic character (\\texttt{ResEtaPow} with $n$ and with $d$), all integer exponents $m_X,m_W$ at the infinite places of $F$ with \\texttt{HasExp}, every automorphic representation $U$ of $U_n(\\mathbb{A}_E)$ and dominant weights $\\lambda_w$ such that $U$ has weight $\\lambda_w$ at each infinite place $w$ and\n\\[d+m_W(w)\\le2\\,\\lambda_{w,k}\\quad\\text{for all }w\\text{ and }k,\\]\nthere is a space $U'$ of functions on $U_d(\\mathbb{A}_E)$ that is a theta lift of $U$ in the sense of \\texttt{IsLift}$(B,\\chi_X,\\chi_W,m_X,m_W,\\lambda,U,U')$.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": [],
+ "proof": ""
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The discrepancy at one index",
+ "statement": "Let $H$ be a finite abelian group and let $D$ be an arithmetic datum on $H$, together with the data of the code's \\texttt{Data} structure (index sets $U_0$, $W(u_0)$ and a set \\texttt{Top}, sizes $m,f$, a scale $x$ and a parameter $\\varepsilon$), a translation $u\\mapsto\\mathrm{tr}(u)\\in H$, constants $C$, reals $X'',e_K,K$, a function $\\ell$ on additive characters of $E_0\\times H$, an integer $N$, finite subsets $T,T_2\\subseteq H$, weights $a$ and $w$, and bijections $\\mathrm{Top}\\simeq T$ and $\\mathrm{Fin}\\,f\\simeq\\Phi$. Assume the identification \\texttt{IdentU}, the size data \\texttt{SizeData}$_2$, the error windows \\texttt{ErrWindows}, the norm bounds \\texttt{BNBoundsU} and the largeness condition \\texttt{LargeX}. Then for every $u\\in U_0$ the discrepancy $\\mathrm{gapA}(\\mathrm{tr}(u))$ satisfies\n\\[\\mathrm{gapA}(\\mathrm{tr}(u))\\le x^{C_{\\mathrm{Err}}\\varepsilon}\\cdot E\\bigl(x,\\varepsilon,|H|,|T|,|T_2|,m,b,k,a\\bigr),\\]\nwhere $E$ is the explicit error bracket \\texttt{errorBracketSizeWindows} of the code and $b,k,a$ are parameters of the data.",
+ "proof": "By the identification, $\\mathrm{gapA}(\\mathrm{tr}(u))$ equals the difference $\\mathrm{ASK}(u)-\\mathrm{Main}(u)$ of two sums of the data. The size data bound this difference by an error term at $u$; the error windows and the largeness condition bound that error term by $x^{C_{\\mathrm{Err}}\\varepsilon}$ times a textual error expression; and the norm bounds, with $|\\mathrm{Top}|=|T|$, bound the expression by the error bracket.",
+ "used_sources": [
+  "atlas"
+ ],
+ "disagreements": []
+}

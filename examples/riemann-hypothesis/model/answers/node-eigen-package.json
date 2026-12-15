@@ -1,0 +1,10 @@
+{
+ "title": "The unitary-group package",
+ "statement": "If \\texttt{OpenLiteratureStatements} (\\ref{open-record}) holds, then \\texttt{UnitaryGroupThirdPlaceHypotheses} holds: a record of about sixty propositions, most of them statements named after published results on unitary groups and automorphic forms (cohomological representations after Clozel, Green's cuspidal characters, $\\ell$-adic Hecke characters, a degree-one Chebotarev statement, Galois representations of polarized cuspidal representations, base change for definite unitary groups, crystalline lattices after Bhatt--Scholze, and others).",
+ "proof": "Each field is filled by a lemma of the code that derives the corresponding statement from the record.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

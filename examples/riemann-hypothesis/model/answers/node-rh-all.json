@@ -1,0 +1,10 @@
+{
+ "title": "RH from every character",
+ "statement": "Mathlib's \\texttt{RiemannHypothesis} holds.",
+ "proof": "Apply \\ref{rh-every}, which derives the Riemann Hypothesis from the nonvanishing of all Dirichlet $L$-functions right of $\\tfrac12$, to \\ref{all-chi}, which proves that nonvanishing. All the depth of the proof is in \\ref{all-chi}; the deduction \\ref{rh-every} is classical.",
+ "used_sources": [
+  "atlas",
+  "tamnd"
+ ],
+ "disagreements": []
+}

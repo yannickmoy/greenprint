@@ -1,0 +1,49 @@
+# Publishes the example pages (examples/<name>/) and a landing page listing them on GitHub Pages.
+# One-time setup: in the repository's Settings > Pages, set "Source" to "GitHub Actions".
+name: Example pages
+
+on:
+  push:
+    branches: [main, master]
+    paths: ["examples/**", "greenprint/**", "tools/pages.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install greenprint and Graphviz
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q graphviz
+          pip install .
+      # Rebuilds every example that has its explanations committed (no model calls), so the
+      # pages match this version of greenprint; other examples publish their committed page.
+      - name: Assemble the site
+        run: python tools/pages.py --rebuild --out _site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

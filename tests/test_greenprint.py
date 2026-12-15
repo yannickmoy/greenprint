@@ -426,3 +426,21 @@ def test_latex_status_states():
     from greenprint.status import summary
     s = summary(parse_blueprint(FLT))
     assert s["known"] and s["counts"]["formalised"] == 43 and s["done"] == 43
+
+
+# ---------------------------------------------------------- GitHub Pages site
+def test_pages_site(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pages", Path(__file__).parent.parent / "tools" / "pages.py")
+    pages = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pages)
+    bp = parse_blueprint(FLT)
+    ex = tmp_path / "examples"
+    (ex / "flt").mkdir(parents=True)
+    (ex / "flt" / "index.html").write_text(build_page(bp, {}, CFG))
+    (ex / "empty").mkdir()
+    assert pages.main(["--examples", str(ex), "--out", str(tmp_path / "site"), "--repo", "me/greenprint"]) == 0
+    land = (tmp_path / "site" / "index.html").read_text()
+    assert (tmp_path / "site" / "examples" / "flt" / "index.html").exists()
+    assert 'href="examples/flt/"' in land and "45 results" in land and "https://github.com/me/greenprint" in land
+    assert "empty" not in land

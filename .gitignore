@@ -1,2 +1,5 @@
-# cache and other artifacts produced by Lean's Lake build tool
-.lake/
+build/
+*.egg-info/
+__pycache__/
+_site/
+.venv/

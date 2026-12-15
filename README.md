@@ -11,6 +11,8 @@ A blueprint, made with [leanblueprint](https://github.com/PatrickMassot/leanblue
 
 The plain-language layers are drafted by a language model (Claude or Codex), **bottom-up through the dependency graph**, so each explanation can build on the summaries of what it uses. They're saved in a JSON file you can edit by hand. Anything a person has edited is never overwritten.
 
+**See it:** [example pages](https://OWNER.github.io/greenprint/), made from the folders in [`examples/`](examples/).
+
 ## Install
 
 Requirements: Python 3.9 or later, and [Graphviz](https://graphviz.org) (the `dot` command, used to lay out the map).
@@ -215,9 +217,13 @@ Theorem-like environments (`theorem`, `lemma`, `proposition`, `corollary`, `defi
 
 ## Example
 
-`examples/flt-regular/` contains the blueprint of [flt-regular](https://github.com/leanprover-community/flt-regular) (Fermat's Last Theorem for regular primes), with explanations written and checked by hand. Run `greenprint build` there to produce the page. Its `entry` can also be set to the published blueprint, `https://leanprover-community.github.io/flt-regular/blueprint/`: the explanations are keyed by the blueprint's labels, so they work with either input.
+`examples/flt-regular/` contains the blueprint of [flt-regular](https://github.com/leanprover-community/flt-regular) (Fermat's Last Theorem for regular primes), with explanations written and checked by hand. Run `greenprint build` there to produce the page; it is [published online](https://OWNER.github.io/greenprint/examples/flt-regular/). Its `entry` can also be set to the published blueprint, `https://leanprover-community.github.io/flt-regular/blueprint/`: the explanations are keyed by the blueprint's labels, so they work with either input.
 
 The test fixtures hold the same blueprint in both forms: its LaTeX sources (`tests/fixtures/flt-regular`, from that project, Apache 2.0, at the last commit before its blueprint folder was removed) and the website leanblueprint builds from them (`tests/fixtures/flt-regular-site`). A test checks that both give the same results, dependencies, Lean names and formalisation status.
+
+### Example pages on GitHub Pages
+
+Every folder of `examples/` with a generated page is published on the project's GitHub Pages, at `https://OWNER.github.io/greenprint/examples/<folder>/`, with a [landing page](https://OWNER.github.io/greenprint/) listing them all (title, opening of the story, formalisation progress). To add one, copy a project folder made with `greenprint init` and `greenprint explain` into `examples/<name>/`, with its `greenprint.toml` and explanations file, and push. The workflow `.github/workflows/pages.yml` rebuilds every example whose explanations are committed with the current greenprint (no model calls, so it costs nothing), and publishes the committed page for the others (a folder may also hold just an `index.html`). It runs on every push that touches `examples/`, `greenprint/` or the workflow, or by hand from the Actions tab. One-time setup: in the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. To preview the site locally: `python tools/pages.py --rebuild` then open `_site/index.html`.
 
 ## Limitations
 

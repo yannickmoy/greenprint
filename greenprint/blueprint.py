@@ -33,8 +33,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .explain import parse_json
-from .llm import Pending
+from .explain import PURPOSE, parse_json
+from .llm import BackendError, Pending
 
 AUTHORITY = {"author": "the author of the formalisation", "community": "a community write-up",
              "community-ai": "a community write-up produced with an AI assistant",
@@ -384,16 +384,20 @@ def digest(*parts) -> str:
 
 
 class Writer:
-    def __init__(self, sk: dict, store_path: Path, backend, checker=None, log=print, force=False):
+    def __init__(self, sk: dict, store_path: Path, backend, checker=None, log=print, force=False,
+                 purpose: str = PURPOSE):
         self.sk, self.store_path, self.backend, self.log = sk, Path(store_path), backend, log
         self.checker = checker or backend
         self.force = force
+        lead = purpose.strip() + "\n\n" if purpose and purpose.strip() else ""
+        self.system, self.check_system = lead + SYSTEM, lead + CHECK_SYSTEM
         self.store = (json.loads(self.store_path.read_text(encoding="utf-8")) if self.store_path.exists()
                       else {"nodes": {}, "checks": {}, "chapters": {}})
         self.by_id = {n["id"]: n for n in sk["nodes"]}
         self.srcs = {s["id"]: s for s in sk.get("sources", [])}
         self.chapters = {c["id"]: c for c in sk.get("chapters", [])}
         self.pending: list[str] = []
+        self.refused: list[str] = []
         # answers kept in files are the source of truth: reread them on every run, so edits count
         self.fresh = _takes_key(backend)
 
@@ -407,6 +411,12 @@ class Writer:
                 raw = backend.complete(system, prompt, key=key) if _takes_key(backend) else backend.complete(system, prompt)
             except Pending:
                 self.pending.append(key)
+                return None
+            except BackendError as e:
+                if not e.refused:
+                    raise
+                self.refused.append(key)        # declined by the provider: skip it, report it
+                self.log(f"  {key}: declined by the provider; skipped")
                 return None
             try:
                 out = parse_json(raw)
@@ -437,7 +447,7 @@ class Writer:
                 def ok(o, defn=d.is_definition):
                     assert isinstance(o["statement"], str) and o["statement"].strip() and isinstance(o["title"], str)
                     assert defn or (isinstance(o.get("proof"), str) and o["proof"].strip()), "the proof is missing"
-                out = self.ask(self.backend, SYSTEM, prompt, f"node-{nid}", ok)
+                out = self.ask(self.backend, self.system, prompt, f"node-{nid}", ok)
                 if out is None:
                     continue
                 out["_src"] = src
@@ -448,7 +458,7 @@ class Writer:
             if not c or c.get("_src") != csrc or _takes_key(self.checker):
                 def ok2(o):
                     assert o["verdict"] in ("match", "mismatch", "unclear")
-                out = self.ask(self.checker, CHECK_SYSTEM, check_prompt(d, r["statement"]), f"check-{nid}", ok2)
+                out = self.ask(self.checker, self.check_system, check_prompt(d, r["statement"]), f"check-{nid}", ok2)
                 if out is None:
                     continue
                 out["_src"] = csrc
@@ -468,7 +478,7 @@ class Writer:
                 continue
             def ok3(o):
                 assert isinstance(o["intro"], str) and o["intro"].strip()
-            out = self.ask(self.backend, SYSTEM, prompt, f"chapter-{ch['id']}", ok3)
+            out = self.ask(self.backend, self.system, prompt, f"chapter-{ch['id']}", ok3)
             if out is None:
                 continue
             out["_src"] = src

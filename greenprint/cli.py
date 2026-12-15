@@ -24,7 +24,7 @@ from .llm import BackendError, NAMES, availability, choose, make_backend, DEFAUL
 from .lean import LeanIndex, git_head, web_url
 from .parse import parse_blueprint
 from .status import ORDER, SHORT, summary
-from .explain import PARTS
+from .explain import PARTS, PURPOSE
 from .sites import SiteError, project_from_links, read_site
 from .render import build_page
 
@@ -49,6 +49,7 @@ entry = "{entry}"
 
 [explain]
 audience = "a curious reader with high-school mathematics and no university mathematics"
+# purpose = "..."            # opens every prompt: what the work is (default: mathematical exposition, see README)
 language = "English"
 provider = "auto"            # "claude", "codex", or "auto" (Claude first)
 via = "auto"                 # "api", "cli", or "auto": an API when its key is set, else a signed-in CLI
@@ -119,6 +120,7 @@ def load_config(path: Path) -> dict:
         lean_links_path=base / pr.get("lean_links", "greenprint/lean-links.json"),
         intro=pr.get("intro"),
         audience=ex.get("audience", "a curious reader with high-school mathematics"),
+        purpose=ex.get("purpose", PURPOSE),
         language=ex.get("language", "English"), models=models,
         provider=ex.get("provider", "auto"), via=ex.get("via", "auto"),
         exes={"claude-cli": cl.get("claude", "claude"), "codex-cli": cl.get("codex", "codex")},
@@ -329,6 +331,7 @@ def cmd_explain(a):
         print(f"Using the {NAMES[kind]} ({ch.reason}): {backend.label}.")
     workers = a.workers or cfg["workers"] or getattr(backend, "default_workers", 4)
     ex = Explainer(bp, cfg["explanations"], backend, audience=cfg["audience"], language=cfg["language"],
+                   purpose=cfg["purpose"],
                    workers=workers, force=a.force, figures=cfg["figures"] and not a.no_figures,
                    redo=a.redo or ())
     if not a.dry_run and not a.yes:
@@ -391,6 +394,7 @@ def cmd_blueprint(a):
     if a.analyse_only:
         print("\n".join(rep.lines()))
         return
+    purpose = (load_config(Path(a.config)).get("purpose", PURPOSE) if Path(a.config).exists() else PURPOSE)
     if a.answers:
         backend = checker = FolderBackend(a.answers)
         print(f"Answers are read from {a.answers}/answers; missing prompts are written to {a.answers}/prompts.")
@@ -401,7 +405,7 @@ def cmd_blueprint(a):
         backend = checker = make_backend(choice.kind, a.model or cfg["models"].get(choice.kind), exes=cfg["cli"])
         print(f"Using {NAMES[choice.kind]} ({choice.reason}).")
     store = Path(a.store) if a.store else out.parent / "blueprint-store.json"
-    w = Writer(sk, store, backend, checker, force=a.force)
+    w = Writer(sk, store, backend, checker, force=a.force, purpose=purpose)
     try:
         w.run(decls, deps, rep)
     except SkeletonError as e:
@@ -412,6 +416,9 @@ def cmd_blueprint(a):
         return
     files = write_latex(sk, decls, deps, w.store, out)
     print("\n".join(rep.lines()))
+    if w.refused:
+        print(f"The provider declined {len(w.refused)} request(s), left out of the blueprint: {', '.join(w.refused)}. "
+              "Run again to retry them (perhaps with --model), or answer them by hand with --answers.")
     print(f"Wrote {len(files)} files under {out}. Next: greenprint init {out / 'web.tex'}")
 
 

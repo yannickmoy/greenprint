@@ -31,9 +31,19 @@ AUTH_HINTS = ("not logged in", "not signed in", "isn't signed in", "authenticati
 class BackendError(RuntimeError):
     """A call failed. ``fatal`` errors (no auth, missing tool) are not worth retrying."""
 
-    def __init__(self, msg: str, fatal: bool = False):
+    def __init__(self, msg: str, fatal: bool = False, refused: bool = False):
         super().__init__(msg)
         self.fatal = fatal
+        self.refused = refused    # declined by the provider's safety filter: skip this request, keep going
+
+
+REFUSAL_HINTS = ("safeguards flagged", "usage policy", "legal/aup", "content policy", "refused to respond")
+
+
+def _is_refusal(text: str) -> bool:
+    """The provider declined this one request (its safety filter), as opposed to a broken setup."""
+    t = text.lower()
+    return any(h in t for h in REFUSAL_HINTS)
 
 
 def _is_auth_problem(text: str) -> bool:
@@ -59,7 +69,8 @@ class ClaudeAPI:
         except anthropic.AuthenticationError as e:
             raise BackendError(f"Claude API rejected the key: {e}", fatal=True)
         except (anthropic.NotFoundError, anthropic.BadRequestError) as e:
-            raise BackendError(f"Claude API refused the request: {e}", fatal=True)
+            refused = _is_refusal(str(e))
+            raise BackendError(f"Claude API refused the request: {e}", fatal=not refused, refused=refused)
         except anthropic.APIError as e:
             raise BackendError(f"Claude API error: {e}")
         return "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
@@ -128,10 +139,10 @@ class ClaudeCLI(_CLI):
             data = json.loads(out.splitlines()[-1] if out else "")
         except (json.JSONDecodeError, IndexError):
             msg = (p.stderr or out or f"exit code {p.returncode}").strip()[-600:]
-            raise BackendError(f"Claude Code failed: {msg}", fatal=_is_auth_problem(msg))
+            raise BackendError(f"Claude Code failed: {msg}", fatal=_is_auth_problem(msg), refused=_is_refusal(msg))
         if data.get("is_error") or p.returncode != 0:
             msg = str(data.get("result") or data.get("subtype") or p.stderr)[-600:]
-            raise BackendError(f"Claude Code failed: {msg}", fatal=_is_auth_problem(msg))
+            raise BackendError(f"Claude Code failed: {msg}", fatal=_is_auth_problem(msg), refused=_is_refusal(msg))
         if not self.model and data.get("modelUsage"):
             used = max(data["modelUsage"], key=lambda k: data["modelUsage"][k].get("outputTokens", 0))
             self.label = f"{used} (Claude Code)"
@@ -163,7 +174,7 @@ class CodexCLI(_CLI):
             text = out.read_text(encoding="utf-8") if out.exists() else ""
         if p.returncode != 0 or not text.strip():
             msg = (p.stderr or p.stdout or f"exit code {p.returncode}").strip()[-600:]
-            raise BackendError(f"Codex CLI failed: {msg}", fatal=_is_auth_problem(msg))
+            raise BackendError(f"Codex CLI failed: {msg}", fatal=_is_auth_problem(msg), refused=_is_refusal(msg))
         return text
 
 

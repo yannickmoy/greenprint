@@ -142,6 +142,13 @@ CLI calls count against your Claude or ChatGPT plan's usage. They're also slower
 
 A full run makes about two model calls per result, plus one per chapter, a story call and a few glossary calls. For example, a 45-result blueprint takes about 100 calls and PFR's 219 results take about 470. Re-runs are incremental: only results whose blueprint text changed are redone.
 
+### When the model's provider declines a request
+
+Providers run safety filters, and mathematics about primes or L-functions can be mistaken for something else (for example an attack on cryptography). Two things limit the damage:
+
+- **Every prompt starts by saying what the work is**: mathematical exposition of a published proof, by someone doing research in mathematics, with no software exploitation, security or cryptographic attack, or computation on real data. You can change this text with `purpose = "..."` under `[explain]` in `greenprint.toml` (an empty string removes it). It is an accurate description of the task, which can help a model understand the request; it does not switch off a provider's filter, and it should not be used to describe anything other than what you are doing.
+- **A declined request is skipped, not fatal.** greenprint tries it once more (such filters are sometimes inconsistent), then leaves that one item out, carries on with the rest, and lists what was skipped at the end. Running the same command again retries only what is missing. If a request is declined every time, try another model (`--model`, for example `claude-sonnet-5-5`), or write that item yourself (by editing the explanations file, or with `greenprint blueprint --answers`). If you think a refusal was a mistake, Claude Code and claude.ai let you send feedback about it.
+
 ## Editing the text
 
 `greenprint/explanations.json` is the source of truth for the plain-language text, so commit it. You can edit any field directly:

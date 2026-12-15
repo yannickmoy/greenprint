@@ -57,8 +57,15 @@ class DryRun(Exception):
 
 
 # ----------------------------------------------------------------- prompts
-def system_prompt(audience: str, language: str) -> str:
-    return f"""You turn a mathematical blueprint (the informal plan of a Lean formalisation) into layered explanations for {audience}.
+PURPOSE = ("Context: this is mathematical exposition. The person running this tool is doing research in "
+           "mathematics and writing explanations of a proof that has been published as a Lean formalisation. "
+           "The material is pure mathematics (statements, proofs and definitions, for example about primes, "
+           "L-functions or Galois representations). The task involves no software exploitation, no security or "
+           "cryptographic attack and no computation on real data: only reading mathematics and explaining it.")
+
+
+def system_prompt(audience: str, language: str, purpose: str = PURPOSE) -> str:
+    return (purpose.strip() + "\n\n" if purpose and purpose.strip() else "") + f"""You turn a mathematical blueprint (the informal plan of a Lean formalisation) into layered explanations for {audience}.
 
 Rules:
 - Be accurate. Simplify, but never say something false; when you leave out a hypothesis or detail, the wording must still be true ("roughly", "in the cases needed here").
@@ -222,12 +229,14 @@ PARTS = ("nodes", "roles", "glossary", "chapters", "story", "figures")
 
 class Explainer:
     def __init__(self, bp: Blueprint, store_path: Path, backend, audience: str, language: str = "English",
-                 workers: int = 4, force: bool = False, log=print, figures: bool = True, redo=()):
+                 workers: int = 4, force: bool = False, log=print, figures: bool = True, redo=(),
+                 purpose: str = PURPOSE):
         self.bp, self.path, self.backend = bp, Path(store_path), backend
-        self.sys = system_prompt(audience, language)
+        self.sys = system_prompt(audience, language, purpose)
         self.audience, self.language = audience, language
         self.workers, self.force, self.log, self.figures = workers, force, log, figures
         self.redo = set(redo)
+        self.refused: list[str] = []
         bad = self.redo - set(PARTS)
         if bad:
             raise ValueError(f"unknown part(s) to redo: {', '.join(sorted(bad))}; choose from {', '.join(PARTS)}")
@@ -271,15 +280,29 @@ class Explainer:
             try:
                 return self.backend.complete(self.sys, prompt, max_tokens)
             except BackendError as e:
+                if e.refused and attempt == 0:
+                    self.log(f"  declined by the provider ({e}); trying once more")
+                    continue
+                if e.refused:
+                    raise
                 if e.fatal or attempt == 3:
                     self._stop.set()
                     raise
                 self.log(f"  {e} - retrying in {5 * 2 ** attempt} s")
                 time.sleep(5 * 2 ** attempt)
 
-    def ask(self, prompt: str, check, max_tokens=None):
+    def ask(self, prompt: str, check, max_tokens=None, what: str = ""):
+        """The model's JSON answer, or None if the provider declined this request (it is listed at the end)."""
         for attempt in range(2):
-            raw = self.call(prompt, max_tokens)
+            try:
+                raw = self.call(prompt, max_tokens)
+            except BackendError as e:
+                if not e.refused:
+                    raise
+                with self._lock:
+                    self.refused.append(what or prompt.split("\n", 1)[0][:80])
+                self.log(f"  skipped {what or 'one request'}: the provider declined it")
+                return None
             try:
                 out = parse_json(raw)
                 check(out)
@@ -306,10 +329,12 @@ class Explainer:
             def one(k):
                 def check(o):
                     assert isinstance(o.get("t"), str) and isinstance(o.get("lay"), str)
-                out = self.ask(node_prompt(self.bp, k, recs, keys, self.status), check)
+                out = self.ask(node_prompt(self.bp, k, recs, keys, self.status), check, what=f"the explanation of {k}")
                 return k, out
             with ThreadPoolExecutor(self.workers) as ex:
                 for k, out in ex.map(one, todo):
+                    if out is None:
+                        continue
                     rec = recs.setdefault(k, {})
                     rec.update(t=out["t"].strip(), lay=out["lay"].strip(),
                                idea=(out.get("idea") or None), src=self.bp.nodes[k].digest(), by=self.who)
@@ -333,10 +358,12 @@ class Explainer:
                 and (self.again("roles") or "_dw" not in recs[k])]
 
         def one(k):
-            out = self.ask(role_prompt(self.bp, k, recs), lambda o: o["why"].strip())
+            out = self.ask(role_prompt(self.bp, k, recs), lambda o: o["why"].strip(), what=f"the role of {k}")
             return k, out
         with ThreadPoolExecutor(self.workers) as ex:
             for k, out in ex.map(one, todo):
+                if out is None:
+                    continue
                 recs[k]["why"] = out["why"].strip()
                 recs[k]["_dw"] = digest(recs[k]["why"])
         self.save()
@@ -357,7 +384,10 @@ class Explainer:
         items = list(todo.items())
         for i in range(0, len(items), 25):
             batch = dict(items[i:i + 25])
-            out = self.ask(glossary_prompt(batch), lambda o: [o[k]["d"] for k in batch], max_tokens=4000)
+            out = self.ask(glossary_prompt(batch), lambda o: [o[k]["d"] for k in batch], max_tokens=4000,
+                           what="a batch of glossary terms")
+            if out is None:
+                continue
             for k in batch:
                 g[k] = dict(name=out[k].get("name") or batch[k]["name"], d=out[k]["d"], by=self.who)
                 g[k]["_d"] = digest(g[k]["name"], g[k]["d"])
@@ -393,7 +423,9 @@ class Explainer:
                 seen = [k for c in o["chapters"] for k in c["nodes"]]
                 assert set(seen) == ids and len(seen) == len(ids), "every id exactly once"
             try:
-                out = self.ask(regroup_prompt(self.bp, recs), check, max_tokens=8000)
+                out = self.ask(regroup_prompt(self.bp, recs), check, max_tokens=8000, what="the regrouping into chapters")
+                if out is None:
+                    raise RuntimeError("declined")
                 groups = [(c["title"], None, c["nodes"]) for c in out["chapters"]]
             except RuntimeError:
                 self.log("  regrouping failed; falling back to blueprint sections")
@@ -406,7 +438,9 @@ class Explainer:
         for title, source, ks in groups:
             ks = self.reading_order(ks)
             out = self.ask(chapter_prompt(title, [(recs.get(k, {}).get("t", k), recs.get(k, {}).get("lay", "")) for k in ks]),
-                           lambda o: (o["title"], o["intro"]))
+                           lambda o: (o["title"], o["intro"]), what=f"the introduction of chapter {title}")
+            if out is None:
+                out = {"title": title or "Results", "intro": ""}
             chapters.append(dict(id=re.sub(r"[^a-z0-9]+", "-", out["title"].lower()).strip("-")[:40] or f"ch{len(chapters)}",
                                  title=out["title"], intro=out["intro"], nodes=ks, source=source))
         seen = set()
@@ -444,7 +478,9 @@ class Explainer:
         elif st and (not self.again("story") or edited):
             return
         out = self.ask(story_prompt(self.bp, self.store["nodes"], self.store["chapters"]),
-                       lambda o: [(h, t) for h, t in o["steps"]] and o["intro"], max_tokens=4000)
+                       lambda o: [(h, t) for h, t in o["steps"]] and o["intro"], max_tokens=4000, what="the story")
+        if out is None:
+            return
         for tk, tv in (out.get("terms") or {}).items():
             if re.fullmatch(r"\w+", tk):
                 self.store["terms"].setdefault(tk, tv)
@@ -471,7 +507,14 @@ class Explainer:
         def one(i):
             prompt = figure_prompt(self.bp.title or "", steps, i)
             for attempt in range(2):
-                raw = self.call(prompt, 4000)
+                try:
+                    raw = self.call(prompt, 4000)
+                except BackendError as e:
+                    if not e.refused:
+                        raise
+                    with self._lock:
+                        self.refused.append(f"the illustration of story step {i + 1}")
+                    return i, None
                 if sanitize_svg(raw):
                     m = re.search(r"<svg.*</svg>", raw, re.S)
                     return i, m.group(0)
@@ -521,4 +564,7 @@ class Explainer:
             self.log(f"Dry run: the first prompt that would be sent is in {self.backend.folder}. "
                      "Later passes need earlier answers, so only pending prompts of the current pass are written.")
         self.save()
+        if self.refused:
+            self.log(f"The provider declined {len(self.refused)} request(s), skipped: " + "; ".join(self.refused) +
+                     ". Run the same command again to retry them (perhaps with --model), or write them by hand.")
         self.log(f"Done: {self.calls} model calls.")

@@ -139,3 +139,73 @@ def test_edited_answer_files_win(tmp_path):
     w = Writer(s, tmp_path / "store.json", FolderBackend(folder), log=lambda *a: None)
     w.run(decls, deps, rep)
     assert w.store["nodes"]["sq"]["statement"] == "A corrected statement."
+
+
+def test_purpose_opens_every_prompt(tmp_path):
+    from greenprint.explain import PURPOSE, system_prompt
+    assert system_prompt("x", "English").startswith(PURPOSE)
+    assert system_prompt("x", "English", purpose="Number theory exposition.").startswith("Number theory exposition.\n\n")
+    assert system_prompt("x", "English", purpose="").startswith("You turn")
+    s = sk()
+    w = Writer(s, tmp_path / "store.json", FolderBackend(tmp_path / "w"), log=lambda *a: None)
+    assert w.system.startswith(PURPOSE) and w.check_system.startswith(PURPOSE)
+    decls, deps, rep = analyse(s)
+    w.run(decls, deps, rep)
+    assert PURPOSE in (tmp_path / "w" / "prompts" / "node-sq.md").read_text()
+
+
+def test_purpose_from_config(tmp_path, monkeypatch):
+    from greenprint.cli import load_config
+    (tmp_path / "greenprint.toml").write_text('[blueprint]\nentry = "x.tex"\n[explain]\npurpose = "Pure mathematics."\n')
+    assert load_config(tmp_path / "greenprint.toml")["purpose"] == "Pure mathematics."
+
+
+class Declining:
+    """A backend whose provider declines one kind of request, like a safety filter would."""
+    label = "test"
+
+    def __init__(self, decline):
+        self.decline = decline
+        self.calls = 0
+
+    def complete(self, system, user, max_tokens=None):
+        from greenprint.llm import BackendError
+        self.calls += 1
+        if self.decline in user:
+            raise BackendError("Claude Code failed: API Error: safeguards flagged this message "
+                               "(https://www.anthropic.com/legal/aup)", refused=True)
+        if "Does the informal statement" in user:
+            return '{"verdict": "match", "note": ""}'
+        if "ITS RESULTS" in user:
+            return '{"intro": "An introduction."}'
+        return '{"title": "T", "statement": "S.", "proof": "P.", "used_sources": [], "disagreements": []}'
+
+
+def test_a_declined_request_is_skipped_not_fatal(tmp_path):
+    s = sk()
+    decls, deps, rep = analyse(s)
+    w = Writer(s, tmp_path / "store.json", Declining("Lean declaration level_bound"), log=lambda *a: None)
+    w.run(decls, deps, rep)
+    assert w.refused == ["node-level"]
+    assert "level" not in w.store["nodes"] and len(w.store["nodes"]) == 8 and w.store["chapters"]
+
+
+def test_explain_skips_a_declined_node(tmp_path):
+    from greenprint.explain import Explainer
+    from greenprint.llm import _is_refusal
+    assert _is_refusal("API Error: Opus 5.5's safeguards flagged this message (https://www.anthropic.com/legal/aup).")
+    from greenprint.parse import parse_blueprint
+    bp = parse_blueprint(Path(__file__).parent / "fixtures" / "flt-regular" / "blueprint" / "src" / "web.tex")
+    victim = sorted(bp.nodes)[0]
+
+    class B(Declining):
+        def complete(self, system, user, max_tokens=None):
+            from greenprint.llm import BackendError
+            if f"id: {victim}" in user or f"[{victim}]" in user:
+                raise BackendError("Claude Code failed: safeguards flagged this message", refused=True)
+            raise BackendError("stop here", fatal=True)
+
+    ex = Explainer(bp, tmp_path / "ex.json", B(""), audience="x", log=lambda *a: None, figures=False, workers=1)
+    out = ex.ask(f"Node id: {victim}\n...", lambda o: True, what=f"the explanation of {victim}")
+    assert out is None and ex.refused == [f"the explanation of {victim}"]
+    assert not ex._stop.is_set()          # a declined request does not stop the run

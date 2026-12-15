@@ -592,3 +592,20 @@ def read_verso(site: Site) -> Blueprint:
         from .parse import parse_macros
         bp.macros = parse_macros(prelude)
     return bp
+
+
+GITHUB_BLOB = re.compile(r"^(https://github\.com/[^/]+/[^/]+)/blob/([^/]+)/")
+LIBRARIES = {"leanprover-community/mathlib4", "leanprover-community/batteries", "leanprover/lean4",
+             "leanprover-community/aesop", "leanprover-community/plausible", "leanprover-community/ProofWidgets4"}
+
+
+def project_from_links(bp: Blueprint) -> tuple[str, str] | None:
+    """(repository URL, commit) of the project, read from the site's links to Lean source: the
+    repository most links point into, leaving out Mathlib and the libraries it depends on."""
+    seen: dict[tuple[str, str], int] = {}
+    for n in bp.nodes.values():
+        for url in (n.lean_urls or {}).values():
+            m = GITHUB_BLOB.match(url)
+            if m and m.group(1).split("github.com/", 1)[1] not in LIBRARIES:
+                seen[(m.group(1), m.group(2))] = seen.get((m.group(1), m.group(2)), 0) + 1
+    return max(seen, key=seen.get) if seen else None

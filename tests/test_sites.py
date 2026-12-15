@@ -296,3 +296,35 @@ def test_verso_schema_11_statuses(tmp_path):
     assert "ghost_label" not in bp.nodes          # Verso's own unknown reference is not a result
     assert any("ghost_label" in p for p in bp.problems)
     assert "phantom" not in bp.nodes and any("left out 1 label" in p and "phantom" in p for p in bp.problems)
+
+
+def test_project_url_from_site_links(tmp_path, monkeypatch, capsys):
+    from greenprint.cli import main
+    monkeypatch.chdir(tmp_path)
+    main(["init", str(VERSO)])
+    toml = (tmp_path / "greenprint.toml").read_text()
+    assert 'repo_url = "https://github.com/example/squares"' in toml and 'commit = "abc123"' in toml
+    assert 'repo_dir = "."' not in toml          # this folder is not the Lean project
+    # a config without repo_url (as older versions wrote) still finds it, and ignores this folder's git commit
+    (tmp_path / "greenprint.toml").write_text(toml.replace('repo_url = "https://github.com/example/squares"', "")
+                                              .replace('commit = "abc123"', "") + '\n')
+    main(["check"])
+    out = capsys.readouterr().out
+    assert "Repository: https://github.com/example/squares (from the site's links to its Lean source)" in out
+
+
+def test_pages_with_files_moved_to_the_top(tmp_path):
+    import importlib.util
+    from greenprint.cli import main
+    spec = importlib.util.spec_from_file_location("pages", Path(__file__).parent.parent / "tools" / "pages.py")
+    pages = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pages)
+    ex = tmp_path / "examples" / "squares"
+    ex.mkdir(parents=True)
+    main(["-c", str(ex / "greenprint.toml"), "init", str(VERSO)])
+    main(["-c", str(ex / "greenprint.toml"), "build", "-o", str(ex / "index.html")])   # page at the top, not in greenprint/
+    (ex / "explanations.json").write_text("{}")
+    page, expl = pages.example_files(ex)
+    assert page == ex / "index.html" and expl == ex / "explanations.json"
+    assert pages.main(["--examples", str(tmp_path / "examples"), "--out", str(tmp_path / "site")]) == 0
+    assert (tmp_path / "site" / "examples" / "squares" / "index.html").exists()

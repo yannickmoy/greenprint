@@ -11,9 +11,9 @@ entry = "https://ejgallego.github.io/verso-sphere-packing/"
 
 [project]
 # title = "..."              # defaults to the blueprint's \title
-repo_dir = "."               # local checkout, used to find Lean declarations
-# repo_url = "https://github.com/owner/project"   # to link Lean names to their source lines
-# commit = "..."             # defaults to the checkout's current commit
+# repo_dir = "path/to/checkout"   # a local checkout of the Lean project, to link declarations the site does not
+repo_url = "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean"   # from the site's links to its Lean source
+commit = "fc27be5bd48f23641f0b18b9d60620e5fa93d371"   # the commit those links point to
 # lean_links = "greenprint/lean-links.json"   # saved links (greenprint links writes it), for builds without .lake
 
 [explain]
@@ -37,5 +37,5 @@ codex = "codex"
 timeout = 600                # seconds per call
 
 [output]
-explanations = "greenprint/explanations.json"   # commit this file: it is where people edit the text
-page = "greenprint/index.html"
+explanations = "explanations.json"   # commit this file: it is where people edit the text
+page = "index.html"

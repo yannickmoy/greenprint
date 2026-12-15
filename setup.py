@@ -4,7 +4,7 @@ from setuptools import setup
 
 setup(
     name="greenprint",
-    version="0.5.3",
+    version="0.5.4",
     description="Layered, plain-language guides to Lean blueprints, for readers who are new to the field",
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",

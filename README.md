@@ -11,7 +11,7 @@ A blueprint, made with [leanblueprint](https://github.com/PatrickMassot/leanblue
 
 The plain-language layers are drafted by a language model (Claude or Codex), **bottom-up through the dependency graph**, so each explanation can build on the summaries of what it uses. They're saved in a JSON file you can edit by hand. Anything a person has edited is never overwritten.
 
-**See it:** [example pages](https://OWNER.github.io/greenprint/), made from the folders in [`examples/`](examples/).
+**See it:** [example pages](https://yannickmoy.github.io/greenprint/), made from the folders in [`examples/`](examples/).
 
 ## Install
 
@@ -187,7 +187,7 @@ Changing `audience` (for example to "an undergraduate who knows linear algebra")
 
 ## Project URLs
 
-For LaTeX sources, greenprint reads the URLs the blueprint itself declares with leanblueprint's configuration macros (normally in `web.tex`): `\github{...}` for the repository, `\home{...}` for the project's home page and `\dochome{...}` for its API documentation. The repository is used for the Lean source links, and all three are linked from the page. Set `repo_url`, `home` or `dochome` under `[project]` only to override them. If the blueprint has no `\github`, `greenprint init` falls back to the git remote. `greenprint check` shows which URL is used and where it came from. A published site doesn't state its repository in a form greenprint can rely on, so set `repo_url` for one if you want Lean names linked to their source lines.
+For LaTeX sources, greenprint reads the URLs the blueprint itself declares with leanblueprint's configuration macros (normally in `web.tex`): `\github{...}` for the repository, `\home{...}` for the project's home page and `\dochome{...}` for its API documentation. The repository is used for the Lean source links, and all three are linked from the page. Set `repo_url`, `home` or `dochome` under `[project]` only to override them. If the blueprint has no `\github`, `greenprint init` falls back to the git remote. `greenprint check` shows which URL is used and where it came from. For a published site, greenprint takes the repository and commit from the site's own links to its Lean source (the repository most of them point into, leaving out Mathlib and its dependencies): `greenprint init` writes them into `greenprint.toml`, and `check`, `links` and `build` find them the same way when the file has no `repo_url`. A site's configuration has no `repo_dir`, since the folder greenprint runs in is not the Lean project; set it to a local checkout to link declarations the site doesn't link itself.
 
 ## Links to the Lean code
 
@@ -217,13 +217,13 @@ Theorem-like environments (`theorem`, `lemma`, `proposition`, `corollary`, `defi
 
 ## Example
 
-`examples/flt-regular/` contains the blueprint of [flt-regular](https://github.com/leanprover-community/flt-regular) (Fermat's Last Theorem for regular primes), with explanations written and checked by hand. Run `greenprint build` there to produce the page; it is [published online](https://OWNER.github.io/greenprint/examples/flt-regular/). Its `entry` can also be set to the published blueprint, `https://leanprover-community.github.io/flt-regular/blueprint/`: the explanations are keyed by the blueprint's labels, so they work with either input.
+`examples/flt-regular/` contains the blueprint of [flt-regular](https://github.com/leanprover-community/flt-regular) (Fermat's Last Theorem for regular primes), with explanations written and checked by hand. Run `greenprint build` there to produce the page; it is [published online](https://yannickmoy.github.io/greenprint/examples/flt-regular/). Its `entry` can also be set to the published blueprint, `https://leanprover-community.github.io/flt-regular/blueprint/`: the explanations are keyed by the blueprint's labels, so they work with either input.
 
 The test fixtures hold the same blueprint in both forms: its LaTeX sources (`tests/fixtures/flt-regular`, from that project, Apache 2.0, at the last commit before its blueprint folder was removed) and the website leanblueprint builds from them (`tests/fixtures/flt-regular-site`). A test checks that both give the same results, dependencies, Lean names and formalisation status.
 
 ### Example pages on GitHub Pages
 
-Every folder of `examples/` with a generated page is published on the project's GitHub Pages, at `https://OWNER.github.io/greenprint/examples/<folder>/`, with a [landing page](https://OWNER.github.io/greenprint/) listing them all (title, opening of the story, formalisation progress). To add one, copy a project folder made with `greenprint init` and `greenprint explain` into `examples/<name>/`, with its `greenprint.toml` and explanations file, and push. The workflow `.github/workflows/pages.yml` rebuilds every example whose explanations are committed with the current greenprint (no model calls, so it costs nothing), and publishes the committed page for the others (a folder may also hold just an `index.html`). It runs on every push that touches `examples/`, `greenprint/` or the workflow, or by hand from the Actions tab. One-time setup: in the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. To preview the site locally: `python tools/pages.py --rebuild` then open `_site/index.html`.
+Every folder of `examples/` with a generated page is published on the project's GitHub Pages, at `https://yannickmoy.github.io/greenprint/examples/<folder>/`, with a [landing page](https://yannickmoy.github.io/greenprint/) listing them all (title, opening of the story, formalisation progress). To add one, copy a project folder made with `greenprint init` and `greenprint explain` into `examples/<name>/`, with its `greenprint.toml` and explanations file, and push. The workflow `.github/workflows/pages.yml` rebuilds every example whose explanations are committed with the current greenprint (no model calls, so it costs nothing), and publishes the committed page for the others (a folder may also hold just an `index.html`). If `index.html` and `explanations.json` sit at the top of the folder rather than where its `greenprint.toml` says (`greenprint/` by default), they are used anyway, with a note in the workflow's log. It runs on every push that touches `examples/`, `greenprint/` or the workflow, or by hand from the Actions tab. One-time setup: in the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. To preview the site locally: `python tools/pages.py --rebuild` then open `_site/index.html`.
 
 ## Limitations
 

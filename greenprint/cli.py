@@ -25,7 +25,7 @@ from .lean import LeanIndex, git_head, web_url
 from .parse import parse_blueprint
 from .status import ORDER, SHORT, summary
 from .explain import PARTS
-from .sites import SiteError, read_site
+from .sites import SiteError, project_from_links, read_site
 from .render import build_page
 
 DEFAULT_CONFIG = """# greenprint configuration. Paths are relative to this file.
@@ -41,9 +41,9 @@ entry = "{entry}"
 
 [project]
 # title = "..."              # defaults to the blueprint's \\title
-repo_dir = "."               # local checkout, used to find Lean declarations
+{repo_dir_line}
 {repo_url_line}
-# commit = "..."             # defaults to the checkout's current commit
+{commit_line}
 # lean_links = "greenprint/lean-links.json"   # saved links (greenprint links writes it), for builds without .lake
 
 [explain]
@@ -103,14 +103,17 @@ def load_config(path: Path) -> dict:
     models = {k: (md.get(k.replace("-", "_")) or DEFAULT_MODELS[k]) for k in DEFAULT_MODELS}
     if ex.get("model"):          # older configs: one model for the Claude API
         models["claude-api"] = ex["model"]
-    repo_dir = (base / pr.get("repo_dir", ".")).resolve()
+    e = str(bp.get("entry", ""))
+    site_entry = bool(e) and (is_site_url(e) or is_site(str(base / e)))
+    # a published site needs no checkout; the folder greenprint runs in is not the Lean project
+    repo_dir = (base / pr["repo_dir"]).resolve() if "repo_dir" in pr else (None if site_entry else base.resolve())
     return dict(
         entry=(bp.get("entry", "blueprint/src/web.tex") if is_site_url(bp.get("entry", ""))
                else base / bp.get("entry", "blueprint/src/web.tex")),
         bib=(base / bp["bib"]) if bp.get("bib") else None,
         title=pr.get("title"), repo_dir=repo_dir, repo_url=web_url(pr.get("repo_url")) or None,
         home=pr.get("home"), dochome=pr.get("dochome"),
-        commit=pr.get("commit") or git_head(repo_dir),
+        commit=pr.get("commit") or (git_head(repo_dir) if repo_dir else None), commit_set=bool(pr.get("commit")),
         lean_overrides=load_links(base / pr.get("lean_links", "greenprint/lean-links.json")),
         lean_links_path=base / pr.get("lean_links", "greenprint/lean-links.json"),
         intro=pr.get("intro"),
@@ -125,6 +128,12 @@ def load_config(path: Path) -> dict:
         source_label=str(bp.get("entry", "")))
 
 
+LATEX_REPO_DIR = 'repo_dir = "."               # local checkout, used to find Lean declarations'
+SITE_REPO_DIR = ('# repo_dir = "path/to/checkout"   # a local checkout of the Lean project, '
+                 'to link declarations the site does not')
+COMMIT_LINE = '# commit = "..."             # defaults to the checkout\'s current commit'
+
+
 def cmd_init(a):
     p = Path(a.config)
     if p.exists() and not a.force:
@@ -136,8 +145,18 @@ def cmd_init(a):
         except SiteError as e:
             sys.exit(f"Could not read the blueprint: {e}")
         kind = "Verso Blueprint" if bp.source_kind == "verso" else "leanblueprint"
-        p.write_text(DEFAULT_CONFIG.format(entry=entry, repo_url_line=
-            '# repo_url = "https://github.com/owner/project"   # to link Lean names to their source lines'))
+        found = project_from_links(bp)
+        commit_line = COMMIT_LINE
+        if bp.github:
+            url_line = f'# repo_url = "..."         # taken from the blueprint\'s \\github: {bp.github}'
+        elif found:
+            url_line = f'repo_url = "{found[0]}"   # from the site\'s links to its Lean source'
+            commit_line = f'commit = "{found[1]}"   # the commit those links point to'
+        else:
+            url_line = ('# repo_url = "https://github.com/OWNER/REPO"   # not found in the blueprint: '
+                        'set it to link Lean names to their source')
+        p.write_text(DEFAULT_CONFIG.format(entry=entry, repo_dir_line=SITE_REPO_DIR, repo_url_line=url_line,
+                                           commit_line=commit_line))
         print(f"Found a published {kind} site with {len(bp.nodes)} results. Wrote {p}. Next: greenprint check")
         return
     if not entry:
@@ -165,8 +184,9 @@ def cmd_init(a):
     elif url:
         line = f'repo_url = "{url}"   # the blueprint has no \\github{{}}: taken from the git remote'
     else:
-        line = '# repo_url = "https://github.com/owner/project"   # add \\github{...} to web.tex, or set it here'
-    p.write_text(DEFAULT_CONFIG.format(entry=entry, repo_url_line=line))
+        line = '# repo_url = "https://github.com/OWNER/REPO"   # add \\github{...} to web.tex, or set it here'
+    p.write_text(DEFAULT_CONFIG.format(entry=entry, repo_dir_line=LATEX_REPO_DIR, repo_url_line=line,
+                                       commit_line=COMMIT_LINE))
     print(f"Wrote {p}. Next: greenprint check")
 
 
@@ -184,6 +204,12 @@ def parsed(cfg):
     cfg["url_source"] = "greenprint.toml" if cfg["repo_url"] else None
     if not cfg["repo_url"] and bp.github:
         cfg["repo_url"], cfg["url_source"] = web_url(bp.github), "the blueprint's \\github"
+    elif not cfg["repo_url"] and bp.source_kind != "latex":
+        found = project_from_links(bp)
+        if found:
+            cfg["repo_url"], cfg["url_source"] = found[0], "the site's links to its Lean source"
+            if not cfg.get("commit_set"):
+                cfg["commit"] = found[1]
     cfg.setdefault("home", None)
     cfg["home"] = cfg["home"] or bp.home
     cfg["dochome"] = cfg.get("dochome") or bp.dochome
@@ -332,7 +358,13 @@ def cmd_links(a):
 def cmd_build(a):
     cfg = load_config(Path(a.config))
     bp = parsed(cfg)
-    store = json.loads(cfg["explanations"].read_text()) if cfg["explanations"].exists() else {}
+    expl = Path(a.explanations) if getattr(a, "explanations", None) else cfg["explanations"]
+    if expl.exists():
+        store = json.loads(expl.read_text())
+    else:
+        store = {}
+        print(f"Note: no explanations at {expl}, so the page will show the blueprint's own text only "
+              "(run greenprint explain, or point [output] explanations in greenprint.toml at the file).")
     out = Path(a.output) if a.output else cfg["page"]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(build_page(bp, store, cfg), encoding="utf-8")
@@ -376,6 +408,7 @@ def main(argv=None):
     p.set_defaults(f=cmd_links)
     p = sub.add_parser("build", parents=[common], help="write the HTML page")
     p.add_argument("-o", "--output")
+    p.add_argument("--explanations", help="explanations file to use instead of the one greenprint.toml names")
     p.set_defaults(f=cmd_build)
     a = ap.parse_args(argv)
     a.f(a)

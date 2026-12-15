@@ -103,22 +103,30 @@ Made with <a href="REPO">greenprint</a>.</p></div></header>
 
 
 def example_files(folder: Path) -> tuple[Path | None, Path | None]:
-    """(page, explanations) as greenprint.toml names them; (index.html, None) without one."""
+    """(page, explanations): as greenprint.toml names them, or else index.html and
+    explanations.json at the top of the folder (where people often move them)."""
+    page, expl = folder / "index.html", folder / "explanations.json"
     toml = folder / "greenprint.toml"
     if not toml.exists():
-        return folder / "index.html", None
+        return page, None
     try:
         import tomllib
     except ImportError:                       # Python < 3.11
         import tomli as tomllib
     out = tomllib.loads(toml.read_text(encoding="utf-8")).get("output", {})
-    return (folder / out.get("page", "greenprint/index.html"),
-            folder / out.get("explanations", "greenprint/explanations.json"))
+    named_page = folder / out.get("page", "greenprint/index.html")
+    named_expl = folder / out.get("explanations", "greenprint/explanations.json")
+    for named, found, what in ((named_page, page, "page"), (named_expl, expl, "explanations")):
+        if not named.exists() and found.exists():
+            print(f"  {folder.name}: greenprint.toml names {named.relative_to(folder)} as its {what}, "
+                  f"which is missing; using {found.name}", file=sys.stderr)
+    return (named_page if named_page.exists() or not page.exists() else page,
+            named_expl if named_expl.exists() or not expl.exists() else expl)
 
 
-def rebuild(folder: Path, dest: Path) -> bool:
-    r = subprocess.run(["greenprint", "build", "-o", str(dest.resolve())], cwd=folder,
-                       capture_output=True, text=True)
+def rebuild(folder: Path, dest: Path, expl: Path) -> bool:
+    r = subprocess.run(["greenprint", "build", "-o", str(dest.resolve()), "--explanations", str(expl.resolve())],
+                       cwd=folder, capture_output=True, text=True)
     if r.returncode:
         print(f"  could not rebuild {folder.name}, using its committed page:\n{r.stderr.strip()}", file=sys.stderr)
     return r.returncode == 0
@@ -142,7 +150,7 @@ def main(argv=None) -> int:
         dest = out / "examples" / folder.name / "index.html"
         dest.parent.mkdir(parents=True)
         how = "rebuilt"
-        if not (a.rebuild and expl is not None and expl.exists() and rebuild(folder, dest)):
+        if not (a.rebuild and expl is not None and expl.exists() and rebuild(folder, dest, expl)):
             if page is None or not page.exists():
                 print(f"examples/{folder.name}/: no page to publish (build it, or use --rebuild)", file=sys.stderr)
                 shutil.rmtree(dest.parent)

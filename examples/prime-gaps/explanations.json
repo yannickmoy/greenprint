@@ -2539,6 +2539,16 @@
    "_d": "ed7018f86be8",
    "why": "This is a final result of the blueprint, the goal that the rest of the work builds towards. It matters because {{prime|primes}} become rarer on average as numbers grow, so one might expect the gaps between neighbours eventually all to become huge; the theorem shows that gaps of at most $246$ never stop appearing, a major step towards the still unproved twin prime conjecture, which says that gaps of exactly $2$ go on forever.",
    "_dw": "733794a248d6"
+  },
+  "lem_ym_aj_ne_rj": {
+   "t": "The off-diagonal terms are negligible",
+   "lay": "In the sum of the building blocks $T_{m,\\mathbf{r}}(\\mathbf{a})$, each coordinate $a_i$ must be a multiple of $r_i$; the <b>diagonal</b> case is $a_i=r_i$ for all $i\\ne m$, and this lemma bounds everything else. It says the total of all the remaining (\"off-diagonal\") terms is at most a constant times $\\frac{y_{\\max}\\varphi(W)\\log R}{W D_0}$ — the same size as the main term but divided by the cutoff $D_0$, which grows without limit, so this part eventually counts for nothing. For instance with $k=2$, $m=1$ and $\\mathbf{r}=(1,11)$, the diagonal has $a_2=11$, and the lemma controls the leftovers $a_2=11\\cdot 13$, $11\\cdot 17$, and so on.",
+   "idea": "First throw away all signs: each term is at most $y_{\\max}$ times an explicit product of {{euler_totient|totient}} fractions, so only this $y$-free majorant has to be summed. Writing $a_i=r_ib_i$ and using that the whole thing lives on {{squarefree|squarefree}} numbers {{coprime|coprime}} to $W$, the majorant splits into a prefactor depending only on $\\mathbf{r}$ (which is shown to be at most $1$) times a product of independent one-coordinate sums, one for each $b_i$. The free coordinate $m$ contributes about $\\varphi(W)\\log R/W$ (as in the earlier marginal bound), each ordinary coordinate contributes a fixed finite constant, and the one \"offending\" coordinate — where $b_j\\ne 1$ — contributes at most $8/D_0$ times that constant, because every {{prime|prime}} factor of such a $b_j$ exceeds $D_0$ and $\\sum_{p>D_0}1/(p-1)^2$ is small. Multiplying these, allowing $k-1$ choices for which coordinate offends, and noting $\\log R+1\\le 2\\log R$ once $N$ is large, gives the stated bound.",
+   "src": "19eaa43e2ce0",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "1f3ca6eca1ce",
+   "why": "The fixed-slot quantity $y^{(m)}$ splits into a clean diagonal part, which is exactly the simple marginal sum $Y^{(m)}$, plus a mass of leftover terms; this lemma is what shows that leftover mass is genuinely small, so the two can be treated as equal up to a harmless error. Without it one could not replace the complicated {{sieve|sieve}}-built $y^{(m)}$ by the easy-to-handle $Y^{(m)}$ in later estimates.",
+   "_dw": "9f6bf97c05da"
   }
  },
  "glossary": {
@@ -3480,7 +3490,7 @@
   "_dfig": "16c62d57d55b"
  },
  "meta": {
-  "model": "claude-opus-5-5 (Claude Code)",
+  "model": "Claude Code (claude-opus-5)",
   "audience": "a curious reader with high-school mathematics and no university mathematics",
   "language": "English"
  }

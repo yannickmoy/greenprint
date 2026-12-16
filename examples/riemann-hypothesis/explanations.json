@@ -116,7 +116,9 @@
    "idea": null,
    "src": "12bc6b36dc06",
    "by": "claude-opus-5-5 (Claude Code)",
-   "_d": "cfe455360aa8"
+   "_d": "cfe455360aa8",
+   "why": "This definition packages the exact hypothesis the later arguments need: it is not enough to control sums over primes at one lucky size of $x$, because the argument that rules out a zero only gets to choose its tolerance $\\varepsilon$ <em>after</em> the suspected zero is named, and it then needs the {{tied_inequality|tied}} inequality to hold at whatever large $x$ that zero forces on it. By demanding whole stretches from $Y$ to $Y^\\lambda$ as {{window|admissible points}}, with the exponents $e_D$ and $e_L$ fixed once and for all, it guarantees a usable estimate is always waiting wherever the argument lands — which is what turns prime-sum bounds into the statement that an {{l_function|L-function}} has no zero to the right of $\\operatorname{Re} s = \\tfrac12$.",
+   "_dw": "815a304ab5f4"
   },
   "moment-target": {
    "t": "Total weighted error in counting primes",
@@ -634,7 +636,9 @@
    "idea": "Each of the three conditions is only promised for large $x$, so one first goes far enough out that all of them hold, and also far enough that $(\\log x)^2\\le x^\\varepsilon$; this last point is always possible, because any fixed positive power of $x$ eventually overtakes powers of $\\log x$. At such an $x$, the first condition puts a budget on the {{tate_shafarevich|Tate–Shafarevich-type lengths}}, which measure what is hidden from place-by-place inspection. The earlier lemma on adding up hidden losses then shows that the relevant lengths are finite and that the sum of all the local losses is bounded. Finally, a local lemma, which the blueprint mentions without giving its details, combines this bound with the link, the rank equality and the inequality $(\\log x)^2\\le x^\\varepsilon$ to give the divisibility bound. The constant used is $|C|+1$, where $C$ is the constant from the link condition; this choice is certain to be positive, whatever the sign of $C$.",
    "src": "83b342ef6f27",
    "by": "claude-opus-5-5 (Claude Code)",
-   "_d": "5989bf612bc1"
+   "_d": "5989bf612bc1",
+   "why": "The assembly step needs each of its nine good properties to be available for every deep enough {{design|design}}, and this result supplies one of them: it converts three checkable hypotheses (a budget on hidden quantities, a link between ingredients, and an equality of {{rank|ranks}}) into the divisibility bound, so that the loss collected prime by prime stays under control once $x$ is large. Without it there would be no guarantee that the single {{family_eps|family}} finally named is well behaved in this respect.",
+   "_dw": "49172b00761b"
   },
   "tower-window-from-lemma-k": {
    "t": "Background theorems give the universal tower constants",
@@ -702,7 +706,9 @@
    "idea": "The work was already done in an earlier general result, which gives this same bound for any type of family whose linking condition supplies certain constant bounds, the ones required by the family's core data. So only one thing needs checking here: that the particular condition ChainTied does supply those bounds. The blueprint says this is a lemma in the Lean code and does not spell out its argument. With that in hand, the general result applies directly.",
    "src": "25f6e329d598",
    "by": "claude-opus-5-5 (Claude Code)",
-   "_d": "8ea8877e326f"
+   "_d": "8ea8877e326f",
+   "why": "This lemma is the quantitative engine of the whole argument: it converts the purely structural linking condition ChainTied, which a {{family_eps|family with parameter $\\varepsilon$}} of type FamP is assumed to satisfy, into a hard numerical estimate — the prime sum $G_{\\mathcal{L}}(x)$ stays within a whisker of $\\sqrt{x}$. That bound is exactly the input the final step needs, because a zero of a {{dirichlet_l_function|Dirichlet L-function}} to the right of one half would force the prime sum to be larger than this, so the bound rules such zeros out for every {{primitive_character|primitive character}}.",
+   "_dw": "fefe8a25fac0"
   },
   "counts-joint": {
    "t": "One interval where both bounds hold",
@@ -953,6 +959,116 @@
    "_d": "5e2eba324a10",
    "why": "This is a final statement of the blueprint, so nothing else there relies on it; it matters because the {{nontrivial_zero|zeros}} of these {{dirichlet_l_function|L-functions}} control how evenly the prime numbers are shared out among the possible remainders, for example primes ending in $1$, $3$, $7$ or $9$. Having all of these zeros on the line where the {{real_part|real part}} is $\\tfrac12$ would keep the irregularities in that sharing about as small as they can be, and the case $N=1$ is the famous {{riemann_hypothesis|Riemann Hypothesis}} about the primes as a whole.",
    "_dw": "5e67ed54cda4"
+  },
+  "ch-top": {
+   "t": "Bounding the gap at one index",
+   "lay": "Picture a long sum that is supposed to be close to a simple predicted value: here, for each label $u$ drawn from an index set, there is an actual quantity $\\mathrm{ASK}(u)$ and a predicted {{main_term|main term}} $\\mathrm{Main}(u)$, and their difference is called the {{discrepancy|discrepancy}} $\\mathrm{gapA}$. The lemma says that, provided the bundled assumptions hold (matching of definitions, size information, error windows, {{norm_bound|norm bounds}} and a condition saying the {{scale|scale}} $x$ is large enough), this discrepancy at <em>every single</em> label $u$ is at most a fixed small power $x^{C_{\\mathrm{Err}}\\varepsilon}$ of the scale, multiplied by one completely explicit formula $E$ built from the sizes involved (the size of the {{finite_abelian_group|finite abelian group}} $H$, the sizes of the finite sets $T$ and $T_2$, and the numerical {{parameter|parameters}} $m, b, k, a$).",
+   "idea": "The argument is pure bookkeeping, done in four steps. First, the identification assumption says that $\\mathrm{gapA}(\\mathrm{tr}(u))$ is literally the difference $\\mathrm{ASK}(u)-\\mathrm{Main}(u)$ of two sums already present in the data, so the question becomes one about that difference. Second, the size data assumption supplies a bound on that difference by an abstract error quantity attached to $u$. Third, the error windows together with the largeness condition on $x$ convert that abstract quantity into $x^{C_{\\mathrm{Err}}\\varepsilon}$ times a symbolic error expression. Finally, the norm bounds, plus the fact that the set $\\mathrm{Top}$ has exactly as many elements as $T$, replace that expression by the explicit {{error_bracket|error bracket}} $E$. Each step is simply invoking one of the assumed {{hypothesis_record|hypothesis records}}, which is why the statement carries so many of them.",
+   "src": "039efbdcee49",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "b453cc1bbbd8",
+   "why": "It does the retail work that the wholesale estimate needs: it pins down, uniformly for <em>every</em> label $u$, how far the actual quantity can stray from its {{main_term|main term}}, and it does so with one explicit formula $E$ in the sizes of $H$, $T$, $T_2$ and the {{parameter|parameters}} $m, b, k, a$, times a tiny power $x^{C_{\\mathrm{Err}}\\varepsilon}$ of the {{scale|scale}}. Without such a bound holding at each index, the next step could not add the labels up and conclude that the centred prime sum $G_{\\mathcal{L}}(x)$ stays below $x^{1/2+(e_D+e_L+7)\\varepsilon}$ — a single badly behaved label would be enough to wreck the final square-root-size estimate.",
+   "_dw": "5b273b96b158"
+  },
+  "ch-core": {
+   "t": "Averaging over characters",
+   "lay": "This is a bookkeeping step in a longer argument: it says that one complicated quantity, written $\\mathrm{GmA}$, is no bigger than a small main term $x^{1/2+(C+3)\\varepsilon}$ plus a leftover term $\\mathrm{SigA}$ — provided a long list of named side conditions (size windows, cost windows, a character comparison, and so on) holds and $x$ is large enough. The engine behind it is that {{character|characters}} on a {{finite_abelian_group|finite abelian group}} behave like pure tones: averaging a tone over a {{subgroup|subgroup}} gives $0$ unless the tone is silent on that subgroup, so the average picks out exactly the terms one wants to keep.",
+   "idea": "First one fixes $x_1$ so large that $x^{3\\varepsilon/8}\\ge 26$ and $x^{1/4}$ beats an explicit combination of the constants appearing in the hypotheses; after that, all the constants can simply be absorbed into powers of $x$. The assumed size and remainder conditions are then repackaged into the size windows at the point $x$. Next, $\\mathrm{GmA}$ is expanded using {{orthogonality|orthogonality}} of the additive characters in $K_p$ over the subgroup $A_0$, which turns the quantity into a sum over indices in $A_0$. Each such index contributes at most the assumed {{discrepancy|discrepancy}} bound $\\mathrm{gapA}(u)\\le x^{C\\varepsilon}E(\\dots)$, and collecting the scale estimates shows the whole main part is at most $x^{1/2+(C+3)\\varepsilon}$; what remains is precisely the term $\\mathrm{SigA}$. The statement and this proof are formalised in Lean.",
+   "src": "dbf598662c1f",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "5b8112dc82be",
+   "why": "The larger argument needs to turn control of many small, local pieces into a bound on one global quantity, and the averaging trick over {{character|characters}} is the sieve that does the sorting: summing a \"pure tone\" over a {{subgroup|subgroup}} wipes out every unwanted contribution and leaves exactly the terms being tracked. That is what lets the next step replace the complicated quantity $\\mathrm{GmA}$ by a clean main term of size about $\\sqrt{x}$ plus a leftover, which is the shape required to conclude that the centred prime sum $G_{\\mathcal{L}}(x)$ is itself no bigger than roughly $\\sqrt{x}$.",
+   "_dw": "48039a29b042"
+  },
+  "vwin-def": {
+   "t": "Uniform bound across a window of scales",
+   "lay": "This gives a name, $\\mathrm{VWinAt}(\\psi,C_t)$, to one long promise: however small a tolerance $\\varepsilon<\\tfrac1{52}$ you pick (and however you round $x^{2+8\\varepsilon}$ up to a nearby power of $2$, written $2^{e(x)}$), one can find a fixed whole number $J\\ge1$ and a starting size $X_0$ so that for every scale $X\\ge X_0$ and every admissible pair of moduli $(q,d)$ there is an intermediate scale $Y$ with $X^{1/J}\\le Y$ and $Y^2\\le X$ for which, at every $x$ between $Y$ and $Y^2$, every number field $E$ belonging to the family attached to the data $(e(x),q,d)$ obeys the bound $\\mathrm{VVle}\\bigl(E,\\lfloor x^{C_t}\\rfloor,\\sqrt{\\exp(x^{\\varepsilon})}\\bigr)$ — the statement, defined elsewhere in the blueprint, that a certain cohomological quantity attached to $E$ stays below the size $\\sqrt{\\exp(x^{\\varepsilon})}$. The property called <b>VWin</b> is this promise with the particular constant $C_t=401$, demanded for every primitive character $\\psi$. In words: there is a band of sizes — a window — inside which the whole family of fields is uniformly well behaved, and the window can be located no matter how fine the tolerance.",
+   "idea": null,
+   "src": "5fa378d478dd",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "780525cbaa77",
+   "why": "It packages a long chain of technical conditions into one reusable promise: that somewhere above any given starting size there is a whole band of {{scale|scales}} where every field in the relevant family stays below the required size, with the band locatable for any tolerance $\\varepsilon$. That packaged promise is exactly the input needed to build a <b>host</b> at each scale — the auxiliary object with its good-behaviour checklist that later arguments rely on — so without it there would be no guarantee that suitable hosts exist at all large scales.",
+   "_dw": "68bb7cec9f7f"
+  },
+  "counts-inside": {
+   "t": "Adding up the bounds inside the exceptional set",
+   "lay": "Fix a {{character|character}}, one bad ({{coefficient_prime|coefficient prime}}) prime in the {{exceptional_set|exceptional set}}, and one layer of the tower. Every {{twist|twist}} contributes a non-negative amount at that prime, and this lemma says the whole sum of those contributions stays below $(Nt)^C+C\\,B$, where $B$ is the budget allowed for the chosen layer and $C$ is a constant depending only on the fixed data — so the bad prime can never make the total blow up.",
+   "idea": "The four counting statements (cases II, V, Vs and IV) each bound the contribution of one twist, in different situations. Each supplies its own constant: $C_2$, $C_5$, $C_6$ attached to the character and $C_4$ attached to the prime and layer; take $C_m$ to be the largest of the first three and check that $C_4+2C_m+9+\\ell N$ is a constant that works for all of them at once. Then split the sum: the first twist is covered by case V or case Vs, whichever side of the relevant threshold it falls on; every higher twist is covered by case II, except in the odd-order branch, where case IV together with the layer's budget $B$ does the job. Adding these finitely many bounds gives exactly the stated shape $(Nt)^C+C\\,B$.",
+   "src": "dd5166fb615f",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "4b1b3b4b3ad9",
+   "why": "The big sum that needs bounding is split into the well-behaved primes and the few troublesome ones in the {{exceptional_set|exceptional set}}, and this lemma handles one troublesome prime: it shows that even there, all the {{twist|twist}} contributions together stay within a polynomial amount plus a fixed multiple of the layer budget. Without it a single bad {{coefficient_prime|coefficient prime}} could in principle swamp the estimate, so this is what lets the overall bound on the positive part of the sum be assembled from its pieces.",
+   "_dw": "b40d490a7d8c"
+  },
+  "core-gm": {
+   "t": "From local gaps to the prime sum bound",
+   "lay": "This step converts control at each individual label into control of the whole centred prime sum: if two packages of assumptions hold (one tying the frame's data to the level, one giving the sizes, windows and error bounds of the core), then once the scale $x$ is big enough, the centred prime sum $G_{\\mathcal{L}}(x)$ of the level is at most $x^{1/2+(e_D+e_L+7)\\varepsilon}$. In words: the deviation of the prime count from its predicted trend is no larger than the square root of $x$, times a factor that we can make as close to $1$ a power as we like by shrinking $\\varepsilon$.",
+   "idea": "First the threshold $x_1$ is chosen as the largest of three requirements: the one needed by the averaging lemma for this level's parameters (with the small weight $1/(3o+1)$, which never exceeds $1$ in size), one making the family's size conditions true, and one forcing $x^{\\varepsilon}\\ge 1+4o$. The bundled core condition is then unpacked into its four parts (identifications, sizes, window, error bounds). The per-label lemma bounds the discrepancy at every index of the unit set, and the character-averaging lemma turns those pointwise bounds into a bound $x^{1/2+(C'+3)\\varepsilon}$ for $G_{\\mathcal{L}}(x)$, plus a leftover term. The last steps show that the leftover and all the level-dependent constants can be swallowed by the slightly larger exponent $(e_D+e_L+7)\\varepsilon$ once $x$ is large.",
+   "src": "880be56f48e5",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "6732accea93d",
+   "why": "It is the bridge from local to global: all the hard work elsewhere produces bounds at each single label — the sizes, {{window|windows}} and error terms of the {{core|core}} — and this step adds those local gaps up into one clean statement about the whole {{level|level}}, namely that the {{centred_prime_sum|centred prime sum}} $G_{\\mathcal{L}}(x)$ stays below $x^{1/2+(e_D+e_L+7)\\varepsilon}$. Without it the later results would have a pile of per-label estimates but no square-root-sized bound on the prime count's deviation, which is the form the {{window|window}} inequality needs.",
+   "_dw": "03910e44ccdd"
+  },
+  "supply": {
+   "t": "Window bound gives hosts for each character",
+   "lay": "Picture each size $x$ as a {{scale|scale}}, and a <b>host</b> as a specially chosen auxiliary object sitting at that scale, bundled with a whole number $q_0$ and some {{geometric_rank|rank}} data and required to satisfy a checklist of good-behaviour conditions (with constants $C_{T2}, C_8, C_5, c_6, C_b$). This lemma says that for a {{primitive_character|primitive Dirichlet character}} $\\psi$, as soon as the uniform window bound $\\mathrm{VWinAt}(\\psi,401)$ is available, such hosts really do exist: for every tolerance $\\varepsilon$ in the range $0<\\varepsilon<\\tfrac1{52}$ one can pick the constants and a starting size $x_0$, and a family of scales of 'width' $\\tfrac32$ (a measure of how far each scale stretches), so that every scale in that family beyond $x_0$ carries a host meeting all the conditions, including the extra requirement attached to $\\psi$.",
+   "idea": "The blueprint does not redo the construction here; it assembles two pieces already present in the formalisation. One {{lemma|lemma}} of the code reduces 'hosts exist for $\\psi$' to just two inputs: the window property $\\mathrm{VWinAt}(\\psi,401)$, and the statement that the {{twist|twisted}} character classes are admissible on all sufficiently large scales. A second lemma of the code supplies exactly that admissibility, separately for each $\\varepsilon$ in $(0,\\tfrac1{52})$ and with its own threshold $x_0$. Feeding the assumed window property and this admissibility into the first lemma yields the hosts, with $x_0$ taken from the second lemma.",
+   "src": "e3fade46c98a",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "a5736dbfcbd1",
+   "why": "The main argument about {{dirichlet_l_function|Dirichlet L-functions}} cannot work directly with the character $\\psi$; it needs, at each {{scale|scale}} $x$, a concrete auxiliary <b>host</b> object carrying the right $q_0$, {{geometric_rank|rank}} and good-behaviour conditions to run the estimates on. This lemma is the bridge that supplies them: it converts the single window hypothesis $\\mathrm{VWinAt}(\\psi,401)$, one of the three granted inputs, into an unlimited supply of hosts at all large scales, so the no-zeros conclusion for $L(s,\\psi)$ to the right of $\\tfrac12$ can be derived.",
+   "_dw": "6a662c687007"
+  },
+  "tied": {
+   "t": "From levels to individual characters",
+   "lay": "The earlier results were about {{level|levels}} — bundles that keep track of a whole batch of {{l_function|L-functions}} at once. This lemma says: if every {{primitive_character|primitive character}} with some property you care about can be fitted into such a bundle whose three required inequalities all hold, then each of those characters' L-functions has no zero to the right of the line $\\operatorname{Re} s = \\tfrac12$. For instance, no such L-function can vanish at a point with {{real_part|real part}} $0.6$, or even $0.5001$.",
+   "idea": "The work has already been done: the earlier result (\"choose the tolerance after the suspected zero\") says that a level meeting those three conditions — the Chebyshev inequality on windows, the analytic criterion, and the Chebyshev inequality at {{window|window}} scale $\\lambda$ — has no zeros right of $\\tfrac12$ for <em>any</em> of the characters it keeps. So, given a character $\\psi$ with the property, take the level promised by the assumption, note that $\\psi$ is one of the characters that level keeps, and read off the conclusion for $\\psi$. The lemma is really just a repackaging: it turns a statement about bundles into a statement about single characters.",
+   "src": "7285d8dfd950",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "031e9baf363c",
+   "why": "All the heavy machinery is built for {{level|levels}} — bundles handling a whole batch of {{l_function|L-functions}} together — but the statement we actually want is about one {{primitive_character|character}} at a time, so something has to carry the conclusion back down from the bundle to its members. This lemma is that bridge: it lets the later result take each character's own {{cyclic_level|cyclic level}}, check the three inequalities there, and conclude that the single L-function $L(s,\\psi)$ has no zero with {{real_part|real part}} above $\\tfrac12$.",
+   "_dw": "6179cd0e1e59"
+  },
+  "artin-window": {
+   "t": "Window inequality follows from host data",
+   "lay": "The target statement here is the {{window|window}} inequality for a {{level|level}}: once the {{scale|scale}} $x$ is large enough (and lies in the family's set of admissible points), the {{centred_prime_sum|centred prime sum}} $G_{\\mathcal{L}}(x)$ is at most $x^{1/2+(e_D+e_L+7)\\varepsilon}$ — the square root of $x$ nudged up by a power we can shrink by taking $\\varepsilon$ small. This lemma says that if the {{tied_inequality|tied relation}} carried by each {{family_eps|family}} already hands us the size-and-error bounds of its {{core|core}} (at the {{host|host}} attached to the point $x$), then that window inequality holds automatically for every level.",
+   "idea": "Nothing genuinely new is proved: the lemma is a repackaging that feeds the earlier result \"from local gaps to the prime sum bound\" with exactly the data it asks for. Given the parameters $e_D, e_L, \\varepsilon$, a family attached to the level and its tied constants, one takes the threshold $x_1$ supplied by that earlier result for these very constants. For any admissible point $x$ beyond $x_1$ and beyond the two other thresholds in play (the one in the tied relation and the one in the attachment condition), the hypothesis produces an index $i$ for which the core condition holds at $x$, and the attachment condition supplies the matching companion statement. With both packages of assumptions now in hand, the earlier result delivers the bound $G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}$.",
+   "src": "2b06fe55857b",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "10415a21400c",
+   "why": "It is the bridge that converts local bookkeeping into the bound actually wanted: the {{family_eps|family}} only guarantees, point by point, the size-and-error data of its {{core|core}} at the {{host|host}} sitting over $x$, and this lemma turns that raw data into the clean statement $G_{\\mathcal{L}}(x)\\le x^{1/2+(e_D+e_L+7)\\varepsilon}$ for every {{level|level}}. Without it, the FamP result would have hypotheses about {{tied_inequality|tied relations}} and hosts but no control at all on the {{centred_prime_sum|centred prime sum}} that the whole argument is trying to keep near $\\sqrt{x}$.",
+   "_dw": "c65b87822bc5"
+  },
+  "tied-cyc": {
+   "t": "From a character's own cyclic level to non-vanishing",
+   "lay": "Every {{primitive_character|primitive character}} comes with a particular {{level|level}} attached to it — its {{cyclic_level|cyclic level}} — a bundle that tracks a whole batch of {{l_function|L-functions}} at once, and which contains the character itself. This lemma says: if, for each primitive character in whatever class $Q$ you care about, that character's own cyclic level satisfies the three required conditions (the {{tied_inequality|tied}} {{chebyshev_windows|Chebyshev inequality on long stretches}}, the analytic criterion called FormB, and the Chebyshev inequality at a fixed stretch-length $\\lambda>1$), then none of those L-functions $L(s,\\psi)$ is ever zero to the right of the line $\\operatorname{Re} s=\\tfrac12$ — not at {{real_part|real part}} $0.6$, nor at $0.5001$.",
+   "idea": "The work has all been done already: the earlier lemma \"from levels to individual characters\" needs each character to sit inside <em>some</em> level whose three inequalities hold. Here the level is handed to us — the character's own cyclic level — and a primitive character does belong to its cyclic level. So one simply feeds that level, together with the given $\\lambda$, into the earlier lemma and reads off the conclusion. In Lean this is a short step; the real content is in the three assumed inequalities.",
+   "src": "510b3ab37b1a",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "9b61220f55d2",
+   "why": "It converts the hard-won facts about <em>one</em> well-chosen {{level|level}} attached to each {{primitive_character|primitive character}} into the conclusion wanted about the character itself, so that the final argument only has to check the three conditions for that single bundle rather than for every {{l_function|L-function}} separately. Without this bridging step, knowing that {{host|hosts}} exist at {{scale|scale}} $\\lambda>1$ would not yet tell us that $L(s,\\psi)$ avoids zero when the {{real_part|real part}} of $s$ exceeds $\\tfrac12$.",
+   "_dw": "47186b87b2f0"
+  },
+  "family-design": {
+   "t": "Nine eventual conditions give one good family",
+   "lay": "This is the assembly step. Suppose that in a certain collection of families you can always build special, well-arranged members (the {{design|designs}}), and that nine separate good properties each hold for <em>every</em> design that is deep enough — small parameter $\\varepsilon$, large size thresholds. Then the collection is \"{{connected_class|connected}}\": for each small enough $\\varepsilon$ you can name one single family that satisfies the {{tied_inequality|tied relation}} at every sufficiently large point of its {{window|window}}. The point is that nine promises of the form \"this holds in the long run\" can be cashed in simultaneously for one concrete object.",
+   "idea": "Each of the nine hypotheses says: there is a cut-off $\\varepsilon_1$ and, below it, thresholds past which the property always holds. Take the smallest of the nine cut-offs, together with the cut-off for the existence of designs, and take the largest of the thresholds; this makes all nine true at once in the same range. Now fix an $\\varepsilon$ below that cut-off, pick a design $F$ lying beyond all the thresholds, and read off the nine properties for $F$. Two of them are not assumed directly but derived: the prime-by-prime divisibility bound comes from the earlier lemma on what is lost prime by prime, and the equality of {{rank|ranks}} follows from that divisibility bound together with the rank conditions. Feeding everything into the global link produces the tied relation for $F$, and $F$ belongs to the target class by hypothesis.",
+   "src": "baa5b4fb0814",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "ac8b2200494e",
+   "why": "Each of the nine good properties only promises something \"from some point onwards\", and on its own that gives no single object to work with; this result does the bookkeeping of cashing all nine promises in at once, so that for each small $\\varepsilon$ one can actually name a concrete family whose {{tied_inequality|tied relation}} holds throughout the relevant part of its {{window|window}}. The later steps — such as deducing $\\mathrm{TopG}$ from Green's labelling of the {{cuspidal_character|cuspidal characters}} — need that one named family as the thing they argue about, which is exactly what being {{connected_class|connected}} supplies.",
+   "_dw": "f1b0446a9872"
+  },
+  "zero-top": {
+   "t": "No zeros to the right of one half",
+   "lay": "This is the step where everything is put together: granted two general inputs — a supply principle saying that, once {{host|hosts}} exist and a technical hypothesis holds, a class of families is a {{connected_class|connected class}} (it contains families for every small enough parameter), and the fact that each {{primitive_character|primitive character}} $\\psi$ does have hosts at the chosen {{scale|scale}} $\\lambda>1$ — one concludes that $L(s,\\psi)\\neq 0$ for every primitive $\\psi$ whenever the {{real_part|real part}} of $s$ exceeds $\\tfrac12$. So no {{dirichlet_l_function|Dirichlet L-function}} of a primitive character vanishes at $0.6+10i$, or at $0.5001+10^{10}i$.",
+   "idea": "The work is all done by earlier lemmas; this one just feeds them to the general bridge lemma. For each $\\psi$ one takes its own {{cyclic_level|cyclic level}} and checks the three conditions that lemma asks for: the prime-sum bound on {{window|windows}} comes from the lemma about families of type FamP, the analytic criterion comes from the lemma saying long calm stretches rule out zeros, and the needed supply of {{tied_inequality|tied}} families with windows at scale $\\lambda$ comes from the assumed supply principle applied to the requirement attached to $\\psi$, using its hosts. That the resulting families really satisfy the technical hypothesis, sit over the cyclic level and carry the right windows are small bookkeeping facts recorded in the formalisation.",
+   "src": "1ace2d5a960b",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "d280e18cfecd",
+   "why": "It is the payoff step: it converts the machinery built earlier — {{host|hosts}} at the chosen {{scale|scale}} plus the supply principle making the relevant families a {{connected_class|connected class}} — into the concrete conclusion that no {{dirichlet_l_function|Dirichlet L-function}} of a {{primitive_character|primitive character}} vanishes to the right of $\\tfrac12$. The \"if-then\" version that cites it simply packages this same conclusion under its three named assumptions, so this result is what actually does the work of ruling out the unwanted zeros.",
+   "_dw": "c720f185e86f"
   }
  },
  "glossary": {
@@ -1741,6 +1857,84 @@
    "d": "An input $s$ (a complex number) at which the Riemann zeta function, or a related L-function, equals zero, and which lies in the strip where the real part of $s$ is between $0$ and $1$. The other, \"trivial\" zeros are easy to locate: for the zeta function they are $-2, -4, -6, \\ldots$. The first nontrivial zero of zeta above the real axis is at about $\\frac12+14.13i$.",
    "by": "claude-opus-5-5 (Claude Code)",
    "_d": "bb4dedec6e9c"
+  },
+  "design": {
+   "name": "design (specially arranged family)",
+   "d": "A member of a family that has been built to order so that everything the argument wants is arranged conveniently — the mathematical equivalent of a purpose-built test rig rather than a randomly chosen example. In the assembly step the nine good properties are assumed to hold for every design that is deep enough, and the work consists of finding a single design where all nine can be used at once.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "1d71c8efae23"
+  },
+  "main_term": {
+   "name": "main term",
+   "d": "The simple predicted value that a complicated quantity is expected to sit close to; whatever is left over is counted as error. For each label $u$ the actual quantity $\\mathrm{ASK}(u)$ is compared with its main term $\\mathrm{Main}(u)$, and the whole game is to show the two never differ by much.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "487fc2087697"
+  },
+  "discrepancy": {
+   "name": "discrepancy",
+   "d": "The gap between what a quantity actually is and what it was predicted to be, i.e. actual minus main term. Saying the discrepancy is at most $E$ means the prediction is never off by more than $E$, in either direction.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "c9dcc77353d6"
+  },
+  "finite_abelian_group": {
+   "name": "finite abelian group",
+   "d": "A finite collection of objects with a way of combining any two of them that is reversible and in which order does not matter, so that $a\\cdot b = b\\cdot a$ always. A standard example is the clock-face numbers $0,1,\\dots,11$ added modulo $12$; another is the set of remainders modulo $n$ that have no common factor with $n$, multiplied together.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "048244da1772"
+  },
+  "error_bracket": {
+   "name": "error bracket",
+   "d": "An explicit allowance that sandwiches a discrepancy: a named quantity $E$ for which the actual value is guaranteed to lie between $\\mathrm{Main} - E$ and $\\mathrm{Main} + E$. Bracketing is the useful form, because it controls the error in both directions at once and can then be plugged into later inequalities.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "f563f951c089"
+  },
+  "subgroup": {
+   "name": "subgroup",
+   "d": "A part of a group that is itself a group under the same operation: combining two of its members, or reversing one, never takes you outside it. For instance the even numbers form a subgroup of all whole numbers under addition.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "d646fc1a2cb4"
+  },
+  "orthogonality": {
+   "name": "orthogonality of characters",
+   "d": "The averaging fact that if you add up the values of a character over a whole group you get zero, unless the character is the trivial one, in which case you get the size of the group. It acts as a sieve: summing over characters makes all the unwanted contributions cancel and leaves only the one you wanted to isolate.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "01abcf145457"
+  },
+  "core": {
+   "name": "core of a family",
+   "d": "The package of basic data attached to a family at each single label — the sizes, the windows and the error terms — from which everything else is assembled. The hard analytic work produces bounds for the core label by label, and later steps add those local facts up into one global statement.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "9e042ab4e3bf"
+  },
+  "centred_prime_sum": {
+   "name": "centred prime sum",
+   "d": "A weighted sum over primes with its expected value subtracted off, so that what remains measures only the deviation from the prediction; here it is written $G_{\\mathcal{L}}(x)$ for a scale $x$. Showing it is small, such as at most a power of $x$ a little above $x^{1/2}$, is exactly the statement that the primes in question are distributed as expected up to that scale.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "669ef89269c2"
+  },
+  "cyclic_level": {
+   "name": "Cyclic level",
+   "d": "The particular bundle of L-functions attached to a given primitive character — a level that tracks a whole batch at once and that contains the character itself. It is the vehicle for transporting results proved for bundles back down to the single character one actually cares about.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "6602fd27d458"
+  },
+  "host": {
+   "name": "host",
+   "d": "The member of a family sitting over a given scale $x$, at which the family's point-by-point guarantees about sizes and errors are actually delivered. One lemma's job is to take that raw data at the host and convert it into the bound wanted at $x$ itself.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "b6fbd10173d5"
+  },
+  "chebyshev_windows": {
+   "name": "Chebyshev inequality on windows",
+   "d": "A Chebyshev-style bound — the classical kind of estimate for weighted counts of primes — asserted not for every scale but on windows, that is on stretches of admissible scales. Working on windows rather than at every single point is what makes the bound reachable, and later steps are arranged so that windows suffice.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "cce7db106a77"
+  },
+  "connected_class": {
+   "name": "connected class of families",
+   "d": "A collection of families that hangs together well enough that from any member one can always build specially arranged members, the designs. This is what lets several separate promises, each only valid 'from some point onwards', be cashed in simultaneously at a single object.",
+   "by": "Claude Code (claude-opus-5)",
+   "_d": "7c76a6957633"
   }
  },
  "terms": {
@@ -1871,10 +2065,23 @@
   "fourier_coefficient": "Fourier coefficient",
   "arithmetic_geometry": "arithmetic geometry",
   "lemma": "lemma",
-  "eisenstein_series": "Eisenstein series"
+  "eisenstein_series": "Eisenstein series",
+  "main_term": "main term",
+  "discrepancy": "discrepancy",
+  "finite_abelian_group": "finite abelian group",
+  "error_bracket": "error bracket",
+  "subgroup": "subgroup",
+  "orthogonality": "orthogonality of characters",
+  "centred_prime_sum": "centred prime sum",
+  "core": "core of a family",
+  "host": "host",
+  "cyclic_level": "Cyclic level",
+  "chebyshev_windows": "Chebyshev inequality on windows",
+  "design": "design (specially arranged family)",
+  "connected_class": "connected class of families"
  },
  "meta": {
-  "model": "claude-opus-5-5 (Claude Code)",
+  "model": "Claude Code (claude-opus-5)",
   "audience": "a curious reader with high-school mathematics and no university mathematics",
   "language": "English"
  },

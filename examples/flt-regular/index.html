@@ -223,7 +223,7 @@ const D=DATA, $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GL=D.glossary;
 // explanation text: escape everything, then allow <em>/<b>/<strong>/<i>, glossary markup and $math$
-const txt=s=>esc(s||'').replace(/&lt;(\/?)(em|b|strong|i)&gt;/g,'<$1$2>').replace(/\{\{(\w+)\|([^}]*)\}\}/g,(m,k,t)=>GL[k]?`<button class="g" data-k="${k}">${t}</button>`:t);
+const txt=s=>esc(s||'').replace(/&lt;(\/?)(em|b|strong|i)&gt;/g,'<$1$2>').replace(/\{\{(\w+)\|((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}\}/g,(m,k,t)=>GL[k]?`<button class="g" data-k="${k}">${t}</button>`:t);
 const chap=Object.fromEntries(D.chapters.map(c=>[c.id,c]));
 const cvar=id=>{const c=chap[id].color;return `--c:light-dark(${c[0]},${c[1]})`};
 

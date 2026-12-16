@@ -127,6 +127,12 @@ Some projects come with a blueprint that greenprint can't read directly: a web p
 
 `examples/prime-gaps/` does this for Axiom Math's blueprint of the bounded-gaps-between-primes proof. That page was typeset by KaTeX ahead of time, with no TeX left in it, so `greenprint/katex2tex.py` rebuilds the LaTeX from KaTeX's HTML. A check renders the result again and compares it with the page: all 6,617 formulas match.
 
+### Working without a model, or with one used by hand
+
+Both `greenprint blueprint` and `greenprint explain` take `--answers DIR`. Every prompt is written to `DIR/prompts/<key>.md` and its answer read back from `DIR/answers/<key>.json`; a prompt with no answer yet is reported and skipped, so a run collects what is missing and stops rather than failing. Answer the prompts by hand, or with a model you drive yourself, and run the same command again. The keys say what each prompt is for: `lay-<id>` and `role-<id>` for a result's plain summary and its purpose, `intro-<chapter>`, `story`, `figure-<n>`, `glossary-<n>` for `explain`; `node-<id>` and `check-<id>` for `blueprint`.
+
+Answer files win over the stored text on every run, so editing one and re-running is the way to correct a single item.
+
 `greenprint blueprint --analyse-only` stops after the Lean checks and prints what it found. The model is chosen as for `explain` (`--provider`, `--via`, `--model`). With `--answers FOLDER`, no model is called: each prompt is written to `FOLDER/prompts/<name>.md` and its answer read from `FOLDER/answers/<name>.json`, so the prompts can be answered by hand or by a model used elsewhere, and the back-check can be given to a different model from the writer. Answers are kept in `blueprint-store.json` next to the output; a rerun only asks for what is missing (`--force` rewrites answers whose prompt changed).
 
 ## Formalisation status

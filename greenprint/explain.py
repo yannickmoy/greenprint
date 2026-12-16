@@ -26,7 +26,7 @@ from pathlib import Path
 
 from .figures import sanitize_svg
 from .status import DONE, LABEL, SHORT, ORDER, summary
-from .llm import BackendError
+from .llm import BackendError, Pending
 from .parse import Blueprint
 
 NODE_FIELDS = ("t", "lay", "idea")
@@ -177,6 +177,8 @@ def story_prompt(bp: Blueprint, done: dict, chapters: list) -> str:
     roots = bp.main_results()[:4]
     main = "\n".join(f"- {done.get(r, {}).get('t', r)}: {done.get(r, {}).get('lay', '')}\n  statement: {bp.nodes[r].statement[:600]}" for r in roots)
     chs = "\n".join(f"- {c['title']}: {c['intro']}" for c in chapters)
+    # the blueprint's notice outranks the counted status: it is where scope and caveats are recorded
+    notice = f"\nTHE BLUEPRINT'S OWN NOTICE ABOUT THIS PROJECT:\n{bp.notice}\n" if bp.notice else ""
     return f"""The blueprint is titled "{bp.title or 'untitled'}". Its main results:
 {main}
 
@@ -184,9 +186,9 @@ Its chapters:
 {chs}
 
 {progress_brief(bp, done, chapters)}
-
+{notice}
 Write the story of the whole proof for a newcomer: 5-9 short steps, each a heading and 2-4 sentences, from what is being proved, through the key ideas in order, to how the pieces fit together.
-The last step must say plainly where the formalisation in Lean stands, using the status above: how much is formalised, whether the main result is, and which parts are still open (by name, in plain words). If everything is formalised, say that Lean has checked the whole argument. If the status is not recorded, end with the mathematics instead. Use concrete examples and analogies. Use {{{{key|text}}}} glossary markup for technical terms (reuse the keys given in earlier answers where possible; new keys are fine).
+The last step must say plainly where the formalisation in Lean stands, using the status above: how much is formalised, whether the main result is, and which parts are still open (by name, in plain words). If everything is formalised, say that Lean has checked every statement listed here - but if the notice above limits what that means, say what it limits, because the count above cannot see hypotheses that the formalisation leaves undischarged. If the status is not recorded, end with the mathematics instead. Use concrete examples and analogies. Use {{{{key|text}}}} glossary markup for technical terms (reuse the keys given in earlier answers where possible; new keys are fine).
 Also write "intro": one paragraph (2-3 sentences) saying what the project proves and why it is interesting.
 Return JSON: {{"intro": "...", "steps": [["heading", "text"], ...], "terms": {{"key": "display name"}}}}"""
 
@@ -194,7 +196,7 @@ Return JSON: {{"intro": "...", "steps": [["heading", "text"], ...], "terms": {{"
 def figure_prompt(title: str, steps: list, i: int) -> str:
     outline = "\n".join(f"{j + 1}. {h}" for j, (h, *_rest) in enumerate(steps))
     h, text = steps[i][0], steps[i][1]
-    plain = re.sub(r"\{\{\w+\|([^}]*)\}\}", r"\1", text)
+    plain = re.sub(GLOSS_RE, r"\2", text)
     return f"""Draw one small illustration for step {i + 1} of the story of the blueprint "{title}", for the same newcomer.
 
 The story's steps:
@@ -257,6 +259,8 @@ def _suspect(o) -> bool:
         return any(_suspect(v) for v in o)
     return isinstance(o, str) and bool(re.search(r"[\f\b]|\t[a-z]|\n(?:u|abla|eq|ot|i\b|ewline)", o))
 
+# {{key|shown text}}: the shown text may hold braces, as LaTeX like \sqrt{12} does
+GLOSS_RE = r"\{\{(\w+)\|((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}\}"
 
 PARTS = ("nodes", "roles", "glossary", "chapters", "story", "figures")
 
@@ -272,6 +276,7 @@ class Explainer:
         self.redo = set(redo)
         self.refused: list[str] = []
         self.unusable: list[str] = []
+        self.pending: list[str] = []
         bad = self.redo - set(PARTS)
         if bad:
             raise ValueError(f"unknown part(s) to redo: {', '.join(sorted(bad))}; choose from {', '.join(PARTS)}")
@@ -305,7 +310,7 @@ class Explainer:
     def who(self) -> str:
         return getattr(self.backend, "label", None) or getattr(self.backend, "model", "model")
 
-    def call(self, prompt: str, max_tokens=None) -> str:
+    def call(self, prompt: str, max_tokens=None, key: str | None = None) -> str:
         """One model call; temporary failures are retried with a growing pause."""
         for attempt in range(4):
             if self._stop.is_set():
@@ -313,7 +318,10 @@ class Explainer:
             with self._lock:
                 self.calls += 1
             try:
-                return self.backend.complete(self.sys, prompt, max_tokens)
+                try:
+                    return self.backend.complete(self.sys, prompt, max_tokens, key=key)
+                except TypeError:                      # a backend that takes no key
+                    return self.backend.complete(self.sys, prompt, max_tokens)
             except BackendError as e:
                 if e.refused and attempt == 0:
                     self.log(f"  declined by the provider ({e}); trying once more")
@@ -326,11 +334,15 @@ class Explainer:
                 self.log(f"  {e} - retrying in {5 * 2 ** attempt} s")
                 time.sleep(5 * 2 ** attempt)
 
-    def ask(self, prompt: str, check, max_tokens=None, what: str = ""):
-        """The model's JSON answer, or None if the provider declined this request (it is listed at the end)."""
+    def ask(self, prompt: str, check, max_tokens=None, what: str = "", key: str | None = None):
+        """The model's JSON answer, or None if this request was declined, unreadable or not answered yet."""
         for attempt in range(2):
             try:
-                raw = self.call(prompt, max_tokens)
+                raw = self.call(prompt, max_tokens, key=key)
+            except Pending:                     # --answers: the prompt is written, the answer is not there yet
+                with self._lock:
+                    self.pending.append(key or what)
+                return None
             except BackendError as e:
                 if not e.refused:
                     raise
@@ -371,7 +383,7 @@ class Explainer:
             def one(k):
                 def check(o):
                     assert isinstance(o.get("t"), str) and isinstance(o.get("lay"), str)
-                out = self.ask(node_prompt(self.bp, k, recs, keys, self.status), check, what=f"the explanation of {k}")
+                out = self.ask(node_prompt(self.bp, k, recs, keys, self.status), check, what=f"the explanation of {k}", key=f"lay-{k}")
                 return k, out
             with ThreadPoolExecutor(self.workers) as ex:
                 for k, out in ex.map(one, todo):
@@ -400,7 +412,7 @@ class Explainer:
                 and (self.again("roles") or "_dw" not in recs[k])]
 
         def one(k):
-            out = self.ask(role_prompt(self.bp, k, recs), lambda o: o["why"].strip(), what=f"the role of {k}")
+            out = self.ask(role_prompt(self.bp, k, recs), lambda o: o["why"].strip(), what=f"the role of {k}", key=f"role-{k}")
             return k, out
         with ThreadPoolExecutor(self.workers) as ex:
             for k, out in ex.map(one, todo):
@@ -419,15 +431,15 @@ class Explainer:
         texts += [c.get("intro", "") for c in self.store.get("chapters", [])]
         used = {}
         for t in texts:
-            for k, shown in re.findall(r"\{\{(\w+)\|([^}]*)\}\}", t):
-                used.setdefault(k, []).append(re.sub(r"\{\{\w+\|([^}]*)\}\}", r"\1", t)[:220])
+            for k, shown in re.findall(GLOSS_RE, t):
+                used.setdefault(k, []).append(re.sub(GLOSS_RE, r"\2", t)[:220])
         todo = {k: dict(name=terms.get(k, k.replace('_', ' ')), ctx=" … ".join(v[:2]))
                 for k, v in used.items() if k not in g or (self.again("glossary") and not self.human(g[k], ("name", "d")))}
         items = list(todo.items())
         for i in range(0, len(items), 25):
             batch = dict(items[i:i + 25])
             out = self.ask(glossary_prompt(batch), lambda o: [o[k]["d"] for k in batch], max_tokens=4000,
-                           what="a batch of glossary terms")
+                           what="a batch of glossary terms", key=f"glossary-{i // 25 + 1}")
             if out is None:
                 continue
             for k in batch:
@@ -465,7 +477,7 @@ class Explainer:
                 seen = [k for c in o["chapters"] for k in c["nodes"]]
                 assert set(seen) == ids and len(seen) == len(ids), "every id exactly once"
             try:
-                out = self.ask(regroup_prompt(self.bp, recs), check, max_tokens=8000, what="the regrouping into chapters")
+                out = self.ask(regroup_prompt(self.bp, recs), check, max_tokens=8000, what="the regrouping into chapters", key="regroup")
                 if out is None:
                     raise RuntimeError("declined")
                 groups = [(c["title"], None, c["nodes"]) for c in out["chapters"]]
@@ -480,7 +492,8 @@ class Explainer:
         for title, source, ks in groups:
             ks = self.reading_order(ks)
             out = self.ask(chapter_prompt(title, [(recs.get(k, {}).get("t", k), recs.get(k, {}).get("lay", "")) for k in ks]),
-                           lambda o: (o["title"], o["intro"]), what=f"the introduction of chapter {title}")
+                           lambda o: (o["title"], o["intro"]), what=f"the introduction of chapter {title}",
+                           key="intro-" + (re.sub(r"[^a-z0-9]+", "-", (source or title).lower()).strip("-")[:40] or "x"))
             if out is None:
                 out = {"title": title or "Results", "intro": ""}
             chapters.append(dict(id=re.sub(r"[^a-z0-9]+", "-", out["title"].lower()).strip("-")[:40] or f"ch{len(chapters)}",
@@ -515,12 +528,15 @@ class Explainer:
         edited = st and (st.get("by") == "human" or st.get("_d") != digest(st.get("intro"), st.get("steps"))
                          or ("_dfig" in st and st["_dfig"] != digest(st.get("figures"))))   # a person's figure keeps its story
         brief = digest(progress_brief(self.bp, self.store["nodes"], self.store["chapters"]))
-        if st and not edited and not self.again("story") and st.get("_dp") not in (None, brief):
+        if st and not edited and not self.again("story") and st.get("_dn") not in (None, digest(self.bp.notice or "")):
+            self.log("  the blueprint's notice has changed since the story was written: rewriting the story")
+        elif st and not edited and not self.again("story") and st.get("_dp") not in (None, brief):
             self.log("  the formalisation has moved on since the story was written: rewriting the story")
         elif st and (not self.again("story") or edited):
             return
         out = self.ask(story_prompt(self.bp, self.store["nodes"], self.store["chapters"]),
-                       lambda o: [(h, t) for h, t in o["steps"]] and o["intro"], max_tokens=4000, what="the story")
+                       lambda o: [(h, t) for h, t in o["steps"]] and o["intro"], max_tokens=4000, what="the story",
+                       key="story")
         if out is None:
             return
         for tk, tv in (out.get("terms") or {}).items():
@@ -529,6 +545,7 @@ class Explainer:
         self.store["story"] = dict(intro=out["intro"], steps=out["steps"], by=self.who)   # old figures go with the old story
         self.store["story"]["_d"] = digest(out["intro"], out["steps"])
         self.store["story"]["_dp"] = brief
+        self.store["story"]["_dn"] = digest(self.bp.notice or "")
         self.save()
         self.log("  story written")
 
@@ -550,7 +567,11 @@ class Explainer:
             prompt = figure_prompt(self.bp.title or "", steps, i)
             for attempt in range(2):
                 try:
-                    raw = self.call(prompt, 4000)
+                    raw = self.call(prompt, 4000, key=f"figure-{i + 1}")
+                except Pending:
+                    with self._lock:
+                        self.pending.append(f"figure-{i + 1}")
+                    return i, None
                 except BackendError as e:
                     if not e.refused:
                         raise
@@ -609,6 +630,10 @@ class Explainer:
         if self.refused:
             self.log(f"The provider declined {len(self.refused)} request(s), skipped: " + "; ".join(self.refused) +
                      ". Run the same command again to retry them (perhaps with --model), or write them by hand.")
+        if self.pending:
+            self.log(f"{len(self.pending)} prompt(s) have no answer yet: " + ", ".join(self.pending[:8])
+                     + ("..." if len(self.pending) > 8 else "")
+                     + ". Write each answer next to its prompt, then run the same command again.")
         if self.unusable:
             self.log(f"{len(self.unusable)} answer(s) could not be read, skipped: " + "; ".join(self.unusable) +
                      ". Run the same command again to retry them.")

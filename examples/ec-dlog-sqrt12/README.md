@@ -29,9 +29,12 @@ git clone https://github.com/kzoacn/math ../../../math
 git -C ../../../math checkout 90fe9f2b74a83b6138af0063688356711ea81b78   # tag ec-dlog-sqrt12-v1
 python prepare.py --repo ../../../math
 greenprint blueprint skeleton.json --answers model -o blueprint/src --store blueprint/blueprint-store.json
+greenprint explain
 greenprint build
 ```
 
 With `--answers model` no model is called: the saved answers are used and any missing one is written as a prompt in `model/prompts/`. Drop `--answers` to have a model write everything afresh. `greenprint blueprint skeleton.json --analyse-only` runs the Lean side alone, with no model at all.
 
-`greenprint explain` would add the plain-language layers and the story. It has not been run for this page, which shows the blueprint's own text.
+4. **Plain language.** `greenprint explain` wrote the layers a non-specialist reads, using Claude Code (claude-opus-5): a one-line title and a plain summary for each of the 30 results, what each result is there for, a story of the whole project in 8 illustrated steps, and a 35-term glossary. They are in `explanations.json`, which is the file to edit to change the wording - edited text is never overwritten on a later run.
+
+   The story's last step is the one that matters here. The page header reads "30 of 30 formalised in Lean", which is true of the statements and easy to misread, so that step says in plain words that every one of them is conditional, that neither assumption is proved in the code, and that the project's own README says the checked implications do not establish the bound. `greenprint explain` is given the blueprint's notice for exactly this reason: the formalisation count it is shown cannot see hypotheses that the Lean leaves undischarged.

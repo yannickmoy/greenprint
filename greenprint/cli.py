@@ -327,6 +327,11 @@ def cmd_explain(a):
     bp = parsed(cfg)
     if a.dry_run:
         backend, kind = DryRunBackend(Path(a.dry_run)), "dry-run"
+    elif a.answers:
+        from .llm import FolderBackend
+        backend, kind = FolderBackend(a.answers), "answers"
+        backend.label = f"answers in {a.answers}"
+        print(f"Working from {a.answers}: prompts are written there, answers are read back from it.")
     else:
         ch, backend = pick_backend(cfg, a)
         kind = ch.kind
@@ -336,7 +341,7 @@ def cmd_explain(a):
                    purpose=cfg["purpose"],
                    workers=workers, force=a.force, figures=cfg["figures"] and not a.no_figures,
                    redo=a.redo or ())
-    if not a.dry_run and not a.yes:
+    if not a.dry_run and not a.answers and not a.yes:
         todo = sum(1 for k, n in bp.nodes.items() if ex.again("nodes") or ex.store["nodes"].get(k, {}).get("src") != n.digest())
         print(f"{todo} of {len(bp.nodes)} results need (re)writing; a full run from scratch makes about "
               f"{ex.estimate()} calls{' (each CLI call takes several seconds)' if kind.endswith('cli') else ''}.")
@@ -499,6 +504,9 @@ def main(argv=None):
                    help="rewrite only this part's machine-written text, e.g. --redo story "
                         f"(one of {', '.join(PARTS)}; repeat for several; human edits are still kept)")
     p.add_argument("--dry-run", metavar="DIR", help="write the prompts to DIR instead of calling the model")
+    p.add_argument("--answers", metavar="DIR",
+                   help="work from a folder instead of a model: each prompt is written to DIR/prompts/<key>.md "
+                        "and its answer read from DIR/answers/<key>.json, as for 'greenprint blueprint'")
     p.add_argument("--provider", choices=["auto", "claude", "codex"], help="which model family (default from config: auto)")
     p.add_argument("--via", choices=["auto", "api", "cli"], help="API or local CLI (default: API if a key is set)")
     p.add_argument("--model", help="model for the chosen backend")

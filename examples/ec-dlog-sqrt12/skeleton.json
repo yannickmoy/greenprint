@@ -1,0 +1,917 @@
+{
+ "schema": "greenprint-skeleton/1",
+ "title": "Elliptic curve discrete logarithms: the Lean checks for an L_q[1/2, √12] bound",
+ "lean": {
+  "root": "../../../math",
+  "repo_url": "https://github.com/kzoacn/math",
+  "commit": "90fe9f2b74a83b6138af0063688356711ea81b78"
+ },
+ "sources": [
+  {
+   "id": "docstrings",
+   "title": "the module docstrings of the Lean code",
+   "author": "Kaiyi Zhang",
+   "url": "https://github.com/kzoacn/math/tree/ec-dlog-sqrt12-v1/lean/ec-dlog-sqrt12",
+   "licence": "MIT",
+   "authority": "author",
+   "reuse": "quote"
+  },
+  {
+   "id": "guide",
+   "title": "the project's proof guide (proof-guide.md) and README files, CC BY 4.0, © Kaiyi Zhang; see https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1",
+   "author": "Kaiyi Zhang",
+   "url": "https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1",
+   "licence": "CC BY 4.0",
+   "authority": "author",
+   "reuse": "quote"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "claim",
+   "title": "What is claimed, and what these modules check",
+   "part": ""
+  },
+  {
+   "id": "tape",
+   "title": "A run only depends on the tape it visits",
+   "part": "LocalTape.lean"
+  },
+  {
+   "id": "rate",
+   "title": "From stage costs to the exponent $\\sqrt{12}$",
+   "part": "RateSqrtTwelve.lean"
+  },
+  {
+   "id": "scale",
+   "title": "The normalisation $L_q[1/2,\\cdot]$",
+   "part": "ECIdentity/Rate.lean"
+  },
+  {
+   "id": "interface",
+   "title": "Agreement with the machine theorem of Theorem 1.1",
+   "part": "AgainstV1.lean"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rate_at_v1",
+   "decl": "SqrtTwelveInterface.rate_at_v1",
+   "file": "lean/ec-dlog-sqrt12/AgainstV1.lean",
+   "line": 16,
+   "chapter": "interface",
+   "kind": "theorem",
+   "weight": 74
+  },
+  {
+   "id": "halts_at_v1",
+   "decl": "SqrtTwelveInterface.halts_at_v1",
+   "file": "lean/ec-dlog-sqrt12/AgainstV1.lean",
+   "line": 23,
+   "chapter": "interface",
+   "kind": "theorem",
+   "weight": 4
+  },
+  {
+   "id": "buffer_return",
+   "decl": "LocalTape.buffer_return",
+   "file": "lean/ec-dlog-sqrt12/LocalTape.lean",
+   "line": 351,
+   "chapter": "tape",
+   "kind": "theorem",
+   "weight": 6
+  },
+  {
+   "id": "left_return",
+   "decl": "LocalTape.left_return",
+   "file": "lean/ec-dlog-sqrt12/LocalTape.lean",
+   "line": 275,
+   "chapter": "tape",
+   "kind": "theorem",
+   "weight": 3
+  },
+  {
+   "id": "bits",
+   "decl": "ECIdentity.Rate.bits",
+   "file": "lean/ec-dlog-sqrt12/ECIdentity/Rate.lean",
+   "line": 38,
+   "chapter": "scale",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "rate",
+   "decl": "ECSolve.Specification.rate",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 82,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "A",
+   "decl": "SqrtTwelveRate.A",
+   "file": "lean/ec-dlog-sqrt12/RateSqrtTwelve.lean",
+   "line": 21,
+   "chapter": "rate",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Schedule",
+   "decl": "SqrtTwelveRate.Schedule",
+   "file": "lean/ec-dlog-sqrt12/RateSqrtTwelve.lean",
+   "line": 200,
+   "chapter": "rate",
+   "kind": "definition",
+   "weight": 6
+  },
+  {
+   "id": "clock",
+   "decl": "SqrtTwelveRate.clock",
+   "file": "lean/ec-dlog-sqrt12/RateSqrtTwelve.lean",
+   "line": 267,
+   "chapter": "rate",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Bits",
+   "decl": "ECSolve.Specification.Bits",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 21,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "halts",
+   "decl": "ECSolve.Specification.halts",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 73,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "tape",
+   "decl": "ECSolve.Specification.tape",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 68,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "run",
+   "decl": "LocalTape.run",
+   "file": "lean/ec-dlog-sqrt12/LocalTape.lean",
+   "line": 24,
+   "chapter": "tape",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "a",
+   "decl": "SqrtTwelveRate.a",
+   "file": "lean/ec-dlog-sqrt12/RateSqrtTwelve.lean",
+   "line": 18,
+   "chapter": "rate",
+   "kind": "definition",
+   "weight": 2
+  },
+  {
+   "id": "buffer",
+   "decl": "LocalTape.buffer",
+   "file": "lean/ec-dlog-sqrt12/LocalTape.lean",
+   "line": 296,
+   "chapter": "tape",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "position",
+   "decl": "LocalTape.position",
+   "file": "lean/ec-dlog-sqrt12/LocalTape.lean",
+   "line": 44,
+   "chapter": "tape",
+   "kind": "definition",
+   "weight": 3
+  },
+  {
+   "id": "withRight",
+   "decl": "LocalTape.withRight",
+   "file": "lean/ec-dlog-sqrt12/LocalTape.lean",
+   "line": 259,
+   "chapter": "tape",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "exact_clock",
+   "decl": "SqrtTwelveRate.exact_clock",
+   "file": "lean/ec-dlog-sqrt12/RateSqrtTwelve.lean",
+   "line": 297,
+   "chapter": "rate",
+   "kind": "lemma",
+   "weight": 56
+  },
+  {
+   "id": "Reads",
+   "decl": "LocalTape.Reads",
+   "file": "lean/ec-dlog-sqrt12/LocalTape.lean",
+   "line": 52,
+   "chapter": "tape",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Frame",
+   "decl": "LocalTape.Frame",
+   "file": "lean/ec-dlog-sqrt12/LocalTape.lean",
+   "line": 59,
+   "chapter": "tape",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "optimum",
+   "decl": "SqrtTwelveRate.optimum",
+   "file": "lean/ec-dlog-sqrt12/RateSqrtTwelve.lean",
+   "line": 96,
+   "chapter": "rate",
+   "kind": "lemma",
+   "weight": 4
+  },
+  {
+   "id": "local_run",
+   "decl": "LocalTape.local_run",
+   "file": "lean/ec-dlog-sqrt12/LocalTape.lean",
+   "line": 137,
+   "chapter": "tape",
+   "kind": "lemma",
+   "weight": 1
+  },
+  {
+   "id": "total_limit",
+   "decl": "SqrtTwelveRate.total_limit",
+   "file": "lean/ec-dlog-sqrt12/RateSqrtTwelve.lean",
+   "line": 164,
+   "chapter": "rate",
+   "kind": "lemma",
+   "weight": 22
+  },
+  {
+   "id": "transfer",
+   "decl": "ECIdentity.Rate.transfer",
+   "file": "lean/ec-dlog-sqrt12/ECIdentity/Rate.lean",
+   "line": 715,
+   "chapter": "scale",
+   "kind": "lemma",
+   "weight": 18
+  },
+  {
+   "id": "log_field_ratio",
+   "decl": "ECIdentity.Rate.log_field_ratio",
+   "file": "lean/ec-dlog-sqrt12/ECIdentity/Rate.lean",
+   "line": 693,
+   "chapter": "scale",
+   "kind": "lemma",
+   "weight": 13
+  },
+  {
+   "id": "scale_ratio",
+   "decl": "ECIdentity.Rate.scale_ratio",
+   "file": "lean/ec-dlog-sqrt12/ECIdentity/Rate.lean",
+   "line": 440,
+   "chapter": "scale",
+   "kind": "lemma",
+   "weight": 10
+  },
+  {
+   "id": "return_home",
+   "decl": "LocalTape.return_home",
+   "file": "lean/ec-dlog-sqrt12/LocalTape.lean",
+   "line": 238,
+   "chapter": "tape",
+   "kind": "lemma",
+   "weight": 10
+  },
+  {
+   "id": "log_bits_ratio",
+   "decl": "ECIdentity.Rate.log_bits_ratio",
+   "file": "lean/ec-dlog-sqrt12/ECIdentity/Rate.lean",
+   "line": 432,
+   "chapter": "scale",
+   "kind": "lemma",
+   "weight": 4
+  },
+  {
+   "id": "twoCosts_ratio",
+   "decl": "ECIdentity.Rate.twoCosts_ratio",
+   "file": "lean/ec-dlog-sqrt12/ECIdentity/Rate.lean",
+   "line": 779,
+   "chapter": "scale",
+   "kind": "lemma",
+   "weight": 4
+  },
+  {
+   "id": "grouped_limit",
+   "decl": "SqrtTwelveRate.grouped_limit",
+   "file": "lean/ec-dlog-sqrt12/RateSqrtTwelve.lean",
+   "line": 84,
+   "chapter": "rate",
+   "kind": "lemma",
+   "weight": 4
+  }
+ ],
+ "edges": [
+  {
+   "from": "rate_at_v1",
+   "to": "bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "rate_at_v1",
+   "to": "rate",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "rate_at_v1",
+   "to": "A",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "rate_at_v1",
+   "to": "Schedule",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "rate_at_v1",
+   "to": "clock",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "rate_at_v1",
+   "to": "exact_clock",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "halts_at_v1",
+   "to": "Bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "halts_at_v1",
+   "to": "halts",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "halts_at_v1",
+   "to": "tape",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "halts_at_v1",
+   "to": "run",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "halts_at_v1",
+   "to": "a",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "buffer_return",
+   "to": "buffer",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "buffer_return",
+   "to": "position",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "buffer_return",
+   "to": "run",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "buffer_return",
+   "to": "return_home",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "left_return",
+   "to": "position",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "left_return",
+   "to": "run",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "left_return",
+   "to": "withRight",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "left_return",
+   "to": "return_home",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "A",
+   "to": "a",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.k"
+   ]
+  },
+  {
+   "from": "Schedule",
+   "to": "A",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.scan",
+    "SqrtTwelveRate.Y",
+    "SqrtTwelveRate.B"
+   ]
+  },
+  {
+   "from": "Schedule",
+   "to": "a",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.scan",
+    "SqrtTwelveRate.Y",
+    "SqrtTwelveRate.g"
+   ]
+  },
+  {
+   "from": "halts",
+   "to": "Bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "halts",
+   "to": "tape",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tape",
+   "to": "Bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "position",
+   "to": "run",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exact_clock",
+   "to": "bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exact_clock",
+   "to": "A",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exact_clock",
+   "to": "Schedule",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exact_clock",
+   "to": "clock",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exact_clock",
+   "to": "transfer",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.clock_bound",
+    "SqrtTwelveRate.upper_bound"
+   ]
+  },
+  {
+   "from": "exact_clock",
+   "to": "total_limit",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.clock_bound",
+    "SqrtTwelveRate.upper_bound"
+   ]
+  },
+  {
+   "from": "Reads",
+   "to": "position",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "local_run",
+   "to": "Frame",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "local_run",
+   "to": "Reads",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "local_run",
+   "to": "position",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "local_run",
+   "to": "run",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "total_limit",
+   "to": "A",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.total",
+    "SqrtTwelveRate.work",
+    "SqrtTwelveRate.Y",
+    "SqrtTwelveRate.B"
+   ]
+  },
+  {
+   "from": "total_limit",
+   "to": "a",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.total",
+    "SqrtTwelveRate.work",
+    "SqrtTwelveRate.Y",
+    "SqrtTwelveRate.g"
+   ]
+  },
+  {
+   "from": "total_limit",
+   "to": "twoCosts_ratio",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.work_limit"
+   ]
+  },
+  {
+   "from": "total_limit",
+   "to": "grouped_limit",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.work_limit"
+   ]
+  },
+  {
+   "from": "total_limit",
+   "to": "optimum",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.work_limit"
+   ]
+  },
+  {
+   "from": "transfer",
+   "to": "bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "transfer",
+   "to": "log_field_ratio",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "log_field_ratio",
+   "to": "bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "log_field_ratio",
+   "to": "scale_ratio",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "scale_ratio",
+   "to": "bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "scale_ratio",
+   "to": "log_bits_ratio",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "return_home",
+   "to": "Reads",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "return_home",
+   "to": "position",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "return_home",
+   "to": "run",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "return_home",
+   "to": "local_run",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "LocalTape.replay"
+   ]
+  },
+  {
+   "from": "log_bits_ratio",
+   "to": "bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "grouped_limit",
+   "to": "A",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.Y",
+    "SqrtTwelveRate.B"
+   ]
+  },
+  {
+   "from": "grouped_limit",
+   "to": "a",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "SqrtTwelveRate.Y",
+    "SqrtTwelveRate.g"
+   ]
+  }
+ ],
+ "fragments": [
+  {
+   "source": "docstrings",
+   "nodes": [
+    "rate_at_v1"
+   ],
+   "text": "The two clock clauses coincide with the published definition."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "halts_at_v1"
+   ],
+   "text": "The same TM0 steps and the same final halt test as in the public statement."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "buffer_return"
+   ],
+   "text": "A closed finite window with the head returning to its right endpoint.\nThe buffer may change its contents. Both exterior half-tapes are preserved\nand can independently be replaced. The list lengths may both be zero."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "left_return"
+   ],
+   "text": "The boundary cell 0 belongs to the work area. Starting and ending on\nit, one can substitute an arbitrary right half-tape. The original and the\nsubstituted right halves each survive unchanged."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "bits"
+   ],
+   "text": "Input size with its additive Hasse margin."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "rate"
+   ],
+   "text": "The constant refers to a uniform upper bound. Different inputs of the\nsame field size may take different numbers of steps."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Schedule"
+   ],
+   "text": "The explicit scan inequality and the five stage bounds of Section 10.\nChoose C at least 4 by increasing the common upper allowance if necessary.\nThe polynomial in the record width has already been bounded by overhead C n."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "clock"
+   ],
+   "text": "The clock dominates every input size, including the finite initial range."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "halts"
+   ],
+   "text": "Start in state 0. Halt with just the answer on the tape and the\nhead over its first symbol."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "tape"
+   ],
+   "text": "Blank 0, input symbols 1 and 2, an arbitrary fixed finite work alphabet."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "run"
+   ],
+   "text": "Exactly `n` steps, with `none` absorbing if the machine has already halted."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "buffer"
+   ],
+   "text": "A buffer of width `l.length + 1`. The head is on its rightmost cell\n`u`. The list `l` holds cells -1, -2, ... in that order. `L` and `R` are\nthe two exterior half-tapes, each nearest cell first."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "position"
+   ],
+   "text": "Address relative to the initial head, computed from the actual TM0 trace."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "withRight"
+   ],
+   "text": "Replace the strict right half while retaining cell 0 and the entire left half."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exact_clock"
+   ],
+   "text": "Both clauses of the clock predicate, plus domination of actual time.\nNo trace of a specific search machine is postulated by this conclusion."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Reads"
+   ],
+   "text": "The hypothesis concerns only the source configurations of the `n` steps."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Frame"
+   ],
+   "text": "The first and second computations start at `a` and `b`. Their current\nconfigurations `c` and `d` have a common head address `p`. They have equal\nstates, agree inside the window, and each keeps its own initial contents\nat every address outside the window."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "local_run"
+   ],
+   "text": "Replacing every initial cell outside the read window preserves a computation\nof exactly the same length, its final head address and its final state. The\nlast head address may lie outside the window."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "transfer"
+   ],
+   "text": "Converts an asymptotic budget estimate into a bound on any smaller\nrunning time. The time itself need not have a normalized limit."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "scale_ratio"
+   ],
+   "text": "Changing bases preserves the asymptotic leading constant exactly."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "return_home"
+   ],
+   "text": "A computation returning to its starting address. In particular one\ncan take `W x := -(w : ℤ) ≤ x ∧ x ≤ 0`, including both endpoints."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "twoCosts_ratio"
+   ],
+   "text": "Real exponent functions allow separate vanishing errors in all three\nexponents. B may be either of the two rounded bases above."
+  }
+ ],
+ "stats": {
+  "closure": 103,
+  "cited": 0
+ },
+ "home": "https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1",
+ "notice": "These pages explain the Lean modules of the release ec-dlog-sqrt12-v1 of kzoacn/math, which accompanies a preprint claiming an $L_q[1/2,\\sqrt{12}]$ time bound for elliptic curve discrete logarithms. Read the scope carefully. The modules do \\emph{not} prove that bound. They check two implications used in Section~10 of the paper and compare two definitions with the earlier machine theorem of ec-dlog-lean-v1, whose own time constant is unspecified. Every result below carries hypotheses that the Lean does not establish: the address bound of a run, and the stage costs of the algorithm. The paper's prose supplies them, and the project's README states that the checked implications do not establish the $\\sqrt{12}$ bound. The release also states that the work is primarily AI-generated and awaits human review. The statements here were written by a language model from the Lean source and checked against it by a separate model call; nobody has reviewed either the preprint's mathematics or this blueprint."
+}

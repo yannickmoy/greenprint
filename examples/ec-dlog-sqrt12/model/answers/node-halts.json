@@ -1,0 +1,9 @@
+{
+ "title": "Halting with a given output",
+ "statement": "Let $M$ be a one-tape machine in Lean's \\texttt{TM0} form, with state set $\\mathrm{Fin}(s+1)$ and tape alphabet $\\mathrm{Fin}(a+3)$, and let $w,v$ be bit strings (\\ref{Bits}) and $t$ a natural number. Then $\\mathrm{halts}(M,w,v,t)$ holds when there are a number of steps $j\\le t$ and a state $q$ such that: starting from state $0$ with the tape $\\mathrm{tape}(w)$ (\\ref{tape}), iterating the step function of $M$ exactly $j$ times gives the configuration with state $q$ and tape $\\mathrm{tape}(v)$; and $M$ has no transition from that configuration, so it stops there.\nIn words: started in state $0$ on the input $w$, the machine halts within $t$ steps with exactly the answer $v$ on the tape and the head over its first symbol.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

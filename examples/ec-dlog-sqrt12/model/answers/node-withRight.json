@@ -1,0 +1,9 @@
+{
+ "title": "Replacing the right half-tape",
+ "statement": "For a configuration $c$ and a half-tape $r$, $\\mathrm{withRight}(c,r)$ is $c$ with its strict right half replaced by $r$. The state, the cell under the head and the whole left half are kept.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

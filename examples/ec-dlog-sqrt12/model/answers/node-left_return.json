@@ -1,0 +1,9 @@
+{
+ "title": "A run on the left ignores the right",
+ "statement": "Let $\\mathrm{run}(M,a,n)=e$, let every address visited satisfy $\\mathrm{position}(M,a,i)\\le0$ for $i<n$, and let the head come home, $\\mathrm{position}(M,a,n)=0$. Then for every half-tape $r$:\n\\begin{itemize}\n\\item the strict right half of $e$ is that of $a$, so the run has not written there;\n\\item $\\mathrm{run}(M,\\mathrm{withRight}(a,r),n)=\\mathrm{withRight}(e,r)$ (\\ref{withRight});\n\\item that run also ends at address $0$, and passes through the same addresses at every step $i\\le n$;\n\\item $\\mathrm{withRight}(e,r)$ halts exactly when $e$ does.\n\\end{itemize}",
+ "proof": "Take $W=\\{x\\le0\\}$ in \\ref{return_home}. The hypotheses hold: $0\\in W$; replacing the strict right half changes no cell of address $\\le0$, so the two starting configurations agree on $W$ and are in the same state; and the same holds for the two final configurations, while off $W$, that is at addresses $\\ge1$, the configuration $\\mathrm{withRight}(e,r)$ carries $r$, which is what $\\mathrm{withRight}(a,r)$ carries there. The first item is the clause of \\ref{return_home} that $e$ agrees with $a$ outside $W$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

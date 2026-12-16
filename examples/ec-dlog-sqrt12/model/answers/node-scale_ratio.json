@@ -1,0 +1,9 @@
+{
+ "title": "Changing base keeps the constant",
+ "statement": "$\\dfrac{\\log 2\\cdot\\mathrm{scale}(\\mathrm{bits}(q))}{\\mathrm{lScale}(q)}\\longrightarrow1$ as $q\\to\\infty$, where $\\mathrm{scale}(n)=\\sqrt{n\\log_2 n}$ and $\\mathrm{lScale}(q)=\\sqrt{\\log q\\cdot\\log\\log q}$.\nSo measuring in bits and base-two logarithms, or in the field size and natural logarithms, gives the same asymptotic leading constant.",
+ "proof": "Square both sides: $(\\log 2)^2\\,\\mathrm{bits}(q)\\log_2\\mathrm{bits}(q)=\\log 2\\cdot\\mathrm{bits}(q)\\cdot\\log\\mathrm{bits}(q)$, to be compared with $\\log q\\cdot\\log\\log q$. The first factors have ratio tending to $1$ because $\\mathrm{bits}(q)\\log 2$ and $\\log q$ differ by a bounded amount, and the second factors have ratio tending to $1$ by \\ref{log_bits_ratio}. Take square roots.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

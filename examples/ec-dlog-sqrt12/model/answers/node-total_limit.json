@@ -1,0 +1,9 @@
+{
+ "title": "The total cost on the scale",
+ "statement": "Let\n\\[\\mathrm{work}(n)=Y(n)^{6}\\,n^{d(n)/2}+Y(n)^{10},\\qquad \\mathrm{total}(C,n)=2^{C\\sqrt n}\\cdot\\mathrm{work}(n),\\]\nwith $Y(n)$ and $d(n)$ as in \\ref{grouped_limit}. Then for every real $C$,\n\\[\\frac{\\log_2\\mathrm{total}(C,n)}{\\mathrm{scale}(n)}\\longrightarrow\\sqrt{12}\\qquad(n\\to\\infty).\\]\nThe two summands of $\\mathrm{work}$ are the two rows of the cost table: $Y^{10}$ for the operations that reach the long arrays, and $Y^{6}n^{d/2}$ for the local evaluations at the nodes.",
+ "proof": "The factor $2^{C\\sqrt n}$ contributes $C\\sqrt n/\\mathrm{scale}(n)\\to0$, so it may be dropped. For $\\mathrm{work}$, apply the general two-cost limit \\ref{twoCosts_ratio} with $P=10$, $Q=\\tfrac12$, $R=6$ and $t=\\sqrt{12}$: its hypotheses are the tuning of $d$ to $\\sqrt{12}$ and the limit $\\log_2 Y(n)/\\mathrm{scale}(n)\\to1/\\sqrt{12}$ of \\ref{grouped_limit}. The limit it gives is $\\mathrm{profile}(6,\\tfrac12,10;\\sqrt{12})$, which is $\\sqrt{12}$ by \\ref{optimum}.",
+ "used_sources": [
+  "guide"
+ ],
+ "disagreements": []
+}

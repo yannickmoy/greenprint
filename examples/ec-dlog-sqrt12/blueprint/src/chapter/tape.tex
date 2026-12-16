@@ -1,0 +1,138 @@
+\chapter{A run only depends on the tape it visits}
+\label{chapter:tape}
+
+The first implication is about Turing machines in general, with no reference to discrete logarithms.
+
+A one-tape machine is slow because the head has to walk. The paper's accounting splits the work into operations that sweep long arrays and work done locally at a node, and charges each separately. For that split to be legitimate, a computation that stays inside a small window must be unaffected by whatever sits outside it: otherwise one could not analyse a node in isolation, nor move a buffer around without changing what the machine does.
+
+This chapter proves exactly that, for Lean's \texttt{TM0} machines. The central notion is a window $W$ of addresses, measured from the head's starting cell and read off the machine's actual trace. If a run never steps outside $W$, then replacing the tape outside $W$ changes nothing that matters: not the states passed through, not the head's movements, not the number of steps, not even whether the machine halts at the end. The last point needs the window to contain the cell the head ends on, which is why the lemmas also require the head to come home.
+
+Two special cases are what the paper uses: a run that stays weakly to the left ignores the whole right half-tape, and a run confined to a buffer of $|l|+1$ cells ignores both exterior halves. What the chapter does \emph{not} supply is the hypothesis itself: a bound on the addresses that the algorithm's own run visits.
+
+\begin{theorem}[A run inside a buffer ignores both sides]
+\label{buffer_return}
+\lean{LocalTape.buffer_return}
+\leanok
+\uses{buffer, position, run}
+Let a run of $n$ steps start at $\mathrm{buffer}(q,u,l,L,R)$ (\ref{buffer}) and end at $\mathrm{buffer}(s,v,k,U,V)$, with $|k|=|l|$. Assume the run stays inside the buffer, that is
+\[-|l|\le\mathrm{position}(M,\mathrm{buffer}(q,u,l,L,R),i)\le0\quad\text{for every }i<n,\]
+and that it comes home: the address after $n$ steps is $0$. Then $U=L$ and $V=R$, and for every pair of half-tapes $L',R'$:
+\[\mathrm{run}\bigl(M,\mathrm{buffer}(q,u,l,L',R'),n\bigr)=\mathrm{buffer}(s,v,k,L',R'),\]
+that run also ends at address $0$ and passes through the same addresses at every step $i\le n$, and $\mathrm{buffer}(s,v,k,L',R')$ halts exactly when $\mathrm{buffer}(s,v,k,U,V)$ does.
+So a computation confined to the buffer neither reads nor writes the two exterior half-tapes, and the whole of what it does is determined by the $|l|+1$ cells of the buffer. The case $|l|=0$, a buffer of one cell, is included.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{return_home}
+Apply \ref{return_home} with the window $W=\{x:-|l|\le x\le0\}$, which contains $0$. Two buffers of the same width agree at every address of $W$ whatever their exterior halves, and are in the same state, which gives the hypotheses on the starting and on the final configuration; off $W$ the configuration built with $L',R'$ carries $L'$ and $R'$, as required. The conclusion of \ref{return_home} that the final configuration agrees with the initial one outside $W$ gives $U=L$ and $V=R$, since $|k|=|l|$ places the exterior halves at the same addresses on both sides.
+\end{proof}
+
+\begin{theorem}[A run on the left ignores the right]
+\label{left_return}
+\lean{LocalTape.left_return}
+\leanok
+\uses{position, run, withRight}
+Let $\mathrm{run}(M,a,n)=e$, let every address visited satisfy $\mathrm{position}(M,a,i)\le0$ for $i<n$, and let the head come home, $\mathrm{position}(M,a,n)=0$. Then for every half-tape $r$:
+\begin{itemize}
+\item the strict right half of $e$ is that of $a$, so the run has not written there;
+\item $\mathrm{run}(M,\mathrm{withRight}(a,r),n)=\mathrm{withRight}(e,r)$ (\ref{withRight});
+\item that run also ends at address $0$, and passes through the same addresses at every step $i\le n$;
+\item $\mathrm{withRight}(e,r)$ halts exactly when $e$ does.
+\end{itemize}
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{return_home}
+Take $W=\{x\le0\}$ in \ref{return_home}. The hypotheses hold: $0\in W$; replacing the strict right half changes no cell of address $\le0$, so the two starting configurations agree on $W$ and are in the same state; and the same holds for the two final configurations, while off $W$, that is at addresses $\ge1$, the configuration $\mathrm{withRight}(e,r)$ carries $r$, which is what $\mathrm{withRight}(a,r)$ carries there. The first item is the clause of \ref{return_home} that $e$ agrees with $a$ outside $W$.
+\end{proof}
+
+\begin{definition}[The configuration after $n$ steps]
+\label{run}
+\lean{LocalTape.run}
+\leanok
+For a machine $M$ and a configuration $a$, $\mathrm{run}(M,a,n)$ is the result of applying the step function of $M$ exactly $n$ times to $a$, as an element of $\mathrm{Option}$: the value $\texttt{none}$ absorbs, so once the machine has halted every later value is $\texttt{none}$.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A buffer with the head at its right end]
+\label{buffer}
+\lean{LocalTape.buffer}
+\leanok
+For a state $q$, a symbol $u$, a list of symbols $l$ and two half-tapes $L,R$, the configuration $\mathrm{buffer}(q,u,l,L,R)$ has state $q$, carries $u$ under the head, the entries of $l$ at the addresses $-1,-2,\dots$ in that order, then $L$ further left, and $R$ to the right of the head. It is a buffer of width $|l|+1$, occupying the addresses $-|l|,\dots,0$, with $L$ and $R$ the two exterior half-tapes, each written nearest cell first.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The head address after $i$ steps]
+\label{position}
+\lean{LocalTape.position}
+\leanok
+\uses{run}
+For a machine $M$ and a starting configuration $a$, the address $\mathrm{position}(M,a,i)\in\mathbb{Z}$ of the head after $i$ steps is defined by recursion: it is $0$ for $i=0$; and for $i+1$ it is the address obtained from $\mathrm{position}(M,a,i)$ by the move that $M$ makes in the configuration $\mathrm{run}(M,a,i)$ (\ref{run}), or is left unchanged if that run has already halted. So addresses are counted relative to the initial head position, and they are read off the actual trace of the machine rather than assumed.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Replacing the right half-tape]
+\label{withRight}
+\lean{LocalTape.withRight}
+\leanok
+For a configuration $c$ and a half-tape $r$, $\mathrm{withRight}(c,r)$ is $c$ with its strict right half replaced by $r$. The state, the cell under the head and the whole left half are kept.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A run confined to a window]
+\label{Reads}
+\lean{LocalTape.Reads}
+\leanok
+\uses{position}
+Let $W\subseteq\mathbb{Z}$ be a set of addresses. Then $\mathrm{Reads}(M,a,n,W)$ holds when $\mathrm{position}(M,a,i)\in W$ (\ref{position}) for every $i<n$. The condition constrains only the $n$ configurations from which a step is taken, not the address reached after the last step.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Two runs in step with each other]
+\label{Frame}
+\lean{LocalTape.Frame}
+\leanok
+Let $W\subseteq\mathbb{Z}$, let $a,b,c,d$ be configurations and $p\in\mathbb{Z}$. (The definition requires no relation between them; it is used with $c$ and $d$ reached from $a$ and from $b$ respectively, both with head address $p$, and the reading below describes that use.) The predicate $\mathrm{Frame}(W,a,b,p,c,d)$ collects three conditions, where the cell at absolute address $x$ of a configuration with head at $p$ is the one indexed $x-p$:
+\begin{itemize}
+\item \textbf{state:} $c$ and $d$ are in the same state;
+\item \textbf{inside:} at every address $x\in W$, the tapes of $c$ and $d$ carry the same symbol;
+\item \textbf{outside:} at every address $x\notin W$, the tape of $c$ still carries the symbol that $a$ had there, and the tape of $d$ still carries the symbol that $b$ had there.
+\end{itemize}
+So the two computations agree inside the window and each has left the outside untouched.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[A confined run ignores the outside]
+\label{local_run}
+\lean{LocalTape.local_run}
+\leanok
+\uses{Frame, Reads, position, run}
+Let $\mathrm{run}(M,a,n)=e$ (\ref{run}), let the run be confined to $W$ (\ref{Reads}), and let $b$ be a configuration in the same state as $a$ whose tape agrees with that of $a$ at every address of $W$. Then there is a configuration $f$ with
+\[\mathrm{run}(M,b,n)=f,\qquad \mathrm{position}(M,b,n)=\mathrm{position}(M,a,n),\]
+and $\mathrm{Frame}(W,a,b,\mathrm{position}(M,a,n),e,f)$ (\ref{Frame}).
+In words: changing the tape outside the window does not let the machine halt earlier, does not move the head to a different final address, and leaves both the final state and the contents of the window as they were. (That the two runs also agree at every intermediate step is a separate lemma of the module, used below.)
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Induction on $n$. For $n=0$ take $f=b$: the states agree by hypothesis, the tapes agree on $W$ by hypothesis, and outside $W$ each configuration is its own starting one. For the step from $n$ to $n+1$, split the run at its last step: the first $n$ steps give a frame by the induction hypothesis, applied to the restriction of the confinement condition to $i<n$. The head address at step $n$ lies in $W$, so the two configurations read the same symbol there and are in the same state; hence $M$ makes the same transition in both, which carries the frame across one step and moves both heads the same way.
+\end{proof}
+
+\begin{lemma}[Replaying a run that comes home]
+\label{return_home}
+\lean{LocalTape.return_home}
+\leanok
+\uses{Reads, position, run}
+Let $\mathrm{run}(M,a,n)=e$ with the run confined to $W$ (\ref{Reads}), let $0\in W$, and let the head come back to its starting address, $\mathrm{position}(M,a,n)=0$. Let $b$ be in the same state as $a$ and agree with $a$ on $W$, and let $f$ be a configuration in the same state as $e$ that agrees with $e$ on $W$ and with $b$ off $W$. Then
+\[\mathrm{run}(M,b,n)=f,\qquad \mathrm{position}(M,b,n)=0,\]
+the two runs pass through the same head addresses at every step $i\le n$, the tape of $e$ still agrees with that of $a$ at every address outside $W$, and $f$ halts exactly when $e$ does:
+\[\mathrm{step}(M,f)=\texttt{none}\iff\mathrm{step}(M,e)=\texttt{none}.\]
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{local_run}
+Apply \ref{local_run} to get a frame at the final head address, which is $0$ by hypothesis, so the frame compares the two tapes at their absolute addresses; the hypotheses on $f$ then identify it with the configuration the frame provides. The equality of head addresses at the intermediate steps comes from applying the same argument to each prefix of the run. The agreement of $e$ with $a$ outside $W$ is the outside clause of the frame. Finally, the halting test is itself a read at the current address, which lies in $W$ because $0\in W$; both configurations carry the same symbol and the same state there, so one halts exactly when the other does.
+\end{proof}

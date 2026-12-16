@@ -1,0 +1,9 @@
+{
+ "title": "The clock",
+ "statement": "For a step count $\\mathrm{time}:\\mathbb{N}\\to\\mathbb{N}$,\n\\[\\mathrm{clock}(\\mathrm{time},q)=\\max\\Bigl(\\mathrm{time}(q),\\ \\bigl\\lceil\\exp(\\sqrt{12}\\,\\mathrm{lScale}(q))\\bigr\\rceil\\Bigr),\\]\nwith $\\mathrm{lScale}(q)=\\sqrt{\\log q\\cdot\\log\\log q}$. Taking the maximum with the exponential makes the clock dominate $\\mathrm{time}$ at every size, including the finitely many small ones where an asymptotic bound says nothing.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

@@ -1,0 +1,95 @@
+\chapter{The normalisation $L_q[1/2,\cdot]$}
+\label{chapter:scale}
+
+A bookkeeping chapter, and a necessary one.
+
+The algorithm is analysed in bits: the size is $n=\mathrm{bits}(q)$, and logarithms are base two, so costs are naturally compared with $\mathrm{scale}(n)=\sqrt{n\log_2 n}$. The claim, however, is stated in the field size: the scale is $\mathrm{lScale}(q)=\sqrt{\log q\,\log\log q}$, with natural logarithms. These two differ by the factor $\log 2$ and by the rounding in $\mathrm{bits}$.
+
+The results here show that none of this changes the leading constant, and transport a limit from one normalisation to the other. The chapter closes with a general lemma about a cost of the form $B^{P}n^{Qd}+B^{R}$, which is where the $\max$ of the previous chapter comes from: the normalised logarithm of a sum of two positive terms tends to the larger of the two limits.
+
+\begin{definition}[The bit size of a field]
+\label{bits}
+\lean{ECIdentity.Rate.bits}
+\leanok
+$\mathrm{bits}(q)=3+\lceil\log_2 q\rceil$, the number of bits used to present a field of size $q$, with three extra cells for the blank and the two input symbols.
+\provenance{the Lean code. Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[From a cost bound to the exponential form]
+\label{transfer}
+\lean{ECIdentity.Rate.transfer}
+\leanok
+\uses{bits}
+Let $F:\mathbb{N}\to\mathbb{R}$, $\mathrm{time}:\mathbb{N}\to\mathbb{N}$ and $k,\varepsilon\in\mathbb{R}$ with $\varepsilon>0$. Suppose
+\[\frac{\log_2 F(n)}{\mathrm{scale}(n)}\longrightarrow k,\qquad\text{and}\qquad \mathrm{time}(q)\le F(\mathrm{bits}(q))\ \text{for all large }q .\]
+Then for all large $q$,
+\[\mathrm{time}(q)\le\exp\bigl((k+\varepsilon)\,\mathrm{lScale}(q)\bigr).\]
+\provenance{the Lean code. Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{log_field_ratio}
+By \ref{log_field_ratio} the ratio $\log F(\mathrm{bits}(q))/\mathrm{lScale}(q)$ tends to $k$, so it is eventually below $k+\varepsilon$, that is $F(\mathrm{bits}(q))\le\exp((k+\varepsilon)\mathrm{lScale}(q))$. Combine with the assumed bound on $\mathrm{time}(q)$. The case $\mathrm{time}(q)=0$ is immediate, the exponential being positive.
+\end{proof}
+
+\begin{lemma}[Transporting a limit to the field size]
+\label{log_field_ratio}
+\lean{ECIdentity.Rate.log_field_ratio}
+\leanok
+\uses{bits}
+Let $F:\mathbb{N}\to\mathbb{R}$ and $k\in\mathbb{R}$, and suppose
+\[\frac{\log_2 F(n)}{\mathrm{scale}(n)}\longrightarrow k\qquad(n\to\infty).\]
+Then
+\[\frac{\log F(\mathrm{bits}(q))}{\mathrm{lScale}(q)}\longrightarrow k\qquad(q\to\infty).\]
+\provenance{the Lean code. Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{scale_ratio}
+Compose the hypothesis with $q\mapsto\mathrm{bits}(q)$, which tends to infinity, and multiply by the ratio of \ref{scale_ratio}, which tends to $1$. The factor $\log 2$ converts the base-two logarithm in the numerator into the natural one.
+\end{proof}
+
+\begin{lemma}[Changing base keeps the constant]
+\label{scale_ratio}
+\lean{ECIdentity.Rate.scale_ratio}
+\leanok
+\uses{bits}
+$\dfrac{\log 2\cdot\mathrm{scale}(\mathrm{bits}(q))}{\mathrm{lScale}(q)}\longrightarrow1$ as $q\to\infty$, where $\mathrm{scale}(n)=\sqrt{n\log_2 n}$ and $\mathrm{lScale}(q)=\sqrt{\log q\cdot\log\log q}$.
+So measuring in bits and base-two logarithms, or in the field size and natural logarithms, gives the same asymptotic leading constant.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{log_bits_ratio}
+Square both sides: $(\log 2)^2\,\mathrm{bits}(q)\log_2\mathrm{bits}(q)=\log 2\cdot\mathrm{bits}(q)\cdot\log\mathrm{bits}(q)$, to be compared with $\log q\cdot\log\log q$. The first factors have ratio tending to $1$ because $\mathrm{bits}(q)\log 2$ and $\log q$ differ by a bounded amount, and the second factors have ratio tending to $1$ by \ref{log_bits_ratio}. Take square roots.
+\end{proof}
+
+\begin{lemma}[The two logarithms agree]
+\label{log_bits_ratio}
+\lean{ECIdentity.Rate.log_bits_ratio}
+\leanok
+\uses{bits}
+$\dfrac{\log\mathrm{bits}(q)}{\log\log q}\longrightarrow1$ as $q\to\infty$, with $\mathrm{bits}$ as in \ref{bits}.
+\provenance{the Lean code. Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+For $q\ge16$ one has $\log\log q\le\log\mathrm{bits}(q)\le\log\log q+2\log 2$: on the left because $\log q\le\mathrm{bits}(q)\log 2\le\mathrm{bits}(q)$, on the right because $\mathrm{bits}(q)\le4\log q$ and $\log4=2\log2$, the logarithm being monotone in both cases. The two quantities thus differ by at most a constant, and $\log\log q\to\infty$, so their ratio tends to $1$.
+\end{proof}
+
+\begin{lemma}[The exponent of a two-term cost]
+\label{twoCosts_ratio}
+\lean{ECIdentity.Rate.twoCosts_ratio}
+\leanok
+Let $B,d:\mathbb{N}\to\mathbb{N}$, let $t,P,Q,R\in\mathbb{R}$, and let $u,v,w:\mathbb{N}\to\mathbb{R}$ tend to $P$, $Q$ and $R$. Write
+\[\mathrm{twoCosts}(B,d,n;u,v,w)=B^{\,u}\,n^{\,v\,d}+B^{\,w}.\]
+Assume $d$ is tuned to $t$ (that is, $t>0$ and $t\,\mathrm{raw}(n)\le d(n)\le t\,\mathrm{raw}(n)+2$ for $n>1$, with $\mathrm{raw}(n)=\sqrt{n/\lceil\log_2 n\rceil}$), that $B(n)>0$ eventually, and that
+\[\frac{\log_2 B(n)}{\mathrm{scale}(n)}\longrightarrow t^{-1}.\]
+Then
+\[\frac{\log_2\mathrm{twoCosts}\bigl(B(n),d(n),n;u(n),v(n),w(n)\bigr)}{\mathrm{scale}(n)}\longrightarrow\max\Bigl(\frac{P}{t}+Qt,\ \frac{R}{t}\Bigr).\]
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The normalised logarithm of a sum of two positive terms tends to the larger of the two limits, so treat the summands separately. For $B^{u}n^{vd}$, the logarithm splits as $u\log_2 B+v\,d\log_2 n$; dividing by $\mathrm{scale}(n)$ gives $u\cdot\log_2 B/\mathrm{scale}\to P/t$ for the first part, and $v\cdot d\log_2 n/\mathrm{scale}\to Qt$ for the second, the latter because the tuning makes $d(n)\log_2 n/\mathrm{scale}(n)\to t$. For $B^{w}$ the same computation gives $R/t$.
+\end{proof}

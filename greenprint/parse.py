@@ -297,6 +297,8 @@ def parse_blueprint(entry: Path, envs=THEOREM_ENVS, bib: Path | None = None) -> 
         m = re.search(r"\\" + cmd + r"\s*\{([^}]*)\}", s)
         return m.group(1).strip() if m else None
     title = first_arg("title", pre) or first_arg("title", content)
+    if title:                      # \_ and friends are LaTeX's way of writing plain characters
+        title = re.sub(r"\\([%&#_$])", r"\1", title)
     # leanblueprint's own configuration macros (normally in web.tex): \home, \github, \dochome
     github, dochome, home = first_arg("github", full), first_arg("dochome", full), first_arg("home", full)
 

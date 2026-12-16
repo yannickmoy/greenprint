@@ -1,0 +1,9 @@
+{
+ "title": "The same halting predicate",
+ "statement": "Let $M$ be a machine with state set $\\mathrm{Fin}(s+1)$ and alphabet $\\mathrm{Fin}(a+3)$, let $w,v$ be bit strings (\\ref{Bits}) and $t$ a natural number. Then the halting predicate of the published specification (\\ref{halts}) is equivalent to the one written with the step counter of these modules (\\ref{run}):\n\\[\\mathrm{halts}(M,w,v,t)\\iff\\exists j\\le t,\\ \\exists q,\\ \\mathrm{run}(M,\\langle0,\\mathrm{tape}(w)\\rangle,j)=\\langle q,\\mathrm{tape}(v)\\rangle\\ \\wedge\\ \\mathrm{step}(M,\\langle q,\\mathrm{tape}(v)\\rangle)=\\texttt{none},\\]\nwith $\\mathrm{tape}$ as in \\ref{tape}.\nSo the tape lemmas of these modules speak about the same steps and the same final test as the published statement. This is an agreement of \\emph{definitions} only: neither the correctness nor the running time of any concrete solver follows from it.",
+ "proof": "Both sides unfold to the same term, so the equivalence holds by reflexivity: $\\mathrm{run}$ is defined as the $j$-fold iteration of the same step function that the specification iterates, started from the same initial configuration.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

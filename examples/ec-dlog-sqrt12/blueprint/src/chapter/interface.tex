@@ -1,0 +1,41 @@
+\chapter{Agreement with the machine theorem of Theorem 1.1}
+\label{chapter:interface}
+
+The last chapter is a consistency check between this supplement and the earlier release, and its value is narrow.
+
+The earlier release (ec-dlog-lean-v1) contains a full Lean proof that some machine solves the problem within a bound of the shape $L_q[1/2,c]$, for a constant $c$ that the proof never pins down. The present modules compute the constant $\sqrt{12}$, but for a different algorithm and only under hypotheses they do not discharge. Nothing joins the two: there is no Lean proof that the machine of the earlier release runs in $L_q[1/2,\sqrt{12}]$, and none that the algorithm of the paper has the stage costs assumed here.
+
+What is checked is that the two sides speak the same language. The clock built in the previous chapter satisfies the published $\mathrm{rate}$ predicate, not merely something resembling it; and the halting predicate of the published specification is, by unfolding, the same as the one the tape lemmas use. Both are statements about definitions. As the module's own docstring puts it, neither the correctness nor the running time of a concrete solver is assumed to follow from a definitional equality.
+
+\begin{theorem}[The clock meets the published rate]
+\label{rate_at_v1}
+\lean{SqrtTwelveInterface.rate_at_v1}
+\leanok
+\uses{A, Schedule, bits, clock, rate}
+Let $\mathrm{time}:\mathbb{N}\to\mathbb{N}$ and $C\in\mathbb{R}$, and assume as in \ref{exact_clock} that for all large $q$ there are $G,S,N,L,S_0$ with $\mathrm{Schedule}(\mathrm{bits}(q),C,\mathrm{time}(q),G,S,N,L,S_0)$ (\ref{Schedule}, \ref{bits}). Then
+\[\forall q,\ \mathrm{time}(q)\le\mathrm{clock}(\mathrm{time},q)\qquad\text{and}\qquad \mathrm{rate}\bigl(\mathrm{clock}(\mathrm{time},\cdot),\sqrt{12}\bigr),\]
+where $\mathrm{clock}$ is that of \ref{clock} and $\mathrm{rate}$ is the predicate of the published specification of the earlier release (\ref{rate}).
+The point is that the two clauses proved in \ref{exact_clock} are not merely similar to the published $\mathrm{rate}$: they are that predicate.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{exact_clock}
+This is \ref{exact_clock} applied to the hypothesis, with no change of statement: the conjunction of the limit and the eventual exponential bound that \ref{exact_clock} delivers is by definition $\mathrm{rate}(\mathrm{clock}(\mathrm{time},\cdot),\sqrt{12})$.
+\end{proof}
+
+\begin{theorem}[The same halting predicate]
+\label{halts_at_v1}
+\lean{SqrtTwelveInterface.halts_at_v1}
+\leanok
+\uses{Bits, a, halts, run, tape}
+Let $M$ be a machine with state set $\mathrm{Fin}(s+1)$ and alphabet $\mathrm{Fin}(a+3)$, let $w,v$ be bit strings (\ref{Bits}) and $t$ a natural number. Then the halting predicate of the published specification (\ref{halts}) is equivalent to the one written with the step counter of these modules (\ref{run}):
+\[\mathrm{halts}(M,w,v,t)\iff\exists j\le t,\ \exists q,\ \mathrm{run}(M,\langle0,\mathrm{tape}(w)\rangle,j)=\langle q,\mathrm{tape}(v)\rangle\ \wedge\ \mathrm{step}(M,\langle q,\mathrm{tape}(v)\rangle)=\texttt{none},\]
+with $\mathrm{tape}$ as in \ref{tape}.
+So the tape lemmas of these modules speak about the same steps and the same final test as the published statement. This is an agreement of \emph{definitions} only: neither the correctness nor the running time of any concrete solver follows from it.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+Both sides unfold to the same term, so the equivalence holds by reflexivity: $\mathrm{run}$ is defined as the $j$-fold iteration of the same step function that the specification iterates, started from the same initial configuration.
+\end{proof}

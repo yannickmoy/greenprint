@@ -1,0 +1,9 @@
+{
+ "title": "A run inside a buffer ignores both sides",
+ "statement": "Let a run of $n$ steps start at $\\mathrm{buffer}(q,u,l,L,R)$ (\\ref{buffer}) and end at $\\mathrm{buffer}(s,v,k,U,V)$, with $|k|=|l|$. Assume the run stays inside the buffer, that is\n\\[-|l|\\le\\mathrm{position}(M,\\mathrm{buffer}(q,u,l,L,R),i)\\le0\\quad\\text{for every }i<n,\\]\nand that it comes home: the address after $n$ steps is $0$. Then $U=L$ and $V=R$, and for every pair of half-tapes $L',R'$:\n\\[\\mathrm{run}\\bigl(M,\\mathrm{buffer}(q,u,l,L',R'),n\\bigr)=\\mathrm{buffer}(s,v,k,L',R'),\\]\nthat run also ends at address $0$ and passes through the same addresses at every step $i\\le n$, and $\\mathrm{buffer}(s,v,k,L',R')$ halts exactly when $\\mathrm{buffer}(s,v,k,U,V)$ does.\nSo a computation confined to the buffer neither reads nor writes the two exterior half-tapes, and the whole of what it does is determined by the $|l|+1$ cells of the buffer. The case $|l|=0$, a buffer of one cell, is included.",
+ "proof": "Apply \\ref{return_home} with the window $W=\\{x:-|l|\\le x\\le0\\}$, which contains $0$. Two buffers of the same width agree at every address of $W$ whatever their exterior halves, and are in the same state, which gives the hypotheses on the starting and on the final configuration; off $W$ the configuration built with $L',R'$ carries $L'$ and $R'$, as required. The conclusion of \\ref{return_home} that the final configuration agrees with the initial one outside $W$ gives $U=L$ and $V=R$, since $|k|=|l|$ places the exterior halves at the same addresses on both sides.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

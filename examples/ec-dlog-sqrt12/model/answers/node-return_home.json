@@ -1,0 +1,9 @@
+{
+ "title": "Replaying a run that comes home",
+ "statement": "Let $\\mathrm{run}(M,a,n)=e$ with the run confined to $W$ (\\ref{Reads}), let $0\\in W$, and let the head come back to its starting address, $\\mathrm{position}(M,a,n)=0$. Let $b$ be in the same state as $a$ and agree with $a$ on $W$, and let $f$ be a configuration in the same state as $e$ that agrees with $e$ on $W$ and with $b$ off $W$. Then\n\\[\\mathrm{run}(M,b,n)=f,\\qquad \\mathrm{position}(M,b,n)=0,\\]\nthe two runs pass through the same head addresses at every step $i\\le n$, the tape of $e$ still agrees with that of $a$ at every address outside $W$, and $f$ halts exactly when $e$ does:\n\\[\\mathrm{step}(M,f)=\\texttt{none}\\iff\\mathrm{step}(M,e)=\\texttt{none}.\\]",
+ "proof": "Apply \\ref{local_run} to get a frame at the final head address, which is $0$ by hypothesis, so the frame compares the two tapes at their absolute addresses; the hypotheses on $f$ then identify it with the configuration the frame provides. The equality of head addresses at the intermediate steps comes from applying the same argument to each prefix of the run. The agreement of $e$ with $a$ outside $W$ is the outside clause of the frame. Finally, the halting test is itself a read at the current address, which lies in $W$ because $0\\in W$; both configurations carry the same symbol and the same state there, so one halts exactly when the other does.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

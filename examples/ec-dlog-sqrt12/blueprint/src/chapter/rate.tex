@@ -1,0 +1,134 @@
+\chapter{From stage costs to the exponent $\sqrt{12}$}
+\label{chapter:rate}
+
+The second implication is the arithmetic that produces the number $\sqrt{12}$.
+
+The algorithm's digits are grouped into $d$ blocks of radix $Y$, with $d$ of order $\alpha\sqrt{n/\log_2 n}$ for a tuning parameter $\alpha$, where $n$ is the bit size. Section 10 of the paper claims a cost of the shape
+\[T\le D_*\bigl(Y^{10}+Y^{6}n^{d/2}\bigr),\]
+where $D_*=2^{O(\sqrt n)}$ absorbs factors too small to matter on the scale $\sqrt{n\log_2 n}$. The first term is the operations that reach the long arrays, the second the local evaluations at the nodes.
+
+Normalised, this gives an exponent of $\max(10/\alpha,\ 6/\alpha+\alpha/2)$. Minimising over $\alpha$ is a one-variable exercise: the second entry is at least $\sqrt{12}$ for every $\alpha>0$, with equality exactly at $\alpha=\sqrt{12}$, since their difference is $(\alpha-\sqrt{12})^2/(2\alpha)$; and at that value the first entry, $10/\sqrt{12}$, is strictly smaller. Hence the constant.
+
+The chapter carries this through with the rounding the algorithm actually uses, and ends with a clock that dominates the step count at every size. Everything rests on \ref{Schedule}, a hypothesis listing the five stage costs and the scan inequality. The Lean does not prove that hypothesis for any machine; the paper's prose does, and that is where the formal checks stop.
+
+\begin{definition}[The small-block radix $A(n)$]
+\label{A}
+\lean{SqrtTwelveRate.A}
+\leanok
+\uses{a}
+$A(n)=2^{k(n)}$ with $k(n)=\bigl\lceil n/(2a(n))\bigr\rceil$ and $a(n)$ as in \ref{a}. So $A(n)$ is a power of two of roughly $n/(2\sqrt n)=\sqrt n/2$ bits.
+\provenance{the Lean code. Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The stage costs of one run]
+\label{Schedule}
+\lean{SqrtTwelveRate.Schedule}
+\leanok
+\uses{A, a}
+Fix a bit size $n$, a constant $C$, a step count $\mathrm{time}$, and five natural numbers $G,S,N,L,S_0$. Write $\mathrm{overhead}(C,n)=2^{C\sqrt n}$ for the suppressed subexponential factor. Then $\mathrm{Schedule}(n,C,\mathrm{time},G,S,N,L,S_0)$ is the conjunction of seven conditions:
+\begin{itemize}
+\item $4\le C$;
+\item $G\le\mathrm{overhead}(C,n)\cdot Y(n)^{8}$, the number of operations that can reach the long arrays;
+\item $S\le\mathrm{overhead}(C,n)\cdot Y(n)^{2}$, the length of tape that such an operation scans;
+\item $N\le\mathrm{overhead}(C,n)\cdot Y(n)^{2}$, the number of node calls;
+\item $L\le\mathrm{overhead}(C,n)\cdot Y(n)^{4}n^{d(n)/2}$, the work inside one node;
+\item $S_0\le\mathrm{overhead}(C,n)$, the tape a node needs locally;
+\item the elapsed time is accounted for by these:
+\[\mathrm{time}\le\mathrm{overhead}(C,n)\cdot\Bigl((G+N+1)(1+S+S_0)+N(L+1)(1+S_0)\Bigr).\]
+\end{itemize}
+This is a \emph{hypothesis}, not a theorem: it records the scan inequality and the five stage bounds that Section 10 of the paper claims for its algorithm. Nothing in these modules establishes it for any particular machine. The constant $C$ may be raised to at least $4$ by enlarging the common allowance.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the project's proof guide (proof-guide.md) and README files, CC BY 4.0, © Kaiyi Zhang; see https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The clock]
+\label{clock}
+\lean{SqrtTwelveRate.clock}
+\leanok
+For a step count $\mathrm{time}:\mathbb{N}\to\mathbb{N}$,
+\[\mathrm{clock}(\mathrm{time},q)=\max\Bigl(\mathrm{time}(q),\ \bigl\lceil\exp(\sqrt{12}\,\mathrm{lScale}(q))\bigr\rceil\Bigr),\]
+with $\mathrm{lScale}(q)=\sqrt{\log q\cdot\log\log q}$. Taking the maximum with the exponential makes the clock dominate $\mathrm{time}$ at every size, including the finitely many small ones where an asymptotic bound says nothing.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The small dimension $a(n)$]
+\label{a}
+\lean{SqrtTwelveRate.a}
+\leanok
+$a(n)=\lceil\sqrt n\rceil$, the number of digits grouped into one small block.
+\provenance{the Lean code. Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[From stage costs to the exponent]
+\label{exact_clock}
+\lean{SqrtTwelveRate.exact_clock}
+\leanok
+\uses{A, Schedule, bits, clock}
+Let $\mathrm{time}:\mathbb{N}\to\mathbb{N}$ and $C\in\mathbb{R}$, and assume that for all large enough $q$ there exist $G,S,N,L,S_0$ with
+\[\mathrm{Schedule}\bigl(\mathrm{bits}(q),C,\mathrm{time}(q),G,S,N,L,S_0\bigr)\]
+(\ref{Schedule}), where $\mathrm{bits}(q)=3+\lceil\log_2 q\rceil$. Then the clock of \ref{clock} satisfies
+\begin{enumerate}
+\item $\mathrm{time}(q)\le\mathrm{clock}(\mathrm{time},q)$ for \emph{every} $q$;
+\item $\log\mathrm{clock}(\mathrm{time},q)/\mathrm{lScale}(q)\to\sqrt{12}$;
+\item for every $\varepsilon>0$, eventually $\mathrm{clock}(\mathrm{time},q)\le\exp\bigl((\sqrt{12}+\varepsilon)\mathrm{lScale}(q)\bigr)$.
+\end{enumerate}
+Items 2 and 3 together are the subexponential rate with constant $\sqrt{12}$. The hypothesis is about the algorithm and is not proved here; what is proved is that it implies the exponent.
+\provenance{the Lean code; the project's proof guide (proof-guide.md) and README files, CC BY 4.0, © Kaiyi Zhang; see https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{total_limit, transfer}
+The first item holds by the definition of the maximum. For the lower half of the limit, the same maximum gives $\exp(\sqrt{12}\,\mathrm{lScale}(q))\le\mathrm{clock}(\mathrm{time},q)$, so the normalised logarithm is at least $\sqrt{12}$ along the sizes where $\mathrm{lScale}(q)>0$, which is eventually since $\mathrm{lScale}\to\infty$. For the upper half, the scan inequality of the schedule is turned by elementary algebra into
+\[\mathrm{time}(q)\le\mathrm{overhead}(5C,n)\bigl(Y^{8}\cdot Y^{2}+Y^{2}\cdot Y^{4}n^{d/2}\bigr)=\mathrm{total}(5C,n),\qquad n=\mathrm{bits}(q),\]
+the two products being the two rows of the cost table. By \ref{total_limit} the normalised logarithm of $\mathrm{total}$ tends to $\sqrt{12}$ on the scale $\mathrm{scale}(n)$, and \ref{transfer} carries this from the bit size $n$ to the field size $q$ and the scale $\mathrm{lScale}(q)$, giving item 3. Items 1 and 3 together squeeze the limit in item 2.
+\end{proof}
+
+\begin{lemma}[$\sqrt\{12\}$ minimises the exponent]
+\label{optimum}
+\lean{SqrtTwelveRate.optimum}
+\leanok
+Let $\mathrm{profile}(P,Q,R;t)=\max\bigl(P/t+Qt,\;R/t\bigr)$. Then $\mathrm{profile}(6,\tfrac12,10;\cdot)$ is optimal at $t=\sqrt{12}$ with value $\sqrt{12}$, that is: $\sqrt{12}>0$,
+\[\mathrm{profile}\bigl(6,\tfrac12,10;\sqrt{12}\bigr)=\sqrt{12},\qquad\text{and}\qquad \sqrt{12}\le\mathrm{profile}\bigl(6,\tfrac12,10;s\bigr)\ \text{for every }s>0 .\]
+\provenance{the Lean code; the project's proof guide (proof-guide.md) and README files, CC BY 4.0, © Kaiyi Zhang; see https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+At $t=\sqrt{12}$ the first entry is $6/\sqrt{12}+\sqrt{12}/2=\sqrt{12}$, since $6=\tfrac12\cdot12$; the second is $10/\sqrt{12}<\sqrt{12}$ because $10<12$. So the maximum is $\sqrt{12}$. For the lower bound, the first entry alone already satisfies $6/s+s/2\ge\sqrt{12}$ for every $s>0$, by the inequality between the arithmetic and the geometric mean, with equality exactly at $s=\sqrt{12}$; indeed $6/s+s/2-\sqrt{12}=(s-\sqrt{12})^2/(2s)$.
+\end{proof}
+
+\begin{lemma}[The total cost on the scale]
+\label{total_limit}
+\lean{SqrtTwelveRate.total_limit}
+\leanok
+\uses{A, a}
+Let
+\[\mathrm{work}(n)=Y(n)^{6}\,n^{d(n)/2}+Y(n)^{10},\qquad \mathrm{total}(C,n)=2^{C\sqrt n}\cdot\mathrm{work}(n),\]
+with $Y(n)$ and $d(n)$ as in \ref{grouped_limit}. Then for every real $C$,
+\[\frac{\log_2\mathrm{total}(C,n)}{\mathrm{scale}(n)}\longrightarrow\sqrt{12}\qquad(n\to\infty).\]
+The two summands of $\mathrm{work}$ are the two rows of the cost table: $Y^{10}$ for the operations that reach the long arrays, and $Y^{6}n^{d/2}$ for the local evaluations at the nodes.
+\provenance{the Lean code; the project's proof guide (proof-guide.md) and README files, CC BY 4.0, © Kaiyi Zhang; see https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{grouped_limit, optimum, twoCosts_ratio}
+The factor $2^{C\sqrt n}$ contributes $C\sqrt n/\mathrm{scale}(n)\to0$, so it may be dropped. For $\mathrm{work}$, apply the general two-cost limit \ref{twoCosts_ratio} with $P=10$, $Q=\tfrac12$, $R=6$ and $t=\sqrt{12}$: its hypotheses are the tuning of $d$ to $\sqrt{12}$ and the limit $\log_2 Y(n)/\mathrm{scale}(n)\to1/\sqrt{12}$ of \ref{grouped_limit}. The limit it gives is $\mathrm{profile}(6,\tfrac12,10;\sqrt{12})$, which is $\sqrt{12}$ by \ref{optimum}.
+\end{proof}
+
+\begin{lemma}[The radix on the scale $\sqrt\{n\log\_2 n\}$]
+\label{grouped_limit}
+\lean{SqrtTwelveRate.grouped_limit}
+\leanok
+\uses{A, a}
+Put $B(n)=A(n)^2+1$ with $A(n)$ as in \ref{A}, let
+\[d(n)=\bigl\lceil\sqrt{12}\,\mathrm{raw}(n)\bigr\rceil,\qquad \mathrm{raw}(n)=\sqrt{n/\lceil\log_2 n\rceil},\qquad g(n)=\bigl\lceil a(n)/d(n)\bigr\rceil\]
+with $a(n)$ as in \ref{a}, and let $Y(n)=B(n)^{g(n)}$ be the radix: the digits are grouped into $d(n)$ blocks of radix $Y(n)$. Then, with $\mathrm{scale}(n)=\sqrt{n\log_2 n}$,
+\[\frac{\log_2 Y(n)}{\mathrm{scale}(n)}\longrightarrow\frac{1}{\sqrt{12}}\qquad(n\to\infty).\]
+\provenance{the Lean code. Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+First bound $\log_2 B(n)$. Since $A(n)^2=2^{2k(n)}$ with $2k(n)\ge n/a(n)$ by the ceiling, and since $B(n)\le2A(n)^2$, one gets
+\[\frac{n}{a(n)}\le\log_2 B(n)\le\frac{n}{a(n)}+3,\]
+the upper bound using $k(n)<n/(2a(n))+1$. Raising to the power $g(n)$ and using $\sqrt n\le a(n)$ with $g(n)<a(n)/d(n)+1$ gives
+\[\frac{n}{d(n)}\le\log_2 Y(n)\le\frac{n}{d(n)}+4\sqrt n+6 .\]
+Divide by $\mathrm{scale}(n)$ and squeeze. The main term tends to $1/\sqrt{12}$ because $d$ is tuned to $\sqrt{12}$: by construction $\sqrt{12}\,\mathrm{raw}(n)\le d(n)\le\sqrt{12}\,\mathrm{raw}(n)+2$, so $n/(d(n)\,\mathrm{scale}(n))\to1/\sqrt{12}$. The error terms $4\sqrt n+6$ divided by $\mathrm{scale}(n)$ tend to $0$.
+\end{proof}

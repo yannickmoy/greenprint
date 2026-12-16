@@ -1,0 +1,9 @@
+{
+ "title": "The exponent of a two-term cost",
+ "statement": "Let $B,d:\\mathbb{N}\\to\\mathbb{N}$, let $t,P,Q,R\\in\\mathbb{R}$, and let $u,v,w:\\mathbb{N}\\to\\mathbb{R}$ tend to $P$, $Q$ and $R$. Write\n\\[\\mathrm{twoCosts}(B,d,n;u,v,w)=B^{\\,u}\\,n^{\\,v\\,d}+B^{\\,w}.\\]\nAssume $d$ is tuned to $t$ (that is, $t>0$ and $t\\,\\mathrm{raw}(n)\\le d(n)\\le t\\,\\mathrm{raw}(n)+2$ for $n>1$, with $\\mathrm{raw}(n)=\\sqrt{n/\\lceil\\log_2 n\\rceil}$), that $B(n)>0$ eventually, and that\n\\[\\frac{\\log_2 B(n)}{\\mathrm{scale}(n)}\\longrightarrow t^{-1}.\\]\nThen\n\\[\\frac{\\log_2\\mathrm{twoCosts}\\bigl(B(n),d(n),n;u(n),v(n),w(n)\\bigr)}{\\mathrm{scale}(n)}\\longrightarrow\\max\\Bigl(\\frac{P}{t}+Qt,\\ \\frac{R}{t}\\Bigr).\\]",
+ "proof": "The normalised logarithm of a sum of two positive terms tends to the larger of the two limits, so treat the summands separately. For $B^{u}n^{vd}$, the logarithm splits as $u\\log_2 B+v\\,d\\log_2 n$; dividing by $\\mathrm{scale}(n)$ gives $u\\cdot\\log_2 B/\\mathrm{scale}\\to P/t$ for the first part, and $v\\cdot d\\log_2 n/\\mathrm{scale}\\to Qt$ for the second, the latter because the tuning makes $d(n)\\log_2 n/\\mathrm{scale}(n)\\to t$. For $B^{w}$ the same computation gives $R/t$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

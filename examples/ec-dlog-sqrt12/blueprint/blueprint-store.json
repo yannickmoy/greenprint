@@ -1,0 +1,463 @@
+{
+ "nodes": {
+  "rate_at_v1": {
+   "title": "The clock meets the published rate",
+   "statement": "Let $\\mathrm{time}:\\mathbb{N}\\to\\mathbb{N}$ and $C\\in\\mathbb{R}$, and assume as in \\ref{exact_clock} that for all large $q$ there are $G,S,N,L,S_0$ with $\\mathrm{Schedule}(\\mathrm{bits}(q),C,\\mathrm{time}(q),G,S,N,L,S_0)$ (\\ref{Schedule}, \\ref{bits}). Then\n\\[\\forall q,\\ \\mathrm{time}(q)\\le\\mathrm{clock}(\\mathrm{time},q)\\qquad\\text{and}\\qquad \\mathrm{rate}\\bigl(\\mathrm{clock}(\\mathrm{time},\\cdot),\\sqrt{12}\\bigr),\\]\nwhere $\\mathrm{clock}$ is that of \\ref{clock} and $\\mathrm{rate}$ is the predicate of the published specification of the earlier release (\\ref{rate}).\nThe point is that the two clauses proved in \\ref{exact_clock} are not merely similar to the published $\\mathrm{rate}$: they are that predicate.",
+   "proof": "This is \\ref{exact_clock} applied to the hypothesis, with no change of statement: the conjunction of the limit and the eventual exponential bound that \\ref{exact_clock} delivers is by definition $\\mathrm{rate}(\\mathrm{clock}(\\mathrm{time},\\cdot),\\sqrt{12})$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "c2098265a2d683cf"
+  },
+  "halts_at_v1": {
+   "title": "The same halting predicate",
+   "statement": "Let $M$ be a machine with state set $\\mathrm{Fin}(s+1)$ and alphabet $\\mathrm{Fin}(a+3)$, let $w,v$ be bit strings (\\ref{Bits}) and $t$ a natural number. Then the halting predicate of the published specification (\\ref{halts}) is equivalent to the one written with the step counter of these modules (\\ref{run}):\n\\[\\mathrm{halts}(M,w,v,t)\\iff\\exists j\\le t,\\ \\exists q,\\ \\mathrm{run}(M,\\langle0,\\mathrm{tape}(w)\\rangle,j)=\\langle q,\\mathrm{tape}(v)\\rangle\\ \\wedge\\ \\mathrm{step}(M,\\langle q,\\mathrm{tape}(v)\\rangle)=\\texttt{none},\\]\nwith $\\mathrm{tape}$ as in \\ref{tape}.\nSo the tape lemmas of these modules speak about the same steps and the same final test as the published statement. This is an agreement of \\emph{definitions} only: neither the correctness nor the running time of any concrete solver follows from it.",
+   "proof": "Both sides unfold to the same term, so the equivalence holds by reflexivity: $\\mathrm{run}$ is defined as the $j$-fold iteration of the same step function that the specification iterates, started from the same initial configuration.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "5db0a0274e8a29b6"
+  },
+  "buffer_return": {
+   "title": "A run inside a buffer ignores both sides",
+   "statement": "Let a run of $n$ steps start at $\\mathrm{buffer}(q,u,l,L,R)$ (\\ref{buffer}) and end at $\\mathrm{buffer}(s,v,k,U,V)$, with $|k|=|l|$. Assume the run stays inside the buffer, that is\n\\[-|l|\\le\\mathrm{position}(M,\\mathrm{buffer}(q,u,l,L,R),i)\\le0\\quad\\text{for every }i<n,\\]\nand that it comes home: the address after $n$ steps is $0$. Then $U=L$ and $V=R$, and for every pair of half-tapes $L',R'$:\n\\[\\mathrm{run}\\bigl(M,\\mathrm{buffer}(q,u,l,L',R'),n\\bigr)=\\mathrm{buffer}(s,v,k,L',R'),\\]\nthat run also ends at address $0$ and passes through the same addresses at every step $i\\le n$, and $\\mathrm{buffer}(s,v,k,L',R')$ halts exactly when $\\mathrm{buffer}(s,v,k,U,V)$ does.\nSo a computation confined to the buffer neither reads nor writes the two exterior half-tapes, and the whole of what it does is determined by the $|l|+1$ cells of the buffer. The case $|l|=0$, a buffer of one cell, is included.",
+   "proof": "Apply \\ref{return_home} with the window $W=\\{x:-|l|\\le x\\le0\\}$, which contains $0$. Two buffers of the same width agree at every address of $W$ whatever their exterior halves, and are in the same state, which gives the hypotheses on the starting and on the final configuration; off $W$ the configuration built with $L',R'$ carries $L'$ and $R'$, as required. The conclusion of \\ref{return_home} that the final configuration agrees with the initial one outside $W$ gives $U=L$ and $V=R$, since $|k|=|l|$ places the exterior halves at the same addresses on both sides.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "03d93d46b3c22cce"
+  },
+  "left_return": {
+   "title": "A run on the left ignores the right",
+   "statement": "Let $\\mathrm{run}(M,a,n)=e$, let every address visited satisfy $\\mathrm{position}(M,a,i)\\le0$ for $i<n$, and let the head come home, $\\mathrm{position}(M,a,n)=0$. Then for every half-tape $r$:\n\\begin{itemize}\n\\item the strict right half of $e$ is that of $a$, so the run has not written there;\n\\item $\\mathrm{run}(M,\\mathrm{withRight}(a,r),n)=\\mathrm{withRight}(e,r)$ (\\ref{withRight});\n\\item that run also ends at address $0$, and passes through the same addresses at every step $i\\le n$;\n\\item $\\mathrm{withRight}(e,r)$ halts exactly when $e$ does.\n\\end{itemize}",
+   "proof": "Take $W=\\{x\\le0\\}$ in \\ref{return_home}. The hypotheses hold: $0\\in W$; replacing the strict right half changes no cell of address $\\le0$, so the two starting configurations agree on $W$ and are in the same state; and the same holds for the two final configurations, while off $W$, that is at addresses $\\ge1$, the configuration $\\mathrm{withRight}(e,r)$ carries $r$, which is what $\\mathrm{withRight}(a,r)$ carries there. The first item is the clause of \\ref{return_home} that $e$ agrees with $a$ outside $W$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "89d5d94b6340cf5e"
+  },
+  "bits": {
+   "title": "The bit size of a field",
+   "statement": "$\\mathrm{bits}(q)=3+\\lceil\\log_2 q\\rceil$, the number of bits used to present a field of size $q$, with three extra cells for the blank and the two input symbols.",
+   "used_sources": [],
+   "proof": "",
+   "disagreements": [],
+   "_src": "d3279341c5f3f3ef"
+  },
+  "rate": {
+   "title": "The $L_q[1/2,c]$ time bound",
+   "statement": "For a function $t:\\mathbb{N}\\to\\mathbb{N}$ and a real $c$, write $\\mathrm{rate}(t,c)$ for the conjunction of two conditions, in which $q$ ranges over the natural numbers and\n\\[\\mathrm{lScale}(q)=\\sqrt{\\log q\\cdot\\log\\log q}\\]\nis the usual normalisation of the subexponential scale $L_q[1/2,\\cdot]$ (natural logarithms):\n\\begin{enumerate}\n\\item the normalised logarithm converges to $c$:\n\\[\\frac{\\log t(q)}{\\mathrm{lScale}(q)}\\longrightarrow c\\qquad(q\\to\\infty);\\]\n\\item for every $\\varepsilon>0$, eventually in $q$,\n\\[t(q)\\le\\exp\\bigl((c+\\varepsilon)\\,\\mathrm{lScale}(q)\\bigr).\\]\n\\end{enumerate}\nHere $t(q)$ is a \\emph{uniform} bound for field size $q$: different inputs of the same size may take different numbers of steps.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "c4e2d44a7105f35b"
+  },
+  "A": {
+   "title": "The small-block radix $A(n)$",
+   "statement": "$A(n)=2^{k(n)}$ with $k(n)=\\bigl\\lceil n/(2a(n))\\bigr\\rceil$ and $a(n)$ as in \\ref{a}. So $A(n)$ is a power of two of roughly $n/(2\\sqrt n)=\\sqrt n/2$ bits.",
+   "used_sources": [],
+   "proof": "",
+   "disagreements": [],
+   "_src": "9ff70e3a52a5a792"
+  },
+  "Schedule": {
+   "title": "The stage costs of one run",
+   "statement": "Fix a bit size $n$, a constant $C$, a step count $\\mathrm{time}$, and five natural numbers $G,S,N,L,S_0$. Write $\\mathrm{overhead}(C,n)=2^{C\\sqrt n}$ for the suppressed subexponential factor. Then $\\mathrm{Schedule}(n,C,\\mathrm{time},G,S,N,L,S_0)$ is the conjunction of seven conditions:\n\\begin{itemize}\n\\item $4\\le C$;\n\\item $G\\le\\mathrm{overhead}(C,n)\\cdot Y(n)^{8}$, the number of operations that can reach the long arrays;\n\\item $S\\le\\mathrm{overhead}(C,n)\\cdot Y(n)^{2}$, the length of tape that such an operation scans;\n\\item $N\\le\\mathrm{overhead}(C,n)\\cdot Y(n)^{2}$, the number of node calls;\n\\item $L\\le\\mathrm{overhead}(C,n)\\cdot Y(n)^{4}n^{d(n)/2}$, the work inside one node;\n\\item $S_0\\le\\mathrm{overhead}(C,n)$, the tape a node needs locally;\n\\item the elapsed time is accounted for by these:\n\\[\\mathrm{time}\\le\\mathrm{overhead}(C,n)\\cdot\\Bigl((G+N+1)(1+S+S_0)+N(L+1)(1+S_0)\\Bigr).\\]\n\\end{itemize}\nThis is a \\emph{hypothesis}, not a theorem: it records the scan inequality and the five stage bounds that Section 10 of the paper claims for its algorithm. Nothing in these modules establishes it for any particular machine. The constant $C$ may be raised to at least $4$ by enlarging the common allowance.",
+   "used_sources": [
+    "docstrings",
+    "guide"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "c2b8e972712ffae6"
+  },
+  "clock": {
+   "title": "The clock",
+   "statement": "For a step count $\\mathrm{time}:\\mathbb{N}\\to\\mathbb{N}$,\n\\[\\mathrm{clock}(\\mathrm{time},q)=\\max\\Bigl(\\mathrm{time}(q),\\ \\bigl\\lceil\\exp(\\sqrt{12}\\,\\mathrm{lScale}(q))\\bigr\\rceil\\Bigr),\\]\nwith $\\mathrm{lScale}(q)=\\sqrt{\\log q\\cdot\\log\\log q}$. Taking the maximum with the exponential makes the clock dominate $\\mathrm{time}$ at every size, including the finitely many small ones where an asymptotic bound says nothing.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "cc8f154ed02b9879"
+  },
+  "Bits": {
+   "title": "Bit strings",
+   "statement": "A bit string is a finite list of booleans, $\\texttt{Bits}=\\texttt{List Bool}$. Inputs and outputs of the machine are bit strings.",
+   "used_sources": [],
+   "proof": "",
+   "disagreements": [],
+   "_src": "8df8a57b896fb0e2"
+  },
+  "halts": {
+   "title": "Halting with a given output",
+   "statement": "Let $M$ be a one-tape machine in Lean's \\texttt{TM0} form, with state set $\\mathrm{Fin}(s+1)$ and tape alphabet $\\mathrm{Fin}(a+3)$, and let $w,v$ be bit strings (\\ref{Bits}) and $t$ a natural number. Then $\\mathrm{halts}(M,w,v,t)$ holds when there are a number of steps $j\\le t$ and a state $q$ such that: starting from state $0$ with the tape $\\mathrm{tape}(w)$ (\\ref{tape}), iterating the step function of $M$ exactly $j$ times gives the configuration with state $q$ and tape $\\mathrm{tape}(v)$; and $M$ has no transition from that configuration, so it stops there.\nIn words: started in state $0$ on the input $w$, the machine halts within $t$ steps with exactly the answer $v$ on the tape and the head over its first symbol.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "57ac2d3882131769"
+  },
+  "tape": {
+   "title": "A bit string as a tape",
+   "statement": "For a bit string $w$, the tape $\\mathrm{tape}(w)$ over the alphabet $\\mathrm{Fin}(a+3)$ is obtained by writing $w$ from the head position rightwards, with $\\texttt{true}$ as the symbol $2$ and $\\texttt{false}$ as the symbol $1$, and the blank symbol $0$ everywhere else. The head sits over the first symbol of $w$. Symbol $0$ is the blank, symbols $1$ and $2$ carry the input, and the remaining $a$ symbols form an arbitrary fixed finite work alphabet.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "092062cdad2c1ef0"
+  },
+  "run": {
+   "title": "The configuration after $n$ steps",
+   "statement": "For a machine $M$ and a configuration $a$, $\\mathrm{run}(M,a,n)$ is the result of applying the step function of $M$ exactly $n$ times to $a$, as an element of $\\mathrm{Option}$: the value $\\texttt{none}$ absorbs, so once the machine has halted every later value is $\\texttt{none}$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "43ba682cd58a1c71"
+  },
+  "a": {
+   "title": "The small dimension $a(n)$",
+   "statement": "$a(n)=\\lceil\\sqrt n\\rceil$, the number of digits grouped into one small block.",
+   "used_sources": [],
+   "proof": "",
+   "disagreements": [],
+   "_src": "053c90a51912e66a"
+  },
+  "buffer": {
+   "title": "A buffer with the head at its right end",
+   "statement": "For a state $q$, a symbol $u$, a list of symbols $l$ and two half-tapes $L,R$, the configuration $\\mathrm{buffer}(q,u,l,L,R)$ has state $q$, carries $u$ under the head, the entries of $l$ at the addresses $-1,-2,\\dots$ in that order, then $L$ further left, and $R$ to the right of the head. It is a buffer of width $|l|+1$, occupying the addresses $-|l|,\\dots,0$, with $L$ and $R$ the two exterior half-tapes, each written nearest cell first.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "25f3d63523d45ee3"
+  },
+  "position": {
+   "title": "The head address after $i$ steps",
+   "statement": "For a machine $M$ and a starting configuration $a$, the address $\\mathrm{position}(M,a,i)\\in\\mathbb{Z}$ of the head after $i$ steps is defined by recursion: it is $0$ for $i=0$; and for $i+1$ it is the address obtained from $\\mathrm{position}(M,a,i)$ by the move that $M$ makes in the configuration $\\mathrm{run}(M,a,i)$ (\\ref{run}), or is left unchanged if that run has already halted. So addresses are counted relative to the initial head position, and they are read off the actual trace of the machine rather than assumed.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "cf369dd40f045799"
+  },
+  "withRight": {
+   "title": "Replacing the right half-tape",
+   "statement": "For a configuration $c$ and a half-tape $r$, $\\mathrm{withRight}(c,r)$ is $c$ with its strict right half replaced by $r$. The state, the cell under the head and the whole left half are kept.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "9b656ac5b33274d1"
+  },
+  "exact_clock": {
+   "title": "From stage costs to the exponent",
+   "statement": "Let $\\mathrm{time}:\\mathbb{N}\\to\\mathbb{N}$ and $C\\in\\mathbb{R}$, and assume that for all large enough $q$ there exist $G,S,N,L,S_0$ with\n\\[\\mathrm{Schedule}\\bigl(\\mathrm{bits}(q),C,\\mathrm{time}(q),G,S,N,L,S_0\\bigr)\\]\n(\\ref{Schedule}), where $\\mathrm{bits}(q)=3+\\lceil\\log_2 q\\rceil$. Then the clock of \\ref{clock} satisfies\n\\begin{enumerate}\n\\item $\\mathrm{time}(q)\\le\\mathrm{clock}(\\mathrm{time},q)$ for \\emph{every} $q$;\n\\item $\\log\\mathrm{clock}(\\mathrm{time},q)/\\mathrm{lScale}(q)\\to\\sqrt{12}$;\n\\item for every $\\varepsilon>0$, eventually $\\mathrm{clock}(\\mathrm{time},q)\\le\\exp\\bigl((\\sqrt{12}+\\varepsilon)\\mathrm{lScale}(q)\\bigr)$.\n\\end{enumerate}\nItems 2 and 3 together are the subexponential rate with constant $\\sqrt{12}$. The hypothesis is about the algorithm and is not proved here; what is proved is that it implies the exponent.",
+   "proof": "The first item holds by the definition of the maximum. For the lower half of the limit, the same maximum gives $\\exp(\\sqrt{12}\\,\\mathrm{lScale}(q))\\le\\mathrm{clock}(\\mathrm{time},q)$, so the normalised logarithm is at least $\\sqrt{12}$ along the sizes where $\\mathrm{lScale}(q)>0$, which is eventually since $\\mathrm{lScale}\\to\\infty$. For the upper half, the scan inequality of the schedule is turned by elementary algebra into\n\\[\\mathrm{time}(q)\\le\\mathrm{overhead}(5C,n)\\bigl(Y^{8}\\cdot Y^{2}+Y^{2}\\cdot Y^{4}n^{d/2}\\bigr)=\\mathrm{total}(5C,n),\\qquad n=\\mathrm{bits}(q),\\]\nthe two products being the two rows of the cost table. By \\ref{total_limit} the normalised logarithm of $\\mathrm{total}$ tends to $\\sqrt{12}$ on the scale $\\mathrm{scale}(n)$, and \\ref{transfer} carries this from the bit size $n$ to the field size $q$ and the scale $\\mathrm{lScale}(q)$, giving item 3. Items 1 and 3 together squeeze the limit in item 2.",
+   "used_sources": [
+    "guide"
+   ],
+   "disagreements": [],
+   "_src": "dbb27fb0f432f690"
+  },
+  "Reads": {
+   "title": "A run confined to a window",
+   "statement": "Let $W\\subseteq\\mathbb{Z}$ be a set of addresses. Then $\\mathrm{Reads}(M,a,n,W)$ holds when $\\mathrm{position}(M,a,i)\\in W$ (\\ref{position}) for every $i<n$. The condition constrains only the $n$ configurations from which a step is taken, not the address reached after the last step.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "7d9670a7830f0776"
+  },
+  "Frame": {
+   "title": "Two runs in step with each other",
+   "statement": "Let $W\\subseteq\\mathbb{Z}$, let $a,b,c,d$ be configurations and $p\\in\\mathbb{Z}$. (The definition requires no relation between them; it is used with $c$ and $d$ reached from $a$ and from $b$ respectively, both with head address $p$, and the reading below describes that use.) The predicate $\\mathrm{Frame}(W,a,b,p,c,d)$ collects three conditions, where the cell at absolute address $x$ of a configuration with head at $p$ is the one indexed $x-p$:\n\\begin{itemize}\n\\item \\textbf{state:} $c$ and $d$ are in the same state;\n\\item \\textbf{inside:} at every address $x\\in W$, the tapes of $c$ and $d$ carry the same symbol;\n\\item \\textbf{outside:} at every address $x\\notin W$, the tape of $c$ still carries the symbol that $a$ had there, and the tape of $d$ still carries the symbol that $b$ had there.\n\\end{itemize}\nSo the two computations agree inside the window and each has left the outside untouched.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "proof": "",
+   "disagreements": [],
+   "_src": "a99ed4a06c4941d3"
+  },
+  "optimum": {
+   "title": "$\\sqrt{12}$ minimises the exponent",
+   "statement": "Let $\\mathrm{profile}(P,Q,R;t)=\\max\\bigl(P/t+Qt,\\;R/t\\bigr)$. Then $\\mathrm{profile}(6,\\tfrac12,10;\\cdot)$ is optimal at $t=\\sqrt{12}$ with value $\\sqrt{12}$, that is: $\\sqrt{12}>0$,\n\\[\\mathrm{profile}\\bigl(6,\\tfrac12,10;\\sqrt{12}\\bigr)=\\sqrt{12},\\qquad\\text{and}\\qquad \\sqrt{12}\\le\\mathrm{profile}\\bigl(6,\\tfrac12,10;s\\bigr)\\ \\text{for every }s>0 .\\]",
+   "proof": "At $t=\\sqrt{12}$ the first entry is $6/\\sqrt{12}+\\sqrt{12}/2=\\sqrt{12}$, since $6=\\tfrac12\\cdot12$; the second is $10/\\sqrt{12}<\\sqrt{12}$ because $10<12$. So the maximum is $\\sqrt{12}$. For the lower bound, the first entry alone already satisfies $6/s+s/2\\ge\\sqrt{12}$ for every $s>0$, by the inequality between the arithmetic and the geometric mean, with equality exactly at $s=\\sqrt{12}$; indeed $6/s+s/2-\\sqrt{12}=(s-\\sqrt{12})^2/(2s)$.",
+   "used_sources": [
+    "guide"
+   ],
+   "disagreements": [],
+   "_src": "6a01b1946cea4851"
+  },
+  "local_run": {
+   "title": "A confined run ignores the outside",
+   "statement": "Let $\\mathrm{run}(M,a,n)=e$ (\\ref{run}), let the run be confined to $W$ (\\ref{Reads}), and let $b$ be a configuration in the same state as $a$ whose tape agrees with that of $a$ at every address of $W$. Then there is a configuration $f$ with\n\\[\\mathrm{run}(M,b,n)=f,\\qquad \\mathrm{position}(M,b,n)=\\mathrm{position}(M,a,n),\\]\nand $\\mathrm{Frame}(W,a,b,\\mathrm{position}(M,a,n),e,f)$ (\\ref{Frame}).\nIn words: changing the tape outside the window does not let the machine halt earlier, does not move the head to a different final address, and leaves both the final state and the contents of the window as they were. (That the two runs also agree at every intermediate step is a separate lemma of the module, used below.)",
+   "proof": "Induction on $n$. For $n=0$ take $f=b$: the states agree by hypothesis, the tapes agree on $W$ by hypothesis, and outside $W$ each configuration is its own starting one. For the step from $n$ to $n+1$, split the run at its last step: the first $n$ steps give a frame by the induction hypothesis, applied to the restriction of the confinement condition to $i<n$. The head address at step $n$ lies in $W$, so the two configurations read the same symbol there and are in the same state; hence $M$ makes the same transition in both, which carries the frame across one step and moves both heads the same way.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d0a518e4d732f894"
+  },
+  "total_limit": {
+   "title": "The total cost on the scale",
+   "statement": "Let\n\\[\\mathrm{work}(n)=Y(n)^{6}\\,n^{d(n)/2}+Y(n)^{10},\\qquad \\mathrm{total}(C,n)=2^{C\\sqrt n}\\cdot\\mathrm{work}(n),\\]\nwith $Y(n)$ and $d(n)$ as in \\ref{grouped_limit}. Then for every real $C$,\n\\[\\frac{\\log_2\\mathrm{total}(C,n)}{\\mathrm{scale}(n)}\\longrightarrow\\sqrt{12}\\qquad(n\\to\\infty).\\]\nThe two summands of $\\mathrm{work}$ are the two rows of the cost table: $Y^{10}$ for the operations that reach the long arrays, and $Y^{6}n^{d/2}$ for the local evaluations at the nodes.",
+   "proof": "The factor $2^{C\\sqrt n}$ contributes $C\\sqrt n/\\mathrm{scale}(n)\\to0$, so it may be dropped. For $\\mathrm{work}$, apply the general two-cost limit \\ref{twoCosts_ratio} with $P=10$, $Q=\\tfrac12$, $R=6$ and $t=\\sqrt{12}$: its hypotheses are the tuning of $d$ to $\\sqrt{12}$ and the limit $\\log_2 Y(n)/\\mathrm{scale}(n)\\to1/\\sqrt{12}$ of \\ref{grouped_limit}. The limit it gives is $\\mathrm{profile}(6,\\tfrac12,10;\\sqrt{12})$, which is $\\sqrt{12}$ by \\ref{optimum}.",
+   "used_sources": [
+    "guide"
+   ],
+   "disagreements": [],
+   "_src": "4bfdb901693c80c8"
+  },
+  "transfer": {
+   "title": "From a cost bound to the exponential form",
+   "statement": "Let $F:\\mathbb{N}\\to\\mathbb{R}$, $\\mathrm{time}:\\mathbb{N}\\to\\mathbb{N}$ and $k,\\varepsilon\\in\\mathbb{R}$ with $\\varepsilon>0$. Suppose\n\\[\\frac{\\log_2 F(n)}{\\mathrm{scale}(n)}\\longrightarrow k,\\qquad\\text{and}\\qquad \\mathrm{time}(q)\\le F(\\mathrm{bits}(q))\\ \\text{for all large }q .\\]\nThen for all large $q$,\n\\[\\mathrm{time}(q)\\le\\exp\\bigl((k+\\varepsilon)\\,\\mathrm{lScale}(q)\\bigr).\\]",
+   "proof": "By \\ref{log_field_ratio} the ratio $\\log F(\\mathrm{bits}(q))/\\mathrm{lScale}(q)$ tends to $k$, so it is eventually below $k+\\varepsilon$, that is $F(\\mathrm{bits}(q))\\le\\exp((k+\\varepsilon)\\mathrm{lScale}(q))$. Combine with the assumed bound on $\\mathrm{time}(q)$. The case $\\mathrm{time}(q)=0$ is immediate, the exponential being positive.",
+   "used_sources": [],
+   "disagreements": [],
+   "_src": "b61d2dc425680eb6"
+  },
+  "log_field_ratio": {
+   "title": "Transporting a limit to the field size",
+   "statement": "Let $F:\\mathbb{N}\\to\\mathbb{R}$ and $k\\in\\mathbb{R}$, and suppose\n\\[\\frac{\\log_2 F(n)}{\\mathrm{scale}(n)}\\longrightarrow k\\qquad(n\\to\\infty).\\]\nThen\n\\[\\frac{\\log F(\\mathrm{bits}(q))}{\\mathrm{lScale}(q)}\\longrightarrow k\\qquad(q\\to\\infty).\\]",
+   "proof": "Compose the hypothesis with $q\\mapsto\\mathrm{bits}(q)$, which tends to infinity, and multiply by the ratio of \\ref{scale_ratio}, which tends to $1$. The factor $\\log 2$ converts the base-two logarithm in the numerator into the natural one.",
+   "used_sources": [],
+   "disagreements": [],
+   "_src": "5b893d3722faab73"
+  },
+  "scale_ratio": {
+   "title": "Changing base keeps the constant",
+   "statement": "$\\dfrac{\\log 2\\cdot\\mathrm{scale}(\\mathrm{bits}(q))}{\\mathrm{lScale}(q)}\\longrightarrow1$ as $q\\to\\infty$, where $\\mathrm{scale}(n)=\\sqrt{n\\log_2 n}$ and $\\mathrm{lScale}(q)=\\sqrt{\\log q\\cdot\\log\\log q}$.\nSo measuring in bits and base-two logarithms, or in the field size and natural logarithms, gives the same asymptotic leading constant.",
+   "proof": "Square both sides: $(\\log 2)^2\\,\\mathrm{bits}(q)\\log_2\\mathrm{bits}(q)=\\log 2\\cdot\\mathrm{bits}(q)\\cdot\\log\\mathrm{bits}(q)$, to be compared with $\\log q\\cdot\\log\\log q$. The first factors have ratio tending to $1$ because $\\mathrm{bits}(q)\\log 2$ and $\\log q$ differ by a bounded amount, and the second factors have ratio tending to $1$ by \\ref{log_bits_ratio}. Take square roots.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "762de997a3e33ace"
+  },
+  "return_home": {
+   "title": "Replaying a run that comes home",
+   "statement": "Let $\\mathrm{run}(M,a,n)=e$ with the run confined to $W$ (\\ref{Reads}), let $0\\in W$, and let the head come back to its starting address, $\\mathrm{position}(M,a,n)=0$. Let $b$ be in the same state as $a$ and agree with $a$ on $W$, and let $f$ be a configuration in the same state as $e$ that agrees with $e$ on $W$ and with $b$ off $W$. Then\n\\[\\mathrm{run}(M,b,n)=f,\\qquad \\mathrm{position}(M,b,n)=0,\\]\nthe two runs pass through the same head addresses at every step $i\\le n$, the tape of $e$ still agrees with that of $a$ at every address outside $W$, and $f$ halts exactly when $e$ does:\n\\[\\mathrm{step}(M,f)=\\texttt{none}\\iff\\mathrm{step}(M,e)=\\texttt{none}.\\]",
+   "proof": "Apply \\ref{local_run} to get a frame at the final head address, which is $0$ by hypothesis, so the frame compares the two tapes at their absolute addresses; the hypotheses on $f$ then identify it with the configuration the frame provides. The equality of head addresses at the intermediate steps comes from applying the same argument to each prefix of the run. The agreement of $e$ with $a$ outside $W$ is the outside clause of the frame. Finally, the halting test is itself a read at the current address, which lies in $W$ because $0\\in W$; both configurations carry the same symbol and the same state there, so one halts exactly when the other does.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "22779142cce6982e"
+  },
+  "log_bits_ratio": {
+   "title": "The two logarithms agree",
+   "statement": "$\\dfrac{\\log\\mathrm{bits}(q)}{\\log\\log q}\\longrightarrow1$ as $q\\to\\infty$, with $\\mathrm{bits}$ as in \\ref{bits}.",
+   "proof": "For $q\\ge16$ one has $\\log\\log q\\le\\log\\mathrm{bits}(q)\\le\\log\\log q+2\\log 2$: on the left because $\\log q\\le\\mathrm{bits}(q)\\log 2\\le\\mathrm{bits}(q)$, on the right because $\\mathrm{bits}(q)\\le4\\log q$ and $\\log4=2\\log2$, the logarithm being monotone in both cases. The two quantities thus differ by at most a constant, and $\\log\\log q\\to\\infty$, so their ratio tends to $1$.",
+   "used_sources": [],
+   "disagreements": [],
+   "_src": "317be7512934cce2"
+  },
+  "twoCosts_ratio": {
+   "title": "The exponent of a two-term cost",
+   "statement": "Let $B,d:\\mathbb{N}\\to\\mathbb{N}$, let $t,P,Q,R\\in\\mathbb{R}$, and let $u,v,w:\\mathbb{N}\\to\\mathbb{R}$ tend to $P$, $Q$ and $R$. Write\n\\[\\mathrm{twoCosts}(B,d,n;u,v,w)=B^{\\,u}\\,n^{\\,v\\,d}+B^{\\,w}.\\]\nAssume $d$ is tuned to $t$ (that is, $t>0$ and $t\\,\\mathrm{raw}(n)\\le d(n)\\le t\\,\\mathrm{raw}(n)+2$ for $n>1$, with $\\mathrm{raw}(n)=\\sqrt{n/\\lceil\\log_2 n\\rceil}$), that $B(n)>0$ eventually, and that\n\\[\\frac{\\log_2 B(n)}{\\mathrm{scale}(n)}\\longrightarrow t^{-1}.\\]\nThen\n\\[\\frac{\\log_2\\mathrm{twoCosts}\\bigl(B(n),d(n),n;u(n),v(n),w(n)\\bigr)}{\\mathrm{scale}(n)}\\longrightarrow\\max\\Bigl(\\frac{P}{t}+Qt,\\ \\frac{R}{t}\\Bigr).\\]",
+   "proof": "The normalised logarithm of a sum of two positive terms tends to the larger of the two limits, so treat the summands separately. For $B^{u}n^{vd}$, the logarithm splits as $u\\log_2 B+v\\,d\\log_2 n$; dividing by $\\mathrm{scale}(n)$ gives $u\\cdot\\log_2 B/\\mathrm{scale}\\to P/t$ for the first part, and $v\\cdot d\\log_2 n/\\mathrm{scale}\\to Qt$ for the second, the latter because the tuning makes $d(n)\\log_2 n/\\mathrm{scale}(n)\\to t$. For $B^{w}$ the same computation gives $R/t$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "b481779803d83b66"
+  },
+  "grouped_limit": {
+   "title": "The radix on the scale $\\sqrt{n\\log_2 n}$",
+   "statement": "Put $B(n)=A(n)^2+1$ with $A(n)$ as in \\ref{A}, let\n\\[d(n)=\\bigl\\lceil\\sqrt{12}\\,\\mathrm{raw}(n)\\bigr\\rceil,\\qquad \\mathrm{raw}(n)=\\sqrt{n/\\lceil\\log_2 n\\rceil},\\qquad g(n)=\\bigl\\lceil a(n)/d(n)\\bigr\\rceil\\]\nwith $a(n)$ as in \\ref{a}, and let $Y(n)=B(n)^{g(n)}$ be the radix: the digits are grouped into $d(n)$ blocks of radix $Y(n)$. Then, with $\\mathrm{scale}(n)=\\sqrt{n\\log_2 n}$,\n\\[\\frac{\\log_2 Y(n)}{\\mathrm{scale}(n)}\\longrightarrow\\frac{1}{\\sqrt{12}}\\qquad(n\\to\\infty).\\]",
+   "proof": "First bound $\\log_2 B(n)$. Since $A(n)^2=2^{2k(n)}$ with $2k(n)\\ge n/a(n)$ by the ceiling, and since $B(n)\\le2A(n)^2$, one gets\n\\[\\frac{n}{a(n)}\\le\\log_2 B(n)\\le\\frac{n}{a(n)}+3,\\]\nthe upper bound using $k(n)<n/(2a(n))+1$. Raising to the power $g(n)$ and using $\\sqrt n\\le a(n)$ with $g(n)<a(n)/d(n)+1$ gives\n\\[\\frac{n}{d(n)}\\le\\log_2 Y(n)\\le\\frac{n}{d(n)}+4\\sqrt n+6 .\\]\nDivide by $\\mathrm{scale}(n)$ and squeeze. The main term tends to $1/\\sqrt{12}$ because $d$ is tuned to $\\sqrt{12}$: by construction $\\sqrt{12}\\,\\mathrm{raw}(n)\\le d(n)\\le\\sqrt{12}\\,\\mathrm{raw}(n)+2$, so $n/(d(n)\\,\\mathrm{scale}(n))\\to1/\\sqrt{12}$. The error terms $4\\sqrt n+6$ divided by $\\mathrm{scale}(n)$ tend to $0$.",
+   "used_sources": [],
+   "disagreements": [],
+   "_src": "585364283d9d4892"
+  }
+ },
+ "checks": {
+  "rate_at_v1": {
+   "verdict": "match",
+   "note": "",
+   "_src": "06067dd352b42e89"
+  },
+  "halts_at_v1": {
+   "verdict": "match",
+   "note": "",
+   "_src": "08a0549e1738fa36"
+  },
+  "buffer_return": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0fc12a64d12fd3da"
+  },
+  "left_return": {
+   "verdict": "match",
+   "note": "",
+   "_src": "df3dd3e01440cbf3"
+  },
+  "bits": {
+   "verdict": "match",
+   "note": "",
+   "_src": "384f59ec8f896733"
+  },
+  "rate": {
+   "verdict": "match",
+   "note": "",
+   "_src": "02f5e952db431c71"
+  },
+  "A": {
+   "verdict": "match",
+   "note": "",
+   "_src": "50e4332d62d16c99"
+  },
+  "Schedule": {
+   "verdict": "match",
+   "note": "",
+   "_src": "50d740d5ea7cef3b"
+  },
+  "clock": {
+   "verdict": "match",
+   "note": "",
+   "_src": "da9fda944df4c3ac"
+  },
+  "Bits": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9b9b6ceaf299b6f8"
+  },
+  "halts": {
+   "verdict": "match",
+   "note": "",
+   "_src": "107fd67d94165675"
+  },
+  "tape": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6d8bd7a70bbf3b0c"
+  },
+  "run": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0b067380d8f7a190"
+  },
+  "a": {
+   "verdict": "match",
+   "note": "",
+   "_src": "8848b70d8b97269b"
+  },
+  "buffer": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b4e679a3417c64c6"
+  },
+  "position": {
+   "verdict": "match",
+   "note": "",
+   "_src": "40b949a04702e0d0"
+  },
+  "withRight": {
+   "verdict": "match",
+   "note": "",
+   "_src": "71ad3117b1ca1278"
+  },
+  "exact_clock": {
+   "verdict": "match",
+   "note": "",
+   "_src": "7939c3b2718148ff"
+  },
+  "Reads": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1829eb8382e3b0e4"
+  },
+  "optimum": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c3170d0725083b8d"
+  },
+  "total_limit": {
+   "verdict": "match",
+   "note": "",
+   "_src": "810f9c0491fc50f7"
+  },
+  "transfer": {
+   "verdict": "match",
+   "note": "",
+   "_src": "dacc4bb3032e8a8f"
+  },
+  "log_field_ratio": {
+   "verdict": "match",
+   "note": "",
+   "_src": "25301da284e9e8c4"
+  },
+  "scale_ratio": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4293302ad55db3e8"
+  },
+  "return_home": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2dc3280b9b3c4d5b"
+  },
+  "log_bits_ratio": {
+   "verdict": "match",
+   "note": "",
+   "_src": "de286ff7e2844cca"
+  },
+  "twoCosts_ratio": {
+   "verdict": "match",
+   "note": "",
+   "_src": "002a478dace2b7da"
+  },
+  "grouped_limit": {
+   "verdict": "match",
+   "note": "",
+   "_src": "27a2410c45a2cc27"
+  },
+  "Frame": {
+   "verdict": "match",
+   "note": "",
+   "_src": "26ccf7aa811a94d9"
+  },
+  "local_run": {
+   "verdict": "match",
+   "note": "",
+   "_src": "ae5e163cdb6768bc"
+  }
+ },
+ "chapters": {
+  "claim": {
+   "intro": "This chapter fixes the vocabulary in which the claim is stated, and it is the right place to be careful about what the claim is.\n\nThe problem is the elliptic curve discrete logarithm: given points $P$ and $Q$ on a curve over an explicitly presented finite field of size $q$, find the least $x\\ge0$ with $[x]P=Q$, or report that there is none. The cost model is a single deterministic Turing machine, counted in transitions, including preprocessing and cleanup. The target is a bound of the shape $L_q[1/2,c]=\\exp\\bigl((c+o(1))\\sqrt{\\log q\\,\\log\\log q}\\bigr)$, which is subexponential: slower-growing than any $q^{\\varepsilon}$ and faster than any polynomial in $\\log q$.\n\nThree of the four items here come from the \\emph{earlier} release of the project, which proved a bound of this shape with an unspecified constant (its Theorem 1.1). They are the normalisation $\\mathrm{rate}$, the encoding of a bit string on a tape, and the predicate \"this machine halts within $t$ steps with exactly this output\". The modules explained in these pages do not construct a machine and do not prove any bound for one. They prove two implications, and they check that their own definitions agree with these.",
+   "_src": "cddadda244853c07"
+  },
+  "tape": {
+   "intro": "The first implication is about Turing machines in general, with no reference to discrete logarithms.\n\nA one-tape machine is slow because the head has to walk. The paper's accounting splits the work into operations that sweep long arrays and work done locally at a node, and charges each separately. For that split to be legitimate, a computation that stays inside a small window must be unaffected by whatever sits outside it: otherwise one could not analyse a node in isolation, nor move a buffer around without changing what the machine does.\n\nThis chapter proves exactly that, for Lean's \\texttt{TM0} machines. The central notion is a window $W$ of addresses, measured from the head's starting cell and read off the machine's actual trace. If a run never steps outside $W$, then replacing the tape outside $W$ changes nothing that matters: not the states passed through, not the head's movements, not the number of steps, not even whether the machine halts at the end. The last point needs the window to contain the cell the head ends on, which is why the lemmas also require the head to come home.\n\nTwo special cases are what the paper uses: a run that stays weakly to the left ignores the whole right half-tape, and a run confined to a buffer of $|l|+1$ cells ignores both exterior halves. What the chapter does \\emph{not} supply is the hypothesis itself: a bound on the addresses that the algorithm's own run visits.",
+   "_src": "f875448e4b56fab4"
+  },
+  "rate": {
+   "intro": "The second implication is the arithmetic that produces the number $\\sqrt{12}$.\n\nThe algorithm's digits are grouped into $d$ blocks of radix $Y$, with $d$ of order $\\alpha\\sqrt{n/\\log_2 n}$ for a tuning parameter $\\alpha$, where $n$ is the bit size. Section 10 of the paper claims a cost of the shape\n\\[T\\le D_*\\bigl(Y^{10}+Y^{6}n^{d/2}\\bigr),\\]\nwhere $D_*=2^{O(\\sqrt n)}$ absorbs factors too small to matter on the scale $\\sqrt{n\\log_2 n}$. The first term is the operations that reach the long arrays, the second the local evaluations at the nodes.\n\nNormalised, this gives an exponent of $\\max(10/\\alpha,\\ 6/\\alpha+\\alpha/2)$. Minimising over $\\alpha$ is a one-variable exercise: the second entry is at least $\\sqrt{12}$ for every $\\alpha>0$, with equality exactly at $\\alpha=\\sqrt{12}$, since their difference is $(\\alpha-\\sqrt{12})^2/(2\\alpha)$; and at that value the first entry, $10/\\sqrt{12}$, is strictly smaller. Hence the constant.\n\nThe chapter carries this through with the rounding the algorithm actually uses, and ends with a clock that dominates the step count at every size. Everything rests on \\ref{Schedule}, a hypothesis listing the five stage costs and the scan inequality. The Lean does not prove that hypothesis for any machine; the paper's prose does, and that is where the formal checks stop.",
+   "_src": "f053b857e9bb67e1"
+  },
+  "scale": {
+   "intro": "A bookkeeping chapter, and a necessary one.\n\nThe algorithm is analysed in bits: the size is $n=\\mathrm{bits}(q)$, and logarithms are base two, so costs are naturally compared with $\\mathrm{scale}(n)=\\sqrt{n\\log_2 n}$. The claim, however, is stated in the field size: the scale is $\\mathrm{lScale}(q)=\\sqrt{\\log q\\,\\log\\log q}$, with natural logarithms. These two differ by the factor $\\log 2$ and by the rounding in $\\mathrm{bits}$.\n\nThe results here show that none of this changes the leading constant, and transport a limit from one normalisation to the other. The chapter closes with a general lemma about a cost of the form $B^{P}n^{Qd}+B^{R}$, which is where the $\\max$ of the previous chapter comes from: the normalised logarithm of a sum of two positive terms tends to the larger of the two limits.",
+   "_src": "934fb179f3e071d9"
+  },
+  "interface": {
+   "intro": "The last chapter is a consistency check between this supplement and the earlier release, and its value is narrow.\n\nThe earlier release (ec-dlog-lean-v1) contains a full Lean proof that some machine solves the problem within a bound of the shape $L_q[1/2,c]$, for a constant $c$ that the proof never pins down. The present modules compute the constant $\\sqrt{12}$, but for a different algorithm and only under hypotheses they do not discharge. Nothing joins the two: there is no Lean proof that the machine of the earlier release runs in $L_q[1/2,\\sqrt{12}]$, and none that the algorithm of the paper has the stage costs assumed here.\n\nWhat is checked is that the two sides speak the same language. The clock built in the previous chapter satisfies the published $\\mathrm{rate}$ predicate, not merely something resembling it; and the halting predicate of the published specification is, by unfolding, the same as the one the tape lemmas use. Both are statements about definitions. As the module's own docstring puts it, neither the correctness nor the running time of a concrete solver is assumed to follow from a definitional equality.",
+   "_src": "eddea10d677131a6"
+  }
+ }
+}

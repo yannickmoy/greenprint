@@ -1,0 +1,7 @@
+{
+ "title": "From a cost bound to the exponential form",
+ "statement": "Let $F:\\mathbb{N}\\to\\mathbb{R}$, $\\mathrm{time}:\\mathbb{N}\\to\\mathbb{N}$ and $k,\\varepsilon\\in\\mathbb{R}$ with $\\varepsilon>0$. Suppose\n\\[\\frac{\\log_2 F(n)}{\\mathrm{scale}(n)}\\longrightarrow k,\\qquad\\text{and}\\qquad \\mathrm{time}(q)\\le F(\\mathrm{bits}(q))\\ \\text{for all large }q .\\]\nThen for all large $q$,\n\\[\\mathrm{time}(q)\\le\\exp\\bigl((k+\\varepsilon)\\,\\mathrm{lScale}(q)\\bigr).\\]",
+ "proof": "By \\ref{log_field_ratio} the ratio $\\log F(\\mathrm{bits}(q))/\\mathrm{lScale}(q)$ tends to $k$, so it is eventually below $k+\\varepsilon$, that is $F(\\mathrm{bits}(q))\\le\\exp((k+\\varepsilon)\\mathrm{lScale}(q))$. Combine with the assumed bound on $\\mathrm{time}(q)$. The case $\\mathrm{time}(q)=0$ is immediate, the exponential being positive.",
+ "used_sources": [],
+ "disagreements": []
+}

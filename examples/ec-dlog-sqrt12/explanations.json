@@ -1,0 +1,394 @@
+{
+ "nodes": {
+  "Bits": {
+   "t": "Bit strings: finite lists of yes/no values",
+   "lay": "A {{bit_string|bit string}} is a finite list of {{boolean|booleans}}, that is, of values that are each either true or false, often written 1 and 0; for example, $1,0,1,1$ is a bit string of length four, and the empty list counts too. Everything the {{machine|machine}} reads as input or produces as output is a list of this kind.",
+   "idea": null,
+   "src": "af4f51abef04",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "67705d522e6b",
+   "why": "Everything a {{turing_machine|Turing machine}} is given and everything it answers has to be one definite kind of object, and this fixes that kind as the {{bit_string|bit string}}. With that settled, the later definitions can say exactly how an input is written on the {{tape|tape}} and what it means for the machine to stop in time with a given answer, and the two descriptions of halting can be compared because they speak about the same inputs and outputs.",
+   "_dw": "97ff19ad95e6"
+  },
+  "run": {
+   "t": "Where the machine is after n steps",
+   "lay": "Start a {{machine|machine}} (a simple idealised computer that works in separate steps) from a {{configuration|configuration}} $a$, a complete snapshot of its situation at one moment, and let it take exactly $n$ steps: $\\mathrm{run}(M,a,n)$ is the snapshot you end up with, or the special answer $\\texttt{none}$ if the machine has already {{halting|halted}} and so has no snapshot to give. For example, if the machine can take only $3$ steps from $a$ before stopping, then $\\mathrm{run}(M,a,3)$ is its last snapshot, while $\\mathrm{run}(M,a,4)$, $\\mathrm{run}(M,a,5)$ and all later values are $\\texttt{none}$.",
+   "idea": null,
+   "src": "a340eaee2954",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "4bf3abf68d6d",
+   "why": "To say things like “after $n$ steps the {{head|head}} is here” or “changing the far part of the {{tape|tape}} makes no difference to the first $n$ steps”, one first needs a precise meaning for “the situation after $n$ steps”, including what happens if the {{machine|machine}} has already stopped. This definition supplies it, so the results that use it can track the head, compare two runs of the same machine from different starting {{configuration|snapshots}}, and match up two descriptions of {{halting|halting}} within a time limit.",
+   "_dw": "09c44c765c61"
+  },
+  "buffer": {
+   "t": "A tape window with the head rightmost",
+   "lay": "This names a way to describe a snapshot (a {{configuration|configuration}}) of a {{turing_machine|Turing machine}}, a simple computer whose {{head|head}} reads and writes one symbol at a time on an endless {{tape|tape}}: we single out a finite window of cells, the {{buffer|buffer}}, with the head on its rightmost cell, and list separately everything lying to the left and to the right of it. For example, if the head is on $u$ and $l$ is the list $a,b$, the window has width $3$ and reads $b\\,a\\,u$ from left to right, because $l$ is listed starting from the cell nearest the head; the rest of the tape is given by the two {{half_tape|half-tapes}} $L$ (further left) and $R$ (to the right), also listed nearest cell first.",
+   "idea": null,
+   "src": "2f306252ed9d",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "b9ecb0a14d39",
+   "why": "To say that a run inside the {{buffer|buffer}} leaves the rest of the {{tape|tape}} untouched and is not influenced by it, one needs a description of the machine's snapshot that keeps the buffer's contents separate from everything outside. This result supplies that description, so the two outer {{half_tape|half-tapes}} can be swapped for any others while the buffer and the position of the {{head|head}} stay the same.",
+   "_dw": "aa80fa771c06"
+  },
+  "withRight": {
+   "t": "Swapping the tape right of the head",
+   "lay": "Take a snapshot (a {{configuration|configuration}}) of a {{turing_machine|Turing machine}}, a simple model of a computer that reads and writes symbols on a long {{tape|tape}}, one cell at a time, at the position of its {{head|head}}. $\\mathrm{withRight}(c,r)$ is the same snapshot $c$, except that everything strictly to the right of the head is replaced by new contents $r$: for example, if the tape reads <em>A B [C] D E …</em> with the head on <em>C</em>, then <em>D E …</em> is swapped out, while <em>A B</em>, the <em>C</em> under the head and the machine's internal {{state|state}} all stay the same.",
+   "idea": null,
+   "src": "2b2970b049ed",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "e3b925519162",
+   "why": "To say that a run on the left ignores the right, one must compare two runs whose starting snapshots differ only in what is written to the right of the {{head|head}}. This operation gives a precise way to make that swap, so the same notation can describe both the altered starting {{configuration|configuration}} and the altered final one, with the new contents $r$ still sitting untouched on the {{tape|tape}}.",
+   "_dw": "af3d9bb3d4b1"
+  },
+  "Frame": {
+   "t": "Two runs in step with each other",
+   "lay": "Picture two runs of a {{turing_machine|Turing machine}} (a simple computer that reads and writes symbols on an endless {{tape|tape}}), one starting from the {{configuration|snapshot}} $a$ and the other from $b$, which have now reached snapshots $c$ and $d$ with their {{head|reading heads}} at the same place $p$. They are <b>in step</b> over a chosen {{window|window}} $W$ of tape positions if both are in the same {{state|internal state}}, their tapes show the same symbols at every position in $W$, and outside $W$ each tape still shows what its own starting snapshot had there; for example, if $W$ is the positions $0$ to $9$, the two tapes must match on those ten cells but may differ at position $50$, as long as each still has its original symbol there.",
+   "idea": null,
+   "src": "d94b58c90cdf",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "e1be6ce6e93a",
+   "why": "It pins down exactly what must stay true, step after step, when two runs of a {{turing_machine|Turing machine}} are compared: same {{state|internal state}}, same {{head|head}} position, same symbols inside the {{window|window}}, and nothing changed outside it. The result about confined runs can then be proved one step at a time, by showing that if the two runs are in step before a move made inside the window, they are still in step after it.",
+   "_dw": "f0aa0cac4bd7"
+  },
+  "optimum": {
+   "t": "The best balance point is root twelve",
+   "lay": "Take a positive number $t$ and look at the larger of the two quantities $6/t+t/2$ and $10/t$; this larger value is called the {{profile|profile}} at $t$. The lemma says that the smallest the profile can ever be is $\\sqrt{12}\\approx 3.464$, and that this is reached at $t=\\sqrt{12}$; for comparison, $t=3$ gives $3.5$ and $t=4$ also gives $3.5$, both slightly worse.",
+   "idea": "In the first quantity, $6/t$ shrinks as $t$ grows while $t/2$ grows, so the best choice is a compromise between them. At $t=\\sqrt{12}$ the two parts are equal, each being $\\sqrt{12}/2$, so they add up to $\\sqrt{12}$; the second quantity, $10/\\sqrt{12}$, is smaller because $10<12$, so the maximum is exactly $\\sqrt{12}$. To see that no other positive $s$ does better, look at the first quantity alone: a little algebra gives $6/s+s/2-\\sqrt{12}=(s-\\sqrt{12})^2/(2s)$. The right-hand side is a square divided by a positive number, so it is never negative, and it is zero only when $s=\\sqrt{12}$. This is a case of the {{am_gm|inequality between the arithmetic and geometric means}}, which says that the average of two positive numbers is at least the square root of their product.",
+   "src": "777e76d27bce",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "dff23ce3361a",
+   "why": "The {{profile|profile}} depends on a number $t$ that we are free to choose, and this lemma settles which choice is best: $t=\\sqrt{12}$, where the profile takes its smallest possible value, $\\sqrt{12}\\approx 3.464$. It gives the result on the total limit an exact constant to work with, along with the guarantee that no other choice of $t$ could make the profile smaller.",
+   "_dw": "b72e3f3a26b5"
+  },
+  "tape": {
+   "t": "Writing a bit string on the tape",
+   "lay": "To give a {{bit_string|bit string}} to a {{turing_machine|Turing machine}}, write it on the {{tape|tape}} one symbol per cell, starting under the {{head|head}} and going right, with true written as $2$, false written as $1$, and the {{blank|blank}} symbol $0$ in every other cell. For example, the string true, false, true becomes $2,1,2$ with the head over the first $2$ and blanks everywhere else; the {{alphabet|alphabet}} has $a+3$ symbols in all, so besides these three there are $a$ extra ones (a fixed finite number) that the machine may use for its own working notes.",
+   "idea": null,
+   "src": "24910a108b49",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "0fcfdc57bb76",
+   "why": "A {{turing_machine|Turing machine}} only ever sees symbols on a {{tape|tape}}, so before we can say that it answers $v$ on input $w$ we need one fixed rule for how a {{bit_string|bit string}} is laid out there. This rule sets both the starting tape and the form the final answer must take in the definition of halting in time, and it is part of what has to match when the two descriptions of halting are shown to agree.",
+   "_dw": "5507f94fba58"
+  },
+  "position": {
+   "t": "Where the head is after some steps",
+   "lay": "Number the cells of the {{tape|tape}} by whole numbers, calling $0$ the cell where the {{head|head}} (the part of the {{machine|machine}} that reads and writes one cell at a time) begins in the starting {{configuration|configuration}} $a$: then $\\mathrm{position}(M,a,i)$ is the number of the cell where the head stands after $i$ steps, found by following the moves the machine $M$ really makes, and it stays fixed once the machine has {{halting|halted}}. For example, if the first three moves are right, right, left, and we count rightwards as positive, the positions are $0, 1, 2, 1$.",
+   "idea": null,
+   "src": "d20d38a4299e",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "e73859c510c5",
+   "why": "To say that a {{machine|machine}} only looked at a certain stretch of {{tape|tape}}, or that its {{head|head}} came back to where it began, you first need a fixed way of saying where the head is after each step, and this numbering provides it. The results that use it rely on it to state precisely that a run stays inside a chosen {{window|window}} of cells, and so to show that whatever is written outside that window has no influence on the run.",
+   "_dw": "95144822462c"
+  },
+  "A": {
+   "t": "The number base used for small blocks",
+   "lay": "This fixes a number base, or {{radix|radix}}, called <b>$A(n)$</b>: just as everyday numbers use base $10$, here the base is a power of two, $A(n)=2^{k(n)}$, so each digit in this base corresponds to exactly $k(n)$ {{bit|bits}} (zeros and ones), where $k(n)$ is $n/(2a(n))$ rounded up and is roughly $\\sqrt n/2$. For example, if $n=100$ then $a(n)=10$, so $k(n)=100/20=5$ and $A(n)=2^5=32$.",
+   "idea": null,
+   "src": "8a125ff53091",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "86d497ee3907"
+  },
+  "log_bits_ratio": {
+   "t": "Two ways of measuring size agree",
+   "lay": "The size of a large number $q$ can be measured by its {{natural_log|natural logarithm}} $\\log q$, or by $\\mathrm{bits}(q)$, which is roughly the number of binary digits of $q$ plus three extra cells. The lemma says that if you take the logarithm of each measure, the ratio of the two results gets as close to $1$ as you like as $q$ grows: for $q=2^{1000}$, the two values are about $6.91$ and $6.54$, a ratio of about $1.06$.",
+   "idea": "The two measures, $\\mathrm{bits}(q)$ and $\\log q$, are never far apart in proportion: once $q$ is at least $16$, $\\mathrm{bits}(q)$ is at least $\\log q$ and at most $4\\log q$. Taking logarithms turns multiplying by $4$ into adding $\\log 4$, so $\\log\\mathrm{bits}(q)$ lies between $\\log\\log q$ and $\\log\\log q+\\log 4$. The gap between the two quantities is therefore never more than about $1.39$. Meanwhile $\\log\\log q$ grows without limit, though very slowly, so this bounded gap becomes negligible in comparison and the ratio tends to $1$.",
+   "src": "472e5b74bc9d",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "cd740e36d273",
+   "why": "It lets the result that uses it, a comparison of scales called scale_ratio, swap a count of binary digits for the {{natural_log|natural logarithm}}. Once a further logarithm is taken, the choice between the two makes a relative difference that fades away as $q$ grows.",
+   "_dw": "43611aac6060"
+  },
+  "halts": {
+   "t": "Halting in time with a given answer",
+   "lay": "This says precisely what it means for a {{turing_machine|Turing machine}} $M$ to answer $v$ on input $w$ within $t$ steps: started in {{state|state}} $0$ with the {{bit_string|bit string}} $w$ written on its {{tape|tape}}, it comes to a stop after at most $t$ steps, with exactly $v$ on the tape, {{blank|blanks}} everywhere else, and the {{head|head}} over the first symbol of $v$. For example, if a machine that reverses its input is given $1,1,0$ and stops after $40$ steps with just $0,1,1$ on the tape and the head at its start, then the condition holds for $t=40$ and for any larger $t$; if it left stray working notes on the tape, the condition would fail.",
+   "idea": null,
+   "src": "f89260c9072e",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "85092651f947",
+   "why": "To say that a {{turing_machine|Turing machine}} gives a certain answer within a certain number of steps, one must first fix exactly what counts as stopping, as the answer, and as being in time; this definition does that. It supplies one of the two descriptions compared in “Two descriptions of halting agree”, the result that lets facts about halting be carried over between the published statement and the supporting modules.",
+   "_dw": "ffab7225d22a"
+  },
+  "Reads": {
+   "t": "A run confined to a window",
+   "lay": "Choose a set $W$ of cell addresses on the {{tape|tape}}: $\\mathrm{Reads}(M,a,n,W)$ says that, when the {{machine|machine}} $M$ starts from the {{configuration|configuration}} $a$, its {{head|head}} is on a cell of $W$ just before each of the first $n$ steps, while the cell it reaches after the last of these steps may lie outside $W$. For example, if the head's successive positions are $0, 1, 2, 3$, then the first $3$ steps are confined to $W=\\{0,1,2\\}$, even though the head ends on cell $3$.",
+   "idea": null,
+   "src": "6f946fce2afc",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "1cfb38d15563",
+   "why": "To prove that symbols far away on the {{tape|tape}} cannot influence a run, one first needs a precise way to say that the {{machine|machine}} never looks at them, and this definition supplies it: before each of the first $n$ steps, the {{head|head}} is on a cell of the chosen {{window|window}} $W$. Both results that use it take this as their key assumption, and conclude that changing symbols outside $W$ alters neither the head's final position, nor the final {{state|internal state}}, nor the final contents of $W$.",
+   "_dw": "fc8e7e8a8090"
+  },
+  "local_run": {
+   "t": "A confined run ignores the outside",
+   "lay": "Suppose a {{machine|machine}} makes $n$ steps from a starting {{configuration|snapshot}} $a$, and before each step its {{head|head}} is on a cell of a chosen {{window|window}} $W$ of the {{tape|tape}}. If you start it instead from a snapshot $b$ with the same {{state|internal state}} and the same symbols inside $W$, then it also makes all $n$ steps, its head ends in the same place, and it finishes in the same state with the same contents in $W$; for example, if $W$ is the cells $0$ to $9$, changing the symbol in cell $50$ makes no difference to any of this, and that changed symbol is simply still there at the end.",
+   "idea": "The proof goes one step at a time (induction on the number of steps $n$). With no steps taken, the claim is just the starting assumption: same state, same symbols in $W$, and nothing outside $W$ has been touched. Now suppose the two runs are still in step after $n$ steps, and look at the next one. The head is on a cell of $W$, where the two tapes agree, so in both runs the machine reads the same symbol while in the same state, and therefore does exactly the same thing: it makes the same change and the same move. Any writing happens inside $W$, so the outside stays untouched and the two runs are still in step after $n+1$ steps.",
+   "src": "9f25a784938d",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "fdcebb35858b",
+   "why": "It does the main work for the result about round trips: it guarantees that a {{machine|machine}} whose {{head|head}} reads only cells in the {{window|window}} $W$ behaves the same way whatever symbols lie elsewhere on the {{tape|tape}}, and that those outside symbols are left untouched. The round-trip result then applies this to the case where the head finishes on the cell where it began, so that such a journey can be reused with different surroundings without studying the run all over again.",
+   "_dw": "9d9ab19dba86"
+  },
+  "halts_at_v1": {
+   "t": "Two descriptions of halting agree",
+   "lay": "The published statement and the supporting modules each have a way of saying “the {{turing_machine|Turing machine}} $M$, given the {{bit_string|bit string}} $w$, stops within $t$ steps with the answer $v$”, and this theorem says the two always agree. For example, if one description says that a machine given $1,1,0$ stops within $40$ steps with exactly $0,1,1$ on its {{tape|tape}}, so does the other; this only matches up definitions, and does not show that any particular machine gives right answers or runs fast.",
+   "idea": "Unfold both descriptions, replacing each abbreviation by what it stands for. Each one starts the machine in {{state|state}} $0$ with $w$ written on the tape, applies the same one-step rule $j$ times for some $j\\le t$, and asks that the resulting {{configuration|configuration}} has $v$ on the tape and allows no further step. After unfolding, the two sides are literally the same expression, so they are equivalent simply because everything is equivalent to itself (this is called {{reflexivity|reflexivity}}). No calculation or case-checking is needed.",
+   "src": "3e2921336ec5",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "0cb96b9fcbc6",
+   "why": "The supporting modules reason about when a {{turing_machine|Turing machine}} stops, and with what answer, in their own wording, while the published statement uses another. This result guarantees that the two wordings mean exactly the same thing, so facts about halting shown in one form can be carried over to the other, and a reader can trust that nothing was changed in translation.",
+   "_dw": "e2980475ec16"
+  },
+  "return_home": {
+   "t": "Round trips ignore the tape outside",
+   "lay": "Suppose a {{machine|machine}} runs for $n$ steps, its {{head|head}} reading only cells in a chosen {{window|window}} $W$ of the {{tape|tape}}, and the head finishes on the cell where it began. Start it instead from a snapshot with the same {{state|internal state}} and the same symbols in $W$, but possibly different symbols elsewhere: the head makes exactly the same journey, the final snapshot has the same state and the same contents in $W$ as before, the symbols elsewhere are left untouched, and the machine has reached a {{halting|halting}} point in one case exactly when it has in the other. For example, if $W$ is the cells $0$ to $9$ and the head goes out to cell $7$ and back to cell $0$, changing the symbol in cell $50$ changes nothing except that cell $50$ still holds its changed symbol at the end.",
+   "idea": "The earlier result that a confined run ignores the outside already says that the second run makes all $n$ steps, ends in the same place and state, and has the same contents in $W$, with everything outside $W$ left as it was. Because the head ends where it started, at cell $0$, the two final tapes can be compared cell by cell with no shift in the numbering, and this shows that the second run ends exactly in the predicted snapshot $f$. Applying the same argument to the first $i$ steps, for each $i$ up to $n$, shows that the two heads are always in the same place. Finally, whether the machine can take another step depends only on its state and the symbol under its head; the head is on cell $0$, which belongs to $W$, so both runs have the same state and symbol there, and one halts exactly when the other does.",
+   "src": "181097ba9bd0",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "5e6afb1eace4",
+   "why": "This is the general principle, valid for any {{window|window}} of cells, that a {{machine|machine}} cannot be influenced by symbols it never reads, and that it leaves those symbols untouched. The two results that use it are special cases: one takes the {{window|window}} to be a finite {{buffer|buffer}}, the other takes it to be the starting cell and everything to its left, so in each case the rest of the {{tape|tape}} can be replaced without affecting the run.",
+   "_dw": "ed370c0ef71c"
+  },
+  "buffer_return": {
+   "t": "A run inside the buffer ignores the rest",
+   "lay": "Suppose a {{turing_machine|Turing machine}} starts with its {{head|head}} on the rightmost cell of a finite stretch of {{tape|tape}}, the {{buffer|buffer}}, reads only cells of that stretch for $n$ steps, and ends with its head back where it began. Then whatever is written on the rest of the tape, to the left and to the right, is left untouched and has no influence: for example, if the buffer is $3$ cells wide, you could replace everything outside those $3$ cells and the machine would make the same moves, leave the same symbols in the buffer, finish in the same {{state|internal state}}, and be at a {{halting|halting}} point in one case exactly when it is in the other.",
+   "idea": "This is the earlier result on round trips, applied with the buffer itself as the chosen {{window|window}}: the cells numbered from $-|l|$ to $0$, where $0$ is the head's starting cell and $|l|$ is the number of buffer cells to its left. Two starting snapshots with the same buffer contents and the same state agree on every cell of this window, whatever the two outer {{half_tape|half-tapes}} contain, so the earlier result says that the two runs make the same journey and end the same way inside the window. It also says that the symbols outside the window never change. Because the buffer has the same width at the end as at the start ($|k|=|l|$) and the head is back on its starting cell, the outer half-tapes occupy the same cells before and after, so they must be equal: $U=L$ and $V=R$.",
+   "src": "1e3227a5dfec",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "53990b6095e1",
+   "why": "It lets you study a {{turing_machine|Turing machine}} on a small, finite stretch of {{tape|tape}} and then reuse what you found on any tape containing that same stretch in the same position under the {{head|head}}, however the rest is filled in. This matters because a tape has endlessly many possible contents, while a {{buffer|buffer}} of fixed width, with a finite set of symbols, has only finitely many, so one short calculation can stand in for infinitely many cases.",
+   "_dw": "8449adb6adab"
+  },
+  "left_return": {
+   "t": "A run on the left ignores the right",
+   "lay": "Suppose a {{machine|machine}} runs for $n$ steps, its {{head|head}} reading only its starting cell and cells to the left of it, and the head finishes back on the cell where it began. Then whatever is written on the {{tape|tape}} strictly to the right plays no part: replace it all by any other contents $r$, and the head makes the same journey, the final snapshot is the same as before except that it has $r$ on the right, untouched, and the machine has reached a {{halting|halting}} point in one case exactly when it has in the other. For example, if the head wanders out to cell $-5$ and returns to cell $0$ without ever reading cell $1$ or beyond, changing the symbol in cell $3$ changes nothing except that cell $3$ still holds its changed symbol at the end.",
+   "idea": "This is a special case of the earlier result that round trips ignore the tape outside a chosen {{window|window}}: here the window is cell $0$ together with everything to its left. Swapping the contents strictly to the right changes no cell in that window and leaves the machine's internal {{state|state}} alone, so the two starting snapshots match in the way the earlier result requires. The proposed final snapshot also fits: it agrees with the original final one in the window and in its state, and to the right it carries $r$, exactly what was there at the start. The earlier result then says that this really is where the new run ends, with the same journey and the same halting behaviour. It also says that a run leaves everything outside the window untouched, which is why the original run wrote nothing on the right.",
+   "src": "0a87fc5c4825",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "7fb83daf9d7d",
+   "why": "It makes precise the idea that a {{machine|machine}} can only be influenced by the cells it actually reads, so a stretch of work done on the left part of the {{tape|tape}} can be studied once and then reused whatever is written on the right. Nothing else in the blueprint builds on it, so it stands as a result in its own right: it guarantees that anything stored to the right of the starting cell is both harmless to such a run and left unharmed by it.",
+   "_dw": "2bfcaced65c9"
+  }
+ },
+ "glossary": {
+  "bit_string": {
+   "name": "Bit string",
+   "d": "A finite list of values that are each either true or false, usually written as 1s and 0s. For example, $1,0,1,1$ is a bit string of length four; the empty list, of length zero, also counts.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "a3ffd8dd6089"
+  },
+  "boolean": {
+   "name": "Boolean",
+   "d": "A value that can only be <em>true</em> or <em>false</em>, often written 1 and 0. It is the answer to a single yes/no question.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "6ffbd7be322d"
+  },
+  "machine": {
+   "name": "Machine",
+   "d": "Here, short for a Turing machine: a simple idealised computer that works in separate steps, following a fixed finite table of rules. At each step the rules look only at the machine's current state and the symbol it is reading.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "2178683c5300"
+  },
+  "turing_machine": {
+   "name": "Turing machine",
+   "d": "A simple mathematical model of a computer: a head moves along an endless tape of cells, reading and writing one symbol at a time according to a fixed finite list of rules. Despite its simplicity, it can in principle carry out any computation an ordinary computer can, though possibly in many more steps.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "534532b4420f"
+  },
+  "tape": {
+   "name": "Tape",
+   "d": "The memory of a Turing machine: an endless row of cells, each holding one symbol. The input is written on it at the start, and the machine reads and changes it one cell at a time.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "5744321d4acf"
+  },
+  "configuration": {
+   "name": "Configuration",
+   "d": "A complete snapshot of a Turing machine at one moment: its internal state, the position of its head and everything written on its tape. Together with the machine's rules, it determines everything that happens next, much as a chess position together with whose turn it is tells you how play can continue.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "6c68a90140f4"
+  },
+  "halting": {
+   "name": "Halting",
+   "d": "A machine halts when it comes to a stop, because its rules give it no further step to take. Some machines never halt on some inputs: they keep running for ever.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "5f7049ea3232"
+  },
+  "head": {
+   "name": "Head",
+   "d": "The part of a Turing machine that sits over one cell of the tape at a time. It reads the symbol there, can write a new one, and moves along the tape in small steps, like a finger moving along a line of text.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "a272d6f48c16"
+  },
+  "buffer": {
+   "name": "Buffer",
+   "d": "A finite stretch of neighbouring tape cells singled out for attention, where the part of the computation being studied takes place. As long as the head stays inside the buffer, the rest of the tape is neither read nor changed.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "a80295418ae9"
+  },
+  "half_tape": {
+   "name": "Half-tape",
+   "d": "The part of the tape lying on one side of a chosen point, going on for ever in one direction only. For example, everything to the right of a buffer is a half-tape, and so is everything to its left.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "cc310681e155"
+  },
+  "state": {
+   "name": "State",
+   "d": "The internal “mode” a Turing machine is in, chosen from a finite list and often labelled by a number such as $0$. Together with the symbol under the head, it decides what the machine does next; it does not include the contents of the tape.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "92122998825b"
+  },
+  "window": {
+   "name": "Window",
+   "d": "A finite stretch of neighbouring tape cells on which two runs of a Turing machine are compared. The two runs are required to show the same symbols inside the window, while the tape outside it may differ from one run to the other.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "b71eb802642c"
+  },
+  "profile": {
+   "name": "Profile",
+   "d": "For a positive number $t$, the larger of the two quantities $6/t+t/2$ and $10/t$. For example, at $t=2$ these are $4$ and $5$, so the profile is $5$; its smallest possible value is $\\sqrt{12}\\approx 3.464$, reached at $t=\\sqrt{12}$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "b56696364f8c"
+  },
+  "am_gm": {
+   "name": "Arithmetic–geometric mean inequality",
+   "d": "The fact that for two numbers $a,b\\ge 0$, the ordinary average is at least the square root of the product: $\\frac{a+b}{2}\\ge\\sqrt{ab}$, with equality exactly when $a=b$. For example, $2$ and $8$ have average $5$, while $\\sqrt{2\\cdot 8}=4$.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "9c48a91b318b"
+  },
+  "blank": {
+   "name": "Blank",
+   "d": "The symbol that stands for an empty tape cell, written $0$ here. When an input is placed on the tape, every cell not used by the input holds the blank.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "cb1d85b5b516"
+  },
+  "alphabet": {
+   "name": "Alphabet",
+   "d": "The finite collection of symbols that a Turing machine may read and write in the cells of its tape. Here it includes $0$ for blank, $1$ for false and $2$ for true.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "e6ea676a2a4d"
+  },
+  "radix": {
+   "name": "Radix (number base)",
+   "d": "The number on which a way of writing numbers is built: everyday numbers use radix $10$, with digits $0$ to $9$, and binary uses radix $2$. When the radix is a power of two, $2^k$, each digit corresponds to exactly $k$ bits; in radix $16=2^4$, for example, each digit stands for four bits.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "0873f99e0cc4"
+  },
+  "bit": {
+   "name": "Bit",
+   "d": "A single binary digit, either $0$ or $1$. For example, the number five is written $101$ in binary, which uses three bits.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "1dded954c83b"
+  },
+  "natural_log": {
+   "name": "Natural logarithm",
+   "d": "The natural logarithm $\\log q$ of a positive number $q$ is the power to which $e\\approx 2.718$ must be raised to give $q$. It grows very slowly, and for large $q$ it is roughly $0.693$ times the number of binary digits of $q$; for example, $\\log 1000\\approx 6.9$, while $1000$ has $10$ binary digits.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "599d44186a7c"
+  },
+  "reflexivity": {
+   "name": "Reflexivity",
+   "d": "The principle that everything is equal to itself: $a=a$. A proof “by reflexivity” works when the two sides turn out to be the very same thing once all definitions and abbreviations are unfolded, so nothing more needs to be shown.",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "e1784afc24cb"
+  }
+ },
+ "terms": {
+  "bit_string": "bit string",
+  "boolean": "boolean",
+  "machine": "machine",
+  "configuration": "configuration",
+  "halting": "halting",
+  "turing_machine": "Turing machine",
+  "head": "head",
+  "tape": "tape",
+  "buffer": "buffer",
+  "half_tape": "half-tape",
+  "state": "state",
+  "window": "Window",
+  "profile": "Profile",
+  "am_gm": "Arithmetic–geometric mean inequality",
+  "blank": "blank",
+  "alphabet": "alphabet",
+  "radix": "radix (number base)",
+  "bit": "bit",
+  "natural_log": "natural logarithm",
+  "reflexivity": "reflexivity"
+ },
+ "chapters": [
+  {
+   "id": "turing-machines-bit-strings-and-running-",
+   "title": "Turing machines, bit strings and running time",
+   "intro": "This chapter fixes the basic vocabulary for talking about computation. It says what a {{bit_string|bit string}} is, how one is written on the {{tape|tape}} of a {{turing_machine|Turing machine}}, and what it means for the machine to stop within a given number of steps with a given answer. These are mainly definitions rather than deep results: their role is to give statements about how quickly a machine computes something an exact meaning. The chapter also contains an entry named “rate”, for which the text supplied here gives no description.",
+   "nodes": [
+    "rate",
+    "Bits",
+    "halts",
+    "tape"
+   ],
+   "source": "What is claimed, and what these modules check"
+  },
+  {
+   "id": "a-run-only-depends-on-the-tape-it-visits",
+   "title": "A run only depends on the tape it visits",
+   "intro": "This chapter makes precise a simple idea: a {{turing_machine|Turing machine}} can only be influenced by the cells its {{head|head}} actually reads. If, for some number of steps, the head reads only cells inside a chosen {{window|window}} of the {{tape|tape}}, then changing the symbols outside that window changes nothing about the run, and those outside symbols are still there, untouched, at the end. The chapter first sets up the language needed to say this (where the machine is after $n$ steps, where its head is, what it means for a run to be confined to a window), then proves the general fact and draws out convenient special cases, such as a run that stays to the left of its starting cell or inside a finite {{buffer|buffer}} and returns to where it began. Its role in the larger argument is that of a toolkit: it allows a stretch of a run to be studied on a small piece of tape, and the conclusion to be carried over to any tape that agrees with it on that piece.",
+   "nodes": [
+    "buffer_return",
+    "left_return",
+    "run",
+    "buffer",
+    "position",
+    "withRight",
+    "return_home",
+    "Reads",
+    "local_run",
+    "Frame"
+   ],
+   "source": "A run only depends on the tape it visits"
+  },
+  {
+   "id": "from-stage-costs-to-the-exponent-sqrt-12",
+   "title": "From stage costs to the exponent $\\sqrt{12}$",
+   "intro": "",
+   "nodes": [
+    "A",
+    "Schedule",
+    "clock",
+    "a",
+    "exact_clock",
+    "total_limit",
+    "optimum",
+    "grouped_limit"
+   ],
+   "source": "From stage costs to the exponent $\\sqrt{12}$"
+  },
+  {
+   "id": "the-normalisation-l-q-1-2-cdot",
+   "title": "The normalisation $L_q[1/2,\\cdot]$",
+   "intro": "",
+   "nodes": [
+    "bits",
+    "transfer",
+    "log_field_ratio",
+    "twoCosts_ratio",
+    "scale_ratio",
+    "log_bits_ratio"
+   ],
+   "source": "The normalisation $L_q[1/2,\\cdot]$"
+  },
+  {
+   "id": "matching-two-definitions-of-a-halting-ma",
+   "title": "Matching two definitions of a halting machine",
+   "intro": "The published statement of Theorem 1.1 and the modules that support its proof each have their own way of saying that a {{turing_machine|Turing machine}}, given a {{bit_string|string of bits}}, stops within a certain number of steps with a certain answer. This chapter's main result says that the two descriptions always agree: whenever one holds, so does the other. It works like a bridge, allowing facts about machines expressed in the supporting modules' terms to be read in the terms of the published statement. It only matches up definitions, and does not by itself show that any particular machine is correct or fast.",
+   "nodes": [
+    "rate_at_v1",
+    "halts_at_v1"
+   ],
+   "source": "Agreement with the machine theorem of Theorem 1.1"
+  }
+ ],
+ "_dch": "9ec439bb8e60",
+ "meta": {
+  "model": "claude-opus-5-5 (Claude Code)",
+  "audience": "a curious reader with high-school mathematics and no university mathematics",
+  "language": "English"
+ }
+}

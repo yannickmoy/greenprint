@@ -1,0 +1,7 @@
+{
+ "title": "The radix on the scale $\\sqrt{n\\log_2 n}$",
+ "statement": "Put $B(n)=A(n)^2+1$ with $A(n)$ as in \\ref{A}, let\n\\[d(n)=\\bigl\\lceil\\sqrt{12}\\,\\mathrm{raw}(n)\\bigr\\rceil,\\qquad \\mathrm{raw}(n)=\\sqrt{n/\\lceil\\log_2 n\\rceil},\\qquad g(n)=\\bigl\\lceil a(n)/d(n)\\bigr\\rceil\\]\nwith $a(n)$ as in \\ref{a}, and let $Y(n)=B(n)^{g(n)}$ be the radix: the digits are grouped into $d(n)$ blocks of radix $Y(n)$. Then, with $\\mathrm{scale}(n)=\\sqrt{n\\log_2 n}$,\n\\[\\frac{\\log_2 Y(n)}{\\mathrm{scale}(n)}\\longrightarrow\\frac{1}{\\sqrt{12}}\\qquad(n\\to\\infty).\\]",
+ "proof": "First bound $\\log_2 B(n)$. Since $A(n)^2=2^{2k(n)}$ with $2k(n)\\ge n/a(n)$ by the ceiling, and since $B(n)\\le2A(n)^2$, one gets\n\\[\\frac{n}{a(n)}\\le\\log_2 B(n)\\le\\frac{n}{a(n)}+3,\\]\nthe upper bound using $k(n)<n/(2a(n))+1$. Raising to the power $g(n)$ and using $\\sqrt n\\le a(n)$ with $g(n)<a(n)/d(n)+1$ gives\n\\[\\frac{n}{d(n)}\\le\\log_2 Y(n)\\le\\frac{n}{d(n)}+4\\sqrt n+6 .\\]\nDivide by $\\mathrm{scale}(n)$ and squeeze. The main term tends to $1/\\sqrt{12}$ because $d$ is tuned to $\\sqrt{12}$: by construction $\\sqrt{12}\\,\\mathrm{raw}(n)\\le d(n)\\le\\sqrt{12}\\,\\mathrm{raw}(n)+2$, so $n/(d(n)\\,\\mathrm{scale}(n))\\to1/\\sqrt{12}$. The error terms $4\\sqrt n+6$ divided by $\\mathrm{scale}(n)$ tend to $0$.",
+ "used_sources": [],
+ "disagreements": []
+}

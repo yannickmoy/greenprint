@@ -1,0 +1,9 @@
+{
+ "title": "The $L_q[1/2,c]$ time bound",
+ "statement": "For a function $t:\\mathbb{N}\\to\\mathbb{N}$ and a real $c$, write $\\mathrm{rate}(t,c)$ for the conjunction of two conditions, in which $q$ ranges over the natural numbers and\n\\[\\mathrm{lScale}(q)=\\sqrt{\\log q\\cdot\\log\\log q}\\]\nis the usual normalisation of the subexponential scale $L_q[1/2,\\cdot]$ (natural logarithms):\n\\begin{enumerate}\n\\item the normalised logarithm converges to $c$:\n\\[\\frac{\\log t(q)}{\\mathrm{lScale}(q)}\\longrightarrow c\\qquad(q\\to\\infty);\\]\n\\item for every $\\varepsilon>0$, eventually in $q$,\n\\[t(q)\\le\\exp\\bigl((c+\\varepsilon)\\,\\mathrm{lScale}(q)\\bigr).\\]\n\\end{enumerate}\nHere $t(q)$ is a \\emph{uniform} bound for field size $q$: different inputs of the same size may take different numbers of steps.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

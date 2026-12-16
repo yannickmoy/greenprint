@@ -1,0 +1,9 @@
+{
+ "title": "$\\sqrt{12}$ minimises the exponent",
+ "statement": "Let $\\mathrm{profile}(P,Q,R;t)=\\max\\bigl(P/t+Qt,\\;R/t\\bigr)$. Then $\\mathrm{profile}(6,\\tfrac12,10;\\cdot)$ is optimal at $t=\\sqrt{12}$ with value $\\sqrt{12}$, that is: $\\sqrt{12}>0$,\n\\[\\mathrm{profile}\\bigl(6,\\tfrac12,10;\\sqrt{12}\\bigr)=\\sqrt{12},\\qquad\\text{and}\\qquad \\sqrt{12}\\le\\mathrm{profile}\\bigl(6,\\tfrac12,10;s\\bigr)\\ \\text{for every }s>0 .\\]",
+ "proof": "At $t=\\sqrt{12}$ the first entry is $6/\\sqrt{12}+\\sqrt{12}/2=\\sqrt{12}$, since $6=\\tfrac12\\cdot12$; the second is $10/\\sqrt{12}<\\sqrt{12}$ because $10<12$. So the maximum is $\\sqrt{12}$. For the lower bound, the first entry alone already satisfies $6/s+s/2\\ge\\sqrt{12}$ for every $s>0$, by the inequality between the arithmetic and the geometric mean, with equality exactly at $s=\\sqrt{12}$; indeed $6/s+s/2-\\sqrt{12}=(s-\\sqrt{12})^2/(2s)$.",
+ "used_sources": [
+  "guide"
+ ],
+ "disagreements": []
+}

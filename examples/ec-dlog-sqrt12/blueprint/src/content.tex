@@ -1,0 +1,8 @@
+% Written by greenprint blueprint from a skeleton; edit the answers, not this file, which is overwritten.
+\blueprintnotice{These pages explain the Lean modules of the release ec-dlog-sqrt12-v1 of kzoacn/math, which accompanies a preprint claiming an $L_q[1/2,\sqrt{12}]$ time bound for elliptic curve discrete logarithms. Read the scope carefully. The modules do \emph{not} prove that bound. They check two implications used in Section~10 of the paper and compare two definitions with the earlier machine theorem of ec-dlog-lean-v1, whose own time constant is unspecified. Every result below carries hypotheses that the Lean does not establish: the address bound of a run, and the stage costs of the algorithm. The paper's prose supplies them, and the project's README states that the checked implications do not establish the $\sqrt{12}$ bound. The release also states that the work is primarily AI-generated and awaits human review. The statements here were written by a language model from the Lean source and checked against it by a separate model call; nobody has reviewed either the preprint's mathematics or this blueprint.}
+
+\input{chapter/claim}
+\input{chapter/tape}
+\input{chapter/rate}
+\input{chapter/scale}
+\input{chapter/interface}

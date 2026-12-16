@@ -1,0 +1,9 @@
+{
+ "title": "A run confined to a window",
+ "statement": "Let $W\\subseteq\\mathbb{Z}$ be a set of addresses. Then $\\mathrm{Reads}(M,a,n,W)$ holds when $\\mathrm{position}(M,a,i)\\in W$ (\\ref{position}) for every $i<n$. The condition constrains only the $n$ configurations from which a step is taken, not the address reached after the last step.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

@@ -1,0 +1,7 @@
+{
+ "title": "The small-block radix $A(n)$",
+ "statement": "$A(n)=2^{k(n)}$ with $k(n)=\\bigl\\lceil n/(2a(n))\\bigr\\rceil$ and $a(n)$ as in \\ref{a}. So $A(n)$ is a power of two of roughly $n/(2\\sqrt n)=\\sqrt n/2$ bits.",
+ "used_sources": [],
+ "proof": "",
+ "disagreements": []
+}

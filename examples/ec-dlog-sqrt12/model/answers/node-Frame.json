@@ -1,0 +1,9 @@
+{
+ "title": "Two runs in step with each other",
+ "statement": "Let $W\\subseteq\\mathbb{Z}$, let $a,b,c,d$ be configurations and $p\\in\\mathbb{Z}$. (The definition requires no relation between them; it is used with $c$ and $d$ reached from $a$ and from $b$ respectively, both with head address $p$, and the reading below describes that use.) The predicate $\\mathrm{Frame}(W,a,b,p,c,d)$ collects three conditions, where the cell at absolute address $x$ of a configuration with head at $p$ is the one indexed $x-p$:\n\\begin{itemize}\n\\item \\textbf{state:} $c$ and $d$ are in the same state;\n\\item \\textbf{inside:} at every address $x\\in W$, the tapes of $c$ and $d$ carry the same symbol;\n\\item \\textbf{outside:} at every address $x\\notin W$, the tape of $c$ still carries the symbol that $a$ had there, and the tape of $d$ still carries the symbol that $b$ had there.\n\\end{itemize}\nSo the two computations agree inside the window and each has left the outside untouched.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

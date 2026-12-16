@@ -736,7 +736,9 @@ def write_latex(sk: dict, decls: dict, deps: dict, store: dict, out: Path) -> li
                    (n["id"] in decls or not n.get("decl") or n.get("mathlib") or n.get("given"))]
         if not members:
             continue
-        lines = [rf"\chapter{{{ch.get('title_tex') or tex_escape(ch['title'])}}}", rf"\label{{chapter:{ch['id']}}}", ""]
+        # a title with maths in it is already LaTeX: escaping it would break the formula
+        ctitle = ch.get("title_tex") or (ch["title"] if "$" in ch["title"] else tex_escape(ch["title"]))
+        lines = [rf"\chapter{{{ctitle}}}", rf"\label{{chapter:{ch['id']}}}", ""]
         intro = store["chapters"].get(ch["id"], {}).get("intro")
         if intro:
             lines += [intro.strip(), ""]

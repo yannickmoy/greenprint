@@ -1,0 +1,7 @@
+{
+ "title": "The small dimension $a(n)$",
+ "statement": "$a(n)=\\lceil\\sqrt n\\rceil$, the number of digits grouped into one small block.",
+ "used_sources": [],
+ "proof": "",
+ "disagreements": []
+}

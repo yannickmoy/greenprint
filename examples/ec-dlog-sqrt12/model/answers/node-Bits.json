@@ -1,0 +1,7 @@
+{
+ "title": "Bit strings",
+ "statement": "A bit string is a finite list of booleans, $\\texttt{Bits}=\\texttt{List Bool}$. Inputs and outputs of the machine are bit strings.",
+ "used_sources": [],
+ "proof": "",
+ "disagreements": []
+}

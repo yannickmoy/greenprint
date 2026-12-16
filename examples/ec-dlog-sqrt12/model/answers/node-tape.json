@@ -1,0 +1,9 @@
+{
+ "title": "A bit string as a tape",
+ "statement": "For a bit string $w$, the tape $\\mathrm{tape}(w)$ over the alphabet $\\mathrm{Fin}(a+3)$ is obtained by writing $w$ from the head position rightwards, with $\\texttt{true}$ as the symbol $2$ and $\\texttt{false}$ as the symbol $1$, and the blank symbol $0$ everywhere else. The head sits over the first symbol of $w$. Symbol $0$ is the blank, symbols $1$ and $2$ carry the input, and the remaining $a$ symbols form an arbitrary fixed finite work alphabet.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

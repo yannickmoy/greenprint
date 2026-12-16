@@ -1,0 +1,7 @@
+{
+ "title": "The two logarithms agree",
+ "statement": "$\\dfrac{\\log\\mathrm{bits}(q)}{\\log\\log q}\\longrightarrow1$ as $q\\to\\infty$, with $\\mathrm{bits}$ as in \\ref{bits}.",
+ "proof": "For $q\\ge16$ one has $\\log\\log q\\le\\log\\mathrm{bits}(q)\\le\\log\\log q+2\\log 2$: on the left because $\\log q\\le\\mathrm{bits}(q)\\log 2\\le\\mathrm{bits}(q)$, on the right because $\\mathrm{bits}(q)\\le4\\log q$ and $\\log4=2\\log2$, the logarithm being monotone in both cases. The two quantities thus differ by at most a constant, and $\\log\\log q\\to\\infty$, so their ratio tends to $1$.",
+ "used_sources": [],
+ "disagreements": []
+}

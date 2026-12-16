@@ -1,0 +1,7 @@
+{
+ "title": "The bit size of a field",
+ "statement": "$\\mathrm{bits}(q)=3+\\lceil\\log_2 q\\rceil$, the number of bits used to present a field of size $q$, with three extra cells for the blank and the two input symbols.",
+ "used_sources": [],
+ "proof": "",
+ "disagreements": []
+}

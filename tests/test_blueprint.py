@@ -281,3 +281,21 @@ def test_a_node_without_lean_needs_given_text(tmp_path):
     p.write_text(json.dumps(raw))
     with pytest.raises(Exception, match="needs a given statement"):
         load_skeleton(p)
+
+
+def test_a_chapter_title_with_maths_is_not_escaped(tmp_path):
+    """A chapter title containing $...$ is LaTeX already: escaping its braces would break it."""
+    raw = json.loads((MINI / "skeleton.json").read_text())
+    raw["lean"]["root"] = str(MINI)
+    raw["chapters"][0]["title"] = r"Bounds on $\sqrt{12}$ & more"
+    raw["chapters"][1]["title"] = "Plain & simple"
+    p = tmp_path / "s.json"
+    p.write_text(json.dumps(raw))
+    s = load_skeleton(p)
+    decls, deps, rep = analyse(s)
+    store = {"nodes": {n["id"]: {"title": n["id"], "statement": "x", "proof": ""} for n in s["nodes"]},
+             "checks": {}, "chapters": {}}
+    write_latex(s, decls, deps, store, tmp_path / "src")
+    tex = "".join(f.read_text() for f in (tmp_path / "src" / "chapter").glob("*.tex"))
+    assert r"\chapter{Bounds on $\sqrt{12}$ & more}" in tex
+    assert r"\chapter{Plain \& simple}" in tex          # no maths: still escaped

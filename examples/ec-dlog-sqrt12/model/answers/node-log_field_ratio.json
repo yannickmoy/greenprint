@@ -1,0 +1,7 @@
+{
+ "title": "Transporting a limit to the field size",
+ "statement": "Let $F:\\mathbb{N}\\to\\mathbb{R}$ and $k\\in\\mathbb{R}$, and suppose\n\\[\\frac{\\log_2 F(n)}{\\mathrm{scale}(n)}\\longrightarrow k\\qquad(n\\to\\infty).\\]\nThen\n\\[\\frac{\\log F(\\mathrm{bits}(q))}{\\mathrm{lScale}(q)}\\longrightarrow k\\qquad(q\\to\\infty).\\]",
+ "proof": "Compose the hypothesis with $q\\mapsto\\mathrm{bits}(q)$, which tends to infinity, and multiply by the ratio of \\ref{scale_ratio}, which tends to $1$. The factor $\\log 2$ converts the base-two logarithm in the numerator into the natural one.",
+ "used_sources": [],
+ "disagreements": []
+}

@@ -1,0 +1,52 @@
+\chapter{What is claimed, and what these modules check}
+\label{chapter:claim}
+
+This chapter fixes the vocabulary in which the claim is stated, and it is the right place to be careful about what the claim is.
+
+The problem is the elliptic curve discrete logarithm: given points $P$ and $Q$ on a curve over an explicitly presented finite field of size $q$, find the least $x\ge0$ with $[x]P=Q$, or report that there is none. The cost model is a single deterministic Turing machine, counted in transitions, including preprocessing and cleanup. The target is a bound of the shape $L_q[1/2,c]=\exp\bigl((c+o(1))\sqrt{\log q\,\log\log q}\bigr)$, which is subexponential: slower-growing than any $q^{\varepsilon}$ and faster than any polynomial in $\log q$.
+
+Three of the four items here come from the \emph{earlier} release of the project, which proved a bound of this shape with an unspecified constant (its Theorem 1.1). They are the normalisation $\mathrm{rate}$, the encoding of a bit string on a tape, and the predicate "this machine halts within $t$ steps with exactly this output". The modules explained in these pages do not construct a machine and do not prove any bound for one. They prove two implications, and they check that their own definitions agree with these.
+
+\begin{definition}[{The $L\_q[1/2,c]$ time bound}]
+\label{rate}
+\lean{ECSolve.Specification.rate}
+\leanok
+For a function $t:\mathbb{N}\to\mathbb{N}$ and a real $c$, write $\mathrm{rate}(t,c)$ for the conjunction of two conditions, in which $q$ ranges over the natural numbers and
+\[\mathrm{lScale}(q)=\sqrt{\log q\cdot\log\log q}\]
+is the usual normalisation of the subexponential scale $L_q[1/2,\cdot]$ (natural logarithms):
+\begin{enumerate}
+\item the normalised logarithm converges to $c$:
+\[\frac{\log t(q)}{\mathrm{lScale}(q)}\longrightarrow c\qquad(q\to\infty);\]
+\item for every $\varepsilon>0$, eventually in $q$,
+\[t(q)\le\exp\bigl((c+\varepsilon)\,\mathrm{lScale}(q)\bigr).\]
+\end{enumerate}
+Here $t(q)$ is a \emph{uniform} bound for field size $q$: different inputs of the same size may take different numbers of steps.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Bit strings]
+\label{Bits}
+\lean{ECSolve.Specification.Bits}
+\leanok
+A bit string is a finite list of booleans, $\texttt{Bits}=\texttt{List Bool}$. Inputs and outputs of the machine are bit strings.
+\provenance{the Lean code. Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Halting with a given output]
+\label{halts}
+\lean{ECSolve.Specification.halts}
+\leanok
+\uses{Bits, tape}
+Let $M$ be a one-tape machine in Lean's \texttt{TM0} form, with state set $\mathrm{Fin}(s+1)$ and tape alphabet $\mathrm{Fin}(a+3)$, and let $w,v$ be bit strings (\ref{Bits}) and $t$ a natural number. Then $\mathrm{halts}(M,w,v,t)$ holds when there are a number of steps $j\le t$ and a state $q$ such that: starting from state $0$ with the tape $\mathrm{tape}(w)$ (\ref{tape}), iterating the step function of $M$ exactly $j$ times gives the configuration with state $q$ and tape $\mathrm{tape}(v)$; and $M$ has no transition from that configuration, so it stops there.
+In words: started in state $0$ on the input $w$, the machine halts within $t$ steps with exactly the answer $v$ on the tape and the head over its first symbol.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A bit string as a tape]
+\label{tape}
+\lean{ECSolve.Specification.tape}
+\leanok
+\uses{Bits}
+For a bit string $w$, the tape $\mathrm{tape}(w)$ over the alphabet $\mathrm{Fin}(a+3)$ is obtained by writing $w$ from the head position rightwards, with $\texttt{true}$ as the symbol $2$ and $\texttt{false}$ as the symbol $1$, and the blank symbol $0$ everywhere else. The head sits over the first symbol of $w$. Symbol $0$ is the blank, symbols $1$ and $2$ carry the input, and the remaining $a$ symbols form an arbitrary fixed finite work alphabet.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

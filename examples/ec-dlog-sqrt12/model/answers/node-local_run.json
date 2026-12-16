@@ -1,0 +1,9 @@
+{
+ "title": "A confined run ignores the outside",
+ "statement": "Let $\\mathrm{run}(M,a,n)=e$ (\\ref{run}), let the run be confined to $W$ (\\ref{Reads}), and let $b$ be a configuration in the same state as $a$ whose tape agrees with that of $a$ at every address of $W$. Then there is a configuration $f$ with\n\\[\\mathrm{run}(M,b,n)=f,\\qquad \\mathrm{position}(M,b,n)=\\mathrm{position}(M,a,n),\\]\nand $\\mathrm{Frame}(W,a,b,\\mathrm{position}(M,a,n),e,f)$ (\\ref{Frame}).\nIn words: changing the tape outside the window does not let the machine halt earlier, does not move the head to a different final address, and leaves both the final state and the contents of the window as they were. (That the two runs also agree at every intermediate step is a separate lemma of the module, used below.)",
+ "proof": "Induction on $n$. For $n=0$ take $f=b$: the states agree by hypothesis, the tapes agree on $W$ by hypothesis, and outside $W$ each configuration is its own starting one. For the step from $n$ to $n+1$, split the run at its last step: the first $n$ steps give a frame by the induction hypothesis, applied to the restriction of the confinement condition to $i<n$. The head address at step $n$ lies in $W$, so the two configurations read the same symbol there and are in the same state; hence $M$ makes the same transition in both, which carries the frame across one step and moves both heads the same way.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

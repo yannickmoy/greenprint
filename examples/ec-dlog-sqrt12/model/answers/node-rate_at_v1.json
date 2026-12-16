@@ -1,0 +1,9 @@
+{
+ "title": "The clock meets the published rate",
+ "statement": "Let $\\mathrm{time}:\\mathbb{N}\\to\\mathbb{N}$ and $C\\in\\mathbb{R}$, and assume as in \\ref{exact_clock} that for all large $q$ there are $G,S,N,L,S_0$ with $\\mathrm{Schedule}(\\mathrm{bits}(q),C,\\mathrm{time}(q),G,S,N,L,S_0)$ (\\ref{Schedule}, \\ref{bits}). Then\n\\[\\forall q,\\ \\mathrm{time}(q)\\le\\mathrm{clock}(\\mathrm{time},q)\\qquad\\text{and}\\qquad \\mathrm{rate}\\bigl(\\mathrm{clock}(\\mathrm{time},\\cdot),\\sqrt{12}\\bigr),\\]\nwhere $\\mathrm{clock}$ is that of \\ref{clock} and $\\mathrm{rate}$ is the predicate of the published specification of the earlier release (\\ref{rate}).\nThe point is that the two clauses proved in \\ref{exact_clock} are not merely similar to the published $\\mathrm{rate}$: they are that predicate.",
+ "proof": "This is \\ref{exact_clock} applied to the hypothesis, with no change of statement: the conjunction of the limit and the eventual exponential bound that \\ref{exact_clock} delivers is by definition $\\mathrm{rate}(\\mathrm{clock}(\\mathrm{time},\\cdot),\\sqrt{12})$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

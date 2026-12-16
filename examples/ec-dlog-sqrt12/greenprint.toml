@@ -1,0 +1,42 @@
+# greenprint configuration. Paths are relative to this file.
+
+[blueprint]
+# The blueprint to explain, one of:
+#  - a published blueprint, online or in a folder: its main page, e.g.
+#    "https://leanprover-community.github.io/flt-regular/blueprint/" (leanblueprint)
+#    or "https://ejgallego.github.io/verso-sphere-packing/" (Verso Blueprint)
+#  - the LaTeX sources of a leanblueprint project: "blueprint/src/web.tex"
+entry = "blueprint/src/web.tex"
+# bib = "blueprint/src/references.bib"   # found automatically if omitted
+
+[project]
+main = "rate_at_v1"   # the clock meets the published rate predicate
+# title = "..."              # defaults to the blueprint's \title
+# repo_dir = "../../../math"   # a clone of kzoacn/math at ec-dlog-sqrt12-v1; not needed, lean_links has every link
+# repo_url: https://github.com/kzoacn/math
+commit = "90fe9f2b74a83b6138af0063688356711ea81b78"   # tag ec-dlog-sqrt12-v1
+lean_links = "blueprint/lean-links.json"   # written by greenprint blueprint: each declaration at its source line
+
+[explain]
+audience = "a curious reader with high-school mathematics and no university mathematics"
+language = "English"
+provider = "auto"            # "claude", "codex", or "auto" (Claude first)
+via = "auto"                 # "api", "cli", or "auto": an API when its key is set, else a signed-in CLI
+chapters = "sections"        # "sections" keeps the blueprint's chapters; "llm" regroups them in reading order
+figures = true               # draw a small illustration for each step of the story
+# workers = 4                # parallel calls; defaults to 4 for APIs and 2 for CLIs
+
+[models]                     # leave a CLI model empty to use that CLI's own default
+claude_api = "claude-sonnet-5-5"
+openai_api = "gpt-6.3-astra"
+claude_cli = ""
+codex_cli = ""
+
+[cli]                        # commands to run, if they are not simply `claude` and `codex` on PATH
+claude = "claude"
+codex = "codex"
+timeout = 600                # seconds per call
+
+[output]
+explanations = "explanations.json"   # commit this file: it is where people edit the text
+page = "index.html"

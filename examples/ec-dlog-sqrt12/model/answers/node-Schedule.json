@@ -1,0 +1,10 @@
+{
+ "title": "The stage costs of one run",
+ "statement": "Fix a bit size $n$, a constant $C$, a step count $\\mathrm{time}$, and five natural numbers $G,S,N,L,S_0$. Write $\\mathrm{overhead}(C,n)=2^{C\\sqrt n}$ for the suppressed subexponential factor. Then $\\mathrm{Schedule}(n,C,\\mathrm{time},G,S,N,L,S_0)$ is the conjunction of seven conditions:\n\\begin{itemize}\n\\item $4\\le C$;\n\\item $G\\le\\mathrm{overhead}(C,n)\\cdot Y(n)^{8}$, the number of operations that can reach the long arrays;\n\\item $S\\le\\mathrm{overhead}(C,n)\\cdot Y(n)^{2}$, the length of tape that such an operation scans;\n\\item $N\\le\\mathrm{overhead}(C,n)\\cdot Y(n)^{2}$, the number of node calls;\n\\item $L\\le\\mathrm{overhead}(C,n)\\cdot Y(n)^{4}n^{d(n)/2}$, the work inside one node;\n\\item $S_0\\le\\mathrm{overhead}(C,n)$, the tape a node needs locally;\n\\item the elapsed time is accounted for by these:\n\\[\\mathrm{time}\\le\\mathrm{overhead}(C,n)\\cdot\\Bigl((G+N+1)(1+S+S_0)+N(L+1)(1+S_0)\\Bigr).\\]\n\\end{itemize}\nThis is a \\emph{hypothesis}, not a theorem: it records the scan inequality and the five stage bounds that Section 10 of the paper claims for its algorithm. Nothing in these modules establishes it for any particular machine. The constant $C$ may be raised to at least $4$ by enlarging the common allowance.",
+ "used_sources": [
+  "docstrings",
+  "guide"
+ ],
+ "proof": "",
+ "disagreements": []
+}

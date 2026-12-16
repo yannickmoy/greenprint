@@ -1,0 +1,20 @@
+\documentclass{report}
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph]{blueprint}
+\input{macros/common}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Elliptic curve discrete logarithms: the Lean checks for an L\_q[1/2, √12] bound}
+\github{https://github.com/kzoacn/math}
+\home{https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}

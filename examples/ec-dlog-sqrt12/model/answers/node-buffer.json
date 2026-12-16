@@ -1,0 +1,9 @@
+{
+ "title": "A buffer with the head at its right end",
+ "statement": "For a state $q$, a symbol $u$, a list of symbols $l$ and two half-tapes $L,R$, the configuration $\\mathrm{buffer}(q,u,l,L,R)$ has state $q$, carries $u$ under the head, the entries of $l$ at the addresses $-1,-2,\\dots$ in that order, then $L$ further left, and $R$ to the right of the head. It is a buffer of width $|l|+1$, occupying the addresses $-|l|,\\dots,0$, with $L$ and $R$ the two exterior half-tapes, each written nearest cell first.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The configuration after $n$ steps",
+ "statement": "For a machine $M$ and a configuration $a$, $\\mathrm{run}(M,a,n)$ is the result of applying the step function of $M$ exactly $n$ times to $a$, as an element of $\\mathrm{Option}$: the value $\\texttt{none}$ absorbs, so once the machine has halted every later value is $\\texttt{none}$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "proof": "",
+ "disagreements": []
+}

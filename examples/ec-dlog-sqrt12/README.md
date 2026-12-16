@@ -22,6 +22,10 @@ So the chain "algorithm → stage costs → exponent $\sqrt{12}$" has its middle
 
 The answers are in `model/answers/`; the prompts are written again by the commands below.
 
+4. **Plain language.** `greenprint explain` wrote the reader-facing layers with Claude Code (claude-opus-5): a plain title and summary for each of the 30 results, a story in 8 illustrated steps, and a 35-term glossary. All of it lives in `explanations.json`, which is the file to edit.
+
+   The story's last step carries the weight. The header reads "30 of 30 formalised in Lean" — true of the statements, and easy to misread — so that step spells out that every one is conditional and that neither assumption is proved in the code. `explain` is handed the blueprint's notice for this reason: the count it sees cannot tell that the Lean leaves hypotheses undischarged.
+
 ## Running it again
 
 ```sh
@@ -34,7 +38,3 @@ greenprint build
 ```
 
 With `--answers model` no model is called: the saved answers are used and any missing one is written as a prompt in `model/prompts/`. Drop `--answers` to have a model write everything afresh. `greenprint blueprint skeleton.json --analyse-only` runs the Lean side alone, with no model at all.
-
-4. **Plain language.** `greenprint explain` wrote the layers a non-specialist reads, using Claude Code (claude-opus-5): a one-line title and a plain summary for each of the 30 results, what each result is there for, a story of the whole project in 8 illustrated steps, and a 35-term glossary. They are in `explanations.json`, which is the file to edit to change the wording - edited text is never overwritten on a later run.
-
-   The story's last step is the one that matters here. The page header reads "30 of 30 formalised in Lean", which is true of the statements and easy to misread, so that step says in plain words that every one of them is conditional, that neither assumption is proved in the code, and that the project's own README says the checked implications do not establish the bound. `greenprint explain` is given the blueprint's notice for exactly this reason: the formalisation count it is shown cannot see hypotheses that the Lean leaves undischarged.

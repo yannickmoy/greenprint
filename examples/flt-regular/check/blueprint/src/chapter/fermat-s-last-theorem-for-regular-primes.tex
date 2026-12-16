@@ -1,0 +1,172 @@
+\chapter{Fermat's Last Theorem for regular primes}
+\label{chapter:fermat-s-last-theorem-for-regular-primes}
+
+\begin{lemma}[lem:flt_ideals_coprime]
+\label{lem:flt_ideals_coprime}
+\lean{fltIdeals_coprime}
+\leanok
+\uses{lemma:zeta_pow_sub_eq_unit_zeta_sub_one}
+Let $p \geq 5$ be an prime number, $\zeta_p$ a $p$-th root of unity and $x, y \in \ZZ$ coprime.
+
+For $i \neq j$ with $i,j \in {0,\dots,p-1}$ we can write \[(\zeta_p^i-\zeta_p^j)=u(1-\zeta_p)\] with $u$ a unit in $\ZZ[\zeta_p]$. From this it follows that the ideals \[(x+y),(x+\zeta_py),(x+\zeta_p^2y),\dots,(x+\zeta_p^{p-1}y)\] are pairwise coprime.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The Lean theorem also assumes x^p+y^p=z^p and p does not divide xyz (case I), which the blueprint omits; without them the claim is false (e.g. if p | x+y, then 1-zeta\_p divides both x+y and x+zeta\_p y). The blueprint's unit claim (zeta^i - zeta^j = u(1-zeta)) is not part of this declaration.}
+\end{lemma}
+\begin{proof}
+\leanok
+Lemma \ref{lemma:zeta_pow_sub_eq_unit_zeta_sub_one} gives that $u$ is a unit. So all that needs to be proved is that the ideals are coprime. Assume not, then for some $i \neq j$ we have some prime ideal $\gothp$ dividing by $(x+y\zeta_p^i)$ and $(x+y\zeta_p^j)$. It must then also divide their sum and their difference, so we must have $\gothp | (1-\zeta_p)$ or $\gothp | y$. Similarly, $\gothp$ divides $\zeta_p^j(x+y\zeta_p^i)-\zeta_p^i(x+y\zeta_p^j)$ so $\gothp$ divides $x$ or $(1-\zeta_p)$. We can't have $\gothp$ dividing $x,y$ since they are coprime, therefore $\gothp |(1-\zeta_p)$. We know that since $(1-\zeta_p)$ has norm $p$ it must be a prime ideal, so $\gothp=(1-\zeta_p)$. Now, note that $x+y \equiv x+y\zeta_p^i \equiv 0 \mod \gothp$. But since $x,y \in \ZZ$ this means we would have $x+y \equiv 0 \pmod p$, which implies $z^p \equiv 0 \pmod p$ which contradicts our assumptions.
+\end{proof}
+
+\begin{lemma}[lem:exists_int_sub_pow_prime_dvd]
+\label{lem:exists_int_sub_pow_prime_dvd}
+\lean{exists_int_sub_pow_prime_dvd}
+\leanok
+Let $p$ be an prime number, $\zeta_p$ a $p$-th root of unity and $\a \in \ZZ[\zeta_p]$. Then $\a^p$ is congruent to an integer modulo $p$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Just use $(x+y)^p \equiv x^p + y^p \pmod p$ and that $\zeta_p$ is a $p$-th root of unity.
+\end{proof}
+
+\begin{lemma}[lem:dvd_coeff_cycl_integer]
+\label{lem:dvd_coeff_cycl_integer}
+\lean{dvd_coeff_cycl_integer}
+\leanok
+Let $p$ be an prime number, $\zeta_p$ a $p$-th root of unity and $ \a \in \ZZ[\zeta_p]$ with $\a=\sum_i a_i \zeta_p^i$. Let us suppose that there is $i$ such that $a_i = 0$. If $n$ is an integer that divides $\a$ in $\ZZ[\zeta_p]$, then $n$ divides each $a_i$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Looking at $\a=a_0+a_1\zeta_p+\cdots+a_{p-1}\zeta_p^{p-1}$, if one of the $a_i$'s is zero and $\a/n \in \ZZ[\zeta_p]$, then $\a/n=\sum_i a_i/n \zeta_p^i$. Now, as $\a/n \in \ZZ[\zeta_p]$, pick the basis of $\ZZ[\zeta_p]$ which does not contain $\zeta_p$ (which is possible as any subset of $\{1,\zeta_p,\dots,\zeta_p^{p-1}\}$ with $p-1$ elements forms a basis of $\ZZ[\zeta_p]$.). Then $\a=\sum_i b_i \zeta_p^i$ where $b_i \in \ZZ$. Therefore comparing coefficients, we get the result.
+\end{proof}
+
+\begin{lemma}[lem:exists_int_sum_eq_zero]
+\label{lem:exists_int_sum_eq_zero}
+\lean{FltRegular.CaseI.exists_int_sum_eq_zero}
+\leanok
+Let $p \geq 3$ be an prime number, $\zeta_p$ a $p$-th root of unity and $ \a \in \ZZ[\zeta_p]$. Let $x$ and $y$ be integers such that $x+y\zeta_p^i=u \a^p$ with $u \in \ZZ[\zeta_p]^\times$ and $\a \in \ZZ[\zeta_p]$. Then there is an integer $k$ such that \[x+y\zeta_p^i-\zeta_p^{2k}x-\zeta_p^{2k-i}y \equiv 0 \pmod p.\]
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lem:exists_int_sub_pow_prime_dvd, lemma:unit_lemma}
+Using lemma \ref{lemma:unit_lemma} we have $(x+y\zeta_p^i) =\beta \zeta_p^k \a^p$ which is congruent modulo $p$ to $\beta \zeta_p^k a \pmod p$ for some integer $a$ by \ref{lem:exists_int_sub_pow_prime_dvd}. Now, if we consider the complex conjugate we have $\ov{(x+y\zeta_p^i)  }\equiv \beta \zeta_p^{-k}a \pmod p$. Looking at $(x+y\zeta_p^i)-\zeta_p^{2k}\ov{(x+y\zeta_p^i)  }$ then gives the result.
+\end{proof}
+
+\begin{lemma}[lemma:may_assume_coprime]
+\label{lemma:may_assume_coprime}
+\lean{FltRegular.CaseI.may_assume}
+\leanok
+\uses{lemma:ideals_mult_to_power, lemma:unit_lemma, lemma:zeta_pow_sub_eq_unit_zeta_sub_one, theorem:ring_of_ints_of_cyclo}
+Let $p \geq 3$ be an prime number, $\zeta_p$ a $p$-th root of unity and $K=\QQ(\zeta_p)$.  Assume that we have $x,y,z \in \ZZ$ with $\gcd(xyz,p)=1$ and such that \[x^p+y^p=z^p.\]
+
+This is the so called "case I". To prove Fermat's last theorem, we may assume that:
+\begin{itemize}
+\item $p \geq 5$;
+\item $x,y,z$ are pairwise coprime;
+\item $x \not \equiv y \mod p$.
+\end{itemize}
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The first part is easy.
+
+Reducing modulo $p$, using Fermat's little theorem, you get that if $x \equiv y \equiv -z \pmod p$ then $3z \equiv 0 \pmod p$. But since $p >3$ this means $p |z$ but this contradicts $\gcd(xyz,p)=1$. Now, if $x \equiv y \pmod p$ then  $x \not \equiv -z \pmod p$ we can relabel $y,z$ so that wlog $x \not \equiv y$ (this uses that $p$ is odd).
+\end{proof}
+
+\begin{definition}[defn:is_regular_number]
+\label{defn:is_regular_number}
+\lean{IsRegularNumber}
+\leanok
+A prime number $p$ is called regular if it does not divide the class number of $\QQ(\zeta_p)$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{theorem}[theorem:FLT_case_one]
+\label{theorem:FLT_case_one}
+\lean{FltRegular.caseI}
+\leanok
+\uses{defn:is_regular_number, lem:dvd_coeff_cycl_integer, lem:exists_int_sum_eq_zero, lem:flt_ideals_coprime, lemma:may_assume_coprime}
+Let $p$ be an odd regular prime. Then \[x^p+y^p=z^p\] has no solutions with $x,y,z \in \ZZ$ and $\gcd(xyz,p)=1$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+For $p=3$ use the standard elementary arguments, so assume $p \geq 5$.
+
+First thing is to note that if $x^p+y^p=z^p$ then \[z^p=(x+y)(x+\zeta_py)\cdots(x+y\zeta_p^{p-1})\] as ideals. Then since by \ref{lem:flt_ideals_coprime} we know the ideals are coprime, then by lemma \ref{lemma:ideals_mult_to_power} we have that each $(x+y\zeta_p^i)=\gotha^p$, for $\gotha$ some ideal. Note that, $[\gotha^p]=1$ in the class group. Now, since $p$ does not divide the size of the class group we have that $[\gotha]=1$ in the class group, so its principal. So we have $x+y\zeta_p^i=u_i\a_i^p$ with $u_i$ a unit. So by \ref{lem:exists_int_sum_eq_zero} we have some $k$ such that $x+y\zeta_p-\zeta_p^{2k}x-\zeta_p^{2k-1}y \equiv 0 \pmod p$. If $1,\zeta_p,\zeta_p^{2k},\zeta_p^{2k-1}$ are distinct, then \ref{lem:dvd_coeff_cycl_integer} says that (since $p \geq 5$) $p$  divides $x,y$, contrary to our assumption. So they cannot be distinct, but checking each case leads to a contradiction, therefore there cannot be any such solutions.
+\end{proof}
+
+\begin{theorem}[thm:Kummers_lemma]
+\label{thm:Kummers_lemma}
+\lean{eq_pow_prime_of_unit_of_congruent}
+\leanok
+\uses{Kummer_alt}
+Let $p$ be a regular prime and let $u \in \ZZ[\zeta_p]^\times$. If $u \equiv a \mod p$ for some $a \in \ZZ$, then there exists $v \in \ZZ[\zeta_p]^\times$ such that $u=v^p$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: The Lean theorem includes the hypothesis p != 2 (hp, via include), which the blueprint omits; for p=2 (a regular prime) the informal claim fails, since -1 is congruent to 1 mod 2 but is not a square of a unit in Z.}
+\end{theorem}
+\begin{proof}
+\leanok
+See the Lean proof.
+\end{proof}
+
+\begin{lemma}[lem:gen_dvd_by_frak_p]
+\label{lem:gen_dvd_by_frak_p}
+\nolean
+Let $p$ be a regular odd prime, $x,y,z,\epsilon \in \ZZ[\zeta_p]$, $\epsilon$ a unit, and $n \in \ZZ_{\geq 1}$. Assume $x,y,z$ are coprime to $(1-\zeta_p)$ and that $x^p+y^p+\epsilon(1-\zeta_p)^{pn}z^p=0$. Then each of $(x+\zeta_p^i y)$ is divisible by $(1-\zeta_p)$ and there is a unique $i_0$ such that $(x+\zeta_p^{i_0})$ is divisible by $(1-\zeta_p)^2$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+\begin{proof}
+By our assumptions we have the following equality of ideals in  $\ZZ[\zeta_p]$: \[ \prod_{k=0}^{p-1} (x+\zeta_p^ky) = \mathfrak{p}^{pm}\mathfrak{a}^p,  \] where $\mathfrak{a}=(z)$, $\mathfrak{p}=(1-\zeta_p)$ (which is prime) and $m=n(p-1)$. Now as $mp \geq p$ we must have that at least one of the terms on the lhs is divisible by $\mathfrak{p}$.
+
+Note that since \[x+\zeta_p^iy= x+\zeta_p^ky - \zeta_p^k(1-\zeta_p^{i-k})y\] it follows every  $x+\zeta_p^k$ is divisible by $\mathfrak{p}$ for $0 \le k \le p-1$. This proves the first claim.
+
+For the second claim, we begin by observing that if $x+\zeta_p^ky \equiv x + \zeta_p^i y \mod \mathfrak{p}^2$ (for $0 \leq k < i \leq p-1$) then $\zeta_p^ky(1-\zeta_p^{i-k}) \equiv 0 \mod \mathfrak{p}^2$ which cannot happen as $y$ is coprime to $\mathfrak{p}$. Therefore since, for $0 \leq k \leq p-1$, $x+\zeta_p^ky$ are all distinct modulo $\mathfrak{p}^2$ we must have that $\frac{x+\zeta_p^k}{1-\zeta_p}$ are non-congruent modulo $\mathfrak{p}$. The second claim now follows by noting that (since $N(\mathfrak{p})=p$), the numbers $\frac{x+\zeta_p^k}{1-\zeta_p}$ form a complete set of residues modulo $\mathfrak{p}$, so one must be divisible by $\mathfrak{p}$.
+\end{proof}
+
+\begin{lemma}[lem:gen_ideal_coprimality]
+\label{lem:gen_ideal_coprimality}
+\nolean
+Let $p$ be a regular odd prime, $x,y,z,\epsilon \in \ZZ[\zeta_p]$, $\epsilon$ a unit, and $n \in \ZZ_{\geq 1}$. Assume $x,y,z$ are coprime to $(1-\zeta_p)$,  $x^p+y^p+\epsilon(1-\zeta_p)^{pn}z^p=0$ and $x+y$ is divisible by $\mathfrak{p}^2$ and $x+ \zeta_p^ky$ is only divisible by $\mathfrak{p}=(1-\zeta_p)$ (for $0 < k \leq p-1$).
+Let $\mathfrak{m}= \mathrm{gcd}((x),(y))$. Then:
+\begin{enumerate}
+\item We can write 	\[(x+y)=\mathfrak{p}^{p(m-1)+1}\mathfrak{m}\mathfrak{c}_0\] and \[ (x+\zeta_p^k y)=\mathfrak{p}\mathfrak{m}\mathfrak{c}_k \] (for $0 < k \leq p-1$) where $m=n(p-1)$ and with $\mathfrak{c}_i$ pairwise coprime.
+\item Each $\mathfrak{c}_k=\mathfrak{a}_k^p$ and $\mathfrak{a}_k\mathfrak{a}_0^{-1}$ is principal (as a fractional ideal).
+\end{enumerate}
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{lemma}
+
+\begin{theorem}[thm:gen_flt_eqn]
+\label{thm:gen_flt_eqn}
+\nolean
+\uses{lem:gen_dvd_by_frak_p, lem:gen_ideal_coprimality}
+Let $p$ be a regular odd prime, $\epsilon \in \ZZ[\zeta_p]^\times$ and $n \in \ZZ_{\geq 1}$. Then the equation $x^p+y^p+\epsilon(1-\zeta_p)^{pn}z^p=0$ has no solutions with $x,y,z \in \ZZ[\zeta_p]$, all non-zero and $xyz$ coprime to $(1-\zeta_p)$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; no Lean declaration states this step.}
+\end{theorem}
+
+\begin{theorem}[theorem:FLT_case_two]
+\label{theorem:FLT_case_two}
+\lean{FltRegular.caseII}
+\leanok
+\uses{defn:is_regular_number, thm:Kummers_lemma, thm:gen_flt_eqn}
+Let $p$ be an odd regular prime. Then \[x^p+y^p=z^p\] has no solutions with $x,y,z \in \ZZ$ and $p | xyz$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the check against the Lean statement found a difference: Lean assumes abc != 0 and gcd(a,b,c)=1, which the blueprint omits; as written the informal claim is false because trivial solutions such as (0,1,1) have p | xyz.}
+\end{theorem}
+\begin{proof}
+\leanok
+See the Lean proof.
+\end{proof}
+
+\begin{theorem}[FLT_regular]
+\label{FLT_regular}
+\lean{flt_regular}
+\leanok
+\uses{theorem:FLT_case_one, theorem:FLT_case_two}
+Let $p$ be an odd regular prime.  Then \[x^p+y^p=z^p\] has no solutions with $x,y,z \in \ZZ$ and $xyz \ne 0$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+See the Lean proof.
+\end{proof}

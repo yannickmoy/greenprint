@@ -1,0 +1,20 @@
+\documentclass{report}
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph]{blueprint}
+\input{macros/common}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Fermat's Last Theorem for regular primes}
+\github{https://github.com/leanprover-community/flt-regular}
+\home{https://leanprover-community.github.io/flt-regular/}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}

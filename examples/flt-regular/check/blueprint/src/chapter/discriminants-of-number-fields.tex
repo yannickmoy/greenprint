@@ -1,0 +1,166 @@
+\chapter{Discriminants of number fields}
+\label{chapter:discriminants-of-number-fields}
+
+\begin{lemma}[lemma:alt_definition_of_norm]
+\label{lemma:alt_definition_of_norm}
+\lean{Algebra.norm_eq_prod_embeddings}
+\mathlibok
+Let $K$ be a number field, $\a \in K$ and let $\sigma_i$ be the embeddings of $K$ into $\CC$. Then \[N_{K/\QQ}(\a)=\prod_i \sigma_i(\a)  \].
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+The proof is standard.
+\end{proof}
+
+\begin{lemma}[lemma:alt_definition_of_trace]
+\label{lemma:alt_definition_of_trace}
+\lean{trace_eq_sum_embeddings}
+\mathlibok
+Let $K$ be a number field, $\a \in K$ and let $\sigma_i$ be the embeddings of $K$ into $\CC$. Then \[\Tr_{K/\QQ}(\a) =\sum_i \sigma_i(\a). \]
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+The proof is standard.
+\end{proof}
+
+\begin{definition}[defn_of_disc]
+\label{defn_of_disc}
+\lean{Algebra.discr}
+\mathlibok
+Let $A,K$ be commutative rings with $K$ and $A$-algebra. let $B=\{b_1,\dots,b_n\}$ be a set of elements in $K$. The discriminant of $B$ is defined as \[\Delta(B)=  \det \left (\begin{matrix} \Tr_{K/A}(b_1b_1) &\cdots& \Tr_{K/A}(b_1b_n)\\ \vdots & & \vdots \\  \Tr_{K/A}(b_nb_1) &\cdots& \Tr_{K/A}(b_nb_n)
+\end{matrix} \right ).\]
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{definition}
+
+\begin{lemma}[lem:lin_indep_iff_disc_ne_zero]
+\label{lem:lin_indep_iff_disc_ne_zero}
+\lean{Algebra.discr_not_zero_of_basis}
+\mathlibok
+\uses{defn_of_disc, lemma:alt_definition_of_norm}
+Let $L/K$ be an extension of fields and let $B=\{b_1,\dots,b_n\}$ be a $K$-basis of $L$. Then $\Delta(B) \neq 0$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+The proof is standard.
+\end{proof}
+
+\begin{lemma}[lem:disc_change_of_basis]
+\label{lem:disc_change_of_basis}
+\lean{Algebra.discr_of_matrix_mulVec}
+\mathlibok
+\uses{defn_of_disc}
+Let $K$ be a number field and $B,B'$ bases for $K/\QQ$. If $P$ denotes the change of basis matrix, then \[\Delta(B)=\det(P)^2 \Delta(B').\]
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+The proof is standard.
+\end{proof}
+
+\begin{lemma}[lemma:disc_via_embs]
+\label{lemma:disc_via_embs}
+\lean{Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two}
+\mathlibok
+\uses{defn_of_disc, lemma:alt_definition_of_trace}
+Let $K$ be a number field with basis $B=\{b_1,\dots,b_n\}$ and let $\sigma_1,\dots,\sigma_n$ be the embeddings of $K$ into $\CC$. Now let $M$ be the matrix  \[\left (\begin{matrix} \sigma_1(b_1) &\cdots& \sigma_1(b_n)\\ \vdots & & \vdots \\  \sigma_n(b_1) &\cdots& \sigma_n(b_n)
+\end{matrix} \right ).\] Then \[\Delta(B)=\det(M)^2.\]
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+By Lemma \ref{lemma:alt_definition_of_trace} we know that  $\Tr_{K/\QQ}(b_i b_j)= \sum_k \sigma_k(b_i)\sigma_k(b_j)$ which is the same as the $(i,j)$ entry of $M^t M$. Therefore \[\det(T_B)=\det(M^t M)=\det(M)^2.\]
+\end{proof}
+
+\begin{lemma}[lemma:disc_of_prim_elt_basis]
+\label{lemma:disc_of_prim_elt_basis}
+\lean{Algebra.discr_powerBasis_eq_prod}
+\mathlibok
+\uses{defn_of_disc, lemma:disc_via_embs}
+Let $K$ be a number field and $B=\{1,\a,\a^2,\dots,\a^{n-1}\}$ for some $\a \in K$. Then \[\Delta(B)=\prod_{i < j} (\sigma_i(\a)-\sigma_j(\a))^2\] where $\sigma_i$ are the embeddings of $K $ into $\CC$. Here $\Delta(B)$ denotes the discriminant.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+First we recall a classical linear algebra result relating to the Vandermonde matrix, which states that  \[\det \left (\begin{matrix} 1 & x_1& x_1^2&\cdots&x_1^{n-1} \\ \vdots & & & \vdots \\   1 & x_n& x_n^2&\cdots&x_n^{n-1}
+\end{matrix} \right ) =\prod_{i<j} (x_i-x_j).\] Combining this with Lemma \ref{lemma:disc_via_embs} gives the result.
+\end{proof}
+
+\begin{lemma}[lemma:diff_of_irr_pol]
+\label{lemma:diff_of_irr_pol}
+\lean{Polynomial.aeval_root_derivative_of_splits}
+Let $f$ be a monic irreducible polynomial over a number field $K$ and let $\a$ be one of its roots in $\CC$. Then \[f'(\a)=\prod_{\beta \neq \a} (\a-\beta),  \] where the product is over the roots of $f$ different from $\a$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written.}
+\end{lemma}
+\begin{proof}
+We first write $f(x)=(x-\a)g(x)$ which we can do (over $\CC$) as $\a$ is a root of $f$, where now $g(x)=\prod_{\beta \neq \a} (x-\beta)$. Differentiating we get \[f'(x)=g(x)+(x-\a)g'(x).\] If we now evaluate at $\a$ we get the result.
+\end{proof}
+
+\begin{lemma}[lemma:num_field_disc_in_terms_of_norm]
+\label{lemma:num_field_disc_in_terms_of_norm}
+\lean{Algebra.discr_powerBasis_eq_norm}
+\mathlibok
+\uses{defn_of_disc, lemma:alt_definition_of_norm, lemma:diff_of_irr_pol, lemma:disc_of_prim_elt_basis}
+Let $K=\QQ(\a)$ be a number field with $n=[K:\QQ]$ and let $B=\{1,\a,\a^2,\dots,\a^{n-1}\}$. Then \[\Delta(B)=(-1)^{\frac{n(n-1)}{2}}N_{K/\QQ}(m_\a'(\a))\] where $m_\a'$ is the derivative of $m_\a(x)$ (which we recall denotes the minimal polynomial of $\a$).
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+By Lemma \ref{lemma:disc_of_prim_elt_basis} we have $\Delta(B)=\prod_{i < j}(\a_i-\a_j)^2$ where $\a_k:=\sigma_k(\a)$. Next, we note that the number of terms in this product is $1+2+\cdots+(n-1)=\frac{n(n-1)}{2}$. So if we write each term as $(\a_i-\a_j)^2=-(\a_i-\a_j)(\a_j-\a_i)$ we get \[\Delta(B)=(-1)^{\frac{n(n-1)}{2}}\prod_{i=1}^n \prod_{i \neq j} (\a_i-\a_j). \]
+
+Now, by lemmas \ref{lemma:diff_of_irr_pol} and \ref{lemma:alt_definition_of_norm} we see that \[N_{K/\QQ}(m_\a'(\a))=\prod_{i=1}^n m_\a'(\a_i)=\prod_{i=1}^n \prod_{i \neq j} (\a_i-\a_j),\] which gives the result.
+\end{proof}
+
+\begin{lemma}[lemma:norm_of_alg_int_is_int]
+\label{lemma:norm_of_alg_int_is_int}
+\lean{Algebra.isIntegral_norm}
+\mathlibok
+If $K$ is a number field and $\a \in \OO_K$ then $N_{K/\QQ}(\a)$ is in $\ZZ$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+The proof is standard.
+\end{proof}
+
+\begin{lemma}[lemma:trace_of_alg_int_is_int]
+\label{lemma:trace_of_alg_int_is_int}
+\lean{Algebra.isIntegral_trace}
+\mathlibok
+If $K$ is a number field and $\a \in \OO_K$ then $\Tr_{K/\QQ}(\a)$ is in $\ZZ$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+The proof is standard.
+\end{proof}
+
+\begin{lemma}[lemma:int_basis_int_disc]
+\label{lemma:int_basis_int_disc}
+\lean{Algebra.discr_isIntegral}
+\mathlibok
+\uses{defn_of_disc, lemma:trace_of_alg_int_is_int}
+Let $K$ be a number field and $B=\{b_1,\dots,b_n\}$ be elements in $\OO_K$, then $\Delta(B) \in \ZZ$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+Immediate by \ref{lemma:trace_of_alg_int_is_int}.
+\end{proof}
+
+\begin{lemma}[lemma:disc_int_basis]
+\label{lemma:disc_int_basis}
+\lean{Algebra.discr_mul_isIntegral_mem_adjoin}
+\mathlibok
+\uses{defn_of_disc, lem:disc_change_of_basis, lemma:int_basis_int_disc}
+Let $K = \QQ(\alpha)$ be a number field, where $\alpha$ is an algebraic integer. Let $B = \{1, \alpha, \ldots, \alpha^{[K : \QQ] - 1} \}$ be the basis given by $\alpha$ and let $x \in \mathcal{O}_K$. Then $\Delta(B)x \in \ZZ[\alpha]$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+\uses{lemma:trace_of_alg_int_is_int}
+See the Lean proof.
+\end{proof}
+
+\begin{lemma}[lemma:eis_crit_and_alg_ints]
+\label{lemma:eis_crit_and_alg_ints}
+\lean{mem_adjoin_of_smul_prime_pow_smul_of_minpoly_isEisensteinAt}
+\mathlibok
+\uses{lemma:norm_of_alg_int_is_int, lemma:trace_of_alg_int_is_int}
+Let $K = \QQ(\alpha)$ be a number field, where $\alpha$ is an algebraic integer with minimal polynomial that is Eisenstein at $p$. Let $x \in \mathcal{O}_K$ such that $p^n x \in \ZZ[\alpha]$ for some $n$. Then $x \in \ZZ[\alpha]$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+See the Lean proof.
+\end{proof}

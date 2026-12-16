@@ -245,6 +245,9 @@ def load_skeleton(path: Path) -> dict:
         if f["source"] not in sources:
             raise SkeletonError(f"fragment of unknown source {f['source']!r}")
     sk["root"] = (Path(path).parent / sk["lean"]["root"]).resolve()
+    if not sk["root"].is_dir():
+        raise SkeletonError(f"no Lean project at {sk['root']} (\"lean\": {{\"root\": ...}} is relative to the "
+                            f"skeleton's folder): clone it there, or edit the path")
     return sk
 
 

@@ -1,7 +1,7 @@
 # Example: the flt-regular blueprint, with explanations written by hand.
 # Run from this folder:  greenprint build
 [blueprint]
-entry = "../../tests/fixtures/flt-regular/blueprint/src/web.tex"
+entry = "check/blueprint/src/web.tex"
 
 [project]
 # repo_url: not needed, the blueprint declares \github{...} (and \home, \dochome)

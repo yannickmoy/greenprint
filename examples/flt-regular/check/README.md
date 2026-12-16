@@ -23,3 +23,19 @@ The full output is in `analysis.txt`. In short, for the blueprint's 45 results:
 - **Statements.** A model compared each of the 29 informal statements with its Lean statement: 23 match and 6 mismatch. Five of the six omit a hypothesis that the Lean statement has, and the checker gives a counterexample for three of them. *Case II* (`caseII`) omits xyz ≠ 0 and gcd = 1, so (0, 1, 1) is a solution as written. *Kummer's lemma* omits p ≠ 2. *Coprime ideals in case I* (`lem:flt_ideals_coprime`) omits the equation and p ∤ xyz. The other two omissions are separability (`lem:lin_indep_iff_disc_ne_zero`) and an odd prime degree (`lem:Hilbert92`). In the sixth (`lem:discr_of_cyclo`), the blueprint claims a second discriminant that the linked declaration doesn't state.
 
 These are a model's verdicts and nobody has reviewed them. They are leads for the authors, not established errors. The verdicts are in `model/answers/check-*.json` and in `blueprint/blueprint-store.json`.
+
+## The page with the check
+
+`blueprint/src` holds the checked blueprint. It is the authors' text with three changes:
+- `\leanok` is set from the code, not from the original claims;
+- each result carries the check's verdict in its "Written from" note;
+- the blueprint's own macros are kept.
+
+To build the flt-regular page from it, keeping the existing explanations, run this from `examples/flt-regular`:
+
+```sh
+sed -i 's|^entry = .*|entry = "check/blueprint/src/web.tex"|' greenprint.toml
+greenprint check            # 29 of 45 formalised: 17 in Mathlib, 12 in flt-regular
+greenprint explain          # 0 model calls: the explanations still match the text
+greenprint build
+```

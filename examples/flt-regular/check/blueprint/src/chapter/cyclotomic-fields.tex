@@ -1,0 +1,108 @@
+\chapter{Cyclotomic fields}
+\label{chapter:cyclotomic-fields}
+
+\begin{lemma}[lemma:cyclo_poly_deg]
+\label{lemma:cyclo_poly_deg}
+\lean{Polynomial.degree_cyclotomic}
+\mathlibok
+For $n$ any integer, $\Phi_n$ (the $n$-th cyclotomic polynomial) is a polynomial of degree $\varphi(n)$ (where $\varphi$ is Euler's Totient function).
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+The proof is classical.
+\end{proof}
+
+\begin{lemma}[lemma:cyclo_poly_irr]
+\label{lemma:cyclo_poly_irr}
+\lean{Polynomial.cyclotomic.irreducible}
+\mathlibok
+For $n$ any integer, $\Phi_n$ (the $n$-th cyclotomic polynomial) is an irreducible polynomial .
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+The proof is classical.
+\end{proof}
+
+\begin{lemma}[lem:discr_of_cyclo]
+\label{lem:discr_of_cyclo}
+\lean{IsCyclotomicExtension.Rat.discr_prime_pow'}
+\mathlibok
+\uses{defn_of_disc, lemma:cyclo_poly_deg, lemma:cyclo_poly_irr, lemma:num_field_disc_in_terms_of_norm}
+Let $\zeta_p$ be a $p$-th root of unity for $p$ an odd prime, let $\lam_p=1-\zeta_p$ and $K=\QQ(\zeta_p)$. Then \[\Delta(\{1,\zeta_p,\dots,\zeta_p^{p-2}\})=\Delta(\{1,\lam_p,\dots,\lam_p^{p-2}\})=(-1)^{\frac{(p-1)}{2}}p^{p-2}.\]
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{lemma}
+\begin{proof}
+First note $[K:\QQ]=p-1$.
+
+Since $\zeta_p=1-\lam_p$ we at once get $\ZZ[\zeta_p]=\ZZ[\lam_p]$ (just do double inclusion). Next, let $\a_i=\sigma_i(\zeta_p)$ denote the conjugates of $\zeta_p$, which is the same as the image of $\zeta_p$ under one of the embeddings $\sigma_i: \QQ(\zeta_p) \to \CC$. Now  by Proposition \ref{lemma:disc_of_prim_elt_basis} we have \begin{align*}\Delta(\{1,\zeta_p,\dots,\zeta_p^{p-2}\})=\prod_{i < j}  (\a_i-\a_j)^2 &=\prod_{i < j}  ((1-\a_i)-(1-\a_j))^2\\&=\Delta(\{1,\lam_p,\dots,\lam_p^{p-2}\})\end{align*}
+
+Now, by Proposition \ref{lemma:num_field_disc_in_terms_of_norm}, we have \[\Delta(\{1,\zeta_p,\cdots,\zeta_p^{p-2}\})=(-1)^{\frac{(p-1)(p-2)}{2}}N_{K/\QQ}(\Phi_p'(\zeta_p)  )\]
+Since $p$ is odd $(-1)^{\frac{(p-1)(p-2)}{2}}=(-1)^{\frac{(p-1)}{2}}$. Next, we see that \[\Phi_p'(x)=\frac{px^{p-1}(x-1)-(x^p-1)}{(x-1)^2}\] therefore \[\Phi_p'(\zeta_p)=-\frac{p\zeta_p^{p-1}}{\lam_p}.\]
+
+Lastly, note that $N_{K/\QQ}(\zeta_p)=1$, since this is the constant term in its minimal polynomial. Similarly, we see $N_{K/\QQ}(\lam_p)=p$. Putting this all together, we get \[N_{K/\QQ}(\Phi_p'(\zeta_p)  )=\frac{N_{K/\QQ}(p)N_{K\QQ}(\zeta_p)^{p-1}}{N_{K/\QQ}(-\lam_p)}=(-1)^{p-1}p^{p-2}=p^{p-2}\]
+\end{proof}
+
+\begin{theorem}[theorem:ring_of_ints_of_cyclo]
+\label{theorem:ring_of_ints_of_cyclo}
+\lean{IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow}
+\mathlibok
+\uses{lem:discr_of_cyclo, lemma:disc_int_basis, lemma:eis_crit_and_alg_ints}
+Let $\zeta_p$ be a $p$-th root of unity for $p$ an odd prime, let $\lam_p=1-\zeta_p$ and $K=\QQ(\zeta_p)$. Then $\OO_K=\ZZ[\zeta_p]=\ZZ[\lam_p]$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the result is in Mathlib.}
+\end{theorem}
+\begin{proof}
+We need to prove is that $\OO_K=\ZZ[\zeta_p]$. The inclusion $\ZZ[\zeta_p] \subseteq \OO_K$ is obvious. Let now $x \in \OO_K$. By Lemma \ref{lemma:disc_int_basis} and Proposition \ref{lem:discr_of_cyclo}, there is $k \in \NN$ such that $p^k x \in \ZZ[\zeta_p]$. We conclude by Lemma \ref{lemma:eis_crit_and_alg_ints}.
+\end{proof}
+
+\begin{lemma}[lemma:alg_int_abs_val_one]
+\label{lemma:alg_int_abs_val_one}
+\lean{mem_roots_of_unity_of_abs_eq_one}
+Let $\a$ be an algebraic integer all of whose conjugates have absolute value one. Then $\a$ is a root of unity.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written.}
+\end{lemma}
+\begin{proof}
+Lemma 1.6 of \cite{washington}.
+\end{proof}
+
+\begin{lemma}[lem:roots_of_unity_in_cyclo]
+\label{lem:roots_of_unity_in_cyclo}
+\lean{roots_of_unity_in_cyclo}
+\leanok
+Let $p$ be a prime, $K=\QQ(\zeta_p)$ $\a \in K$ such that there exists $n \in \NN$ such that $\a^n=1$, then $\a =\pm \zeta_p^k$ for some $k$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+If $n$ is different to $p$ then $K$ contains a $2pn$-th root of unity. Therefore $\QQ(\zeta_{2pn}) \subset K$, but this cannot happen as $[K : \QQ]=p-1$ and $[\QQ(\zeta_{2pn}): \QQ ] = \varphi(2np)$.
+\end{proof}
+
+\begin{lemma}[lemma:unit_lemma]
+\label{lemma:unit_lemma}
+\lean{unit_lemma_gal_conj}
+\uses{lem:roots_of_unity_in_cyclo, lemma:alg_int_abs_val_one}
+Any unit $u$ in $\ZZ[\zeta_p]$ can be written in the form $\beta \zeta_p^k  $ with $k$ an integer and $\beta \in \RR$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written.}
+\end{lemma}
+\begin{proof}
+See the Lean proof.
+\end{proof}
+
+\begin{lemma}[lemma:zeta_pow_sub_eq_unit_zeta_sub_one]
+\label{lemma:zeta_pow_sub_eq_unit_zeta_sub_one}
+\lean{is_primitive_root.zeta_pow_sub_eq_unit_zeta_sub_one}
+Let $p$ be an odd prime, $\zeta_p$ a primitive $p$-th root of unity and let $K=\QQ(\zeta_p)$. Then for any $i,j \in {0,\dots,p-1}$ with $i \ne j$, there exists a unit $u \in \mathcal{O}_K^\times$ such that $\zeta_p^i-\zeta_p^j = u  (\zeta_p-1)$.
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written.}
+\end{lemma}
+\begin{proof}
+This is Ex $34$ in chapter 2 of \cite{marcus}.
+\end{proof}
+
+\begin{lemma}[lemma:ideals_mult_to_power]
+\label{lemma:ideals_mult_to_power}
+\lean{ideal.exists_eq_pow_of_mul_eq_pow}
+Let $R$ be a Dedekind domain, $p$ a prime and $\gotha,\gothb,\gothc$ ideals such that \[\gotha\gothb=\gothc^p\] and suppose $\gotha,\gothb$ are coprime. Then there exist ideals $\mathfrak{e},\mathfrak{d}$ such that \[\gotha=\mathfrak{e}^p \qquad \gothb=\mathfrak{d}^p \qquad \mathfrak{e}\mathfrak{d}=\gothc\]
+\provenance{the project's blueprint (the authors of the proof or its formalisation), kept as written.}
+\end{lemma}
+\begin{proof}
+It follows from the unique decomposition of ideals in a Dedekind domain.
+\end{proof}

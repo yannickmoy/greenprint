@@ -105,12 +105,19 @@ def skeleton_from_blueprint(bp: Blueprint, root: Path, out: Path, repo_url: str 
         edges += [{"from": n.id, "to": t, "kind": "statement"} for t in n.uses if t in bp.nodes and t != n.id]
         edges += [{"from": n.id, "to": t, "kind": "proof"} for t in n.proof_uses
                   if t in bp.nodes and t != n.id and t not in n.uses]
+    macro_lines = []
+    for name, body in sorted(bp.macros.items()):
+        args = max([int(k) for k in re.findall(r"#(\d)", body)] or [0])
+        # \providecommand first, so that \renewcommand works whether or not LaTeX already has the name
+        macro_lines.append(f"\\providecommand{{{name}}}{{}}\\renewcommand{{{name}}}" + (f"[{args}]" if args else "")
+                           + "{" + body + "}")
     sk = {
         "schema": "greenprint-skeleton/1",
         "title": bp.title or "Blueprint",
         "home": bp.home or "",
         "graph": "authors",
         "from_blueprint": True,
+        "macros": "\n% the blueprint's own macros\n" + "\n".join(macro_lines) + "\n" if macro_lines else "",
         "notice": "",
         "lean": {"root": os.path.relpath(Path(root).absolute(), Path(out).absolute().parent),
                  "repo_url": repo_url or (bp.github or ""), "commit": commit},

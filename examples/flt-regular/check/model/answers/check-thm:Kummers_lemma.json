@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The Lean theorem includes the hypothesis p != 2 (hp, via include), which the blueprint omits; for p=2 (a regular prime) the informal claim fails, since -1 is congruent to 1 mod 2 but is not a square of a unit in Z."}

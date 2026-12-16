@@ -1,0 +1,57 @@
+Answers are read from model/answers; missing prompts are written to model/prompts.
+45 nodes; 29 Lean declarations found and read; 9 informal nodes with no Lean declaration.
+  not found: Polynomial.aeval_root_derivative_of_splits: not found in the project or its packages
+  not found: mem_roots_of_unity_of_abs_eq_one: not found in the project or its packages
+  not found: unit_lemma_gal_conj: not found in the project or its packages
+  not found: is_primitive_root.zeta_pow_sub_eq_unit_zeta_sub_one: not found in the project or its packages
+  not found: ideal.exists_eq_pow_of_mul_eq_pow: not found in the project or its packages
+  not found: exists_alg_int: not found in the project or its packages
+  not found: Hilbert90: not found in the project or its packages
+Escape hatches (sorry, admit, native_decide, axiom): none.
+What the blueprint claims against what the code shows: 15 difference(s).
+  lemma:diff_of_irr_pol: marked \leanok but Polynomial.aeval_root_derivative_of_splits is not in the code
+  lemma:alg_int_abs_val_one: marked \leanok but mem_roots_of_unity_of_abs_eq_one is not in the code
+  lemma:unit_lemma: marked \leanok but unit_lemma_gal_conj is not in the code
+  lemma:zeta_pow_sub_eq_unit_zeta_sub_one: marked \leanok but is_primitive_root.zeta_pow_sub_eq_unit_zeta_sub_one is not in the code
+  lemma:ideals_mult_to_power: marked \leanok but ideal.exists_eq_pow_of_mul_eq_pow is not in the code
+  lem:gen_ideal_coprimality: marked \leanok but names no Lean declaration
+  thm:gen_flt_eqn: marked \leanok but names no Lean declaration
+  lem:exists_alg_int: marked \leanok but exists_alg_int is not in the code
+  Hilbert90: marked \leanok but Hilbert90 is not in the code
+  def:rel_different: marked \leanok but names no Lean declaration
+  lem:diff_ideal_eqn: marked \leanok but names no Lean declaration
+  lem:diff_ram: marked \leanok but names no Lean declaration
+  lem:loc_ramification: marked \leanok but names no Lean declaration
+  lem:ramification_lem: marked \leanok but names no Lean declaration
+  Kummer_alt: marked \leanok but names no Lean declaration
+Dependencies added from the Lean text: 4; in the skeleton but not seen in the Lean text (kept, as the skeleton says the authors' graph counts): 18.
+  not seen: lem:lin_indep_iff_disc_ne_zero -> lemma:alt_definition_of_norm
+  not seen: lemma:disc_via_embs -> lemma:alt_definition_of_trace
+  not seen: lemma:disc_int_basis -> lem:disc_change_of_basis
+  not seen: lemma:disc_int_basis -> lemma:int_basis_int_disc
+  not seen: lemma:eis_crit_and_alg_ints -> lemma:norm_of_alg_int_is_int
+  not seen: lemma:eis_crit_and_alg_ints -> lemma:trace_of_alg_int_is_int
+  not seen: lem:discr_of_cyclo -> lemma:cyclo_poly_deg
+  not seen: lem:discr_of_cyclo -> lemma:cyclo_poly_irr
+  not seen: lem:discr_of_cyclo -> lemma:num_field_disc_in_terms_of_norm
+  not seen: theorem:ring_of_ints_of_cyclo -> lem:discr_of_cyclo
+  not seen: lem:exists_int_sum_eq_zero -> lem:exists_int_sub_pow_prime_dvd
+  not seen: lemma:may_assume_coprime -> theorem:ring_of_ints_of_cyclo
+  not seen: theorem:FLT_case_one -> defn:is_regular_number
+  not seen: theorem:FLT_case_one -> lem:dvd_coeff_cycl_integer
+  not seen: theorem:FLT_case_one -> lem:exists_int_sum_eq_zero
+  not seen: theorem:FLT_case_one -> lem:flt_ideals_coprime
+  not seen: theorem:FLT_case_two -> defn:is_regular_number
+  not seen: theorem:FLT_case_two -> thm:Kummers_lemma
+  added: lemma:num_field_disc_in_terms_of_norm -> defn_of_disc
+  added: lemma:disc_int_basis -> defn_of_disc
+  added: lemma:disc_int_basis -> lemma:trace_of_alg_int_is_int
+  added: lem:discr_of_cyclo -> defn_of_disc
+Back-check of the informal statements: 23 match, 6 mismatch
+  lem:lin_indep_iff_disc_ne_zero: mismatch: Lean requires L/K to be separable (and finite, via the basis); the blueprint states it for an arbitrary field extension, where it fails for inseparable extensions (the trace form is then zero).
+  lem:discr_of_cyclo: mismatch: The Lean theorem only computes the discriminant of the power basis of zeta-1 (for p^k, giving (-1)^((p-1)/2) p^(p-2) at k=1); the blueprint additionally asserts the value for the basis {1, zeta, ..., zeta^(p-2)}, which this declaration does not state.
+  lem:flt_ideals_coprime: mismatch: The Lean theorem also assumes x^p+y^p=z^p and p does not divide xyz (case I), which the blueprint omits; without them the claim is false (e.g. if p | x+y, then 1-zeta_p divides both x+y and x+zeta_p y). The blueprint's unit claim (zeta^i - zeta^j = u(1-zeta)) is not part of this declaration.
+  thm:Kummers_lemma: mismatch: The Lean theorem includes the hypothesis p != 2 (hp, via include), which the blueprint omits; for p=2 (a regular prime) the informal claim fails, since -1 is congruent to 1 mod 2 but is not a square of a unit in Z.
+  theorem:FLT_case_two: mismatch: Lean assumes abc != 0 and gcd(a,b,c)=1, which the blueprint omits; as written the informal claim is false because trivial solutions such as (0,1,1) have p | xyz.
+  lem:Hilbert92: mismatch: The Lean lemma requires [K:k] to be an odd prime (hKL, hpodd), which the blueprint omits: it claims the result for any cyclic extension of Q(zeta_p). Lean is more general in the base field (any number field k), but the degree hypothesis is missing from the informal text.
+Wrote 7 files under blueprint/src. Next: greenprint init blueprint/src/web.tex

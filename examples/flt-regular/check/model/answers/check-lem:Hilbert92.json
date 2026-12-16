@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The Lean lemma requires [K:k] to be an odd prime (hKL, hpodd), which the blueprint omits: it claims the result for any cyclic extension of Q(zeta_p). Lean is more general in the base field (any number field k), but the degree hypothesis is missing from the informal text."}

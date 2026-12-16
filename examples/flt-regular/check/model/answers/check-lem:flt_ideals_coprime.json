@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The Lean theorem also assumes x^p+y^p=z^p and p does not divide xyz (case I), which the blueprint omits; without them the claim is false (e.g. if p | x+y, then 1-zeta_p divides both x+y and x+zeta_p y). The blueprint's unit claim (zeta^i - zeta^j = u(1-zeta)) is not part of this declaration."}

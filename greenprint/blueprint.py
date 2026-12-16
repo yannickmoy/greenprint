@@ -260,6 +260,7 @@ class Report:
     disagreements: dict = field(default_factory=dict)
     scanned_edges: int = 0                               # from greenprint's project scan
     informal: int = 0                                    # nodes with no Lean declaration
+    claims: list = field(default_factory=list)           # what a blueprint claims (\\leanok) against the code
     external: int = 0                                    # declarations in Mathlib or another dependency
     graph: str = "lean"
 
@@ -271,6 +272,9 @@ class Report:
             out += [f"  not found: {m}" for m in self.missing]
         out.append("Escape hatches (sorry, admit, native_decide, axiom): " +
                    (", ".join(f"{k}: {v}" for k, v in self.escapes.items()) if self.escapes else "none."))
+        if self.claims:
+            out.append(f"What the blueprint claims against what the code shows: {len(self.claims)} difference(s).")
+            out += [f"  {k}: {m}" for k, m in self.claims]
         if self.scanned_edges:
             out.append(f"Dependencies from the project scan (through declarations that are not nodes): "
                        f"{self.scanned_edges}.")
@@ -279,6 +283,7 @@ class Report:
         out.append(f"Dependencies added from the Lean text: {len(self.added_edges)}; "
                    f"in the skeleton but not seen in the Lean text ({kept}): {len(self.unseen_edges)}.")
         out += [f"  not seen: {a} -> {b}" for a, b in self.unseen_edges]
+        out += [f"  added: {a} -> {b}" for a, b in self.added_edges] if self.graph == "authors" else []
         if self.verdicts:
             from collections import Counter
             c = Counter(v["verdict"] for v in self.verdicts.values())
@@ -303,8 +308,11 @@ def analyse(sk: dict) -> tuple[dict[str, LeanDecl], dict[str, dict], Report]:
             continue
         for i, x in enumerate(node_decls(n)):
             names[x["decl"]] = n["id"]
-            if n.get("mathlib") or not x.get("file"):
-                rep.external += 1
+            if not x.get("file"):
+                if n.get("mathlib") or x.get("url"):
+                    rep.external += 1
+                else:
+                    rep.missing.append(f"{x['decl']}: not found in the project or its packages")
                 continue
             try:
                 d = read_decl(sk["root"], x["file"], int(x["line"]), x["decl"], x.get("end"))
@@ -371,7 +379,47 @@ def analyse(sk: dict) -> tuple[dict[str, LeanDecl], dict[str, dict], Report]:
         deps[nid]["related"] |= unseen
         deps[nid]["statement"] = (deps[nid]["statement"] - unseen) | in_stmt | scanned[nid]["statement"]
         deps[nid]["proof"] = ((deps[nid]["proof"] - unseen) | in_body | scanned[nid]["proof"]) - deps[nid]["statement"]
+    rep.claims = compare_claims(sk, decls, extra, rep)
     return decls, deps, rep
+
+
+def compare_claims(sk: dict, decls: dict, extra: dict, rep: Report) -> list[tuple[str, str]]:
+    """What a blueprint says about its formalisation (\\leanok, \\mathlibok) against what the code shows."""
+    out = []
+    for n in sk["nodes"]:
+        cl = n.get("claims")
+        if not cl:
+            continue
+        nid, want = n["id"], node_decls(n)
+        if not want:
+            if cl.get("statement") or cl.get("proof"):
+                out.append((nid, "marked \\leanok but names no Lean declaration"))
+            continue
+        read = ([decls[nid]] if nid in decls else []) + extra.get(nid, [])
+        found = {d.name for d in read} | {d.full for d in read}
+        lost = [x["decl"] for x in want if x.get("file") is None and x["decl"] not in found]
+        defn = n.get("kind") == "definition" or any(d.is_definition for d in read)
+        if lost:
+            if cl.get("statement") or cl.get("proof") or cl.get("mathlib"):
+                mark = "\\mathlibok" if cl.get("mathlib") else "\\leanok"
+                out.append((nid, f"marked {mark} but "
+                                 f"{', '.join(lost)} {'is' if len(lost) == 1 else 'are'} not in the code"))
+            continue
+        esc = rep.escapes.get(nid)
+        if esc and (cl.get("proof") or (defn and cl.get("statement"))):
+            out.append((nid, f"marked \\leanok but its Lean text contains {esc}"))
+        elif not esc and not cl.get("mathlib"):
+            if defn and not cl.get("statement"):
+                out.append((nid, "defined in the code but not marked \\leanok"))
+            elif not defn and not cl.get("proof"):
+                what = "proved in the code (no sorry in its own text)" if cl.get("statement") else \
+                    "stated and proved in the code (no sorry in its own text)"
+                out.append((nid, f"{what} but not marked \\leanok" + ("" if cl.get("statement") else " at all")))
+        pk = {x.get("package") for x in want}
+        if cl.get("mathlib") and "mathlib" not in pk:
+            where = ", ".join(sorted({x["file"] for x in want if x.get("file")}))
+            out.append((nid, f"marked \\mathlibok but declared in {where}"))
+    return out
 
 
 # ------------------------------------------------------------------ prompts
@@ -580,7 +628,7 @@ class Writer:
         if self.pending:
             return
         for ch in self.sk.get("chapters", []):
-            if ch.get("intro"):
+            if "intro" in ch:                      # given, possibly empty: no model writes it
                 self.store["chapters"][ch["id"]] = {"intro": ch["intro"], "_given": True}
                 continue
             members = [n for n in self.sk["nodes"] if n.get("chapter") == ch["id"] and n["id"] in recs]

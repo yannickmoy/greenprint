@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "Lean requires L/K to be separable (and finite, via the basis); the blueprint states it for an arbitrary field extension, where it fails for inseparable extensions (the trace form is then zero)."}

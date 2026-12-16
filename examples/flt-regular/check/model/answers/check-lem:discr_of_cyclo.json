@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "The Lean theorem only computes the discriminant of the power basis of zeta-1 (for p^k, giving (-1)^((p-1)/2) p^(p-2) at k=1); the blueprint additionally asserts the value for the basis {1, zeta, ..., zeta^(p-2)}, which this declaration does not state."}

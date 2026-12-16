@@ -1,0 +1,1 @@
+{"verdict": "mismatch", "note": "Lean assumes abc != 0 and gcd(a,b,c)=1, which the blueprint omits; as written the informal claim is false because trivial solutions such as (0,1,1) have p | xyz."}

@@ -46,3 +46,25 @@ def test_skeleton_command(tmp_path):
     assert sk["schema"] == "greenprint-skeleton/1"
     assert {n["decl"] for n in sk["nodes"]} >= {"first_part", "Mini.sq"}
     assert sk["sources"][0]["reuse"] == "paraphrase"        # no licence given
+
+
+def test_skeleton_from_an_existing_blueprint(tmp_path):
+    """--from-blueprint: the blueprint's text and claims, checked against the code."""
+    import json
+    from greenprint.blueprint import analyse, load_skeleton
+    from greenprint.cli import main
+    out = tmp_path / "sk.json"
+    main(["skeleton", str(MINI), "--from-blueprint", str(MINI / "blueprint" / "web.tex"), "-o", str(out)])
+    raw = json.loads(out.read_text())
+    by = {n["id"]: n for n in raw["nodes"]}
+    assert by["sq-nonneg"]["given"]["statement"] == "Every square is nonnegative."
+    assert by["sq-nonneg"]["file"] == "Mini/Basic.lean" and by["two-sq"]["file"] == "Mini/Use.lean"
+    assert "file" not in by["gone"] and raw["graph"] == "authors"
+    s = load_skeleton(out)
+    decls, deps, rep = analyse(s)
+    claims = dict(rep.claims)
+    assert "not in the code" in claims["gone"]
+    assert "sorry" in claims["nine"]
+    assert "not marked \\leanok" in claims["two-sq"]
+    assert "sq" not in claims and "sq-nonneg" not in claims
+    assert any("Mini.gone" in m for m in rep.missing)

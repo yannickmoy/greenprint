@@ -1,0 +1,503 @@
+{
+ "nodes": {
+  "lemma:alt_definition_of_norm": {
+   "title": "lemma:alt_definition_of_norm",
+   "statement": "Let $K$ be a number field, $\\a \\in K$ and let $\\sigma_i$ be the embeddings of $K$ into $\\CC$. Then \\[N_{K/\\QQ}(\\a)=\\prod_i \\sigma_i(\\a)  \\].",
+   "proof": "The proof is standard.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:alt_definition_of_trace": {
+   "title": "lemma:alt_definition_of_trace",
+   "statement": "Let $K$ be a number field, $\\a \\in K$ and let $\\sigma_i$ be the embeddings of $K$ into $\\CC$. Then \\[\\Tr_{K/\\QQ}(\\a) =\\sum_i \\sigma_i(\\a). \\]",
+   "proof": "The proof is standard.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "defn_of_disc": {
+   "title": "defn_of_disc",
+   "statement": "Let $A,K$ be commutative rings with $K$ and $A$-algebra. let $B=\\{b_1,\\dots,b_n\\}$ be a set of elements in $K$. The discriminant of $B$ is defined as \\[\\Delta(B)=  \\det \\left (\\begin{matrix} \\Tr_{K/A}(b_1b_1) &\\cdots& \\Tr_{K/A}(b_1b_n)\\\\ \\vdots & & \\vdots \\\\  \\Tr_{K/A}(b_nb_1) &\\cdots& \\Tr_{K/A}(b_nb_n)\n\\end{matrix} \\right ).\\]",
+   "proof": "",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:lin_indep_iff_disc_ne_zero": {
+   "title": "lem:lin_indep_iff_disc_ne_zero",
+   "statement": "Let $L/K$ be an extension of fields and let $B=\\{b_1,\\dots,b_n\\}$ be a $K$-basis of $L$. Then $\\Delta(B) \\neq 0$.",
+   "proof": "The proof is standard.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:disc_change_of_basis": {
+   "title": "lem:disc_change_of_basis",
+   "statement": "Let $K$ be a number field and $B,B'$ bases for $K/\\QQ$. If $P$ denotes the change of basis matrix, then \\[\\Delta(B)=\\det(P)^2 \\Delta(B').\\]",
+   "proof": "The proof is standard.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:disc_via_embs": {
+   "title": "lemma:disc_via_embs",
+   "statement": "Let $K$ be a number field with basis $B=\\{b_1,\\dots,b_n\\}$ and let $\\sigma_1,\\dots,\\sigma_n$ be the embeddings of $K$ into $\\CC$. Now let $M$ be the matrix  \\[\\left (\\begin{matrix} \\sigma_1(b_1) &\\cdots& \\sigma_1(b_n)\\\\ \\vdots & & \\vdots \\\\  \\sigma_n(b_1) &\\cdots& \\sigma_n(b_n)\n\\end{matrix} \\right ).\\] Then \\[\\Delta(B)=\\det(M)^2.\\]",
+   "proof": "By Lemma \\ref{lemma:alt_definition_of_trace} we know that  $\\Tr_{K/\\QQ}(b_i b_j)= \\sum_k \\sigma_k(b_i)\\sigma_k(b_j)$ which is the same as the $(i,j)$ entry of $M^t M$. Therefore \\[\\det(T_B)=\\det(M^t M)=\\det(M)^2.\\]",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:disc_of_prim_elt_basis": {
+   "title": "lemma:disc_of_prim_elt_basis",
+   "statement": "Let $K$ be a number field and $B=\\{1,\\a,\\a^2,\\dots,\\a^{n-1}\\}$ for some $\\a \\in K$. Then \\[\\Delta(B)=\\prod_{i < j} (\\sigma_i(\\a)-\\sigma_j(\\a))^2\\] where $\\sigma_i$ are the embeddings of $K $ into $\\CC$. Here $\\Delta(B)$ denotes the discriminant.",
+   "proof": "First we recall a classical linear algebra result relating to the Vandermonde matrix, which states that  \\[\\det \\left (\\begin{matrix} 1 & x_1& x_1^2&\\cdots&x_1^{n-1} \\\\ \\vdots & & & \\vdots \\\\   1 & x_n& x_n^2&\\cdots&x_n^{n-1}\n\\end{matrix} \\right ) =\\prod_{i<j} (x_i-x_j).\\] Combining this with Lemma \\ref{lemma:disc_via_embs} gives the result.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:diff_of_irr_pol": {
+   "title": "lemma:diff_of_irr_pol",
+   "statement": "Let $f$ be a monic irreducible polynomial over a number field $K$ and let $\\a$ be one of its roots in $\\CC$. Then \\[f'(\\a)=\\prod_{\\beta \\neq \\a} (\\a-\\beta),  \\] where the product is over the roots of $f$ different from $\\a$.",
+   "proof": "We first write $f(x)=(x-\\a)g(x)$ which we can do (over $\\CC$) as $\\a$ is a root of $f$, where now $g(x)=\\prod_{\\beta \\neq \\a} (x-\\beta)$. Differentiating we get \\[f'(x)=g(x)+(x-\\a)g'(x).\\] If we now evaluate at $\\a$ we get the result.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:num_field_disc_in_terms_of_norm": {
+   "title": "lemma:num_field_disc_in_terms_of_norm",
+   "statement": "Let $K=\\QQ(\\a)$ be a number field with $n=[K:\\QQ]$ and let $B=\\{1,\\a,\\a^2,\\dots,\\a^{n-1}\\}$. Then \\[\\Delta(B)=(-1)^{\\frac{n(n-1)}{2}}N_{K/\\QQ}(m_\\a'(\\a))\\] where $m_\\a'$ is the derivative of $m_\\a(x)$ (which we recall denotes the minimal polynomial of $\\a$).",
+   "proof": "By Lemma \\ref{lemma:disc_of_prim_elt_basis} we have $\\Delta(B)=\\prod_{i < j}(\\a_i-\\a_j)^2$ where $\\a_k:=\\sigma_k(\\a)$. Next, we note that the number of terms in this product is $1+2+\\cdots+(n-1)=\\frac{n(n-1)}{2}$. So if we write each term as $(\\a_i-\\a_j)^2=-(\\a_i-\\a_j)(\\a_j-\\a_i)$ we get \\[\\Delta(B)=(-1)^{\\frac{n(n-1)}{2}}\\prod_{i=1}^n \\prod_{i \\neq j} (\\a_i-\\a_j). \\]\n\nNow, by lemmas \\ref{lemma:diff_of_irr_pol} and \\ref{lemma:alt_definition_of_norm} we see that \\[N_{K/\\QQ}(m_\\a'(\\a))=\\prod_{i=1}^n m_\\a'(\\a_i)=\\prod_{i=1}^n \\prod_{i \\neq j} (\\a_i-\\a_j),\\] which gives the result.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:norm_of_alg_int_is_int": {
+   "title": "lemma:norm_of_alg_int_is_int",
+   "statement": "If $K$ is a number field and $\\a \\in \\OO_K$ then $N_{K/\\QQ}(\\a)$ is in $\\ZZ$.",
+   "proof": "The proof is standard.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:trace_of_alg_int_is_int": {
+   "title": "lemma:trace_of_alg_int_is_int",
+   "statement": "If $K$ is a number field and $\\a \\in \\OO_K$ then $\\Tr_{K/\\QQ}(\\a)$ is in $\\ZZ$.",
+   "proof": "The proof is standard.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:int_basis_int_disc": {
+   "title": "lemma:int_basis_int_disc",
+   "statement": "Let $K$ be a number field and $B=\\{b_1,\\dots,b_n\\}$ be elements in $\\OO_K$, then $\\Delta(B) \\in \\ZZ$.",
+   "proof": "Immediate by \\ref{lemma:trace_of_alg_int_is_int}.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:disc_int_basis": {
+   "title": "lemma:disc_int_basis",
+   "statement": "Let $K = \\QQ(\\alpha)$ be a number field, where $\\alpha$ is an algebraic integer. Let $B = \\{1, \\alpha, \\ldots, \\alpha^{[K : \\QQ] - 1} \\}$ be the basis given by $\\alpha$ and let $x \\in \\mathcal{O}_K$. Then $\\Delta(B)x \\in \\ZZ[\\alpha]$.",
+   "proof": "See the Lean proof.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:eis_crit_and_alg_ints": {
+   "title": "lemma:eis_crit_and_alg_ints",
+   "statement": "Let $K = \\QQ(\\alpha)$ be a number field, where $\\alpha$ is an algebraic integer with minimal polynomial that is Eisenstein at $p$. Let $x \\in \\mathcal{O}_K$ such that $p^n x \\in \\ZZ[\\alpha]$ for some $n$. Then $x \\in \\ZZ[\\alpha]$.",
+   "proof": "See the Lean proof.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:cyclo_poly_deg": {
+   "title": "lemma:cyclo_poly_deg",
+   "statement": "For $n$ any integer, $\\Phi_n$ (the $n$-th cyclotomic polynomial) is a polynomial of degree $\\varphi(n)$ (where $\\varphi$ is Euler's Totient function).",
+   "proof": "The proof is classical.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:cyclo_poly_irr": {
+   "title": "lemma:cyclo_poly_irr",
+   "statement": "For $n$ any integer, $\\Phi_n$ (the $n$-th cyclotomic polynomial) is an irreducible polynomial .",
+   "proof": "The proof is classical.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:discr_of_cyclo": {
+   "title": "lem:discr_of_cyclo",
+   "statement": "Let $\\zeta_p$ be a $p$-th root of unity for $p$ an odd prime, let $\\lam_p=1-\\zeta_p$ and $K=\\QQ(\\zeta_p)$. Then \\[\\Delta(\\{1,\\zeta_p,\\dots,\\zeta_p^{p-2}\\})=\\Delta(\\{1,\\lam_p,\\dots,\\lam_p^{p-2}\\})=(-1)^{\\frac{(p-1)}{2}}p^{p-2}.\\]",
+   "proof": "First note $[K:\\QQ]=p-1$.\n\nSince $\\zeta_p=1-\\lam_p$ we at once get $\\ZZ[\\zeta_p]=\\ZZ[\\lam_p]$ (just do double inclusion). Next, let $\\a_i=\\sigma_i(\\zeta_p)$ denote the conjugates of $\\zeta_p$, which is the same as the image of $\\zeta_p$ under one of the embeddings $\\sigma_i: \\QQ(\\zeta_p) \\to \\CC$. Now  by Proposition \\ref{lemma:disc_of_prim_elt_basis} we have \\begin{align*}\\Delta(\\{1,\\zeta_p,\\dots,\\zeta_p^{p-2}\\})=\\prod_{i < j}  (\\a_i-\\a_j)^2 &=\\prod_{i < j}  ((1-\\a_i)-(1-\\a_j))^2\\\\&=\\Delta(\\{1,\\lam_p,\\dots,\\lam_p^{p-2}\\})\\end{align*}\n\nNow, by Proposition \\ref{lemma:num_field_disc_in_terms_of_norm}, we have \\[\\Delta(\\{1,\\zeta_p,\\cdots,\\zeta_p^{p-2}\\})=(-1)^{\\frac{(p-1)(p-2)}{2}}N_{K/\\QQ}(\\Phi_p'(\\zeta_p)  )\\]\nSince $p$ is odd $(-1)^{\\frac{(p-1)(p-2)}{2}}=(-1)^{\\frac{(p-1)}{2}}$. Next, we see that \\[\\Phi_p'(x)=\\frac{px^{p-1}(x-1)-(x^p-1)}{(x-1)^2}\\] therefore \\[\\Phi_p'(\\zeta_p)=-\\frac{p\\zeta_p^{p-1}}{\\lam_p}.\\]\n\nLastly, note that $N_{K/\\QQ}(\\zeta_p)=1$, since this is the constant term in its minimal polynomial. Similarly, we see $N_{K/\\QQ}(\\lam_p)=p$. Putting this all together, we get \\[N_{K/\\QQ}(\\Phi_p'(\\zeta_p)  )=\\frac{N_{K/\\QQ}(p)N_{K\\QQ}(\\zeta_p)^{p-1}}{N_{K/\\QQ}(-\\lam_p)}=(-1)^{p-1}p^{p-2}=p^{p-2}\\]",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "theorem:ring_of_ints_of_cyclo": {
+   "title": "theorem:ring_of_ints_of_cyclo",
+   "statement": "Let $\\zeta_p$ be a $p$-th root of unity for $p$ an odd prime, let $\\lam_p=1-\\zeta_p$ and $K=\\QQ(\\zeta_p)$. Then $\\OO_K=\\ZZ[\\zeta_p]=\\ZZ[\\lam_p]$.",
+   "proof": "We need to prove is that $\\OO_K=\\ZZ[\\zeta_p]$. The inclusion $\\ZZ[\\zeta_p] \\subseteq \\OO_K$ is obvious. Let now $x \\in \\OO_K$. By Lemma \\ref{lemma:disc_int_basis} and Proposition \\ref{lem:discr_of_cyclo}, there is $k \\in \\NN$ such that $p^k x \\in \\ZZ[\\zeta_p]$. We conclude by Lemma \\ref{lemma:eis_crit_and_alg_ints}.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:alg_int_abs_val_one": {
+   "title": "lemma:alg_int_abs_val_one",
+   "statement": "Let $\\a$ be an algebraic integer all of whose conjugates have absolute value one. Then $\\a$ is a root of unity.",
+   "proof": "Lemma 1.6 of \\cite{washington}.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:roots_of_unity_in_cyclo": {
+   "title": "lem:roots_of_unity_in_cyclo",
+   "statement": "Let $p$ be a prime, $K=\\QQ(\\zeta_p)$ $\\a \\in K$ such that there exists $n \\in \\NN$ such that $\\a^n=1$, then $\\a =\\pm \\zeta_p^k$ for some $k$.",
+   "proof": "If $n$ is different to $p$ then $K$ contains a $2pn$-th root of unity. Therefore $\\QQ(\\zeta_{2pn}) \\subset K$, but this cannot happen as $[K : \\QQ]=p-1$ and $[\\QQ(\\zeta_{2pn}): \\QQ ] = \\varphi(2np)$.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:unit_lemma": {
+   "title": "lemma:unit_lemma",
+   "statement": "Any unit $u$ in $\\ZZ[\\zeta_p]$ can be written in the form $\\beta \\zeta_p^k  $ with $k$ an integer and $\\beta \\in \\RR$.",
+   "proof": "See the Lean proof.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:zeta_pow_sub_eq_unit_zeta_sub_one": {
+   "title": "lemma:zeta_pow_sub_eq_unit_zeta_sub_one",
+   "statement": "Let $p$ be an odd prime, $\\zeta_p$ a primitive $p$-th root of unity and let $K=\\QQ(\\zeta_p)$. Then for any $i,j \\in {0,\\dots,p-1}$ with $i \\ne j$, there exists a unit $u \\in \\mathcal{O}_K^\\times$ such that $\\zeta_p^i-\\zeta_p^j = u  (\\zeta_p-1)$.",
+   "proof": "This is Ex $34$ in chapter 2 of \\cite{marcus}.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:ideals_mult_to_power": {
+   "title": "lemma:ideals_mult_to_power",
+   "statement": "Let $R$ be a Dedekind domain, $p$ a prime and $\\gotha,\\gothb,\\gothc$ ideals such that \\[\\gotha\\gothb=\\gothc^p\\] and suppose $\\gotha,\\gothb$ are coprime. Then there exist ideals $\\mathfrak{e},\\mathfrak{d}$ such that \\[\\gotha=\\mathfrak{e}^p \\qquad \\gothb=\\mathfrak{d}^p \\qquad \\mathfrak{e}\\mathfrak{d}=\\gothc\\]",
+   "proof": "It follows from the unique decomposition of ideals in a Dedekind domain.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:flt_ideals_coprime": {
+   "title": "lem:flt_ideals_coprime",
+   "statement": "Let $p \\geq 5$ be an prime number, $\\zeta_p$ a $p$-th root of unity and $x, y \\in \\ZZ$ coprime.\n\nFor $i \\neq j$ with $i,j \\in {0,\\dots,p-1}$ we can write \\[(\\zeta_p^i-\\zeta_p^j)=u(1-\\zeta_p)\\] with $u$ a unit in $\\ZZ[\\zeta_p]$. From this it follows that the ideals \\[(x+y),(x+\\zeta_py),(x+\\zeta_p^2y),\\dots,(x+\\zeta_p^{p-1}y)\\] are pairwise coprime.",
+   "proof": "Lemma \\ref{lemma:zeta_pow_sub_eq_unit_zeta_sub_one} gives that $u$ is a unit. So all that needs to be proved is that the ideals are coprime. Assume not, then for some $i \\neq j$ we have some prime ideal $\\gothp$ dividing by $(x+y\\zeta_p^i)$ and $(x+y\\zeta_p^j)$. It must then also divide their sum and their difference, so we must have $\\gothp | (1-\\zeta_p)$ or $\\gothp | y$. Similarly, $\\gothp$ divides $\\zeta_p^j(x+y\\zeta_p^i)-\\zeta_p^i(x+y\\zeta_p^j)$ so $\\gothp$ divides $x$ or $(1-\\zeta_p)$. We can't have $\\gothp$ dividing $x,y$ since they are coprime, therefore $\\gothp |(1-\\zeta_p)$. We know that since $(1-\\zeta_p)$ has norm $p$ it must be a prime ideal, so $\\gothp=(1-\\zeta_p)$. Now, note that $x+y \\equiv x+y\\zeta_p^i \\equiv 0 \\mod \\gothp$. But since $x,y \\in \\ZZ$ this means we would have $x+y \\equiv 0 \\pmod p$, which implies $z^p \\equiv 0 \\pmod p$ which contradicts our assumptions.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:exists_int_sub_pow_prime_dvd": {
+   "title": "lem:exists_int_sub_pow_prime_dvd",
+   "statement": "Let $p$ be an prime number, $\\zeta_p$ a $p$-th root of unity and $\\a \\in \\ZZ[\\zeta_p]$. Then $\\a^p$ is congruent to an integer modulo $p$.",
+   "proof": "Just use $(x+y)^p \\equiv x^p + y^p \\pmod p$ and that $\\zeta_p$ is a $p$-th root of unity.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:dvd_coeff_cycl_integer": {
+   "title": "lem:dvd_coeff_cycl_integer",
+   "statement": "Let $p$ be an prime number, $\\zeta_p$ a $p$-th root of unity and $ \\a \\in \\ZZ[\\zeta_p]$ with $\\a=\\sum_i a_i \\zeta_p^i$. Let us suppose that there is $i$ such that $a_i = 0$. If $n$ is an integer that divides $\\a$ in $\\ZZ[\\zeta_p]$, then $n$ divides each $a_i$.",
+   "proof": "Looking at $\\a=a_0+a_1\\zeta_p+\\cdots+a_{p-1}\\zeta_p^{p-1}$, if one of the $a_i$'s is zero and $\\a/n \\in \\ZZ[\\zeta_p]$, then $\\a/n=\\sum_i a_i/n \\zeta_p^i$. Now, as $\\a/n \\in \\ZZ[\\zeta_p]$, pick the basis of $\\ZZ[\\zeta_p]$ which does not contain $\\zeta_p$ (which is possible as any subset of $\\{1,\\zeta_p,\\dots,\\zeta_p^{p-1}\\}$ with $p-1$ elements forms a basis of $\\ZZ[\\zeta_p]$.). Then $\\a=\\sum_i b_i \\zeta_p^i$ where $b_i \\in \\ZZ$. Therefore comparing coefficients, we get the result.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:exists_int_sum_eq_zero": {
+   "title": "lem:exists_int_sum_eq_zero",
+   "statement": "Let $p \\geq 3$ be an prime number, $\\zeta_p$ a $p$-th root of unity and $ \\a \\in \\ZZ[\\zeta_p]$. Let $x$ and $y$ be integers such that $x+y\\zeta_p^i=u \\a^p$ with $u \\in \\ZZ[\\zeta_p]^\\times$ and $\\a \\in \\ZZ[\\zeta_p]$. Then there is an integer $k$ such that \\[x+y\\zeta_p^i-\\zeta_p^{2k}x-\\zeta_p^{2k-i}y \\equiv 0 \\pmod p.\\]",
+   "proof": "Using lemma \\ref{lemma:unit_lemma} we have $(x+y\\zeta_p^i) =\\beta \\zeta_p^k \\a^p$ which is congruent modulo $p$ to $\\beta \\zeta_p^k a \\pmod p$ for some integer $a$ by \\ref{lem:exists_int_sub_pow_prime_dvd}. Now, if we consider the complex conjugate we have $\\ov{(x+y\\zeta_p^i)  }\\equiv \\beta \\zeta_p^{-k}a \\pmod p$. Looking at $(x+y\\zeta_p^i)-\\zeta_p^{2k}\\ov{(x+y\\zeta_p^i)  }$ then gives the result.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lemma:may_assume_coprime": {
+   "title": "lemma:may_assume_coprime",
+   "statement": "Let $p \\geq 3$ be an prime number, $\\zeta_p$ a $p$-th root of unity and $K=\\QQ(\\zeta_p)$.  Assume that we have $x,y,z \\in \\ZZ$ with $\\gcd(xyz,p)=1$ and such that \\[x^p+y^p=z^p.\\]\n\nThis is the so called \"case I\". To prove Fermat's last theorem, we may assume that:\n\\begin{itemize}\n\\item $p \\geq 5$;\n\\item $x,y,z$ are pairwise coprime;\n\\item $x \\not \\equiv y \\mod p$.\n\\end{itemize}",
+   "proof": "The first part is easy.\n\nReducing modulo $p$, using Fermat's little theorem, you get that if $x \\equiv y \\equiv -z \\pmod p$ then $3z \\equiv 0 \\pmod p$. But since $p >3$ this means $p |z$ but this contradicts $\\gcd(xyz,p)=1$. Now, if $x \\equiv y \\pmod p$ then  $x \\not \\equiv -z \\pmod p$ we can relabel $y,z$ so that wlog $x \\not \\equiv y$ (this uses that $p$ is odd).",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "defn:is_regular_number": {
+   "title": "defn:is_regular_number",
+   "statement": "A prime number $p$ is called regular if it does not divide the class number of $\\QQ(\\zeta_p)$.",
+   "proof": "",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "theorem:FLT_case_one": {
+   "title": "theorem:FLT_case_one",
+   "statement": "Let $p$ be an odd regular prime. Then \\[x^p+y^p=z^p\\] has no solutions with $x,y,z \\in \\ZZ$ and $\\gcd(xyz,p)=1$.",
+   "proof": "For $p=3$ use the standard elementary arguments, so assume $p \\geq 5$.\n\nFirst thing is to note that if $x^p+y^p=z^p$ then \\[z^p=(x+y)(x+\\zeta_py)\\cdots(x+y\\zeta_p^{p-1})\\] as ideals. Then since by \\ref{lem:flt_ideals_coprime} we know the ideals are coprime, then by lemma \\ref{lemma:ideals_mult_to_power} we have that each $(x+y\\zeta_p^i)=\\gotha^p$, for $\\gotha$ some ideal. Note that, $[\\gotha^p]=1$ in the class group. Now, since $p$ does not divide the size of the class group we have that $[\\gotha]=1$ in the class group, so its principal. So we have $x+y\\zeta_p^i=u_i\\a_i^p$ with $u_i$ a unit. So by \\ref{lem:exists_int_sum_eq_zero} we have some $k$ such that $x+y\\zeta_p-\\zeta_p^{2k}x-\\zeta_p^{2k-1}y \\equiv 0 \\pmod p$. If $1,\\zeta_p,\\zeta_p^{2k},\\zeta_p^{2k-1}$ are distinct, then \\ref{lem:dvd_coeff_cycl_integer} says that (since $p \\geq 5$) $p$  divides $x,y$, contrary to our assumption. So they cannot be distinct, but checking each case leads to a contradiction, therefore there cannot be any such solutions.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "thm:Kummers_lemma": {
+   "title": "thm:Kummers_lemma",
+   "statement": "Let $p$ be a regular prime and let $u \\in \\ZZ[\\zeta_p]^\\times$. If $u \\equiv a \\mod p$ for some $a \\in \\ZZ$, then there exists $v \\in \\ZZ[\\zeta_p]^\\times$ such that $u=v^p$.",
+   "proof": "See the Lean proof.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:gen_dvd_by_frak_p": {
+   "title": "lem:gen_dvd_by_frak_p",
+   "statement": "Let $p$ be a regular odd prime, $x,y,z,\\epsilon \\in \\ZZ[\\zeta_p]$, $\\epsilon$ a unit, and $n \\in \\ZZ_{\\geq 1}$. Assume $x,y,z$ are coprime to $(1-\\zeta_p)$ and that $x^p+y^p+\\epsilon(1-\\zeta_p)^{pn}z^p=0$. Then each of $(x+\\zeta_p^i y)$ is divisible by $(1-\\zeta_p)$ and there is a unique $i_0$ such that $(x+\\zeta_p^{i_0})$ is divisible by $(1-\\zeta_p)^2$.",
+   "proof": "By our assumptions we have the following equality of ideals in  $\\ZZ[\\zeta_p]$: \\[ \\prod_{k=0}^{p-1} (x+\\zeta_p^ky) = \\mathfrak{p}^{pm}\\mathfrak{a}^p,  \\] where $\\mathfrak{a}=(z)$, $\\mathfrak{p}=(1-\\zeta_p)$ (which is prime) and $m=n(p-1)$. Now as $mp \\geq p$ we must have that at least one of the terms on the lhs is divisible by $\\mathfrak{p}$.\n\nNote that since \\[x+\\zeta_p^iy= x+\\zeta_p^ky - \\zeta_p^k(1-\\zeta_p^{i-k})y\\] it follows every  $x+\\zeta_p^k$ is divisible by $\\mathfrak{p}$ for $0 \\le k \\le p-1$. This proves the first claim.\n\nFor the second claim, we begin by observing that if $x+\\zeta_p^ky \\equiv x + \\zeta_p^i y \\mod \\mathfrak{p}^2$ (for $0 \\leq k < i \\leq p-1$) then $\\zeta_p^ky(1-\\zeta_p^{i-k}) \\equiv 0 \\mod \\mathfrak{p}^2$ which cannot happen as $y$ is coprime to $\\mathfrak{p}$. Therefore since, for $0 \\leq k \\leq p-1$, $x+\\zeta_p^ky$ are all distinct modulo $\\mathfrak{p}^2$ we must have that $\\frac{x+\\zeta_p^k}{1-\\zeta_p}$ are non-congruent modulo $\\mathfrak{p}$. The second claim now follows by noting that (since $N(\\mathfrak{p})=p$), the numbers $\\frac{x+\\zeta_p^k}{1-\\zeta_p}$ form a complete set of residues modulo $\\mathfrak{p}$, so one must be divisible by $\\mathfrak{p}$.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:gen_ideal_coprimality": {
+   "title": "lem:gen_ideal_coprimality",
+   "statement": "Let $p$ be a regular odd prime, $x,y,z,\\epsilon \\in \\ZZ[\\zeta_p]$, $\\epsilon$ a unit, and $n \\in \\ZZ_{\\geq 1}$. Assume $x,y,z$ are coprime to $(1-\\zeta_p)$,  $x^p+y^p+\\epsilon(1-\\zeta_p)^{pn}z^p=0$ and $x+y$ is divisible by $\\mathfrak{p}^2$ and $x+ \\zeta_p^ky$ is only divisible by $\\mathfrak{p}=(1-\\zeta_p)$ (for $0 < k \\leq p-1$).\nLet $\\mathfrak{m}= \\mathrm{gcd}((x),(y))$. Then:\n\\begin{enumerate}\n\\item We can write \t\\[(x+y)=\\mathfrak{p}^{p(m-1)+1}\\mathfrak{m}\\mathfrak{c}_0\\] and \\[ (x+\\zeta_p^k y)=\\mathfrak{p}\\mathfrak{m}\\mathfrak{c}_k \\] (for $0 < k \\leq p-1$) where $m=n(p-1)$ and with $\\mathfrak{c}_i$ pairwise coprime.\n\\item Each $\\mathfrak{c}_k=\\mathfrak{a}_k^p$ and $\\mathfrak{a}_k\\mathfrak{a}_0^{-1}$ is principal (as a fractional ideal).\n\\end{enumerate}",
+   "proof": "",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "thm:gen_flt_eqn": {
+   "title": "thm:gen_flt_eqn",
+   "statement": "Let $p$ be a regular odd prime, $\\epsilon \\in \\ZZ[\\zeta_p]^\\times$ and $n \\in \\ZZ_{\\geq 1}$. Then the equation $x^p+y^p+\\epsilon(1-\\zeta_p)^{pn}z^p=0$ has no solutions with $x,y,z \\in \\ZZ[\\zeta_p]$, all non-zero and $xyz$ coprime to $(1-\\zeta_p)$.",
+   "proof": "",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "theorem:FLT_case_two": {
+   "title": "theorem:FLT_case_two",
+   "statement": "Let $p$ be an odd regular prime. Then \\[x^p+y^p=z^p\\] has no solutions with $x,y,z \\in \\ZZ$ and $p | xyz$.",
+   "proof": "See the Lean proof.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "FLT_regular": {
+   "title": "FLT_regular",
+   "statement": "Let $p$ be an odd regular prime.  Then \\[x^p+y^p=z^p\\] has no solutions with $x,y,z \\in \\ZZ$ and $xyz \\ne 0$.",
+   "proof": "See the Lean proof.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:exists_alg_int": {
+   "title": "lem:exists_alg_int",
+   "statement": "Let $K$ be a number fields and $\\a \\in K$. Then there exists a $n \\in \\ZZ\\backslash\\{0\\}$ such that $n \\a$ is an algebraic integer.",
+   "proof": "See mathlib.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "Hilbert90": {
+   "title": "Hilbert 90",
+   "statement": "Let $K/F$ be a Galois extension of number fields whose Galois group $\\Gal(K/F)$ is cyclic with generator $\\sigma$. If $\\a \\in K$ is such that $N_{K/F}(\\a)=1$, then \\[ \\a =\\beta/ \\sigma(\\beta)\\] for some $\\beta \\in \\OO_K$.",
+   "proof": "Pick some $\\gamma \\in K$ and consider \\[\\beta=\\gamma \\a+ \\sigma(\\gamma)\\a \\sigma(\\a)+\\cdots+\\sigma^{n-1}(\\gamma)\\a \\sigma(\\a)\\cdots \\sigma^{n-1}(\\a),\\] where $[K/F]=n$. Since the norm $\\a$ is $1$ then we have $\\a \\sigma(\\a)\\cdots \\sigma^{n-1}(\\a)=1$ from which one verifies that $\\a \\sigma(\\beta)=\\beta$. This also uses that since we know that Galois group is cyclic, all the embeddings are given by $\\sigma^i$. Note that $ \\a+ \\sigma\\a \\sigma(\\a)+\\cdots+\\sigma^{n-1}\\a \\sigma(\\a)\\cdots \\sigma^{n-1}(\\a)$ is a linear combination of the embeddings $\\sigma^i$. Now, using \\ref{lem:lin_indep_iff_disc_ne_zero} we can check that they must be linearly independent. Therefore, it is possible to find a $\\gamma$ such that $\\beta \\neq 0$. Putting everything together we have found $\\a=\\beta/\\sigma(\\beta)$. Using \\ref{lem:exists_alg_int} we see that its possible to make sure $\\beta \\in \\OO_K$ as required.",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  },
+  "lem:Hilbert92": {
+   "title": "Hilbert 92",
+   "statement": "Let $K/F$ be a Galois extension of $F=\\QQ(\\zeta_p)$ with  Galois group $\\Gal(K/F)$ cyclic with generator $\\sigma$. Then there exists a unit $\\eta \\in \\OO_K$ such that $N_{K/F}(\\eta)=1$ but does not have the form $\\epsilon/\\sigma(\\epsilon)$ for any unit $\\e \\in \\OO_K$.",
+   "proof": "This is Hilbert theorem 92 (\\cite{Hilbert}), also Lemma 33 of Swinnerton-Dyer's book (\\cite{SD}).",
+   "used_sources": [
+    "blueprint"
+   ],
+   "_given": true
+  }
+ },
+ "checks": {
+  "lemma:alt_definition_of_norm": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bd58f752b8e6cd7b"
+  },
+  "lemma:alt_definition_of_trace": {
+   "verdict": "match",
+   "note": "",
+   "_src": "cfa050cb53b43297"
+  },
+  "defn_of_disc": {
+   "verdict": "match",
+   "note": "",
+   "_src": "73709c76e34c4067"
+  },
+  "lem:lin_indep_iff_disc_ne_zero": {
+   "verdict": "mismatch",
+   "note": "Lean requires L/K to be separable (and finite, via the basis); the blueprint states it for an arbitrary field extension, where it fails for inseparable extensions (the trace form is then zero).",
+   "_src": "fbc9566873334b97"
+  },
+  "lem:disc_change_of_basis": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bfb3902b2f68e3bd"
+  },
+  "lemma:disc_via_embs": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6d427645084587c9"
+  },
+  "lemma:disc_of_prim_elt_basis": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f06c76ccaade23e4"
+  },
+  "lemma:num_field_disc_in_terms_of_norm": {
+   "verdict": "match",
+   "note": "",
+   "_src": "ec95c7a8be495987"
+  },
+  "lemma:norm_of_alg_int_is_int": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d30274685aca0039"
+  },
+  "lemma:trace_of_alg_int_is_int": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9c9ac9e666225b5a"
+  },
+  "lemma:int_basis_int_disc": {
+   "verdict": "match",
+   "note": "",
+   "_src": "36dcd28d4fa9e4ed"
+  },
+  "lemma:disc_int_basis": {
+   "verdict": "match",
+   "note": "",
+   "_src": "7178ab6402048524"
+  },
+  "lemma:eis_crit_and_alg_ints": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f237b3e0bdcfbacf"
+  },
+  "lemma:cyclo_poly_deg": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b122583bae9b21d9"
+  },
+  "lemma:cyclo_poly_irr": {
+   "verdict": "match",
+   "note": "",
+   "_src": "cb305fa82b4d58c7"
+  },
+  "lem:discr_of_cyclo": {
+   "verdict": "mismatch",
+   "note": "The Lean theorem only computes the discriminant of the power basis of zeta-1 (for p^k, giving (-1)^((p-1)/2) p^(p-2) at k=1); the blueprint additionally asserts the value for the basis {1, zeta, ..., zeta^(p-2)}, which this declaration does not state.",
+   "_src": "4c539602fa5c02f9"
+  },
+  "theorem:ring_of_ints_of_cyclo": {
+   "verdict": "match",
+   "note": "",
+   "_src": "ef955fdad6448aef"
+  },
+  "lem:roots_of_unity_in_cyclo": {
+   "verdict": "match",
+   "note": "",
+   "_src": "162a93d91c67b33b"
+  },
+  "lem:flt_ideals_coprime": {
+   "verdict": "mismatch",
+   "note": "The Lean theorem also assumes x^p+y^p=z^p and p does not divide xyz (case I), which the blueprint omits; without them the claim is false (e.g. if p | x+y, then 1-zeta_p divides both x+y and x+zeta_p y). The blueprint's unit claim (zeta^i - zeta^j = u(1-zeta)) is not part of this declaration.",
+   "_src": "8bc5d78c9fec8c43"
+  },
+  "lem:exists_int_sub_pow_prime_dvd": {
+   "verdict": "match",
+   "note": "",
+   "_src": "706dc7167682d7ce"
+  },
+  "lem:dvd_coeff_cycl_integer": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9170ef41b2560fe9"
+  },
+  "lem:exists_int_sum_eq_zero": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d2209de0036bd678"
+  },
+  "lemma:may_assume_coprime": {
+   "verdict": "match",
+   "note": "",
+   "_src": "67c9de334e5f24cb"
+  },
+  "defn:is_regular_number": {
+   "verdict": "match",
+   "note": "",
+   "_src": "23ea2d79b47eb7fb"
+  },
+  "theorem:FLT_case_one": {
+   "verdict": "match",
+   "note": "",
+   "_src": "08dbfdaff59d426c"
+  },
+  "thm:Kummers_lemma": {
+   "verdict": "mismatch",
+   "note": "The Lean theorem includes the hypothesis p != 2 (hp, via include), which the blueprint omits; for p=2 (a regular prime) the informal claim fails, since -1 is congruent to 1 mod 2 but is not a square of a unit in Z.",
+   "_src": "8f075ebf1096d38c"
+  },
+  "theorem:FLT_case_two": {
+   "verdict": "mismatch",
+   "note": "Lean assumes abc != 0 and gcd(a,b,c)=1, which the blueprint omits; as written the informal claim is false because trivial solutions such as (0,1,1) have p | xyz.",
+   "_src": "042e40e6bd1bb55b"
+  },
+  "FLT_regular": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f5bf94dfcfca381c"
+  },
+  "lem:Hilbert92": {
+   "verdict": "mismatch",
+   "note": "The Lean lemma requires [K:k] to be an odd prime (hKL, hpodd), which the blueprint omits: it claims the result for any cyclic extension of Q(zeta_p). Lean is more general in the base field (any number field k), but the degree hypothesis is missing from the informal text.",
+   "_src": "070ea6a0b9902601"
+  }
+ },
+ "chapters": {}
+}

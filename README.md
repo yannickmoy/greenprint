@@ -96,6 +96,24 @@ What greenprint does with it:
 - **Back-checks every statement.** A second call, which sees only the Lean statement and the informal one, says whether they match. The verdict goes into the blueprint.
 - **Writes leanblueprint LaTeX** (`web.tex`, `content.tex`, one file per chapter), with `\lean`, `\leanok` and `\uses`, an introduction for each chapter, and two macros greenprint reads: `\provenance{...}` on each node (the sources its text came from, the back-check verdict, and any verification evidence the skeleton records), shown on its card as "Written from", and `\blueprintnotice{...}`, shown at the top of the page, which says that the blueprint is machine-written.
 
+### Checking an existing blueprint against its code
+
+`greenprint skeleton --from-blueprint` takes the nodes from an existing blueprint (leanblueprint LaTeX, a published leanblueprint site or a Verso site), so that `greenprint blueprint` can check it against the code:
+
+```sh
+greenprint skeleton path/to/project --from-blueprint blueprint/src/web.tex -o skeleton.json
+greenprint blueprint skeleton.json --analyse-only      # no model
+greenprint blueprint skeleton.json                     # also checks every statement with a model
+```
+
+Each `\lean{...}` name is looked up in the project and in the packages under `.lake/packages`, by reading their source; no build is needed. The analysis then reports:
+- names that are not in the code, such as Lean 3 names left over from a port;
+- `\leanok` or `\mathlibok` claims that the code does not support: a missing declaration, or `sorry` in its text;
+- results the code proves that the blueprint does not mark;
+- `\uses` that the code does not show, and dependencies the code shows that the blueprint lacks.
+
+Without `--analyse-only`, a model also gives a verdict on every informal statement against its Lean statement. `examples/flt-regular/check/` does this for flt-regular's blueprint.
+
 ### When the proof already has a blueprint in another format
 
 Some projects come with a blueprint that greenprint can't read directly: a web page of their own, a PDF, a paper with a table of Lean names. A short script can still turn it into a skeleton, and greenprint then uses as much of it as possible:

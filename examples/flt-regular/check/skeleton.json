@@ -1,0 +1,1212 @@
+{
+ "schema": "greenprint-skeleton/1",
+ "title": "Fermat's Last Theorem for regular primes",
+ "home": "https://leanprover-community.github.io/flt-regular/",
+ "graph": "authors",
+ "from_blueprint": true,
+ "notice": "",
+ "lean": {
+  "root": "../../../../flt-regular",
+  "repo_url": "https://github.com/leanprover-community/flt-regular",
+  "commit": "8c3c5a908a632759f3a72f76f5e5ec1249e3db0d"
+ },
+ "sources": [
+  {
+   "id": "blueprint",
+   "title": "the project's blueprint",
+   "authority": "author",
+   "licence": "",
+   "reuse": "quote"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "discriminants-of-number-fields",
+   "title": "Discriminants of number fields",
+   "title_tex": "Discriminants of number fields",
+   "intro": ""
+  },
+  {
+   "id": "cyclotomic-fields",
+   "title": "Cyclotomic fields",
+   "title_tex": "Cyclotomic fields",
+   "intro": ""
+  },
+  {
+   "id": "fermat-s-last-theorem-for-regular-primes",
+   "title": "Fermat's Last Theorem for regular primes",
+   "title_tex": "Fermat's Last Theorem for regular primes",
+   "intro": ""
+  },
+  {
+   "id": "kummer-s-lemma",
+   "title": "Kummer's Lemma",
+   "title_tex": "Kummer's Lemma",
+   "intro": ""
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lemma:alt_definition_of_norm",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K$ be a number field, $\\a \\in K$ and let $\\sigma_i$ be the embeddings of $K$ into $\\CC$. Then \\[N_{K/\\QQ}(\\a)=\\prod_i \\sigma_i(\\a)  \\].",
+    "proof": "The proof is standard."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Algebra.norm_eq_prod_embeddings",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Norm/Transitivity.lean",
+   "line": 264,
+   "end": 271,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:alt_definition_of_trace",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K$ be a number field, $\\a \\in K$ and let $\\sigma_i$ be the embeddings of $K$ into $\\CC$. Then \\[\\Tr_{K/\\QQ}(\\a) =\\sum_i \\sigma_i(\\a). \\]",
+    "proof": "The proof is standard."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "trace_eq_sum_embeddings",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Trace/Basic.lean",
+   "line": 252,
+   "end": 261,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "defn_of_disc",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "definition",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $A,K$ be commutative rings with $K$ and $A$-algebra. let $B=\\{b_1,\\dots,b_n\\}$ be a set of elements in $K$. The discriminant of $B$ is defined as \\[\\Delta(B)=  \\det \\left (\\begin{matrix} \\Tr_{K/A}(b_1b_1) &\\cdots& \\Tr_{K/A}(b_1b_n)\\\\ \\vdots & & \\vdots \\\\  \\Tr_{K/A}(b_nb_1) &\\cdots& \\Tr_{K/A}(b_nb_n)\n\\end{matrix} \\right ).\\]",
+    "proof": ""
+   },
+   "claims": {
+    "statement": true,
+    "proof": false,
+    "mathlib": false
+   },
+   "decl": "Algebra.discr",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Discriminant.lean",
+   "line": 68,
+   "end": 69,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lem:lin_indep_iff_disc_ne_zero",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $L/K$ be an extension of fields and let $B=\\{b_1,\\dots,b_n\\}$ be a $K$-basis of $L$. Then $\\Delta(B) \\neq 0$.",
+    "proof": "The proof is standard."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Algebra.discr_not_zero_of_basis",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Discriminant.lean",
+   "line": 128,
+   "end": 131,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lem:disc_change_of_basis",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K$ be a number field and $B,B'$ bases for $K/\\QQ$. If $P$ denotes the change of basis matrix, then \\[\\Delta(B)=\\det(P)^2 \\Delta(B').\\]",
+    "proof": "The proof is standard."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Algebra.discr_of_matrix_mulVec",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Discriminant.lean",
+   "line": 114,
+   "end": 117,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:disc_via_embs",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K$ be a number field with basis $B=\\{b_1,\\dots,b_n\\}$ and let $\\sigma_1,\\dots,\\sigma_n$ be the embeddings of $K$ into $\\CC$. Now let $M$ be the matrix  \\[\\left (\\begin{matrix} \\sigma_1(b_1) &\\cdots& \\sigma_1(b_n)\\\\ \\vdots & & \\vdots \\\\  \\sigma_n(b_1) &\\cdots& \\sigma_n(b_n)\n\\end{matrix} \\right ).\\] Then \\[\\Delta(B)=\\det(M)^2.\\]",
+    "proof": "By Lemma \\ref{lemma:alt_definition_of_trace} we know that  $\\Tr_{K/\\QQ}(b_i b_j)= \\sum_k \\sigma_k(b_i)\\sigma_k(b_j)$ which is the same as the $(i,j)$ entry of $M^t M$. Therefore \\[\\det(T_B)=\\det(M^t M)=\\det(M)^2.\\]"
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Discriminant.lean",
+   "line": 144,
+   "end": 148,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:disc_of_prim_elt_basis",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K$ be a number field and $B=\\{1,\\a,\\a^2,\\dots,\\a^{n-1}\\}$ for some $\\a \\in K$. Then \\[\\Delta(B)=\\prod_{i < j} (\\sigma_i(\\a)-\\sigma_j(\\a))^2\\] where $\\sigma_i$ are the embeddings of $K $ into $\\CC$. Here $\\Delta(B)$ denotes the discriminant.",
+    "proof": "First we recall a classical linear algebra result relating to the Vandermonde matrix, which states that  \\[\\det \\left (\\begin{matrix} 1 & x_1& x_1^2&\\cdots&x_1^{n-1} \\\\ \\vdots & & & \\vdots \\\\   1 & x_n& x_n^2&\\cdots&x_n^{n-1}\n\\end{matrix} \\right ) =\\prod_{i<j} (x_i-x_j).\\] Combining this with Lemma \\ref{lemma:disc_via_embs} gives the result."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Algebra.discr_powerBasis_eq_prod",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Discriminant.lean",
+   "line": 151,
+   "end": 157,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:diff_of_irr_pol",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $f$ be a monic irreducible polynomial over a number field $K$ and let $\\a$ be one of its roots in $\\CC$. Then \\[f'(\\a)=\\prod_{\\beta \\neq \\a} (\\a-\\beta),  \\] where the product is over the roots of $f$ different from $\\a$.",
+    "proof": "We first write $f(x)=(x-\\a)g(x)$ which we can do (over $\\CC$) as $\\a$ is a root of $f$, where now $g(x)=\\prod_{\\beta \\neq \\a} (x-\\beta)$. Differentiating we get \\[f'(x)=g(x)+(x-\\a)g'(x).\\] If we now evaluate at $\\a$ we get the result."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Polynomial.aeval_root_derivative_of_splits"
+  },
+  {
+   "id": "lemma:num_field_disc_in_terms_of_norm",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K=\\QQ(\\a)$ be a number field with $n=[K:\\QQ]$ and let $B=\\{1,\\a,\\a^2,\\dots,\\a^{n-1}\\}$. Then \\[\\Delta(B)=(-1)^{\\frac{n(n-1)}{2}}N_{K/\\QQ}(m_\\a'(\\a))\\] where $m_\\a'$ is the derivative of $m_\\a(x)$ (which we recall denotes the minimal polynomial of $\\a$).",
+    "proof": "By Lemma \\ref{lemma:disc_of_prim_elt_basis} we have $\\Delta(B)=\\prod_{i < j}(\\a_i-\\a_j)^2$ where $\\a_k:=\\sigma_k(\\a)$. Next, we note that the number of terms in this product is $1+2+\\cdots+(n-1)=\\frac{n(n-1)}{2}$. So if we write each term as $(\\a_i-\\a_j)^2=-(\\a_i-\\a_j)(\\a_j-\\a_i)$ we get \\[\\Delta(B)=(-1)^{\\frac{n(n-1)}{2}}\\prod_{i=1}^n \\prod_{i \\neq j} (\\a_i-\\a_j). \\]\n\nNow, by lemmas \\ref{lemma:diff_of_irr_pol} and \\ref{lemma:alt_definition_of_norm} we see that \\[N_{K/\\QQ}(m_\\a'(\\a))=\\prod_{i=1}^n m_\\a'(\\a_i)=\\prod_{i=1}^n \\prod_{i \\neq j} (\\a_i-\\a_j),\\] which gives the result."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Algebra.discr_powerBasis_eq_norm",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Discriminant.lean",
+   "line": 200,
+   "end": 239,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:norm_of_alg_int_is_int",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "If $K$ is a number field and $\\a \\in \\OO_K$ then $N_{K/\\QQ}(\\a)$ is in $\\ZZ$.",
+    "proof": "The proof is standard."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Algebra.isIntegral_norm",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Norm/Transitivity.lean",
+   "line": 214,
+   "end": 228,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:trace_of_alg_int_is_int",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "If $K$ is a number field and $\\a \\in \\OO_K$ then $\\Tr_{K/\\QQ}(\\a)$ is in $\\ZZ$.",
+    "proof": "The proof is standard."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Algebra.isIntegral_trace",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Trace/Basic.lean",
+   "line": 162,
+   "end": 172,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:int_basis_int_disc",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K$ be a number field and $B=\\{b_1,\\dots,b_n\\}$ be elements in $\\OO_K$, then $\\Delta(B) \\in \\ZZ$.",
+    "proof": "Immediate by \\ref{lemma:trace_of_alg_int_is_int}."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Algebra.discr_isIntegral",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Discriminant.lean",
+   "line": 247,
+   "end": 249,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:disc_int_basis",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K = \\QQ(\\alpha)$ be a number field, where $\\alpha$ is an algebraic integer. Let $B = \\{1, \\alpha, \\ldots, \\alpha^{[K : \\QQ] - 1} \\}$ be the basis given by $\\alpha$ and let $x \\in \\mathcal{O}_K$. Then $\\Delta(B)x \\in \\ZZ[\\alpha]$.",
+    "proof": "See the Lean proof."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Algebra.discr_mul_isIntegral_mem_adjoin",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Discriminant.lean",
+   "line": 255,
+   "end": 289,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:eis_crit_and_alg_ints",
+   "chapter": "discriminants-of-number-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K = \\QQ(\\alpha)$ be a number field, where $\\alpha$ is an algebraic integer with minimal polynomial that is Eisenstein at $p$. Let $x \\in \\mathcal{O}_K$ such that $p^n x \\in \\ZZ[\\alpha]$ for some $n$. Then $x \\in \\ZZ[\\alpha]$.",
+    "proof": "See the Lean proof."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "mem_adjoin_of_smul_prime_pow_smul_of_minpoly_isEisensteinAt",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Polynomial/Eisenstein/IsIntegral.lean",
+   "line": 365,
+   "end": 374,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:cyclo_poly_deg",
+   "chapter": "cyclotomic-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "For $n$ any integer, $\\Phi_n$ (the $n$-th cyclotomic polynomial) is a polynomial of degree $\\varphi(n)$ (where $\\varphi$ is Euler's Totient function).",
+    "proof": "The proof is classical."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Polynomial.degree_cyclotomic",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Polynomial/Cyclotomic/Basic.lean",
+   "line": 305,
+   "end": 314,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:cyclo_poly_irr",
+   "chapter": "cyclotomic-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "For $n$ any integer, $\\Phi_n$ (the $n$-th cyclotomic polynomial) is an irreducible polynomial .",
+    "proof": "The proof is classical."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Polynomial.cyclotomic.irreducible",
+   "file": ".lake/packages/mathlib/Mathlib/RingTheory/Polynomial/Cyclotomic/Roots.lean",
+   "line": 184,
+   "end": 187,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lem:discr_of_cyclo",
+   "chapter": "cyclotomic-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $\\zeta_p$ be a $p$-th root of unity for $p$ an odd prime, let $\\lam_p=1-\\zeta_p$ and $K=\\QQ(\\zeta_p)$. Then \\[\\Delta(\\{1,\\zeta_p,\\dots,\\zeta_p^{p-2}\\})=\\Delta(\\{1,\\lam_p,\\dots,\\lam_p^{p-2}\\})=(-1)^{\\frac{(p-1)}{2}}p^{p-2}.\\]",
+    "proof": "First note $[K:\\QQ]=p-1$.\n\nSince $\\zeta_p=1-\\lam_p$ we at once get $\\ZZ[\\zeta_p]=\\ZZ[\\lam_p]$ (just do double inclusion). Next, let $\\a_i=\\sigma_i(\\zeta_p)$ denote the conjugates of $\\zeta_p$, which is the same as the image of $\\zeta_p$ under one of the embeddings $\\sigma_i: \\QQ(\\zeta_p) \\to \\CC$. Now  by Proposition \\ref{lemma:disc_of_prim_elt_basis} we have \\begin{align*}\\Delta(\\{1,\\zeta_p,\\dots,\\zeta_p^{p-2}\\})=\\prod_{i < j}  (\\a_i-\\a_j)^2 &=\\prod_{i < j}  ((1-\\a_i)-(1-\\a_j))^2\\\\&=\\Delta(\\{1,\\lam_p,\\dots,\\lam_p^{p-2}\\})\\end{align*}\n\nNow, by Proposition \\ref{lemma:num_field_disc_in_terms_of_norm}, we have \\[\\Delta(\\{1,\\zeta_p,\\cdots,\\zeta_p^{p-2}\\})=(-1)^{\\frac{(p-1)(p-2)}{2}}N_{K/\\QQ}(\\Phi_p'(\\zeta_p)  )\\]\nSince $p$ is odd $(-1)^{\\frac{(p-1)(p-2)}{2}}=(-1)^{\\frac{(p-1)}{2}}$. Next, we see that \\[\\Phi_p'(x)=\\frac{px^{p-1}(x-1)-(x^p-1)}{(x-1)^2}\\] therefore \\[\\Phi_p'(\\zeta_p)=-\\frac{p\\zeta_p^{p-1}}{\\lam_p}.\\]\n\nLastly, note that $N_{K/\\QQ}(\\zeta_p)=1$, since this is the constant term in its minimal polynomial. Similarly, we see $N_{K/\\QQ}(\\lam_p)=p$. Putting this all together, we get \\[N_{K/\\QQ}(\\Phi_p'(\\zeta_p)  )=\\frac{N_{K/\\QQ}(p)N_{K\\QQ}(\\zeta_p)^{p-1}}{N_{K/\\QQ}(-\\lam_p)}=(-1)^{p-1}p^{p-2}=p^{p-2}\\]"
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "IsCyclotomicExtension.Rat.discr_prime_pow'",
+   "file": ".lake/packages/mathlib/Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.lean",
+   "line": 64,
+   "end": 68,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "theorem:ring_of_ints_of_cyclo",
+   "chapter": "cyclotomic-fields",
+   "kind": "theorem",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $\\zeta_p$ be a $p$-th root of unity for $p$ an odd prime, let $\\lam_p=1-\\zeta_p$ and $K=\\QQ(\\zeta_p)$. Then $\\OO_K=\\ZZ[\\zeta_p]=\\ZZ[\\lam_p]$.",
+    "proof": "We need to prove is that $\\OO_K=\\ZZ[\\zeta_p]$. The inclusion $\\ZZ[\\zeta_p] \\subseteq \\OO_K$ is obvious. Let now $x \\in \\OO_K$. By Lemma \\ref{lemma:disc_int_basis} and Proposition \\ref{lem:discr_of_cyclo}, there is $k \\in \\NN$ such that $p^k x \\in \\ZZ[\\zeta_p]$. We conclude by Lemma \\ref{lemma:eis_crit_and_alg_ints}."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow",
+   "file": ".lake/packages/mathlib/Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.lean",
+   "line": 81,
+   "end": 124,
+   "package": "mathlib",
+   "mathlib": true
+  },
+  {
+   "id": "lemma:alg_int_abs_val_one",
+   "chapter": "cyclotomic-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $\\a$ be an algebraic integer all of whose conjugates have absolute value one. Then $\\a$ is a root of unity.",
+    "proof": "Lemma 1.6 of \\cite{washington}."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "mem_roots_of_unity_of_abs_eq_one"
+  },
+  {
+   "id": "lem:roots_of_unity_in_cyclo",
+   "chapter": "cyclotomic-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be a prime, $K=\\QQ(\\zeta_p)$ $\\a \\in K$ such that there exists $n \\in \\NN$ such that $\\a^n=1$, then $\\a =\\pm \\zeta_p^k$ for some $k$.",
+    "proof": "If $n$ is different to $p$ then $K$ contains a $2pn$-th root of unity. Therefore $\\QQ(\\zeta_{2pn}) \\subset K$, but this cannot happen as $[K : \\QQ]=p-1$ and $[\\QQ(\\zeta_{2pn}): \\QQ ] = \\varphi(2np)$."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "roots_of_unity_in_cyclo",
+   "file": "FltRegular/NumberTheory/Cyclotomic/UnitLemmas.lean",
+   "line": 53,
+   "end": 62,
+   "package": null
+  },
+  {
+   "id": "lemma:unit_lemma",
+   "chapter": "cyclotomic-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Any unit $u$ in $\\ZZ[\\zeta_p]$ can be written in the form $\\beta \\zeta_p^k  $ with $k$ an integer and $\\beta \\in \\RR$.",
+    "proof": "See the Lean proof."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "unit_lemma_gal_conj"
+  },
+  {
+   "id": "lemma:zeta_pow_sub_eq_unit_zeta_sub_one",
+   "chapter": "cyclotomic-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be an odd prime, $\\zeta_p$ a primitive $p$-th root of unity and let $K=\\QQ(\\zeta_p)$. Then for any $i,j \\in {0,\\dots,p-1}$ with $i \\ne j$, there exists a unit $u \\in \\mathcal{O}_K^\\times$ such that $\\zeta_p^i-\\zeta_p^j = u  (\\zeta_p-1)$.",
+    "proof": "This is Ex $34$ in chapter 2 of \\cite{marcus}."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "is_primitive_root.zeta_pow_sub_eq_unit_zeta_sub_one"
+  },
+  {
+   "id": "lemma:ideals_mult_to_power",
+   "chapter": "cyclotomic-fields",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $R$ be a Dedekind domain, $p$ a prime and $\\gotha,\\gothb,\\gothc$ ideals such that \\[\\gotha\\gothb=\\gothc^p\\] and suppose $\\gotha,\\gothb$ are coprime. Then there exist ideals $\\mathfrak{e},\\mathfrak{d}$ such that \\[\\gotha=\\mathfrak{e}^p \\qquad \\gothb=\\mathfrak{d}^p \\qquad \\mathfrak{e}\\mathfrak{d}=\\gothc\\]",
+    "proof": "It follows from the unique decomposition of ideals in a Dedekind domain."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "ideal.exists_eq_pow_of_mul_eq_pow"
+  },
+  {
+   "id": "lem:flt_ideals_coprime",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p \\geq 5$ be an prime number, $\\zeta_p$ a $p$-th root of unity and $x, y \\in \\ZZ$ coprime.\n\nFor $i \\neq j$ with $i,j \\in {0,\\dots,p-1}$ we can write \\[(\\zeta_p^i-\\zeta_p^j)=u(1-\\zeta_p)\\] with $u$ a unit in $\\ZZ[\\zeta_p]$. From this it follows that the ideals \\[(x+y),(x+\\zeta_py),(x+\\zeta_p^2y),\\dots,(x+\\zeta_p^{p-1}y)\\] are pairwise coprime.",
+    "proof": "Lemma \\ref{lemma:zeta_pow_sub_eq_unit_zeta_sub_one} gives that $u$ is a unit. So all that needs to be proved is that the ideals are coprime. Assume not, then for some $i \\neq j$ we have some prime ideal $\\gothp$ dividing by $(x+y\\zeta_p^i)$ and $(x+y\\zeta_p^j)$. It must then also divide their sum and their difference, so we must have $\\gothp | (1-\\zeta_p)$ or $\\gothp | y$. Similarly, $\\gothp$ divides $\\zeta_p^j(x+y\\zeta_p^i)-\\zeta_p^i(x+y\\zeta_p^j)$ so $\\gothp$ divides $x$ or $(1-\\zeta_p)$. We can't have $\\gothp$ dividing $x,y$ since they are coprime, therefore $\\gothp |(1-\\zeta_p)$. We know that since $(1-\\zeta_p)$ has norm $p$ it must be a prime ideal, so $\\gothp=(1-\\zeta_p)$. Now, note that $x+y \\equiv x+y\\zeta_p^i \\equiv 0 \\mod \\gothp$. But since $x,y \\in \\ZZ$ this means we would have $x+y \\equiv 0 \\pmod p$, which implies $z^p \\equiv 0 \\pmod p$ which contradicts our assumptions."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "fltIdeals_coprime",
+   "file": "FltRegular/NumberTheory/Cyclotomic/CyclRat.lean",
+   "line": 148,
+   "end": 162,
+   "package": null
+  },
+  {
+   "id": "lem:exists_int_sub_pow_prime_dvd",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be an prime number, $\\zeta_p$ a $p$-th root of unity and $\\a \\in \\ZZ[\\zeta_p]$. Then $\\a^p$ is congruent to an integer modulo $p$.",
+    "proof": "Just use $(x+y)^p \\equiv x^p + y^p \\pmod p$ and that $\\zeta_p$ is a $p$-th root of unity."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "exists_int_sub_pow_prime_dvd",
+   "file": "FltRegular/NumberTheory/Cyclotomic/CyclRat.lean",
+   "line": 18,
+   "end": 51,
+   "package": null
+  },
+  {
+   "id": "lem:dvd_coeff_cycl_integer",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be an prime number, $\\zeta_p$ a $p$-th root of unity and $ \\a \\in \\ZZ[\\zeta_p]$ with $\\a=\\sum_i a_i \\zeta_p^i$. Let us suppose that there is $i$ such that $a_i = 0$. If $n$ is an integer that divides $\\a$ in $\\ZZ[\\zeta_p]$, then $n$ divides each $a_i$.",
+    "proof": "Looking at $\\a=a_0+a_1\\zeta_p+\\cdots+a_{p-1}\\zeta_p^{p-1}$, if one of the $a_i$'s is zero and $\\a/n \\in \\ZZ[\\zeta_p]$, then $\\a/n=\\sum_i a_i/n \\zeta_p^i$. Now, as $\\a/n \\in \\ZZ[\\zeta_p]$, pick the basis of $\\ZZ[\\zeta_p]$ which does not contain $\\zeta_p$ (which is possible as any subset of $\\{1,\\zeta_p,\\dots,\\zeta_p^{p-1}\\}$ with $p-1$ elements forms a basis of $\\ZZ[\\zeta_p]$.). Then $\\a=\\sum_i b_i \\zeta_p^i$ where $b_i \\in \\ZZ$. Therefore comparing coefficients, we get the result."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "dvd_coeff_cycl_integer",
+   "file": "FltRegular/NumberTheory/Cyclotomic/CyclRat.lean",
+   "line": 213,
+   "end": 256,
+   "package": null
+  },
+  {
+   "id": "lem:exists_int_sum_eq_zero",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p \\geq 3$ be an prime number, $\\zeta_p$ a $p$-th root of unity and $ \\a \\in \\ZZ[\\zeta_p]$. Let $x$ and $y$ be integers such that $x+y\\zeta_p^i=u \\a^p$ with $u \\in \\ZZ[\\zeta_p]^\\times$ and $\\a \\in \\ZZ[\\zeta_p]$. Then there is an integer $k$ such that \\[x+y\\zeta_p^i-\\zeta_p^{2k}x-\\zeta_p^{2k-i}y \\equiv 0 \\pmod p.\\]",
+    "proof": "Using lemma \\ref{lemma:unit_lemma} we have $(x+y\\zeta_p^i) =\\beta \\zeta_p^k \\a^p$ which is congruent modulo $p$ to $\\beta \\zeta_p^k a \\pmod p$ for some integer $a$ by \\ref{lem:exists_int_sub_pow_prime_dvd}. Now, if we consider the complex conjugate we have $\\ov{(x+y\\zeta_p^i)  }\\equiv \\beta \\zeta_p^{-k}a \\pmod p$. Looking at $(x+y\\zeta_p^i)-\\zeta_p^{2k}\\ov{(x+y\\zeta_p^i)  }$ then gives the result."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "FltRegular.CaseI.exists_int_sum_eq_zero",
+   "file": "FltRegular/NumberTheory/Cyclotomic/CaseI.lean",
+   "line": 72,
+   "end": 84,
+   "package": null
+  },
+  {
+   "id": "lemma:may_assume_coprime",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p \\geq 3$ be an prime number, $\\zeta_p$ a $p$-th root of unity and $K=\\QQ(\\zeta_p)$.  Assume that we have $x,y,z \\in \\ZZ$ with $\\gcd(xyz,p)=1$ and such that \\[x^p+y^p=z^p.\\]\n\nThis is the so called \"case I\". To prove Fermat's last theorem, we may assume that:\n\\begin{itemize}\n\\item $p \\geq 5$;\n\\item $x,y,z$ are pairwise coprime;\n\\item $x \\not \\equiv y \\mod p$.\n\\end{itemize}",
+    "proof": "The first part is easy.\n\nReducing modulo $p$, using Fermat's little theorem, you get that if $x \\equiv y \\equiv -z \\pmod p$ then $3z \\equiv 0 \\pmod p$. But since $p >3$ this means $p |z$ but this contradicts $\\gcd(xyz,p)=1$. Now, if $x \\equiv y \\pmod p$ then  $x \\not \\equiv -z \\pmod p$ we can relabel $y,z$ so that wlog $x \\not \\equiv y$ (this uses that $p$ is odd)."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "FltRegular.CaseI.may_assume",
+   "file": "FltRegular/CaseI/Statement.lean",
+   "line": 32,
+   "end": 65,
+   "package": null
+  },
+  {
+   "id": "defn:is_regular_number",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "definition",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "A prime number $p$ is called regular if it does not divide the class number of $\\QQ(\\zeta_p)$.",
+    "proof": ""
+   },
+   "claims": {
+    "statement": true,
+    "proof": false,
+    "mathlib": false
+   },
+   "decl": "IsRegularNumber",
+   "file": "FltRegular/NumberTheory/RegularPrimes.lean",
+   "line": 28,
+   "end": 29,
+   "package": null
+  },
+  {
+   "id": "theorem:FLT_case_one",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "theorem",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be an odd regular prime. Then \\[x^p+y^p=z^p\\] has no solutions with $x,y,z \\in \\ZZ$ and $\\gcd(xyz,p)=1$.",
+    "proof": "For $p=3$ use the standard elementary arguments, so assume $p \\geq 5$.\n\nFirst thing is to note that if $x^p+y^p=z^p$ then \\[z^p=(x+y)(x+\\zeta_py)\\cdots(x+y\\zeta_p^{p-1})\\] as ideals. Then since by \\ref{lem:flt_ideals_coprime} we know the ideals are coprime, then by lemma \\ref{lemma:ideals_mult_to_power} we have that each $(x+y\\zeta_p^i)=\\gotha^p$, for $\\gotha$ some ideal. Note that, $[\\gotha^p]=1$ in the class group. Now, since $p$ does not divide the size of the class group we have that $[\\gotha]=1$ in the class group, so its principal. So we have $x+y\\zeta_p^i=u_i\\a_i^p$ with $u_i$ a unit. So by \\ref{lem:exists_int_sum_eq_zero} we have some $k$ such that $x+y\\zeta_p-\\zeta_p^{2k}x-\\zeta_p^{2k-1}y \\equiv 0 \\pmod p$. If $1,\\zeta_p,\\zeta_p^{2k},\\zeta_p^{2k-1}$ are distinct, then \\ref{lem:dvd_coeff_cycl_integer} says that (since $p \\geq 5$) $p$  divides $x,y$, contrary to our assumption. So they cannot be distinct, but checking each case leads to a contradiction, therefore there cannot be any such solutions."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "FltRegular.caseI",
+   "file": "FltRegular/CaseI/Statement.lean",
+   "line": 261,
+   "end": 265,
+   "package": null
+  },
+  {
+   "id": "thm:Kummers_lemma",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "theorem",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be a regular prime and let $u \\in \\ZZ[\\zeta_p]^\\times$. If $u \\equiv a \\mod p$ for some $a \\in \\ZZ$, then there exists $v \\in \\ZZ[\\zeta_p]^\\times$ such that $u=v^p$.",
+    "proof": "See the Lean proof."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "eq_pow_prime_of_unit_of_congruent",
+   "file": "FltRegular/NumberTheory/KummersLemma/KummersLemma.lean",
+   "line": 50,
+   "end": 91,
+   "package": null
+  },
+  {
+   "id": "lem:gen_dvd_by_frak_p",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be a regular odd prime, $x,y,z,\\epsilon \\in \\ZZ[\\zeta_p]$, $\\epsilon$ a unit, and $n \\in \\ZZ_{\\geq 1}$. Assume $x,y,z$ are coprime to $(1-\\zeta_p)$ and that $x^p+y^p+\\epsilon(1-\\zeta_p)^{pn}z^p=0$. Then each of $(x+\\zeta_p^i y)$ is divisible by $(1-\\zeta_p)$ and there is a unique $i_0$ such that $(x+\\zeta_p^{i_0})$ is divisible by $(1-\\zeta_p)^2$.",
+    "proof": "By our assumptions we have the following equality of ideals in  $\\ZZ[\\zeta_p]$: \\[ \\prod_{k=0}^{p-1} (x+\\zeta_p^ky) = \\mathfrak{p}^{pm}\\mathfrak{a}^p,  \\] where $\\mathfrak{a}=(z)$, $\\mathfrak{p}=(1-\\zeta_p)$ (which is prime) and $m=n(p-1)$. Now as $mp \\geq p$ we must have that at least one of the terms on the lhs is divisible by $\\mathfrak{p}$.\n\nNote that since \\[x+\\zeta_p^iy= x+\\zeta_p^ky - \\zeta_p^k(1-\\zeta_p^{i-k})y\\] it follows every  $x+\\zeta_p^k$ is divisible by $\\mathfrak{p}$ for $0 \\le k \\le p-1$. This proves the first claim.\n\nFor the second claim, we begin by observing that if $x+\\zeta_p^ky \\equiv x + \\zeta_p^i y \\mod \\mathfrak{p}^2$ (for $0 \\leq k < i \\leq p-1$) then $\\zeta_p^ky(1-\\zeta_p^{i-k}) \\equiv 0 \\mod \\mathfrak{p}^2$ which cannot happen as $y$ is coprime to $\\mathfrak{p}$. Therefore since, for $0 \\leq k \\leq p-1$, $x+\\zeta_p^ky$ are all distinct modulo $\\mathfrak{p}^2$ we must have that $\\frac{x+\\zeta_p^k}{1-\\zeta_p}$ are non-congruent modulo $\\mathfrak{p}$. The second claim now follows by noting that (since $N(\\mathfrak{p})=p$), the numbers $\\frac{x+\\zeta_p^k}{1-\\zeta_p}$ form a complete set of residues modulo $\\mathfrak{p}$, so one must be divisible by $\\mathfrak{p}$."
+   },
+   "claims": {
+    "statement": false,
+    "proof": false,
+    "mathlib": false
+   }
+  },
+  {
+   "id": "lem:gen_ideal_coprimality",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be a regular odd prime, $x,y,z,\\epsilon \\in \\ZZ[\\zeta_p]$, $\\epsilon$ a unit, and $n \\in \\ZZ_{\\geq 1}$. Assume $x,y,z$ are coprime to $(1-\\zeta_p)$,  $x^p+y^p+\\epsilon(1-\\zeta_p)^{pn}z^p=0$ and $x+y$ is divisible by $\\mathfrak{p}^2$ and $x+ \\zeta_p^ky$ is only divisible by $\\mathfrak{p}=(1-\\zeta_p)$ (for $0 < k \\leq p-1$).\nLet $\\mathfrak{m}= \\mathrm{gcd}((x),(y))$. Then:\n\\begin{enumerate}\n\\item We can write \t\\[(x+y)=\\mathfrak{p}^{p(m-1)+1}\\mathfrak{m}\\mathfrak{c}_0\\] and \\[ (x+\\zeta_p^k y)=\\mathfrak{p}\\mathfrak{m}\\mathfrak{c}_k \\] (for $0 < k \\leq p-1$) where $m=n(p-1)$ and with $\\mathfrak{c}_i$ pairwise coprime.\n\\item Each $\\mathfrak{c}_k=\\mathfrak{a}_k^p$ and $\\mathfrak{a}_k\\mathfrak{a}_0^{-1}$ is principal (as a fractional ideal).\n\\end{enumerate}",
+    "proof": ""
+   },
+   "claims": {
+    "statement": true,
+    "proof": false,
+    "mathlib": false
+   }
+  },
+  {
+   "id": "thm:gen_flt_eqn",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "theorem",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be a regular odd prime, $\\epsilon \\in \\ZZ[\\zeta_p]^\\times$ and $n \\in \\ZZ_{\\geq 1}$. Then the equation $x^p+y^p+\\epsilon(1-\\zeta_p)^{pn}z^p=0$ has no solutions with $x,y,z \\in \\ZZ[\\zeta_p]$, all non-zero and $xyz$ coprime to $(1-\\zeta_p)$.",
+    "proof": ""
+   },
+   "claims": {
+    "statement": true,
+    "proof": false,
+    "mathlib": false
+   }
+  },
+  {
+   "id": "theorem:FLT_case_two",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "theorem",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be an odd regular prime. Then \\[x^p+y^p=z^p\\] has no solutions with $x,y,z \\in \\ZZ$ and $p | xyz$.",
+    "proof": "See the Lean proof."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "FltRegular.caseII",
+   "file": "FltRegular/CaseII/Statement.lean",
+   "line": 83,
+   "end": 105,
+   "package": null
+  },
+  {
+   "id": "FLT_regular",
+   "chapter": "fermat-s-last-theorem-for-regular-primes",
+   "kind": "theorem",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $p$ be an odd regular prime.  Then \\[x^p+y^p=z^p\\] has no solutions with $x,y,z \\in \\ZZ$ and $xyz \\ne 0$.",
+    "proof": "See the Lean proof."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "flt_regular",
+   "file": "FltRegular/FltRegular.lean",
+   "line": 14,
+   "end": 21,
+   "package": null
+  },
+  {
+   "id": "lem:exists_alg_int",
+   "chapter": "kummer-s-lemma",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K$ be a number fields and $\\a \\in K$. Then there exists a $n \\in \\ZZ\\backslash\\{0\\}$ such that $n \\a$ is an algebraic integer.",
+    "proof": "See mathlib."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "exists_alg_int"
+  },
+  {
+   "id": "Hilbert90",
+   "chapter": "kummer-s-lemma",
+   "kind": "theorem",
+   "given": {
+    "source": "blueprint",
+    "title": "Hilbert 90",
+    "statement": "Let $K/F$ be a Galois extension of number fields whose Galois group $\\Gal(K/F)$ is cyclic with generator $\\sigma$. If $\\a \\in K$ is such that $N_{K/F}(\\a)=1$, then \\[ \\a =\\beta/ \\sigma(\\beta)\\] for some $\\beta \\in \\OO_K$.",
+    "proof": "Pick some $\\gamma \\in K$ and consider \\[\\beta=\\gamma \\a+ \\sigma(\\gamma)\\a \\sigma(\\a)+\\cdots+\\sigma^{n-1}(\\gamma)\\a \\sigma(\\a)\\cdots \\sigma^{n-1}(\\a),\\] where $[K/F]=n$. Since the norm $\\a$ is $1$ then we have $\\a \\sigma(\\a)\\cdots \\sigma^{n-1}(\\a)=1$ from which one verifies that $\\a \\sigma(\\beta)=\\beta$. This also uses that since we know that Galois group is cyclic, all the embeddings are given by $\\sigma^i$. Note that $ \\a+ \\sigma\\a \\sigma(\\a)+\\cdots+\\sigma^{n-1}\\a \\sigma(\\a)\\cdots \\sigma^{n-1}(\\a)$ is a linear combination of the embeddings $\\sigma^i$. Now, using \\ref{lem:lin_indep_iff_disc_ne_zero} we can check that they must be linearly independent. Therefore, it is possible to find a $\\gamma$ such that $\\beta \\neq 0$. Putting everything together we have found $\\a=\\beta/\\sigma(\\beta)$. Using \\ref{lem:exists_alg_int} we see that its possible to make sure $\\beta \\in \\OO_K$ as required."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Hilbert90"
+  },
+  {
+   "id": "lem:Hilbert92",
+   "chapter": "kummer-s-lemma",
+   "kind": "theorem",
+   "given": {
+    "source": "blueprint",
+    "title": "Hilbert 92",
+    "statement": "Let $K/F$ be a Galois extension of $F=\\QQ(\\zeta_p)$ with  Galois group $\\Gal(K/F)$ cyclic with generator $\\sigma$. Then there exists a unit $\\eta \\in \\OO_K$ such that $N_{K/F}(\\eta)=1$ but does not have the form $\\epsilon/\\sigma(\\epsilon)$ for any unit $\\e \\in \\OO_K$.",
+    "proof": "This is Hilbert theorem 92 (\\cite{Hilbert}), also Lemma 33 of Swinnerton-Dyer's book (\\cite{SD})."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   },
+   "decl": "Hilbert92",
+   "file": "FltRegular/NumberTheory/Hilbert92.lean",
+   "line": 748,
+   "end": 755,
+   "package": null
+  },
+  {
+   "id": "def:rel_different",
+   "chapter": "kummer-s-lemma",
+   "kind": "definition",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K, F$ be number fields with $F \\subseteq K$. Let  $A$ be an additive subgroup of $K$. Let \\[A^{-1}=\\{ \\a \\in K | \\a A \\in \\OO_K\\}\\] and\n\\[A^* = \\{ \\a \\in K | \\Tr_{K/F} (\\a A) \\in \\OO_F\\}.\\] The relative different $\\gothd_{K/F}$ of $K/F$ is then defined as $((\\OO_K)^*)^{-1}$ which one checks is an integral ideal in $\\OO_K$. This is also the annihilator of $\\Omega^1_{\\OO_K/\\OO_F}$ if we want to be fancy.",
+    "proof": ""
+   },
+   "claims": {
+    "statement": true,
+    "proof": false,
+    "mathlib": false
+   }
+  },
+  {
+   "id": "lem:diff_ideal_eqn",
+   "chapter": "kummer-s-lemma",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K/F$ be an extension of number fields and let $S$ denote the set of $\\a \\in \\OO_K$ be such that $K=F(\\a)$. Then \\[ \\gothd_{K/F} = \\left (m_{\\a}'(\\a) : \\a \\in S \\right )\\] where $m_\\a$ is denotes the minimal polynomial of $\\a$.",
+    "proof": "This is \\cite[Theorem 20]{SD}"
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   }
+  },
+  {
+   "id": "lem:diff_ram",
+   "chapter": "kummer-s-lemma",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K/F$ be an extension of number fields with $\\gothp_F, \\gothp_K$ prime ideas in $K,F$ respectively, with $\\gothp_K^e \\parallel \\gothp_F$ for $e >0$. Then $\\gothp_K^{e-1} \\mid \\gothd_{K/F}$ and $\\gothp_K^{e} \\mid \\gothd_{K/F}$ iff $\\gothp_F \\mid e$.",
+    "proof": "\\cite[Theorem 21]{SD}"
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   }
+  },
+  {
+   "id": "lem:loc_ramification",
+   "chapter": "kummer-s-lemma",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $K$ be a number field, $p$ be a rational prime below $\\gothp$ and let $\\a_0, \\xi$ be in $\\OO_\\gothp^\\times$ (the units of the ring of integers of the completion of $K$ at $\\gothp$) be such that \\[\\a_0^p \\equiv \\xi \\mod \\gothp^{m+r}\\] where $\\gothp^m \\parallel p$ and $r(p-1)>m$. Then there exists an $\\a \\in \\OO_{\\gothp}^\\times$ such that $\\a^p =\\xi$.",
+    "proof": "This is \\cite[Lemma 20]{SD}"
+   },
+   "claims": {
+    "statement": true,
+    "proof": false,
+    "mathlib": false
+   }
+  },
+  {
+   "id": "lem:ramification_lem",
+   "chapter": "kummer-s-lemma",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $F=\\QQ(\\zeta_p)$ with $\\zeta_p$ a primitive $p$-th root of unity. If $\\xi \\in \\OO_F$ and coprime to $\\lam_p:=1-\\zeta_p$ and if \\[\\xi \\equiv \\a_0^p \\mod \\lam_p^p  \\] for some $\\a_0 \\in \\OO_{F_\\gothp}^\\times$ (the ring of integers of the completion of $F$ at $\\lam_p$), then the ideal $(\\lam_p)$ is unramified in $K/F$ where $K=F(\\sqrt[p]{\\xi})$.",
+    "proof": "Suppose that we have $\\xi = \\a_0^p \\mod \\lam_p^{p+1}$. The using \\ref{lem:loc_ramification} with $m=p-1,r=2$ gives an $\\a$ such that $\\a^p=\\xi$ in $\\OO_{F_\\gothp}^\\times$. Meaning that $(\\lam_p)$ is split in the local extension and hence split in $K/F$ (note: add this lemma explicitly somewhere).\n\nIf we instead have $\\lam_p^p \\parallel (\\xi-\\a_0^p)$, then pick some element in $ K$ which agrees with $\\a_0$ up to $\\lam_p^{p+1}$, which we again call $\\a_0$ and consider \\[\\eta= (\\sqrt[p]{\\xi}-\\a_0)/\\lam_p\\] so that $K=F(\\eta)$. Now, if $m_\\eta$ is the minimal monic polynomial for $\\eta$ then by definition it follows that \\[m_\\eta(x) \\equiv x^p+\\left (\\a_0^{p-1}p/\\lam_p^{p-1} \\right )x+ (\\a_0^p-\\xi)/\\lam_p^p \\mod \\lam_p\\]\n\nSo in fact $\\eta \\in \\OO_K$. Now, if we look at $m_\\eta'$ we see that $m_\\eta'(\\eta)$ is coprime to $\\lam_p$  and therefore coprime to $\\gothd_{K/F}$ (by \\ref{lem:diff_ideal_eqn})  and therefore $\\lam_p$ is unramified (by \\ref{lem:diff_ram})."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   }
+  },
+  {
+   "id": "Kummer_alt",
+   "chapter": "kummer-s-lemma",
+   "kind": "lemma",
+   "given": {
+    "source": "blueprint",
+    "title": "",
+    "statement": "Let $u \\in F$ with $F=\\QQ(\\zeta_p)$ be a unit such that \\[u \\equiv a^p \\mod \\lam_p^p\\] for some $a \\in \\OO_F$. The either $u = \\epsilon^p$ for some $\\epsilon \\in \\OO_F^\\times$ or $p$ divides the class number of $F$.",
+    "proof": "Assume $u$ is not a $p$-th power. Then let $K=F(\\sqrt[p]{u})$  and $\\eta \\in K$ be as in \\ref{lem:Hilbert92}. Then $K/F$ is Galois and cyclic of degree $p$. Now by Hilbert 90 (\\ref{Hilbert90})  we can find $\\beta \\in \\OO_K$ such that \\[\\eta = \\beta/\\sigma(\\beta)\\] (but note that by our assumption $\\beta$ is not a unit). Note that the ideal $(\\eta)$ is invariant under $\\Gal(K/F)$ by construction and by \\ref{lem:ramification_lem} it cannot be ramified, therefore $(\\beta)$ is the extension of scalars of some ideal $\\gothb$ in $\\OO_F$. Now if $\\gothb$ is principal generated by some $\\gamma$ then $\\beta=v \\gamma$  for some $v \\in \\OO_K^\\times$.\nBut this means that \\[\\eta = \\beta/\\sigma(\\beta)= v/(\\sigma(v)) \\cdot \\gamma / \\sigma(\\gamma)=v/\\sigma(v)  \\] contradicting our assumption coming from \\ref{lem:Hilbert92}. On the other hand, $\\gothb^p= N_{K/F}(\\beta)$ is principal, meaning $p$ divides the class group of $F$ as required."
+   },
+   "claims": {
+    "statement": true,
+    "proof": true,
+    "mathlib": false
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "lem:lin_indep_iff_disc_ne_zero",
+   "to": "defn_of_disc",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:lin_indep_iff_disc_ne_zero",
+   "to": "defn_of_disc",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:lin_indep_iff_disc_ne_zero",
+   "to": "lemma:alt_definition_of_norm",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:disc_change_of_basis",
+   "to": "defn_of_disc",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:disc_via_embs",
+   "to": "defn_of_disc",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:disc_via_embs",
+   "to": "lemma:alt_definition_of_trace",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:disc_via_embs",
+   "to": "lemma:alt_definition_of_trace",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:disc_of_prim_elt_basis",
+   "to": "defn_of_disc",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:disc_of_prim_elt_basis",
+   "to": "lemma:disc_via_embs",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:num_field_disc_in_terms_of_norm",
+   "to": "lemma:disc_of_prim_elt_basis",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:num_field_disc_in_terms_of_norm",
+   "to": "lemma:alt_definition_of_norm",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:num_field_disc_in_terms_of_norm",
+   "to": "lemma:diff_of_irr_pol",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:int_basis_int_disc",
+   "to": "defn_of_disc",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:int_basis_int_disc",
+   "to": "lemma:trace_of_alg_int_is_int",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:disc_int_basis",
+   "to": "lem:disc_change_of_basis",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:disc_int_basis",
+   "to": "lemma:int_basis_int_disc",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:eis_crit_and_alg_ints",
+   "to": "lemma:norm_of_alg_int_is_int",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:eis_crit_and_alg_ints",
+   "to": "lemma:trace_of_alg_int_is_int",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:discr_of_cyclo",
+   "to": "lemma:num_field_disc_in_terms_of_norm",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:discr_of_cyclo",
+   "to": "lemma:cyclo_poly_irr",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:discr_of_cyclo",
+   "to": "lemma:cyclo_poly_deg",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:ring_of_ints_of_cyclo",
+   "to": "lem:discr_of_cyclo",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:ring_of_ints_of_cyclo",
+   "to": "lemma:eis_crit_and_alg_ints",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:ring_of_ints_of_cyclo",
+   "to": "lemma:disc_int_basis",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:unit_lemma",
+   "to": "lemma:alg_int_abs_val_one",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:unit_lemma",
+   "to": "lem:roots_of_unity_in_cyclo",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:flt_ideals_coprime",
+   "to": "lemma:zeta_pow_sub_eq_unit_zeta_sub_one",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:exists_int_sum_eq_zero",
+   "to": "lemma:unit_lemma",
+   "kind": "proof"
+  },
+  {
+   "from": "lem:exists_int_sum_eq_zero",
+   "to": "lem:exists_int_sub_pow_prime_dvd",
+   "kind": "proof"
+  },
+  {
+   "from": "lemma:may_assume_coprime",
+   "to": "lemma:unit_lemma",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:may_assume_coprime",
+   "to": "lemma:zeta_pow_sub_eq_unit_zeta_sub_one",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:may_assume_coprime",
+   "to": "lemma:ideals_mult_to_power",
+   "kind": "statement"
+  },
+  {
+   "from": "lemma:may_assume_coprime",
+   "to": "theorem:ring_of_ints_of_cyclo",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:FLT_case_one",
+   "to": "defn:is_regular_number",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:FLT_case_one",
+   "to": "lem:exists_int_sum_eq_zero",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:FLT_case_one",
+   "to": "lem:dvd_coeff_cycl_integer",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:FLT_case_one",
+   "to": "lemma:may_assume_coprime",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:FLT_case_one",
+   "to": "lem:flt_ideals_coprime",
+   "kind": "statement"
+  },
+  {
+   "from": "thm:Kummers_lemma",
+   "to": "Kummer_alt",
+   "kind": "statement"
+  },
+  {
+   "from": "thm:gen_flt_eqn",
+   "to": "lem:gen_dvd_by_frak_p",
+   "kind": "statement"
+  },
+  {
+   "from": "thm:gen_flt_eqn",
+   "to": "lem:gen_ideal_coprimality",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:FLT_case_two",
+   "to": "defn:is_regular_number",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:FLT_case_two",
+   "to": "thm:Kummers_lemma",
+   "kind": "statement"
+  },
+  {
+   "from": "theorem:FLT_case_two",
+   "to": "thm:gen_flt_eqn",
+   "kind": "statement"
+  },
+  {
+   "from": "FLT_regular",
+   "to": "theorem:FLT_case_one",
+   "kind": "statement"
+  },
+  {
+   "from": "FLT_regular",
+   "to": "theorem:FLT_case_two",
+   "kind": "statement"
+  },
+  {
+   "from": "Hilbert90",
+   "to": "lem:exists_alg_int",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:diff_ideal_eqn",
+   "to": "def:rel_different",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:ramification_lem",
+   "to": "lem:loc_ramification",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:ramification_lem",
+   "to": "lem:diff_ideal_eqn",
+   "kind": "statement"
+  },
+  {
+   "from": "lem:ramification_lem",
+   "to": "lem:diff_ram",
+   "kind": "statement"
+  },
+  {
+   "from": "Kummer_alt",
+   "to": "lem:ramification_lem",
+   "kind": "statement"
+  },
+  {
+   "from": "Kummer_alt",
+   "to": "lem:Hilbert92",
+   "kind": "statement"
+  },
+  {
+   "from": "Kummer_alt",
+   "to": "Hilbert90",
+   "kind": "statement"
+  }
+ ],
+ "fragments": []
+}

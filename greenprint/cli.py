@@ -433,6 +433,30 @@ def cmd_skeleton(a):
     root = Path(a.lean_root)
     if not root.is_dir():
         raise SystemExit(f"No Lean project folder at {root}")
+    if a.from_blueprint:
+        from .frombp import skeleton_from_blueprint
+        if is_site(a.from_blueprint):
+            try:
+                bp = read_site(a.from_blueprint)
+            except SiteError as e:
+                raise SystemExit(f"Could not read the blueprint: {e}")
+        elif Path(a.from_blueprint).is_file():
+            bp = parse_blueprint(Path(a.from_blueprint))
+        else:
+            raise SystemExit(f"Blueprint entry file not found: {a.from_blueprint}")
+        sk, missing = skeleton_from_blueprint(bp, root, Path(a.output), a.repo_url or "", a.commit or "")
+        Path(a.output).write_text(_json.dumps(sk, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        n = sk["nodes"]
+        print(f"{len(n)} nodes in {len(sk['chapters'])} chapter(s), {len(sk['edges'])} edges; "
+              f"{sum(1 for x in n if x.get('decl'))} with Lean names, "
+              f"{sum(1 for x in n if x.get('mathlib'))} in Mathlib.")
+        if missing:
+            print(f"{len(missing)} Lean name(s) not found in {root} or its .lake/packages: {', '.join(missing)}")
+        print(f"Wrote {a.output}. Next: greenprint blueprint {a.output} --analyse-only  (no model), "
+              f"then without --analyse-only to check every statement.")
+        return
+    if not a.main:
+        raise SystemExit("Name the main theorem(s) with --main, or give an existing blueprint with --from-blueprint")
     print(f"Scanning the Lean files under {root} ...")
     project = Project(root, a.folder or None)
     try:
@@ -489,8 +513,11 @@ def main(argv=None):
     p.set_defaults(f=cmd_links)
     p = sub.add_parser("skeleton", help="choose the milestones of a Lean project and write a skeleton for 'blueprint'")
     p.add_argument("lean_root", help="the Lean project's folder")
-    p.add_argument("--main", action="append", required=True, metavar="NAME",
+    p.add_argument("--main", action="append", metavar="NAME",
                    help="full name of a main theorem (repeat for several)")
+    p.add_argument("--from-blueprint", metavar="ENTRY",
+                   help="take the nodes from an existing blueprint (web.tex, or a published site) instead, "
+                        "to check it against the code")
     p.add_argument("--folder", action="append", help="only scan this subfolder (repeat for several)")
     p.add_argument("--size", type=int, default=60, help="about how many nodes (default 60)")
     p.add_argument("--pin", action="append", metavar="NAME", help="always include this declaration")

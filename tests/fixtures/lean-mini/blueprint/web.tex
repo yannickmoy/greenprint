@@ -1,0 +1,32 @@
+\documentclass{report}
+\title{Mini}
+\begin{document}
+\chapter{Squares}
+\begin{definition}[Square]\label{sq}\lean{Mini.sq}\leanok
+The square of $n$ is $n\cdot n$.
+\end{definition}
+\begin{lemma}[Nonnegative]\label{sq-nonneg}\lean{Mini.sq_nonneg}\leanok\uses{sq}
+Every square is nonnegative.
+\end{lemma}
+\begin{proof}\leanok
+Natural numbers are nonnegative.
+\end{proof}
+\begin{lemma}[Two squared]\label{two-sq}\lean{two_sq}\uses{sq}
+$2^2=4$.
+\end{lemma}
+\begin{proof}
+Compute.
+\end{proof}
+\begin{lemma}[Nine]\label{nine}\lean{unfinished}\leanok\uses{sq}
+$3^2=9$.
+\end{lemma}
+\begin{proof}\leanok
+Compute.
+\end{proof}
+\begin{lemma}[Gone]\label{gone}\lean{Mini.gone}\leanok
+A lemma whose Lean name no longer exists.
+\end{lemma}
+\begin{proof}\leanok
+Lost.
+\end{proof}
+\end{document}

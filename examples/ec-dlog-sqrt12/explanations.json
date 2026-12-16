@@ -86,7 +86,9 @@
    "idea": null,
    "src": "8a125ff53091",
    "by": "claude-opus-5-5 (Claude Code)",
-   "_d": "86d497ee3907"
+   "_d": "86d497ee3907",
+   "why": "This definition fixes one agreed size for the small blocks, so that the later items that use it, such as the schedule and the limit results, can all refer to the same {{radix|base}} $A(n)$. Choosing a power of two means each base-$A(n)$ digit is simply a group of $k(n)$ {{bit|bits}}, so switching between digits and ordinary binary is straightforward.",
+   "_dw": "475c3a98d524"
   },
   "log_bits_ratio": {
    "t": "Two ways of measuring size agree",
@@ -167,6 +169,136 @@
    "_d": "7fb83daf9d7d",
    "why": "It makes precise the idea that a {{machine|machine}} can only be influenced by the cells it actually reads, so a stretch of work done on the left part of the {{tape|tape}} can be studied once and then reused whatever is written on the right. Nothing else in the blueprint builds on it, so it stands as a result in its own right: it guarantees that anything stored to the right of the starting cell is both harmless to such a run and left unharmed by it.",
    "_dw": "2bfcaced65c9"
+  },
+  "a": {
+   "t": "The size of a small block",
+   "lay": "When working with a string of $n$ digits, we group them into small blocks of $a(n)$ digits each, where $a(n)=\\lceil\\sqrt n\\rceil$ is the square root of $n$, rounded up to a whole number if necessary. For example, $a(100)=10$, while $a(10)=4$ because $\\sqrt{10}\\approx 3.16$ is rounded up.",
+   "idea": null,
+   "src": "f4f6c8bd66c7",
+   "by": "claude-opus-5-5 (Claude Code)",
+   "_d": "8a5426523bdc",
+   "why": "Fixing the block size $a(n)$ at about $\\sqrt n$ settles how a long string of digits is cut up, with the blocks and the number of blocks both staying small compared with $n$. Other quantities are then defined from it, notably the {{radix|radix}} $A(n)=2^{k(n)}$ used for small blocks, where $k(n)$ is $n/(2a(n))$ rounded up.",
+   "_dw": "d5eda12f95c7"
+  },
+  "bits": {
+   "t": "The bit size of a field",
+   "lay": "For a {{finite_field|field}} (a number system where you can add, subtract, multiply and divide) with $q$ elements, its <b>bit size</b> is $\\mathrm{bits}(q)=3+\\lceil\\log_2 q\\rceil$: take $\\log_2 q$, round up to a whole number, and add three extra cells for the {{blank|blank}} and the two input symbols. For example, if $q=7$ then $\\log_2 7$ is about $2.81$, which rounds up to $3$, so the {{bit|bit}} size is $6$.",
+   "idea": null,
+   "src": "4ec9047ebfa4",
+   "by": "Claude Code (claude-sonnet-5-5)",
+   "_d": "5d0978083720",
+   "why": "This definition gives the later results one precise whole number for how big a {{finite_field|field}} with $q$ elements is. For example, one lemma shows that for large $q$, taking the logarithm of this {{bit|bit}} size or of the {{natural_log|natural logarithm}} $\\log q$ gives nearly the same answer (their ratio approaches $1$), so in that kind of estimate one measure can stand in for the other.",
+   "_dw": "fc531296b082"
+  },
+  "rate": {
+   "t": "Subexponential running-time bound with parameter c",
+   "lay": "The statement $\\mathrm{rate}(t,c)$ says that a step-count bound $t(q)$ for a problem on a {{finite_field|finite field}} of size $q$ grows at a prescribed rate: the {{natural_log|natural logarithm}} of $t(q)$, divided by $\\sqrt{\\log q\\cdot\\log\\log q}$, tends to $c$ as $q$ grows, and for every tiny margin $\\varepsilon>0$, $t(q)$ is eventually at most $\\exp((c+\\varepsilon)\\sqrt{\\log q\\cdot\\log\\log q})$. Because the bound is uniform, it must cover every input of size $q$, even though different inputs of that size may take different numbers of steps.",
+   "idea": null,
+   "src": "b5462b786c5f",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "52445e98467b",
+   "why": "It supplies the growth requirement that the time limit must meet: the earlier results show that, whenever a suitable affordable run schedule exists for every large {{finite_field|field}} size, the {{clock|step budget}} is at least the step count at every size and grows at the published {{rate|rate}} with constant $\\sqrt{12}$. This lets the published subexponential bound be applied to the time limit itself.",
+   "_dw": "c42cb1c95b6f"
+  },
+  "clock": {
+   "t": "The clock: a step budget at each size",
+   "lay": "The clock at size $q$ is the larger of two numbers: the step count $\\mathrm{time}(q)$ itself, and the rounded-up value of $\\exp(\\sqrt{12}\\,\\mathrm{lScale}(q))$, where $\\mathrm{lScale}(q)=\\sqrt{\\log q\\cdot\\log\\log q}$ is built from {{natural_log|logarithms}}. For example, if $\\mathrm{time}(q)=7$ but the exponential term rounds up to 100, the clock at $q$ is 100, and taking the larger value keeps the clock at least the step count for every size, including small $q$ where an asymptotic bound says nothing.",
+   "idea": null,
+   "src": "f2a30b8f7eeb",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "d27e8fb5ab24",
+   "why": "It sets up a single step budget, the {{clock|clock}}, that is never smaller than the actual step count at any size $q$ and grows at exactly the {{rate|rate}} $\\sqrt{12}$ on the yardstick $\\mathrm{lScale}(q)$. This lets results that compare algorithm costs against that yardstick read off the exponent $\\sqrt{12}$ and apply the earlier rate result directly, but only under the blueprint's hypothesis that suitable affordable run schedules exist for all large $q$.",
+   "_dw": "e68b4b3e2695"
+  },
+  "twoCosts_ratio": {
+   "t": "Growth rate of a sum of two terms",
+   "lay": "When two positive quantities are added, the number of {{bit|binary digits}} of the sum is essentially the number of digits of the bigger one, give or take one. So when we compare growth rates on a logarithmic scale, only the larger term matters. For example, $2^{100}+2^{50}$ has about 100 binary digits, not 101 or 150. Here the two terms have growth rates $P/t+Qt$ and $R/t$, so the answer is whichever of these is larger.",
+   "idea": "The blueprint first notes that the {{logarithm|logarithm}} of a sum of two positive terms is never more than one unit above the larger of the two logarithms, so the sum can be treated as if only its bigger term counts. It then handles each term separately. Taking the base-2 logarithm of $B^{u}n^{vd}$ gives $u\\log_2 B+v\\,d\\log_2 n$. Dividing by $\\mathrm{scale}(n)$ and using the assumption on $\\log_2 B/\\mathrm{scale}$ gives $P/t$ for the first part. The tuning of $d$ gives $d\\log_2 n/\\mathrm{scale}\\to t$, which contributes $Qt$ from the second part. The term $B^{w}$ is treated the same way and gives $R/t$. The proof uses that $\\mathrm{scale}(n)$ grows without bound, so the extra at most one unit disappears in the {{limit|limit}}; the statement does not spell this out, and the blueprint does not define $\\mathrm{scale}$ here.",
+   "src": "8601022b4c7d",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "85c905786ab1",
+   "why": "It lets the proof bound the cost of a sum of two pieces by the cost of the larger piece, so the overall {{growth|growth rate}} on the {{logscale|logarithmic scale}} can be read from whichever cost row dominates. The parameters can then be chosen to make that worse row as small as possible, which is what gives the total rate of $\\sqrt{12}$.",
+   "_dw": "165ad3853a0e"
+  },
+  "Schedule": {
+   "t": "Cost budget for one run of an algorithm",
+   "lay": "This definition is a checklist of size limits that one run of the algorithm must meet to count as affordable. It limits the number of heavy operations, the length of {{tape|tape}} each one scans, the number of node calls, the work inside each node, the local tape per node, and the total elapsed time. Every limit is a fixed power of the bit size $n$ times one shared factor $2^{C\\sqrt{n}}$, which grows faster than any fixed power of $n$ but much more slowly than $2^n$.",
+   "idea": null,
+   "src": "b04ac394caff",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "a3c9f6f6e86f",
+   "why": "This {{cost_budget|cost budget}} definition makes precise what counts as an affordable single run, so the two results that use it can say how long such runs take. Given that affordable runs exist for large sizes, they show the {{clock|clock}} (the step budget) is never below the step count and grows at the published {{rate|rate}} $\\sqrt{12}$, which connects the sharper running-time bound to the earlier release.",
+   "_dw": "5ffce2dbd282"
+  },
+  "grouped_limit": {
+   "t": "Radix size grows like sqrt of n log n",
+   "lay": "The lemma says that the size of a carefully built {{radix|number base}} Y(n), measured as its base-2 {{logarithm|logarithm}} in {{bit|bits}}, is for large n close to $\\frac{1}{\\sqrt{12}}$ times $\\sqrt{n\\log_2 n}$. So the number of bits grows at this rate, and the choice of block count $d(n)$ is what fixes the constant $1/\\sqrt{12}$.",
+   "idea": "The proof first pins $\\log_2 B(n)$ between $n/a(n)$ and $n/a(n)+3$, because $B(n)$ is at most twice $A(n)^2$, and $A(n)^2$ is a power of two whose exponent is just above $n/a(n)$. Raising $B(n)$ to the power $g(n)$ multiplies its logarithm by $g(n)$, and using $g(n)<a(n)/d(n)+1$ and $\\sqrt n\\le a(n)$ gives $n/d(n)\\le\\log_2 Y(n)\\le n/d(n)+4\\sqrt n+6$. Dividing by $\\mathrm{scale}(n)$, the error term $(4\\sqrt n+6)/\\mathrm{scale}(n)$ goes to $0$, since it behaves like $4/\\sqrt{\\log_2 n}$. The main term $n/(d(n)\\,\\mathrm{scale}(n))$ tends to $1/\\sqrt{12}$ because $d(n)$ is within $2$ of $\\sqrt{12}\\,\\mathrm{raw}(n)$, so the denominator is about $\\sqrt{12}\\,n$; the squeeze principle then gives the {{limit|limit}}.",
+   "src": "f2f3ef7aa21d",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "e4179a32e859",
+   "why": "It gives the size of the {{radix|number base}} Y(n) in {{bit|bits}}, roughly $\\frac{1}{\\sqrt{12}}\\sqrt{n\\log_2 n}$, and the choice of block count $d(n)$ fixes that constant. Because the total cost is governed by the larger of two cost parts, this size estimate lets the parameters be tuned so that the worse of the two is as small as possible.",
+   "_dw": "c7400c9900aa"
+  },
+  "scale_ratio": {
+   "t": "Changing the base keeps the constant",
+   "lay": "Size can be measured in {{bit|bits}} with {{logarithm|base-two logarithms}}, or by the field size with {{natural_log|natural logarithms}}. This lemma says both choices give the same leading constant: when you divide one scale by the other, the ratio gets as close to $1$ as you like once $q$ is large. For example, the quotient $\\frac{\\log 2\\cdot\\mathrm{scale}(\\mathrm{bits}(q))}{\\mathrm{lScale}(q)}$ approaches $1$ as $q\\to\\infty$.",
+   "idea": "Square both sides to remove the square roots, then compare the two sides factor by factor. Using $\\log_2 n=\\log n/\\log 2$, the left side becomes $\\log 2\\cdot\\mathrm{bits}(q)\\cdot\\log\\mathrm{bits}(q)$, and the right side is $\\log q\\cdot\\log\\log q$. The first pair of factors, $\\log 2\\cdot\\mathrm{bits}(q)$ and $\\log q$, differ by a bounded amount, so their ratio {{limit|tends to}} $1$ as $q$ grows. The second pair, $\\log\\mathrm{bits}(q)$ and $\\log\\log q$, has ratio tending to $1$ by the companion lemma comparing the two size measures. Multiplying the ratios and taking square roots gives the result. The blueprint records that this statement and its proof are formalised in Lean.",
+   "src": "6bf3aacfb3b0",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "a5a1c98aae0b",
+   "why": "It lets a growth rate stated in {{bit|bits}} carry over unchanged to the field size measured with {{natural_log|natural logarithms}}, so results proved with one yardstick can be used with the other. The two scales differ only by a factor that tends to $1$ as $q$ grows, so the leading constant is the same for each, and this matters for any {{finite_field|finite field}} result that is phrased in one of these units.",
+   "_dw": "e1d7a816b4fa"
+  },
+  "total_limit": {
+   "t": "The total cost on the scale",
+   "lay": "The full running cost, measured on a logarithmic scale, grows at a rate of exactly $\\sqrt{12}$ on the chosen scale, whatever constant $C$ is used in the $2^{C\\sqrt n}$ factor. The rate is set by whichever of the two cost rows dominates, and the parameters are chosen so that the worse of the two is as small as possible. Example: if one part costs about $2^{100}$ and another about $2^{50}$, the sum costs about $2^{100}$, so only the larger matters.",
+   "idea": "The factor $2^{C\\sqrt n}$ is negligible because $\\sqrt n$ grows far more slowly than the scale, so it can be dropped. The remaining work is a sum of two terms, and on a logarithmic scale only the larger term matters, as in the two-cost rule. The blueprint applies that rule with exponents $6$ and $10$, the tuning of $d(n)$ to $t=\\sqrt{12}$, and the limit for $\\log_2 Y(n)$, then uses the optimum-balance result to conclude that the limit equals $\\sqrt{12}$. One point to check: the dependency $\\text{twoCosts\\_ratio}$ is written with growth rates $P/t+Qt$ and $R/t$, but the optimum result uses $6/t+t/2$ and $10/t$, and only the second reading gives $\\sqrt{12}$ at $t=\\sqrt{12}$. The intended reading is therefore that the $Y^6n^{d/2}$ row gives $6/t+t/2$ and the $Y^{10}$ row gives $10/t$. The blueprint does not write out the intermediate estimates in full.",
+   "src": "4953efbfddbd",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "edf2d50efb13",
+   "why": "This lemma is the bookkeeping step that turns the cost of the whole algorithm into a single clean exponent: whatever the constant {{key|c_factor|C}} in the $2^{C\\sqrt{n}}$ factor, the total cost on the logarithmic scale grows at exactly the rate $\\sqrt{12}$, so the results that use it can state a precise running-time bound of the form $\\exp((\\sqrt{12}+\\varepsilon)\\mathrm{lScale}(q))$. It only holds under the blueprint's assumption that suitable affordable schedules exist for all large $q$.",
+   "_dw": "4d4a0938b14c"
+  },
+  "log_field_ratio": {
+   "t": "Transferring a growth rate to field size",
+   "lay": "Suppose a quantity grows like a fixed constant times a known yardstick when measured by the number of {{bit|bits}} needed to write down a {{finite_field|finite field}}. Then the same constant appears when the yardstick is the field size itself, measured with {{natural_log|natural logarithms}}, and the field size is taken to infinity. Example: if the growth rate is $k$ in bits, the same $k$ appears in the natural-log form, because the two yardsticks differ only by a factor that tends to $1$.",
+   "idea": "The bit size $\\mathrm{bits}(q)$ tends to infinity as $q$ does, so the hypothesis still holds when $n$ is replaced by $\\mathrm{bits}(q)$. Multiplying that by the ratio of the two scales, which tends to $1$, changes the yardstick without changing the limit. The remaining factor $\\log 2$ converts the base-two logarithm in the numerator into a natural logarithm, since $\\ln F = \\ln 2 \\cdot \\log_2 F$.",
+   "src": "5bdab7dfc350",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "f24ecb7a1581",
+   "why": "It lets a cost bound stated in {{bit|bits}} of input be restated in terms of the {{field_size|size}} of a {{finite_field|finite field}}, which is often the more convenient measure, while keeping the same {{growth_rate|growth rate}} and using {{natural_log|natural logarithms}}. This turns a bound like $2^{3n}$ into an exponential bound whose exponent is slightly more than $3$ times the yardstick, which the later results need.",
+   "_dw": "435c228f0810"
+  },
+  "transfer": {
+   "t": "From a cost bound to an exponential bound",
+   "lay": "If the cost of a procedure is at most a function $F$ of the {{bit|bit size}} of its input, and $F$ grows at a steady rate $k$ on a logarithmic scale, then for large inputs the cost is at most $\\exp((k+\\varepsilon)\\,\\mathrm{lScale}(q))$ for any small margin $\\varepsilon>0$. For example, if the bound behaves like $2^{3n}$ for an input of $n$ bits, the rate is $k=3$, and the lemma says the cost is bounded by an exponential whose exponent is a little larger than $3$ times the yardstick.",
+   "idea": "By the transfer lemma, the ratio $\\log F(\\mathrm{bits}(q))/\\mathrm{lScale}(q)$ tends to $k$ as $q$ grows, where the logarithm is the {{natural_log|natural logarithm}}. Since $\\varepsilon>0$, this ratio is eventually below $k+\\varepsilon$, and multiplying back by the yardstick and exponentiating gives $F(\\mathrm{bits}(q))\\le\\exp((k+\\varepsilon)\\,\\mathrm{lScale}(q))$. Chaining this with the assumed bound $\\mathrm{time}(q)\\le F(\\mathrm{bits}(q))$ gives the claim for all large $q$. The blueprint treats $\\mathrm{time}(q)=0$ as a separate remark, since the exponential is positive, so that case holds trivially.",
+   "src": "9e0bdd4d18f6",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "12193347a352",
+   "why": "The lemma turns a cost bound given as a function of the {{bit|bit size}} of the input into an explicit exponential bound whose exponent is known, which later results need in order to compare costs against a specific rate. For the root-twelve result it converts the steady growth rate $\\sqrt{12}$ on the {{lscale|logarithmic yardstick}} $\\mathrm{lScale}(q)$ into the bound $\\exp((\\sqrt{12}+\\varepsilon)\\mathrm{lScale}(q))$, so the final exponent is stated precisely.",
+   "_dw": "5bcaa07b2418"
+  },
+  "exact_clock": {
+   "t": "From stage costs to the exponent root twelve",
+   "lay": "If the cost of running an algorithm is measured against the yardstick $\\mathrm{lScale}(q)$, this lemma says the clock grows on a logarithmic scale at exactly the rate $\\sqrt{12}$ (about $3.46$), so the clock is never below the step count and is eventually at most $\\exp((\\sqrt{12}+\\varepsilon)\\mathrm{lScale}(q))$ for any small margin $\\varepsilon>0$. This holds only under the blueprint's hypothesis that suitable affordable schedules exist for all large $q$.",
+   "idea": "The lower bound is immediate: the clock is a maximum that includes $\\exp(\\sqrt{12}\\,\\mathrm{lScale}(q))$, so taking {{logarithm|logarithms}} gives a ratio at least $\\sqrt{12}$ once $\\mathrm{lScale}(q)$ is positive, which holds eventually because $\\mathrm{lScale}\\to\\infty$. For the upper bound, the schedule's cost limits are rearranged by algebra into $\\mathrm{time}(q)\\le\\mathrm{total}(5C,n)$ with $n=\\mathrm{bits}(q)$, a sum of two products that are the two rows of the cost table. The {{logarithm|logarithm}} of this total grows at rate $\\sqrt{12}$ on the scale $\\mathrm{scale}(n)$, and transferring that from {{bit|bit size}} $n$ to field size $q$ gives item 3. Items 1 and 3 then squeeze the {{limit|limit}} in item 2.",
+   "src": "2fe6736238ca",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "2c1f574db970",
+   "why": "It is needed so that the {{clock|step budget}} for running the algorithm grows at the {{rate|published rate}} $\\sqrt{12}$ from the earlier release, which lets those earlier results be applied to the clock. This holds only if suitable affordable run schedules exist for all large field sizes $q$.",
+   "_dw": "622412d9cd92"
+  },
+  "rate_at_v1": {
+   "t": "The clock meets the published rate",
+   "lay": "If, for every large field size, a suitable affordable run schedule exists, then the step budget (the clock) is at least the step count at every size. It also grows at the published rate with constant $\\sqrt{12}$, so the two facts proved earlier are exactly the {{rate|rate}} condition of the earlier release, applied to the {{clock|clock}}.",
+   "idea": "The blueprint's proof is a direct application: it invokes the earlier lemma exact_clock on the same hypothesis, without changing the statement. That lemma supplies two facts: the clock is never below the step count, and eventually it is at most $\\exp((\\sqrt{12}+\\varepsilon)\\,\\mathrm{lScale}(q))$ for every small $\\varepsilon>0$. The blueprint states that the conjunction of these facts is, by definition, the $\\mathrm{rate}$ predicate with constant $\\sqrt{12}$ for the clock. No further argument is given. The Lean formalisation of the statement and proof is reported as complete.",
+   "src": "b82f63e0bd1f",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "73673edc2428",
+   "why": "This is a final result, so nothing downstream depends on it. Its job is to combine the two facts proved earlier into one guarantee: if an affordable {{schedule|run schedule}} exists for every large field size, then the {{clock|step budget}} is at least the number of steps needed, and it grows at the {{rate|published rate}} with constant $\\sqrt{12}$.",
+   "_dw": "9af0a92a6b99"
   }
  },
  "glossary": {
@@ -289,6 +421,96 @@
    "d": "The principle that everything is equal to itself: $a=a$. A proof “by reflexivity” works when the two sides turn out to be the very same thing once all definitions and abbreviations are unfolded, so nothing more needs to be shown.",
    "by": "claude-opus-5-5 (Claude Code)",
    "_d": "e1784afc24cb"
+  },
+  "finite_field": {
+   "name": "finite field",
+   "d": "A number system with only finitely many elements, in which you can add, subtract, multiply and divide (except by zero) following the usual rules of algebra. For example, the remainders $0,1,2,3,4$ with clock-style arithmetic mod $5$ form a finite field with $5$ elements: here $2\\times 3=1$, so dividing by $2$ is the same as multiplying by $3$.",
+   "by": "Claude Code (claude-sonnet-5-5)",
+   "_d": "4f56cfe8c30d"
+  },
+  "clock": {
+   "name": "clock",
+   "d": "The clock is a single step budget: a fixed number of steps, set as a function of the field size $q$, that is never less than the actual step count at any size. In the blueprint it grows at exactly the rate $\\sqrt{12}$ on the yardstick $\\mathrm{lScale}(q)$, so it gives one common reference for comparing results.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "af72e6df4a89"
+  },
+  "rate": {
+   "name": "rate predicate",
+   "d": "A rate predicate is a yes-or-no statement that a quantity grows at a specified speed relative to a yardstick, such as 'grows at exactly the rate $\\sqrt{12}$'. For any given quantity it is either true or false, so a result can be proved to satisfy it.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "06b3f9a2d069"
+  },
+  "logarithm": {
+   "name": "logarithm",
+   "d": "The base-2 logarithm $\\log_2 N$ of a positive number $N$ is the power of 2 needed to reach $N$; for example $\\log_2 8=3$, and it counts the bits needed to write $N$. A useful fact used here is that $\\log_2(a+b)$ is at most one more than the larger of $\\log_2 a$ and $\\log_2 b$, so for logarithm purposes a sum of two positive terms can be treated as its bigger term.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "cca8da9d8027"
+  },
+  "limit": {
+   "name": "limit",
+   "d": "A limit is the value a quantity gets arbitrarily close to as the input grows without bound. For example, $1/n$ gets closer and closer to $0$ as $n$ grows, so its limit is $0$.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "f68372883549"
+  },
+  "growth": {
+   "name": "growth",
+   "d": "Growth describes how quickly a quantity increases as its input increases. For example, $n^2$ grows faster than $n$: doubling $n$ multiplies $n^2$ by four but multiplies $n$ only by two. The overall growth of a cost can be read from the part of the cost that grows fastest.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "6f0ebd6fc383"
+  },
+  "logscale": {
+   "name": "logscale",
+   "d": "The logarithmic scale measures sizes by their logarithms instead of the numbers themselves, which turns products into sums and exponentials into simple exponents. For example, the cost $2^{C\\sqrt{n}}$ becomes simply $C\\sqrt{n}$ on the base-2 logarithmic scale.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "62c8f970e5d9"
+  },
+  "cost_budget": {
+   "name": "cost budget",
+   "d": "A cost budget is a fixed upper limit on the work that one run may use, and a run counts as affordable when its cost stays within that limit. Fixing the budget precisely means that results about affordable runs all use the same meaning of 'affordable'.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "979218a16b2d"
+  },
+  "key": {
+   "name": "key",
+   "d": "A key step is an intermediate result on which the rest of an argument depends. In this blueprint, the key lemma is a bookkeeping step that turns the total cost of the whole algorithm into one clean exponent, whatever the constant $C$ in the factor $2^{C\\sqrt{n}}$ is.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "6bc5f27d9b99"
+  },
+  "field_size": {
+   "name": "field size",
+   "d": "The field size is the number of elements in a finite field, usually written $q$; for example, the field with $7$ elements has field size $7$. Stating a cost bound in terms of $q$ instead of input bits can be more convenient while keeping the same growth rate.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "6c387c1885d8"
+  },
+  "growth_rate": {
+   "name": "growth rate",
+   "d": "The growth rate of a cost is the speed at which it increases as the input grows, measured against a chosen yardstick. For example, if the number of steps doubles whenever the input size doubles, the steps grow linearly, and a cost of $2^{C\\sqrt{n}}$ grows much more slowly than $2^n$.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "919a8a88eabc"
+  },
+  "lscale": {
+   "name": "lscale",
+   "d": "The yardstick $\\mathrm{lScale}(q)$ is a reference function of the field size $q$, against which the growth of costs is compared. Its precise formula is fixed in the blueprint and is not restated here, so the rate $\\sqrt{12}$ should be read relative to it.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "37b3faee146d"
+  },
+  "schedule": {
+   "name": "run schedule",
+   "d": "A run schedule is a plan for the algorithm's runs at a given field size. Saying that a suitable affordable run schedule exists for every large field size means that, for each such size, there is a plan in which every run stays within the cost budget.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "d54f63b76a6b"
+  },
+  "dlog": {
+   "name": "discrete logarithm",
+   "d": "The discrete logarithm problem asks: given a point $P$ and a point $Q=kP$, find the whole number $k$. Here $kP$ means adding $P$ to itself $k$ times on an elliptic curve, so if $Q=5P$ the answer is $k=5$. Researchers study how the number of steps needed grows as the field size $q$ grows.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "7389bf3027ae"
+  },
+  "l_notation": {
+   "name": "L-notation",
+   "d": "L-notation is the standard shorthand $L_q[\\alpha,c]$ for quantities of the form $\\exp\\big((c+o(1))(\\log q)^{\\alpha}(\\log\\log q)^{1-\\alpha}\\big)$, where $\\alpha$ lies between $0$ and $1$ and $o(1)$ is a term that tends to $0$ as $q$ grows. It describes running times that are more than polynomial in $\\log q$ but less than fully exponential.",
+   "by": "Claude Code (claude-haiku-5-5)",
+   "_d": "d68ac0f46aa1"
   }
  },
  "terms": {
@@ -311,7 +533,16 @@
   "radix": "radix (number base)",
   "bit": "bit",
   "natural_log": "natural logarithm",
-  "reflexivity": "reflexivity"
+  "reflexivity": "reflexivity",
+  "finite_field": "finite field",
+  "logarithm": "logarithm",
+  "limit": "limit",
+  "rate": "rate predicate",
+  "clock": "clock",
+  "dlog": "discrete logarithm",
+  "l_notation": "L-notation",
+  "schedule": "run schedule",
+  "lean": "Lean proof assistant"
  },
  "chapters": [
   {
@@ -387,8 +618,59 @@
  ],
  "_dch": "9ec439bb8e60",
  "meta": {
-  "model": "claude-opus-5-5 (Claude Code)",
+  "model": "claude-sonnet-5-5 (Claude Code)",
   "audience": "a curious reader with high-school mathematics and no university mathematics",
   "language": "English"
+ },
+ "story": {
+  "intro": "This project proves a precise bound on how fast a computer model can solve the {{dlog|discrete logarithm}} problem on elliptic curves, a problem that underpins many cryptographic systems. The bound is stated in a standard subexponential growth shape with constant $\\sqrt{12}$, and the project shows that the step budget used in the argument grows at exactly this published rate. It is interesting because it links an abstract machine model to a published running-time claim in a fully explicit way.",
+  "steps": [
+   [
+    "The question",
+    "The project studies the {{dlog|discrete logarithm}} problem on elliptic curves: given a point $P$ and a multiple $Q=kP$, find $k$. Researchers ask how the number of steps needed grows as the field size $q$ grows. The published claim is that this growth follows the {{l_notation|L-notation}} shape $L_q[1/2,\\sqrt{12}]$."
+   ],
+   [
+    "Machines as a model",
+    "A {{turing_machine|Turing machine}} is an idealised computer: a {{head|head}} moves along a {{tape|tape}} of cells, changing symbols one step at a time while being in some {{state|state}}. Counting these steps gives a precise running time. The input is a {{bit_string|bit string}} written on the tape."
+   ],
+   [
+    "A run only sees what it reads",
+    "A machine can only be affected by the cells its head actually reads. If the head stays inside a {{window|window}} during a run and returns home, then what lies outside that window cannot change the moves. This is the {{buffer|buffer}} result: a run confined to a finite stretch behaves the same whatever is written elsewhere, like a clerk who consults only one drawer and so ignores the rest of the filing cabinet."
+   ],
+   [
+    "Two ways to say 'halts in time'",
+    "The published statement and the supporting modules describe 'machine $M$ stops within $t$ steps with answer $v$' in different words. A bridge theorem shows that the two descriptions always agree, so facts proved in one language can be read in the other. This only matches definitions; it does not show that any particular machine is correct or fast."
+   ],
+   [
+    "Schedules and the clock",
+    "For each large field size, a suitable affordable run {{schedule|schedule}} is assumed to exist. Under that assumption, the step budget, called the {{clock|clock}}, is at least the number of steps needed at every size. The clock also grows at the published rate with constant $\\sqrt{12}$, so it satisfies the {{rate|rate}} condition of the earlier release."
+   ],
+   [
+    "Where the constants come from",
+    "The chapter 'From stage costs to the exponent $\\sqrt{12}$' is devoted to obtaining that exponent from the costs of the stages of the method. The chapter on the normalisation $L_q[1/2,\\cdot]$ fixes the shape of the growth. The text supplied here does not give further details of these chapters, so they are not described further here."
+   ],
+   [
+    "How the pieces fit",
+    "The locality results and the halting bridge are tools for analysing runs of a machine. The stage-cost and normalisation chapters turn the cost of a run into the $L_q$ shape. The clock theorem combines these ingredients into the final claim that the step budget meets the published rate."
+   ],
+   [
+    "Where the formalisation in {{lean|Lean}} stands",
+    "All 30 of the 30 recorded results are fully formalised in Lean, a proof assistant that checks each step by machine. This includes the three main results: the clock meets the published rate, a run inside the buffer ignores the rest, and a run on the left ignores the right. No part is recorded as open, so Lean has checked the whole argument."
+   ]
+  ],
+  "by": "Claude Code (claude-haiku-5-5)",
+  "_d": "a2d066fd232c",
+  "_dp": "bf0870488893",
+  "figures": [
+   null,
+   "<svg viewBox='0 0 320 180' role='img' aria-label='Toy example: before and after one step, the head reads 1, writes 0 and moves one cell right'><defs><marker id='a' viewBox='0 0 10 10' refX='10' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0L10,5L0,10z' fill='acc'/></marker></defs><text x='20' y='30' font-size='11' fill='ink'>Before: state q0</text><rect x='40' y='40' width='28' height='28' fill='soft' stroke='teal'/><rect x='70' y='40' width='28' height='28' fill='card' stroke='ink'/><rect x='100' y='40' width='28' height='28' fill='card' stroke='ink'/><rect x='130' y='40' width='28' height='28' fill='card' stroke='ink'/><rect x='160' y='40' width='28' height='28' fill='card' stroke='ink'/><text x='54' y='59' font-size='14' fill='ink' text-anchor='middle'>1</text><text x='84' y='59' font-size='14' fill='ink' text-anchor='middle'>0</text><text x='114' y='59' font-size='14' fill='ink' text-anchor='middle'>1</text><text x='144' y='59' font-size='14' fill='ink' text-anchor='middle'>1</text><text x='174' y='59' font-size='14' fill='ink' text-anchor='middle'>0</text><line x1='54' y1='72' x2='54' y2='103' stroke='acc' stroke-width='1.5' marker-end='url(#a)'/><rect x='40' y='108' width='28' height='28' fill='card' stroke='acc'/><rect x='70' y='108' width='28' height='28' fill='soft' stroke='teal'/><rect x='100' y='108' width='28' height='28' fill='card' stroke='ink'/><rect x='130' y='108' width='28' height='28' fill='card' stroke='ink'/><rect x='160' y='108' width='28' height='28' fill='card' stroke='ink'/><text x='54' y='127' font-size='14' fill='ink' text-anchor='middle'>0</text><text x='84' y='127' font-size='14' fill='ink' text-anchor='middle'>0</text><text x='114' y='127' font-size='14' fill='ink' text-anchor='middle'>1</text><text x='144' y='127' font-size='14' fill='ink' text-anchor='middle'>1</text><text x='174' y='127' font-size='14' fill='ink' text-anchor='middle'>0</text><text x='20' y='152' font-size='11' fill='ink'>After: state q1</text><text x='20' y='170' font-size='11' fill='mute'>Toy rule: write 0, move right</text></svg>",
+   null,
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A toy run that stops at step 3 with answer 5 satisfies two different wordings of halting within 4 steps, which a bridge theorem links.\"><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"132\" height=\"62\" rx=\"6\" fill=\"card\" stroke=\"teal\"/><rect x=\"180\" y=\"8\" width=\"132\" height=\"62\" rx=\"6\" fill=\"card\" stroke=\"teal\"/><text x=\"74\" y=\"26\" font-size=\"12\" text-anchor=\"middle\" fill=\"teal\">Wording A</text><text x=\"74\" y=\"44\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">stops at a step ≤ 4</text><text x=\"74\" y=\"60\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">with answer 5</text><text x=\"246\" y=\"26\" font-size=\"12\" text-anchor=\"middle\" fill=\"teal\">Wording B</text><text x=\"246\" y=\"44\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">at time 4: stopped</text><text x=\"246\" y=\"60\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">with answer 5</text><line x1=\"143\" y1=\"39\" x2=\"177\" y2=\"39\" stroke=\"acc\" stroke-width=\"2.5\" marker-start=\"url(#a)\" marker-end=\"url(#a)\"/><text x=\"160\" y=\"88\" font-size=\"12\" text-anchor=\"middle\" fill=\"acc\">bridge theorem: they agree</text><line x1=\"40\" y1=\"128\" x2=\"280\" y2=\"128\" stroke=\"mute\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"128\" r=\"7\" fill=\"soft\" stroke=\"ink\"/><circle cx=\"100\" cy=\"128\" r=\"7\" fill=\"soft\" stroke=\"ink\"/><circle cx=\"160\" cy=\"128\" r=\"7\" fill=\"soft\" stroke=\"ink\"/><circle cx=\"220\" cy=\"128\" r=\"9\" fill=\"acc\" stroke=\"ink\"/><circle cx=\"280\" cy=\"128\" r=\"7\" fill=\"teal\" stroke=\"ink\"/><text x=\"220\" y=\"111\" font-size=\"11\" text-anchor=\"middle\" fill=\"acc\">stop: 5</text><text x=\"280\" y=\"111\" font-size=\"11\" text-anchor=\"middle\" fill=\"mute\">stays 5</text><g font-size=\"11\" text-anchor=\"middle\" fill=\"ink\"><text x=\"40\" y=\"150\">0</text><text x=\"100\" y=\"150\">1</text><text x=\"160\" y=\"150\">2</text><text x=\"220\" y=\"150\">3</text><text x=\"280\" y=\"150\">4</text></g><text x=\"160\" y=\"169\" font-size=\"11\" text-anchor=\"middle\" fill=\"mute\">toy run, step by step</text></svg>",
+   "<svg viewBox='0 0 320 180' role='img' aria-label='Schematic bars: the clock budget stays above the steps needed at each size'><text x='20' y='18' font-size='11' fill='ink'>Schematic: clock covers steps at each size</text><rect x='50' y='30' width='10' height='10' fill='teal'/><text x='66' y='39' font-size='11' fill='ink'>steps needed</text><rect x='170' y='30' width='10' height='10' fill='soft' stroke='ink'/><text x='186' y='39' font-size='11' fill='ink'>clock budget</text><line x1='40' y1='150' x2='300' y2='150' stroke='ink'/><rect x='56' y='120' width='22' height='30' fill='teal'/><rect x='82' y='110' width='22' height='40' fill='soft' stroke='ink'/><rect x='136' y='95' width='22' height='55' fill='teal'/><rect x='162' y='82' width='22' height='68' fill='soft' stroke='ink'/><rect x='216' y='70' width='22' height='80' fill='teal'/><rect x='242' y='52' width='22' height='98' fill='soft' stroke='acc' stroke-width='2'/><text x='80' y='164' font-size='11' text-anchor='middle' fill='ink'>size 1</text><text x='160' y='164' font-size='11' text-anchor='middle' fill='ink'>size 2</text><text x='240' y='164' font-size='11' text-anchor='middle' fill='ink'>size 3</text></svg>",
+   null,
+   null,
+   null
+  ],
+  "_dfig": "2f1d8fbce850"
  }
 }

@@ -1,0 +1,3 @@
+{
+ "why": "It decides when the quick route may be taken, and the same threshold also fixes how many points the main calculation needs, so one number serves two purposes."
+}

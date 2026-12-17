@@ -1,0 +1,15 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="One machine fixed in advance answers correctly for every field and curve, within its clock.">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="12" y="24" font-size="11" fill="ink">chosen first, once</text>
+<rect x="110" y="32" width="100" height="40" fill="soft" stroke="teal"/>
+<text x="128" y="57" font-size="12" fill="ink">one machine</text>
+<text x="12" y="104" font-size="11" fill="mute">every field</text>
+<text x="12" y="122" font-size="11" fill="mute">every curve</text>
+<text x="12" y="140" font-size="11" fill="mute">every pair</text>
+<line x1="86" y1="112" x2="126" y2="80" stroke="acc" marker-end="url(#a)"/>
+<rect x="196" y="96" width="110" height="48" fill="soft" stroke="acc"/>
+<text x="206" y="118" font-size="11" fill="ink">right answer,</text>
+<text x="206" y="134" font-size="11" fill="ink">in time</text>
+<line x1="186" y1="80" x2="226" y2="90" stroke="acc" marker-end="url(#a)"/>
+<text x="12" y="170" font-size="11" fill="teal">no leftover assumptions here</text>
+</svg>

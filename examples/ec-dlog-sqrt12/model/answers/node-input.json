@@ -1,0 +1,9 @@
+{
+ "title": "The input word",
+ "statement": "For an instance \\ref{CurveInput}, $\\mathrm{input}(D)$ is the bit string pairing the field with the pair of the curve and the two points (\\ref{pair}): the field is the prime paired with the residues of the modulus, the curve is the five Weierstrass coefficients $a_1,a_2,a_3,a_4,a_6$ nested as pairs, and each point is either the number $0$, for the point at infinity, or the pair of its two coordinates. Coefficients and coordinates are written as field elements, that is, as the list of residues of their coefficients (\\ref{number}). This is the whole of what the machine is given: there is no group order, no factorisation of it, and no auxiliary advice anywhere in the word.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

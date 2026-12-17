@@ -1,0 +1,48 @@
+{
+ "intro": "Two releases of this repository are about the same problem: given two points on an elliptic curve over a {{finite_field|finite field}}, find how many times the first must be added to itself to reach the second. It is the problem whose supposed hardness protects a great deal of present-day encryption. One release proves that a particular algorithm solves it, and gives a time bound with an unnamed constant. The other works out the constant, but only from assumptions it never proves. Read together, they do not establish the headline bound — and the repository says so itself.",
+ "steps": [
+  [
+   "The question",
+   "Adding a point to itself many times is easy; working out how many times somebody did it is thought to be hard. {{dlog|Elliptic curve cryptography}} rests on that asymmetry. A method that is much faster than trying every possibility would matter, and both of these releases claim one."
+  ],
+  [
+   "What the machine is given",
+   "Before anything can be proved, the problem has to be written down exactly. The input is a single {{bit_string|bit string}}: the field, the curve's coefficients, and the two points. What is <em>not</em> in it is the interesting part. There is no count of the points on the curve, no factorisation of that count, and no hint of any kind. The required answer is pinned down in both directions: report failure precisely when no answer exists, and otherwise return the smallest one."
+  ],
+  [
+   "The algorithm, and what is proved about it",
+   "The first release gives the method and proves it right. There is one fixed {{turing_machine|machine}} — chosen before any particular field or curve, with no table tailored to the field's size — which on every puzzle halts with the correct answer within its {{clock|clock}}, and that clock grows more slowly than any fixed power of the {{field_size|field size}}. There are no leftover hypotheses here. This part is finished work."
+  ],
+  [
+   "The constant nobody names",
+   "The time bound has the shape {{l_notation|L[1/2, c]}} for a constant c, and the theorem says only that <em>some</em> c greater than zero works. The constant comes out of the machinery that turns the method into a machine, and the statement never says what it is. For cryptography that distinction is everything: whether a method threatens real key sizes depends entirely on the value of c, and a proof that some positive constant exists tells you nothing about it."
+  ],
+  [
+   "Where √12 comes from",
+   "The second release goes after the constant. Model the method as five stages, give each a cost, and the total is smallest when the exponent is √12, which is about 3.46 — the two competing terms balance exactly there, because their difference is a perfect square divided by twice the work parameter. That calculation is carried out and checked."
+  ],
+  [
+   "The assumptions underneath it",
+   "But the calculation rests on things the Lean never establishes. The stage costs are assumed rather than derived from the algorithm. The claim that a run only touches the part of the {{tape|tape}} it is supposed to is assumed as a hypothesis of every result that uses it. Both come from the paper's prose. Every statement in this release is an implication whose left-hand side stays open."
+  ],
+  [
+   "How the two fit together",
+   "So one release proves the algorithm correct with an unnamed constant, and the other derives the constant from premises it does not prove. Neither — and not the two combined — yields a checked proof that the problem can be solved in {{l_notation|L[1/2, √12]}} time. The gap is not hidden: the repository's own table records that the Lean theorem leaves c unspecified and that the √12 bound awaits full formal verification."
+  ],
+  [
+   "Where the formalisation in {{lean|Lean}} stands",
+   "Every one of the 56 statements on these pages is formalised, and the machine has checked each one: no gaps, no assumed steps, no escape hatches. But what the machine checks is each statement as written, and most of them are conditional. The algorithm's correctness and its {{l_notation|L[1/2, c]}} bound are unconditional; everything concerning √12 is an implication from premises supplied by prose. Both releases state that the work is primarily AI-generated and awaits human review, and the one proving the algorithm adds that no part of it has been both checked and understood by a human as of that version. Nobody has independently reviewed the mathematics, or these pages."
+  ]
+ ],
+ "terms": {
+  "finite_field": "finite field",
+  "dlog": "Elliptic curve cryptography",
+  "bit_string": "bit string",
+  "turing_machine": "machine",
+  "clock": "clock",
+  "field_size": "field size",
+  "l_notation": "L[1/2, c]",
+  "tape": "tape",
+  "lean": "Lean"
+ }
+}

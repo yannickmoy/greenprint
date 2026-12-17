@@ -1,0 +1,6 @@
+{
+ "t": "Its memory, start and finish",
+ "lay": "A snapshot of that machine's memory holding just the input and the output, everything else empty. Describing a snapshot this way fixes the whole memory, which is what lets a claim say the machine finished with exactly this and nothing left over.",
+ "idea": null,
+ "terms": {}
+}

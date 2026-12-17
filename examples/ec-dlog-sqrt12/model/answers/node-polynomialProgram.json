@@ -1,0 +1,9 @@
+{
+ "title": "The solver runs in polynomial time",
+ "statement": "Given that a reduction $R$ is correct and that its Gram computation is a uniform program, $\\mathrm{Gauss.Program.polynomial}$ asserts $\\mathrm{PolynomialSolver}(\\mathrm{solveWith}\\,R)$: on any family of inputs whose phase costs are polynomially small, the solver is itself a uniform program with polynomially bounded width and loop counts. The source describes it as the specialisation needed for the field reconstruction.",
+ "proof": "Fix a family and its data, derive a scaling bound from the fitting and boundedness hypotheses, and feed it with the correctness and Gram hypotheses to the program lemma for the solver.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

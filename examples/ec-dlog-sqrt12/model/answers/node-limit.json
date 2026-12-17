@@ -1,0 +1,9 @@
+{
+ "title": "The degree budget of an instance",
+ "statement": "For an instance \\ref{CurveInput}, $\\mathrm{limit}(D) = (\\mathrm{size}\\,D.q)^2$, the square of the bit length of the field size. It is the argument given to \\ref{cutoff} when the short branch is selected.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "Solvable at rate $c$",
+ "statement": "$\\mathrm{SearchAt}(c)$ asserts the existence of alphabet and state sizes $a$ and $s$, a Mathlib $\\mathrm{TM0}$ machine $M$ on $a+3$ symbols and $s+1$ states, and a clock $t : \\mathbb{N} \\to \\mathbb{N}$ with $\\mathrm{rate}\\,t\\,c$ (\\ref{rate}), such that for every instance \\ref{CurveInput} there is an answer $z$ with $\\mathrm{correct}(D,z)$ (\\ref{correct}) and $\\mathrm{halts}\\,M\\,(\\mathrm{input}\\,D)\\,(\\mathrm{output}\\,z)\\,(t\\,D.q)$ (\\ref{halts}, \\ref{input}, \\ref{output}). Two features of the order of quantifiers carry the content. The machine and the clock are chosen before the instance, so one finite transition table serves every field and every curve, with no advice depending on $q$, as the source says. And the budget is $t(D.q)$, a function of the field size alone, so instances over the same field share a bound while being allowed different running times.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

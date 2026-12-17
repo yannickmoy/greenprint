@@ -1,0 +1,9 @@
+{
+ "title": "The stack machine",
+ "statement": "A $\\mathrm{StackVM.Machine}$ is a record of a finite type $Q$ of states, a start state, and a transition function sending a state and a view to an optional next state and an action, halting when the next state is absent. It is the intermediate model in which the solver is first expressed, before the translation to a single tape.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

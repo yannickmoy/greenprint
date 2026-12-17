@@ -1,0 +1,9 @@
+{
+ "title": "Two codes joined",
+ "statement": "$\\mathrm{pair}(x,y)$ is the bit string $01$ followed by $x$ and then $y$ (\\ref{Bits}). It is the only way the encodings below combine two things, so every structured word is a binary tree whose leaves are numbers.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

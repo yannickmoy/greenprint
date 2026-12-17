@@ -1,0 +1,9 @@
+{
+ "title": "The statement in full",
+ "statement": "There exist a real $c$, a proof that $c > 0$, sizes $a$ and $s$, a $\\mathrm{TM0}$ machine $M$ on $a+3$ symbols and $s+1$ states, and a clock $t : \\mathbb{N} \\to \\mathbb{N}$ such that all of the following hold:\\begin{enumerate}\\item $\\log t(q) / \\sqrt{\\log q \\cdot \\log\\log q} \\to c$ as $q \\to \\infty$;\\item for every $\\varepsilon > 0$, eventually $t(q) \\le \\exp\\!\\big((c+\\varepsilon)\\sqrt{\\log q \\cdot \\log\\log q}\\big)$;\\item for every $\\varepsilon > 0$, $t(q)/q^{\\varepsilon} \\to 0$;\\item for every instance \\ref{CurveInput} there is a $z$ with $z = \\mathrm{none}$ exactly when no $n$ has $n \\cdot P = Q$, with $z = \\mathrm{some}\\,n$ exactly when $n$ is the least such, and with $\\mathrm{halts}\\,M\\,(\\mathrm{input}\\,D)\\,(\\mathrm{output}\\,z)\\,(t\\,D.q)$ (\\ref{halts}, \\ref{input}, \\ref{output}).\\end{enumerate}This is \\ref{elliptic_discrete_logarithm} written out, with the definitions unfolded and one consequence added: item~3 says the clock is subexponential, growing more slowly than every fixed power of $q$. The source draws attention to the order of quantifiers, and it is the point of the theorem: the universal quantifier over fields and curves lies \\emph{inside} the existential choice of machine and clock, so a single finite table handles them all. What is not pinned down is the value of $c$, which the complexity compiler supplies and which appears here only existentially.",
+ "proof": "Destructure \\ref{elliptic_discrete_logarithm} into its machine, clock, rate and per-instance data, and reassemble it; the only new component is item~3, which follows from the rate by $\\mathrm{SizeRate.subpower}$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

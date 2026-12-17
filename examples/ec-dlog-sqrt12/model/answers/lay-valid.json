@@ -1,0 +1,8 @@
+{
+ "t": "The inner solver is accurate",
+ "lay": "One step of the method solves a system of equations approximately. This says the answers it returns are accurate to as many {{bit|bits}} as were asked for. It says nothing about how long that takes.",
+ "idea": null,
+ "terms": {
+  "bit": "bits"
+ }
+}

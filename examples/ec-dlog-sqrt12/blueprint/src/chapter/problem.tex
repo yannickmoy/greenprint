@@ -1,0 +1,110 @@
+\chapter{The problem, written on a tape}
+\label{chapter:problem}
+
+Before either development proves anything, the problem itself has to be written down, and this chapter is that statement. It imports neither the search algorithm nor the complexity compiler, so it can be read on its own and compared with the papers. An instance is \ref{CurveInput}: a presented finite field, a nonsingular curve over it and two points, with the side conditions carried in the types rather than left to the machine to check. \ref{input} and \ref{output} fix the exact bit strings on the tapes, built from \ref{number} and \ref{pair}, and the input word is worth reading closely: it contains the prime, the modulus, the five Weierstrass coefficients and the two points, and nothing else -- no group order, no factorisation of one, no oracle.\par \ref{correct} says what a right answer is, and does so with biconditionals in both directions, so the answer is determined rather than merely permitted: failure exactly when no logarithm exists, and otherwise the least one. \ref{correctPair} adds the exact order of the base point. \ref{halts} and \ref{rate} are the cost side: what it means to halt with a given word within a budget, and what it means for a clock to have rate $c$ on the $L_q[1/2,\cdot]$ scale. Everything in the two chapters that follow is assembled from these seven definitions.
+
+\begin{definition}[One problem instance]
+\label{CurveInput}
+\lean{ECSolve.Primary.CurveInput}
+\leanok
+A $\mathrm{CurveInput}$ is a record of five fields: a $\mathrm{Presentation}$ of a finite field, an affine Weierstrass curve $W$ over the field $K$ that presentation carries, a proof that $W$'s discriminant $\Delta$ is nonzero, and two points $P$ and $Q$ of $W$. Because the discriminant condition is a field of the record, a singular curve is not an instance of the problem at all, rather than an instance the machine is required to reject; the same device carries the conditions on the presentation and on the points.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Halting with a given output]
+\label{halts}
+\lean{ECSolve.Specification.halts}
+\leanok
+\uses{Bits, tape}
+Let $M$ be a one-tape machine in Lean's \texttt{TM0} form, with state set $\mathrm{Fin}(s+1)$ and tape alphabet $\mathrm{Fin}(a+3)$, and let $w,v$ be bit strings (\ref{Bits}) and $t$ a natural number. Then $\mathrm{halts}(M,w,v,t)$ holds when there are a number of steps $j\le t$ and a state $q$ such that: starting from state $0$ with the tape $\mathrm{tape}(w)$ (\ref{tape}), iterating the step function of $M$ exactly $j$ times gives the configuration with state $q$ and tape $\mathrm{tape}(v)$; and $M$ has no transition from that configuration, so it stops there.
+In words: started in state $0$ on the input $w$, the machine halts within $t$ steps with exactly the answer $v$ on the tape and the head over its first symbol.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The input word]
+\label{input}
+\lean{ECSolve.Specification.input}
+\leanok
+\uses{Bits, CurveInput, number, pair}
+For an instance \ref{CurveInput}, $\mathrm{input}(D)$ is the bit string pairing the field with the pair of the curve and the two points (\ref{pair}): the field is the prime paired with the residues of the modulus, the curve is the five Weierstrass coefficients $a_1,a_2,a_3,a_4,a_6$ nested as pairs, and each point is either the number $0$, for the point at infinity, or the pair of its two coordinates. Coefficients and coordinates are written as field elements, that is, as the list of residues of their coefficients (\ref{number}). This is the whole of what the machine is given: there is no group order, no factorisation of it, and no auxiliary advice anywhere in the word.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The output word]
+\label{output}
+\lean{ECSolve.Specification.output}
+\leanok
+\uses{Bits, number, pair}
+$\mathrm{output}$ sends $\mathrm{none}$ to $\mathrm{number}\,0$ and $\mathrm{some}\,n$ to the pair of $\mathrm{number}\,n$ with $\mathrm{number}\,0$ (\ref{pair}, \ref{number}). Failure and success are therefore distinguishable words rather than a flag the reader must interpret: the file records that $\mathrm{output}\,\mathrm{none}$ is $00$ and $\mathrm{output}\,(\mathrm{some}\,0)$ is $010000$, each by reflexivity.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A natural number as bits]
+\label{number}
+\lean{ECSolve.Specification.number}
+\leanok
+\uses{Bits}
+$\mathrm{number}(n)$ is $\mathrm{digits}$ applied to the binary digits of $n$, where $\mathrm{digits}$ writes each bit preceded by a $1$ and terminates with $00$. The low digit comes first. Every numeric leaf of the input and output words is written this way (\ref{Bits}).
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Two codes joined]
+\label{pair}
+\lean{ECSolve.Specification.pair}
+\leanok
+\uses{Bits}
+$\mathrm{pair}(x,y)$ is the bit string $01$ followed by $x$ and then $y$ (\ref{Bits}). It is the only way the encodings below combine two things, so every structured word is a binary tree whose leaves are numbers.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[{The $L\_q[1/2,c]$ time bound}]
+\label{rate}
+\lean{ECSolve.Specification.rate}
+\leanok
+For a function $t:\mathbb{N}\to\mathbb{N}$ and a real $c$, write $\mathrm{rate}(t,c)$ for the conjunction of two conditions, in which $q$ ranges over the natural numbers and
+\[\mathrm{lScale}(q)=\sqrt{\log q\cdot\log\log q}\]
+is the usual normalisation of the subexponential scale $L_q[1/2,\cdot]$ (natural logarithms):
+\begin{enumerate}
+\item the normalised logarithm converges to $c$:
+\[\frac{\log t(q)}{\mathrm{lScale}(q)}\longrightarrow c\qquad(q\to\infty);\]
+\item for every $\varepsilon>0$, eventually in $q$,
+\[t(q)\le\exp\bigl((c+\varepsilon)\,\mathrm{lScale}(q)\bigr).\]
+\end{enumerate}
+Here $t(q)$ is a \emph{uniform} bound for field size $q$: different inputs of the same size may take different numbers of steps.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Bit strings]
+\label{Bits}
+\lean{ECSolve.Specification.Bits}
+\leanok
+A bit string is a finite list of booleans, $\texttt{Bits}=\texttt{List Bool}$. Inputs and outputs of the machine are bit strings.
+\provenance{the Lean code. Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A bit string as a tape]
+\label{tape}
+\lean{ECSolve.Specification.tape}
+\leanok
+\uses{Bits}
+For a bit string $w$, the tape $\mathrm{tape}(w)$ over the alphabet $\mathrm{Fin}(a+3)$ is obtained by writing $w$ from the head position rightwards, with $\texttt{true}$ as the symbol $2$ and $\texttt{false}$ as the symbol $1$, and the blank symbol $0$ everywhere else. The head sits over the first symbol of $w$. Symbol $0$ is the blank, symbols $1$ and $2$ carry the input, and the remaining $a$ symbols form an arbitrary fixed finite work alphabet.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[What a correct answer is]
+\label{correct}
+\lean{ECSolve.Specification.correct}
+\leanok
+\uses{CurveInput}
+For an instance \ref{CurveInput} and a candidate answer $z : \mathrm{Option}\,\mathbb{N}$, $\mathrm{correct}(D,z)$ is the conjunction of two biconditionals: $z = \mathrm{none}$ if and only if there is no natural $j$ with $j \cdot P = Q$; and for every natural $j$, $z = \mathrm{some}\,j$ if and only if $j \cdot P = Q$ and $j \le i$ for every $i$ with $i \cdot P = Q$. Because both directions are required, this fixes the answer uniquely: the machine must report failure exactly when no logarithm exists, and otherwise return the least one. The source notes that nothing is promised about the relation between the two points, so deciding whether $Q$ lies in the subgroup generated by $P$ is part of the problem rather than an input promise.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The order as well]
+\label{correctPair}
+\lean{ECSolve.Specification.correctPair}
+\leanok
+\uses{CurveInput, correct}
+$\mathrm{correctPair}(D,r,z)$ asserts that $r$ is the least element of $\{m : 0 < m \text{ and } m \cdot P = 0\}$, that is, the exact additive order of $P$, and that $z$ satisfies \ref{correct}. It is the specification of the output form that carries both numbers, and it is strictly stronger than \ref{correct}, since the order is required even on the runs where no logarithm exists.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

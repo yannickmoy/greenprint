@@ -1,0 +1,9 @@
+{
+ "title": "The same, with the order",
+ "statement": "$\\mathrm{OrderAndSearchAt}(c)$ is \\ref{SearchAt} with the output replaced: for every instance there are $r$ and $z$ with $\\mathrm{correctPair}(D,r,z)$ (\\ref{correctPair}), halting with the pair of $\\mathrm{number}\\,r$ and $\\mathrm{output}\\,z$ on the tape (\\ref{pair}, \\ref{number}). The machine, the clock and the rate are quantified exactly as before, so this asserts that both outputs are available within the same time class rather than within a worse one.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

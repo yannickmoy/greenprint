@@ -1,0 +1,8 @@
+{
+ "t": "What it writes back",
+ "lay": "Either the single code for “no answer exists” or the answer paired with a terminator, so the two cases are different words on the {{tape|tape}} rather than a flag to be interpreted.",
+ "idea": null,
+ "terms": {
+  "tape": "tape"
+ }
+}

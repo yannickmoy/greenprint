@@ -11,6 +11,39 @@ Normalised, this gives an exponent of $\max(10/\alpha,\ 6/\alpha+\alpha/2)$. Min
 
 The chapter carries this through with the rounding the algorithm actually uses, and ends with a clock that dominates the step count at every size. Everything rests on \ref{Schedule}, a hypothesis listing the five stage costs and the scan inequality. The Lean does not prove that hypothesis for any machine; the paper's prose does, and that is where the formal checks stop.
 
+\begin{definition}[The subexponential budget]
+\label{time}
+\lean{ECSolve.Primary.time}
+\leanok
+For naturals $q$ and $c$, $\mathrm{time}(q,c) = 2^{\mathrm{scalePower}(\mathrm{bitSpan}\,q)\, \cdot\, c}$. The source describes this as the explicit square-root subexponential budget with a fixed multiplier, so the exponent is intended as an integer stand-in for a multiple of $\sqrt{\log q \log\log q}$; neither $\mathrm{scalePower}$ nor $\mathrm{bitSpan}$ is unfolded here, and the agreement with the real-valued rate is the business of \ref{bits} and the lemmas beside it.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The degree budget of an instance]
+\label{limit}
+\lean{ECSolve.Shortcut.limit}
+\leanok
+\uses{CurveInput}
+For an instance \ref{CurveInput}, $\mathrm{limit}(D) = (\mathrm{size}\,D.q)^2$, the square of the bit length of the field size. It is the argument given to \ref{cutoff} when the short branch is selected.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The stack machine]
+\label{Machine}
+\lean{ECSolve.TraceCRT.BinaryPT.StackVM.Machine}
+\leanok
+A $\mathrm{StackVM.Machine}$ is a record of a finite type $Q$ of states, a start state, and a transition function sending a state and a view to an optional next state and an action, halting when the next state is absent. It is the intermediate model in which the solver is first expressed, before the translation to a single tape.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Its input and output store]
+\label{io}
+\lean{ECSolve.TraceCRT.BinaryPT.StackVM.io}
+\leanok
+$\mathrm{io}(s,a)$ is the store of the stack machine whose first two components are the input word $s$ and the output word $a$, and whose three remaining components are empty. Writing a configuration this way is how a halting claim fixes the whole of the machine's memory, and not merely its two words.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
 \begin{definition}[The small-block radix $A(n)$]
 \label{A}
 \lean{SqrtTwelveRate.A}

@@ -1,0 +1,9 @@
+{
+ "title": "Transport to any finite field",
+ "statement": "There exists a real $c > 0$ with $\\mathrm{AllFieldsAt}(c)$ (\\ref{AllFieldsAt}): one machine and clock serve every finite field, not merely every presented one, the coordinates being read through a chosen isomorphism. The source records the two ingredients: every finite field admits a presentation, by $\\mathrm{Specification.every\\_field}$, and the same machine works for every such presentation.",
+ "proof": "Take $c$ from \\ref{order_and_logarithm} and apply the transport lemma $\\mathrm{OrderAndSearchAt.all\\_fields}$, which rewrites the order and logarithm conditions along the isomorphism; the machine, the clock and the rate are carried over unchanged.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

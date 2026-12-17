@@ -1,0 +1,9 @@
+{
+ "title": "Its input and output store",
+ "statement": "$\\mathrm{io}(s,a)$ is the store of the stack machine whose first two components are the input word $s$ and the output word $a$, and whose three remaining components are empty. Writing a configuration this way is how a halting claim fixes the whole of the machine's memory, and not merely its two words.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

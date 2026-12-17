@@ -1,0 +1,9 @@
+{
+ "title": "The scalar solver is accurate",
+ "statement": "$\\mathrm{Gauss.valid}$ asserts $\\mathrm{Valid}\\,\\mathrm{solve}$: for every degree $d$, every phase $P$ of that degree and every $b$, if $P.m$ is positive then the pair of integers returned by the solver is accurate to $b$ bits for that phase. It is the correctness half of the lattice solver, separate from any statement about its cost.",
+ "proof": "It is $\\mathrm{solveWith\\_valid}$ applied to the correctness of the HKZ reduction.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

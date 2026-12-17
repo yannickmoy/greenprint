@@ -1,0 +1,11 @@
+{
+ "t": "Solvable at a given rate",
+ "lay": "What it means for the problem to be solved at {{growth_rate|rate}} c: there is one {{turing_machine|machine}} and one {{clock|clock}} of that rate such that for every puzzle the machine halts in time, with a correct answer on the {{tape|tape}}. The order matters — the machine is fixed before the puzzle is chosen, so a single finite table handles every field and every curve, with no advice tailored to the field's size.",
+ "idea": null,
+ "terms": {
+  "growth_rate": "rate",
+  "turing_machine": "machine",
+  "clock": "clock",
+  "tape": "tape"
+ }
+}

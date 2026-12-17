@@ -1,0 +1,9 @@
+{
+ "t": "A simpler machine first",
+ "lay": "Before anything is expressed as a one-tape {{turing_machine|Turing machine}}, it is written for a friendlier machine with a stack: finitely many {{state|states}}, a starting one, and a rule saying what to do next, stopping when the rule gives no next state.",
+ "idea": null,
+ "terms": {
+  "turing_machine": "Turing machine",
+  "state": "states"
+ }
+}

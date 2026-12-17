@@ -1,0 +1,6 @@
+{
+ "t": "And it is quick, given two things",
+ "lay": "Granted that the reduction step is correct and that one matrix calculation can be done by a uniform program, the solver runs in time polynomial in the size of its input.",
+ "idea": null,
+ "terms": {}
+}

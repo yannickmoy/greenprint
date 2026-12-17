@@ -1,0 +1,9 @@
+{
+ "title": "A short-order test runs first",
+ "statement": "There exist a stack machine $M$ (\\ref{Machine}) and naturals $b$ and $c$ such that for every instance \\ref{CurveInput}, iterating $M$'s step function from its start state on the store holding $\\mathrm{input}\\,D$ (\\ref{io}, \\ref{input}) for exactly $(\\mathrm{size}\\,D.q + 3)^b$ steps when the order of $P$ is at most $\\mathrm{cutoff}(\\mathrm{limit}\\,D)$ (\\ref{cutoff}, \\ref{limit}), and for $\\mathrm{time}(D.q,c)$ steps otherwise (\\ref{time}), reaches the halted configuration whose store holds the pair of the order and the logarithm computed by \\ref{solve} (\\ref{pair}, \\ref{number}, \\ref{output}). The content is the case split: on instances whose base point has small order the machine finishes within a polynomial number of steps, and only the remaining instances draw on the subexponential budget. The source notes that this test runs on the original word, before any padding.",
+ "proof": "Take the machine from $\\mathrm{Shortcut.steps}$ applied to \\ref{algorithm_program}, then rewrite the input and output words into their encoded forms and identify the shortcut's result with that of \\ref{solve}.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

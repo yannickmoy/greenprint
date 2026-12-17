@@ -1,0 +1,6 @@
+{
+ "t": "Two things written together",
+ "lay": "Two codes are joined by writing 01 and then the two in order. It is the only way this encoding combines things, so every structured input is really a tree whose leaves are numbers.",
+ "idea": null,
+ "terms": {}
+}

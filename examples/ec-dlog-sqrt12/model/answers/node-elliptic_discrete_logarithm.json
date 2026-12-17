@@ -1,0 +1,9 @@
+{
+ "title": "The algorithm, packaged",
+ "statement": "There exists a real $c > 0$ with $\\mathrm{SearchAt}(c)$ (\\ref{SearchAt}): a fixed, finite, deterministic single-tape machine that for every presented finite field and every nonsingular curve over it returns the least nonnegative discrete logarithm, or the separate failure word when none exists, within a clock of rate $c$. The constant is existentially quantified and the proof does not name it, so the theorem asserts that \\emph{some} positive $c$ works and not which; this is the sense in which the repository's own table records that the Lean leaves $c>0$ unspecified.",
+ "proof": "Apply $\\mathrm{Algorithm.search\\_tape}$ to \\ref{algorithm_program}, which yields a natural $k$ and the statement at the rate built from it, then exhibit the constant as that rate and check it is positive, since it is a positive multiple of $\\max(1,k)$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

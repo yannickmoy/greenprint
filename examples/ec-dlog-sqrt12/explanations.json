@@ -299,6 +299,266 @@
    "_d": "73673edc2428",
    "why": "This is a final result, so nothing downstream depends on it. Its job is to combine the two facts proved earlier into one guarantee: if an affordable {{schedule|run schedule}} exists for every large field size, then the {{clock|step budget}} is at least the number of steps needed, and it grows at the {{rate|published rate}} with constant $\\sqrt{12}$.",
    "_dw": "9af0a92a6b99"
+  },
+  "CurveInput": {
+   "t": "One puzzle to solve",
+   "lay": "A single instance of the problem: a {{finite_field|finite field}}, a curve over it, and two points on that curve. The requirement that the curve be well behaved is built into what counts as an instance, so a degenerate curve is not a hard case the program must detect — it is not a case at all.",
+   "idea": null,
+   "src": "2ea97562a5c0",
+   "by": "answers in model",
+   "_d": "bd0fae62a97e",
+   "why": "It fixes what a single instance of the problem is, so that every later claim can quantify over all of them at once; putting the curve's side conditions in the type is what keeps them out of the machine's work.",
+   "_dw": "a4db23c02b84"
+  },
+  "cutoff": {
+   "t": "When the short route applies",
+   "lay": "A threshold on how large the base point's period may be for the quick route to be taken. The same threshold also decides how many points the main calculation needs.",
+   "idea": null,
+   "src": "87dffa42a8af",
+   "by": "answers in model",
+   "_d": "8397f6d6aa10",
+   "why": "It decides when the quick route may be taken, and the same threshold also fixes how many points the main calculation needs, so one number serves two purposes.",
+   "_dw": "3750a5bfebbe"
+  },
+  "valid": {
+   "t": "The inner solver is accurate",
+   "lay": "One step of the method solves a system of equations approximately. This says the answers it returns are accurate to as many {{bit|bits}} as were asked for. It says nothing about how long that takes.",
+   "idea": null,
+   "src": "c13b7447efff",
+   "by": "answers in model",
+   "_d": "0ab2ada3541d",
+   "why": "It is the accuracy half of the inner solver, and keeping it apart from the cost means a reader can see that correctness does not depend on any timing argument.",
+   "_dw": "4bb185cfcd11"
+  },
+  "time": {
+   "t": "The generous time allowance",
+   "lay": "The step budget for the general case: two raised to a power that grows like the square root of the field's size measured on a {{logscale|log scale}}. This is the {{l_notation|subexponential}} allowance — far more than polynomial, far less than trying every possibility.",
+   "idea": null,
+   "src": "c97a0cfb999b",
+   "by": "answers in model",
+   "_d": "55004512e46f",
+   "why": "It is the step budget for the general case, and it is the explicit form that the {{l_notation|subexponential}} bound takes before being compared with the real-valued rate.",
+   "_dw": "4664fc441461"
+  },
+  "Machine": {
+   "t": "A simpler machine first",
+   "lay": "Before anything is expressed as a one-tape {{turing_machine|Turing machine}}, it is written for a friendlier machine with a stack: finitely many {{state|states}}, a starting one, and a rule saying what to do next, stopping when the rule gives no next state.",
+   "idea": null,
+   "src": "ab20233772a1",
+   "by": "answers in model",
+   "_d": "c232bc9f6309",
+   "why": "It is the friendlier model the method is written for first; proving things about a stack machine and then translating is easier than writing a one-tape machine by hand.",
+   "_dw": "3e5575d37a60"
+  },
+  "io": {
+   "t": "Its memory, start and finish",
+   "lay": "A snapshot of that machine's memory holding just the input and the output, everything else empty. Describing a snapshot this way fixes the whole memory, which is what lets a claim say the machine finished with exactly this and nothing left over.",
+   "idea": null,
+   "src": "b5e65ffe2d7f",
+   "by": "answers in model",
+   "_d": "4cb86132e106",
+   "why": "It describes the machine's whole memory at the start and the finish, which is what lets a halting claim say the answer is there and nothing else is left over.",
+   "_dw": "b6ea05f8a596"
+  },
+  "number": {
+   "t": "A number written as bits",
+   "lay": "Numbers are written on the {{tape|tape}} one {{bit|bit}} at a time, lowest first, each preceded by a marker, with a double zero to say where the number ends.",
+   "idea": null,
+   "src": "e7fa2af14c4b",
+   "by": "answers in model",
+   "_d": "9e8e00a219fb",
+   "why": "Every number on the tape is written this way, so the encoding of an instance is completely determined and can be compared with the paper rather than taken on trust.",
+   "_dw": "fcbde057595a"
+  },
+  "pair": {
+   "t": "Two things written together",
+   "lay": "Two codes are joined by writing 01 and then the two in order. It is the only way this encoding combines things, so every structured input is really a tree whose leaves are numbers.",
+   "idea": null,
+   "src": "d8e4e7b2fc1e",
+   "by": "answers in model",
+   "_d": "61318ccdbe6c",
+   "why": "It is the only way the encoding joins two things, which is what makes the input word a tree with numbers at its leaves and so simple enough to reason about.",
+   "_dw": "0883e138dddf"
+  },
+  "correct": {
+   "t": "What counts as right",
+   "lay": "The answer is pinned down exactly, in both directions: report failure precisely when no multiple of the first point equals the second, and otherwise return the smallest multiple that works. Nothing is assumed in advance about whether the two points are related at all, so deciding that is part of the job.",
+   "idea": null,
+   "src": "d67971a9f309",
+   "by": "answers in model",
+   "_d": "af9113384ed6",
+   "why": "It is the definition of success, stated in both directions so the answer is unique; without it the timing claims would be about a machine that halts, not about one that is right.",
+   "_dw": "c5373cf77ac5"
+  },
+  "solve": {
+   "t": "The method itself",
+   "lay": "The procedure that does the work. Given a puzzle it returns two things: how many steps bring the base point back to the start, and the smallest {{logarithm|logarithm}}, or a report that none exists. Every result in this chapter is about this one function.",
+   "idea": null,
+   "src": "63e34649caa9",
+   "by": "answers in model",
+   "_d": "fc4e82454c77",
+   "why": "It is the algorithm itself, as a function. Everything in the chapter after it is an assertion that this function can be computed quickly, and the machine theorems are assertions about a program computing it.",
+   "_dw": "72eeb893922b"
+  },
+  "polynomialProgram": {
+   "t": "And it is quick, given two things",
+   "lay": "Granted that the reduction step is correct and that one matrix calculation can be done by a uniform program, the solver runs in time polynomial in the size of its input.",
+   "idea": null,
+   "src": "500f17f49123",
+   "by": "answers in model",
+   "_d": "39c97bd5bccd",
+   "why": "It is the general form of the solver's cost bound, stated with its two hypotheses explicit so that the unconditional version can be obtained by discharging them.",
+   "_dw": "e38353d304d0"
+  },
+  "limit": {
+   "t": "The size the threshold is measured against",
+   "lay": "The threshold is applied to the square of the number of {{bit|bits}} needed to write the {{field_size|field size}}, so it grows slowly as the field grows.",
+   "idea": null,
+   "src": "cd6aa56e3776",
+   "by": "answers in model",
+   "_d": "50d0468da650",
+   "why": "It is the size the threshold is measured against, and because it grows only with the number of digits of the field size, the quick route stays available as fields get larger.",
+   "_dw": "3ca8c5ad2459"
+  },
+  "input": {
+   "t": "What the program is given",
+   "lay": "The input is one long {{bit_string|bit string}}: the field, then the curve's five coefficients, then the two points. What matters is what is absent. There is no count of the points on the curve, no breaking of that count into prime factors, and no hint of any kind — all of which rival methods are often allowed to assume.",
+   "idea": null,
+   "src": "8e67a3822d1d",
+   "by": "answers in model",
+   "_d": "d3af80a75205",
+   "why": "It says exactly what the machine is given, and therefore exactly what it is not given: no point count, no factorisation, no hint. Most of the strength of the result lives in that absence.",
+   "_dw": "a8ca7993fafd"
+  },
+  "output": {
+   "t": "What it writes back",
+   "lay": "Either the single code for “no answer exists” or the answer paired with a terminator, so the two cases are different words on the {{tape|tape}} rather than a flag to be interpreted.",
+   "idea": null,
+   "src": "56a5f4321708",
+   "by": "answers in model",
+   "_d": "04bd1da95404",
+   "why": "It makes success and failure two different words rather than a flag, so a halting claim can pin down the answer without any convention about how to read it.",
+   "_dw": "de5ed584ff7c"
+  },
+  "correctPair": {
+   "t": "The period as well",
+   "lay": "A stronger requirement: as well as the {{logarithm|logarithm}}, report how many times the first point must be added to itself to return to the start. This is demanded even when there is no logarithm to report.",
+   "idea": null,
+   "src": "792510a33d27",
+   "by": "answers in model",
+   "_d": "f2b2bf175c80",
+   "why": "It is the stronger specification used by the variant that also reports the period, and it is demanded even on instances with no logarithm, which is what makes that variant more than a relabelling.",
+   "_dw": "596920ec4fac"
+  },
+  "polynomial": {
+   "t": "Quick, with nothing assumed",
+   "lay": "The same conclusion for the solver actually used, with both of those conditions discharged, so nothing is left for a reader to supply.",
+   "idea": null,
+   "src": "0f8d2537b733",
+   "by": "answers in model",
+   "_d": "f1b6d2241535",
+   "why": "It supplies that cost bound for the solver actually used, with nothing left for a reader to assume, which is what makes the chapter's final claim unconditional.",
+   "_dw": "da27a70b6aa4"
+  },
+  "pair_program": {
+   "t": "From quick solver to one program",
+   "lay": "If the inner solver is quick, then the whole method is a single program whose running time is polynomial in the width of a padded input.",
+   "idea": null,
+   "src": "3df3548d9204",
+   "by": "answers in model",
+   "_d": "387881930aea",
+   "why": "It converts a statement about the inner solver into a statement about the whole method, which is the step that lets the machine theorems quantify over every instance at once.",
+   "_dw": "c811d8fc1d40"
+  },
+  "algorithm_program": {
+   "t": "One program for the whole method",
+   "lay": "Putting the two together: there is one program, with one fixed polynomial bound, that computes the whole method on every puzzle. The padding is where the real content hides — the input is first stretched to a length depending on the {{field_size|field size}}, so a bound that is polynomial in the stretched length is {{l_notation|subexponential}} in the field itself.",
+   "idea": null,
+   "src": "ef893664862a",
+   "by": "answers in model",
+   "_d": "248067c8e576",
+   "why": "It is the unconditional program statement the machine theorems consume. The padding it is measured against is where a polynomial bound becomes a {{l_notation|subexponential}} one.",
+   "_dw": "2543f5cfe788"
+  },
+  "OrderAndSearchAt": {
+   "t": "The same, reporting the period too",
+   "lay": "The same statement with the richer output: the period as well as the {{logarithm|logarithm}}, within a {{clock|clock}} of the same {{growth_rate|rate}}. Getting the extra information does not cost a worse time class.",
+   "idea": null,
+   "src": "2a41d9368351",
+   "by": "answers in model",
+   "_d": "0f742593ad73",
+   "why": "It is the same property for the richer output, and placing it at the same {{growth_rate|rate}} is what shows the extra information is free.",
+   "_dw": "cccdd63dcd1c"
+  },
+  "AllFieldsAt": {
+   "t": "Any finite field, however described",
+   "lay": "The same again, but for every {{finite_field|finite field}} rather than only those already written down in the expected form, the coordinates being read through a translation. One caveat the authors state: the work of producing that translation in the first place is not counted in the time.",
+   "idea": null,
+   "src": "f006436bcf4a",
+   "by": "answers in model",
+   "_d": "afa5a6981cda",
+   "why": "It widens the claim from fields already written down in the expected form to every finite field, which is what lets the result be stated about elliptic curves in general rather than about an encoding.",
+   "_dw": "cb7a45c8d9c2"
+  },
+  "SearchAt": {
+   "t": "Solvable at a given rate",
+   "lay": "What it means for the problem to be solved at {{growth_rate|rate}} c: there is one {{turing_machine|machine}} and one {{clock|clock}} of that rate such that for every puzzle the machine halts in time, with a correct answer on the {{tape|tape}}. The order matters — the machine is fixed before the puzzle is chosen, so a single finite table handles every field and every curve, with no advice tailored to the field's size.",
+   "idea": null,
+   "src": "e9aab6e039d6",
+   "by": "answers in model",
+   "_d": "066cf693dc1b",
+   "why": "It is the property the main theorem asserts, and the order of its quantifiers is what makes the claim strong: one machine, fixed in advance, for every field and curve.",
+   "_dw": "a00105ae216e"
+  },
+  "elliptic_discrete_logarithm": {
+   "t": "The algorithm works, at some rate",
+   "lay": "There is a {{growth_rate|rate}} c, greater than zero, at which the problem is solved: one fixed {{turing_machine|machine}} that for every field and curve returns the least {{logarithm|logarithm}} or reports there is none, within the matching {{clock|clock}}. This is the algorithm's correctness, and it is complete — nothing is assumed. What it does not say is what c is; the proof produces some positive value without naming it.",
+   "idea": null,
+   "src": "d7440358efc2",
+   "by": "answers in model",
+   "_d": "6eca510bbfb0",
+   "why": "It is the algorithm's correctness and its time bound in one statement, with no hypotheses left over. It is the strongest thing either release establishes outright.",
+   "_dw": "687a36eaecd1"
+  },
+  "shortcut_steps": {
+   "t": "Easy cases finish quickly",
+   "lay": "Before the heavy machinery runs, the machine tests whether the base point has a small period. If it has, the whole computation finishes in polynomial time; only the remaining puzzles use the generous allowance. The test runs on the original input, before any padding.",
+   "idea": null,
+   "src": "54efa5ae1720",
+   "by": "answers in model",
+   "_d": "09b17e274a2d",
+   "why": "It shows that easy instances never pay the full price: when the base point has small period the machine finishes in polynomial time, which matters in practice even though it does not change the worst case.",
+   "_dw": "209b6fa48b21"
+  },
+  "single_tape": {
+   "t": "The whole claim, spelled out",
+   "lay": "The same result with every definition unfolded, so the machine, the {{tape|tape}} words and the time scale appear together, plus one extra consequence: the {{clock|clock}} grows more slowly than any fixed power of the {{field_size|field size}}. Two things are worth reading off it. The quantifiers run the right way — one machine, chosen first, for all fields and curves. And the constant c is never named; it is whatever the compiler produced, which is the gap the next chapters try to close.",
+   "idea": null,
+   "src": "83a587c22d25",
+   "by": "answers in model",
+   "_d": "600e5d3634f1",
+   "why": "It is the claim with every definition unfolded, which is the version a reader should check against the paper: the machine, the words on the tape and the time scale are all visible at once, and so is the fact that the constant is never named.",
+   "_dw": "686c087158af"
+  },
+  "order_and_logarithm": {
+   "t": "The period too, same rate",
+   "lay": "The same conclusion for the machine that also reports the period, even on the puzzles that have no {{logarithm|logarithm}}. The {{growth_rate|rate}} is again some unnamed positive number.",
+   "idea": null,
+   "src": "16b45f63424e",
+   "by": "answers in model",
+   "_d": "b46c83c93daf",
+   "why": "It gives the period as well, at the same {{growth_rate|rate}}, and is the version from which the transport to arbitrary fields is derived.",
+   "_dw": "948114f61841"
+  },
+  "all_finite_fields": {
+   "t": "Carried over to every field",
+   "lay": "The result transported from fields written down in the expected form to all {{finite_field|finite fields}}: every finite field can be written that way, and the same machine then works for all of them.",
+   "idea": null,
+   "src": "a3e78f39a4c3",
+   "by": "answers in model",
+   "_d": "d161ba886e62",
+   "why": "It removes the presentation from the statement, so the result reads as a claim about finite fields rather than about a particular way of writing them down.",
+   "_dw": "dab5d6dd55f9"
   }
  },
  "glossary": {
@@ -542,7 +802,10 @@
   "dlog": "discrete logarithm",
   "l_notation": "L-notation",
   "schedule": "run schedule",
-  "lean": "Lean proof assistant"
+  "lean": "Lean proof assistant",
+  "logscale": "log scale",
+  "field_size": "field size",
+  "growth_rate": "rate"
  },
  "chapters": [
   {
@@ -587,7 +850,11 @@
     "exact_clock",
     "total_limit",
     "optimum",
-    "grouped_limit"
+    "grouped_limit",
+    "time",
+    "limit",
+    "Machine",
+    "io"
    ],
    "source": "From stage costs to the exponent $\\sqrt{12}$"
   },
@@ -611,66 +878,89 @@
    "intro": "The published statement of Theorem 1.1 and the modules that support its proof each have their own way of saying that a {{turing_machine|Turing machine}}, given a {{bit_string|string of bits}}, stops within a certain number of steps with a certain answer. This chapter's main result says that the two descriptions always agree: whenever one holds, so does the other. It works like a bridge, allowing facts about machines expressed in the supporting modules' terms to be read in the terms of the published statement. It only matches up definitions, and does not by itself show that any particular machine is correct or fast.",
    "nodes": [
     "rate_at_v1",
-    "halts_at_v1"
+    "halts_at_v1",
+    "single_tape",
+    "elliptic_discrete_logarithm",
+    "CurveInput",
+    "input",
+    "output",
+    "number",
+    "pair",
+    "correct",
+    "correctPair",
+    "shortcut_steps",
+    "solve",
+    "cutoff",
+    "algorithm_program",
+    "polynomial",
+    "polynomialProgram",
+    "pair_program",
+    "valid",
+    "order_and_logarithm",
+    "all_finite_fields",
+    "OrderAndSearchAt",
+    "AllFieldsAt",
+    "SearchAt"
    ],
    "source": "Agreement with the machine theorem of Theorem 1.1"
   }
  ],
- "_dch": "9ec439bb8e60",
+ "_dch": "a99f9c2038a9",
  "meta": {
-  "model": "Claude Code (claude-opus-5)",
+  "model": "answers in model",
   "audience": "a curious reader with high-school mathematics and no university mathematics",
   "language": "English"
  },
  "story": {
-  "intro": "This project proves a precise bound on how fast a computer model can solve the {{dlog|discrete logarithm}} problem on elliptic curves, a problem that underpins many cryptographic systems. The bound is stated in a standard subexponential growth shape with constant $\\sqrt{12}$, and the project shows that the step budget used in the argument grows at exactly this published rate. It is interesting because it links an abstract machine model to a published running-time claim in a fully explicit way.",
+  "intro": "Two releases of this repository are about the same problem: given two points on an elliptic curve over a {{finite_field|finite field}}, find how many times the first must be added to itself to reach the second. It is the problem whose supposed hardness protects a great deal of present-day encryption. One release proves that a particular algorithm solves it, and gives a time bound with an unnamed constant. The other works out the constant, but only from assumptions it never proves. Read together, they do not establish the headline bound — and the repository says so itself.",
   "steps": [
    [
     "The question",
-    "The project studies the {{dlog|discrete logarithm}} problem on elliptic curves: given a point $P$ and a multiple $Q=kP$, find $k$. Researchers ask how the number of steps needed grows as the field size $q$ grows. The published claim is that this growth follows the {{l_notation|L-notation}} shape $L_q[1/2,\\sqrt{12}]$."
+    "Adding a point to itself many times is easy; working out how many times somebody did it is thought to be hard. {{dlog|Elliptic curve cryptography}} rests on that asymmetry. A method that is much faster than trying every possibility would matter, and both of these releases claim one."
    ],
    [
-    "Machines as a model",
-    "A {{turing_machine|Turing machine}} is an idealised computer: a {{head|head}} moves along a {{tape|tape}} of cells, changing symbols one step at a time while being in some {{state|state}}. Counting these steps gives a precise running time. The input is a {{bit_string|bit string}} written on the tape."
+    "What the machine is given",
+    "Before anything can be proved, the problem has to be written down exactly. The input is a single {{bit_string|bit string}}: the field, the curve's coefficients, and the two points. What is <em>not</em> in it is the interesting part. There is no count of the points on the curve, no factorisation of that count, and no hint of any kind. The required answer is pinned down in both directions: report failure precisely when no answer exists, and otherwise return the smallest one."
    ],
    [
-    "A run only sees what it reads",
-    "A machine can only be affected by the cells its head actually reads. If the head stays inside a {{window|window}} during a run and returns home, then what lies outside that window cannot change the moves. This is the {{buffer|buffer}} result: a run confined to a finite stretch behaves the same whatever is written elsewhere, like a clerk who consults only one drawer and so ignores the rest of the filing cabinet."
+    "The algorithm, and what is proved about it",
+    "The first release gives the method and proves it right. There is one fixed {{turing_machine|machine}} — chosen before any particular field or curve, with no table tailored to the field's size — which on every puzzle halts with the correct answer within its {{clock|clock}}, and that clock grows more slowly than any fixed power of the {{field_size|field size}}. There are no leftover hypotheses here. This part is finished work."
    ],
    [
-    "Two ways to say 'halts in time'",
-    "The published statement and the supporting modules describe 'machine $M$ stops within $t$ steps with answer $v$' in different words. A bridge theorem shows that the two descriptions always agree, so facts proved in one language can be read in the other. This only matches definitions; it does not show that any particular machine is correct or fast."
+    "The constant nobody names",
+    "The time bound has the shape {{l_notation|L[1/2, c]}} for a constant c, and the theorem says only that <em>some</em> c greater than zero works. The constant comes out of the machinery that turns the method into a machine, and the statement never says what it is. For cryptography that distinction is everything: whether a method threatens real key sizes depends entirely on the value of c, and a proof that some positive constant exists tells you nothing about it."
    ],
    [
-    "Schedules and the clock",
-    "For each large field size, a suitable affordable run {{schedule|schedule}} is assumed to exist. Under that assumption, the step budget, called the {{clock|clock}}, is at least the number of steps needed at every size. The clock also grows at the published rate with constant $\\sqrt{12}$, so it satisfies the {{rate|rate}} condition of the earlier release."
+    "Where √12 comes from",
+    "The second release goes after the constant. Model the method as five stages, give each a cost, and the total is smallest when the exponent is √12, which is about 3.46 — the two competing terms balance exactly there, because their difference is a perfect square divided by twice the work parameter. That calculation is carried out and checked."
    ],
    [
-    "Where the constants come from",
-    "The chapter 'From stage costs to the exponent $\\sqrt{12}$' is devoted to obtaining that exponent from the costs of the stages of the method. The chapter on the normalisation $L_q[1/2,\\cdot]$ fixes the shape of the growth. The text supplied here does not give further details of these chapters, so they are not described further here."
+    "The assumptions underneath it",
+    "But the calculation rests on things the Lean never establishes. The stage costs are assumed rather than derived from the algorithm. The claim that a run only touches the part of the {{tape|tape}} it is supposed to is assumed as a hypothesis of every result that uses it. Both come from the paper's prose. Every statement in this release is an implication whose left-hand side stays open."
    ],
    [
-    "How the pieces fit",
-    "The locality results and the halting bridge are tools for analysing runs of a machine. The stage-cost and normalisation chapters turn the cost of a run into the $L_q$ shape. The clock theorem combines these ingredients into the final claim that the step budget meets the published rate."
+    "How the two fit together",
+    "So one release proves the algorithm correct with an unnamed constant, and the other derives the constant from premises it does not prove. Neither — and not the two combined — yields a checked proof that the problem can be solved in {{l_notation|L[1/2, √12]}} time. The gap is not hidden: the repository's own table records that the Lean theorem leaves c unspecified and that the √12 bound awaits full formal verification."
    ],
    [
     "Where the formalisation in {{lean|Lean}} stands",
-    "All 30 of the 30 recorded results are fully formalised in Lean, a proof assistant that checks each step by machine. This includes the three main results: the clock meets the published rate, a run inside the buffer ignores the rest, and a run on the left ignores the right. No part is recorded as open, so Lean has checked the whole argument."
+    "Every one of the 56 statements on these pages is formalised, and the machine has checked each one: no gaps, no assumed steps, no escape hatches. But what the machine checks is each statement as written, and most of them are conditional. The algorithm's correctness and its {{l_notation|L[1/2, c]}} bound are unconditional; everything concerning √12 is an implication from premises supplied by prose. Both releases state that the work is primarily AI-generated and awaits human review, and the one proving the algorithm adds that no part of it has been both checked and understood by a human as of that version. Nobody has independently reviewed the mathematics, or these pages."
    ]
   ],
-  "by": "Claude Code (claude-haiku-5-5)",
-  "_d": "a2d066fd232c",
-  "_dp": "bf0870488893",
+  "by": "answers in model",
+  "_d": "c980c5a61f7b",
+  "_dp": "d463367c30d2",
+  "_dn": "626cd331863a",
   "figures": [
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Adding P repeatedly moves step by step from P to Q, while recovering the number of steps k from P and Q is the hard direction.\">\n  <defs>\n    <marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker>\n    <marker id=\"b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0L8,4L0,8z\" fill=\"teal\"/></marker>\n  </defs>\n\n  <text x=\"160\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" fill=\"ink\">Given P and Q = kP, find k</text>\n\n  <line x1=\"49\" y1=\"62\" x2=\"90\" y2=\"62\" stroke=\"teal\" marker-end=\"url(#b)\"/>\n  <line x1=\"109\" y1=\"62\" x2=\"150\" y2=\"62\" stroke=\"teal\" marker-end=\"url(#b)\"/>\n  <line x1=\"169\" y1=\"62\" x2=\"210\" y2=\"62\" stroke=\"teal\" marker-end=\"url(#b)\"/>\n  <line x1=\"229\" y1=\"62\" x2=\"270\" y2=\"62\" stroke=\"teal\" marker-end=\"url(#b)\"/>\n\n  <text x=\"70\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">+P</text>\n  <text x=\"130\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">+P</text>\n  <text x=\"190\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">+P</text>\n  <text x=\"250\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">+P</text>\n\n  <circle cx=\"40\" cy=\"62\" r=\"7\" fill=\"soft\" stroke=\"teal\"/>\n  <circle cx=\"100\" cy=\"62\" r=\"7\" fill=\"soft\" stroke=\"teal\"/>\n  <circle cx=\"160\" cy=\"62\" r=\"7\" fill=\"soft\" stroke=\"teal\"/>\n  <circle cx=\"220\" cy=\"62\" r=\"7\" fill=\"soft\" stroke=\"teal\"/>\n  <circle cx=\"280\" cy=\"62\" r=\"7\" fill=\"acc\" stroke=\"acc\"/>\n\n  <text x=\"40\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">P</text>\n  <text x=\"100\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">2P</text>\n  <text x=\"160\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">3P</text>\n  <text x=\"220\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">4P</text>\n  <text x=\"277\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">Q = 5P</text>\n\n  <text x=\"160\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">points on an elliptic curve</text>\n\n  <path d=\"M280,96 C280,142 40,142 40,78\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\" marker-end=\"url(#a)\"/>\n  <text x=\"160\" y=\"158\" text-anchor=\"middle\" font-size=\"13\" fill=\"acc\">k = ? — the hard way</text>\n\n  <text x=\"160\" y=\"175\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">tiny example; real q is huge</text>\n</svg>",
-   "<svg viewBox='0 0 320 180' role='img' aria-label='Toy example: before and after one step, the head reads 1, writes 0 and moves one cell right'><defs><marker id='a' viewBox='0 0 10 10' refX='10' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0L10,5L0,10z' fill='acc'/></marker></defs><text x='20' y='30' font-size='11' fill='ink'>Before: state q0</text><rect x='40' y='40' width='28' height='28' fill='soft' stroke='teal'/><rect x='70' y='40' width='28' height='28' fill='card' stroke='ink'/><rect x='100' y='40' width='28' height='28' fill='card' stroke='ink'/><rect x='130' y='40' width='28' height='28' fill='card' stroke='ink'/><rect x='160' y='40' width='28' height='28' fill='card' stroke='ink'/><text x='54' y='59' font-size='14' fill='ink' text-anchor='middle'>1</text><text x='84' y='59' font-size='14' fill='ink' text-anchor='middle'>0</text><text x='114' y='59' font-size='14' fill='ink' text-anchor='middle'>1</text><text x='144' y='59' font-size='14' fill='ink' text-anchor='middle'>1</text><text x='174' y='59' font-size='14' fill='ink' text-anchor='middle'>0</text><line x1='54' y1='72' x2='54' y2='103' stroke='acc' stroke-width='1.5' marker-end='url(#a)'/><rect x='40' y='108' width='28' height='28' fill='card' stroke='acc'/><rect x='70' y='108' width='28' height='28' fill='soft' stroke='teal'/><rect x='100' y='108' width='28' height='28' fill='card' stroke='ink'/><rect x='130' y='108' width='28' height='28' fill='card' stroke='ink'/><rect x='160' y='108' width='28' height='28' fill='card' stroke='ink'/><text x='54' y='127' font-size='14' fill='ink' text-anchor='middle'>0</text><text x='84' y='127' font-size='14' fill='ink' text-anchor='middle'>0</text><text x='114' y='127' font-size='14' fill='ink' text-anchor='middle'>1</text><text x='144' y='127' font-size='14' fill='ink' text-anchor='middle'>1</text><text x='174' y='127' font-size='14' fill='ink' text-anchor='middle'>0</text><text x='20' y='152' font-size='11' fill='ink'>After: state q1</text><text x='20' y='170' font-size='11' fill='mute'>Toy rule: write 0, move right</text></svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Two tapes agree inside a marked window but differ outside; a head that stays inside the window makes the same moves on both.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n\n<text x=\"8\" y=\"14\" font-size=\"12\" fill=\"ink\">Two tapes, same window</text>\n\n<g>\n<rect x=\"60\" y=\"34\" width=\"160\" height=\"22\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"140\" y=\"28\" font-size=\"11\" fill=\"acc\" text-anchor=\"middle\">window the head stays in</text>\n</g>\n\n<g font-size=\"12\" fill=\"ink\">\n<rect x=\"20\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"40\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"60\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"80\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"100\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"120\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"140\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"160\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"180\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"200\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"220\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"240\" y=\"34\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"mute\"/>\n<text x=\"30\" y=\"50\" text-anchor=\"middle\" fill=\"mute\">1</text>\n<text x=\"50\" y=\"50\" text-anchor=\"middle\" fill=\"mute\">0</text>\n<text x=\"70\" y=\"50\" text-anchor=\"middle\">0</text>\n<text x=\"90\" y=\"50\" text-anchor=\"middle\">1</text>\n<text x=\"110\" y=\"50\" text-anchor=\"middle\">1</text>\n<text x=\"130\" y=\"50\" text-anchor=\"middle\">0</text>\n<text x=\"150\" y=\"50\" text-anchor=\"middle\">1</text>\n<text x=\"170\" y=\"50\" text-anchor=\"middle\">0</text>\n<text x=\"190\" y=\"50\" text-anchor=\"middle\">0</text>\n<text x=\"210\" y=\"50\" text-anchor=\"middle\">1</text>\n<text x=\"230\" y=\"50\" text-anchor=\"middle\" fill=\"mute\">1</text>\n<text x=\"250\" y=\"50\" text-anchor=\"middle\" fill=\"mute\">0</text>\n<text x=\"268\" y=\"50\" font-size=\"11\" fill=\"mute\">tape A</text>\n</g>\n\n<g font-size=\"12\" fill=\"ink\">\n<rect x=\"20\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"40\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"60\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"80\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"100\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"120\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"140\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"160\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"180\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"200\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"teal\"/>\n<rect x=\"220\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"240\" y=\"92\" width=\"20\" height=\"22\" fill=\"none\" stroke=\"mute\"/>\n<text x=\"30\" y=\"108\" text-anchor=\"middle\" fill=\"mute\">0</text>\n<text x=\"50\" y=\"108\" text-anchor=\"middle\" fill=\"mute\">1</text>\n<text x=\"70\" y=\"108\" text-anchor=\"middle\">0</text>\n<text x=\"90\" y=\"108\" text-anchor=\"middle\">1</text>\n<text x=\"110\" y=\"108\" text-anchor=\"middle\">1</text>\n<text x=\"130\" y=\"108\" text-anchor=\"middle\">0</text>\n<text x=\"150\" y=\"108\" text-anchor=\"middle\">1</text>\n<text x=\"170\" y=\"108\" text-anchor=\"middle\">0</text>\n<text x=\"190\" y=\"108\" text-anchor=\"middle\">0</text>\n<text x=\"210\" y=\"108\" text-anchor=\"middle\">1</text>\n<text x=\"230\" y=\"108\" text-anchor=\"middle\" fill=\"mute\">0</text>\n<text x=\"250\" y=\"108\" text-anchor=\"middle\" fill=\"mute\">0</text>\n<text x=\"268\" y=\"108\" font-size=\"11\" fill=\"mute\">tape B</text>\n</g>\n\n<text x=\"8\" y=\"79\" font-size=\"11\" fill=\"mute\">outside: differs</text>\n\n<polyline points=\"70,70 90,78 130,70 170,78 150,70 110,78 70,70\" fill=\"none\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n\n<text x=\"160\" y=\"137\" font-size=\"12\" fill=\"acc\" text-anchor=\"middle\">same moves, same result</text>\n<text x=\"160\" y=\"155\" font-size=\"11\" fill=\"mute\" text-anchor=\"middle\">(small example; real proof uses any alphabet)</text>\n</svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A toy run that stops at step 3 with answer 5 satisfies two different wordings of halting within 4 steps, which a bridge theorem links.\"><defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"132\" height=\"62\" rx=\"6\" fill=\"card\" stroke=\"teal\"/><rect x=\"180\" y=\"8\" width=\"132\" height=\"62\" rx=\"6\" fill=\"card\" stroke=\"teal\"/><text x=\"74\" y=\"26\" font-size=\"12\" text-anchor=\"middle\" fill=\"teal\">Wording A</text><text x=\"74\" y=\"44\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">stops at a step ≤ 4</text><text x=\"74\" y=\"60\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">with answer 5</text><text x=\"246\" y=\"26\" font-size=\"12\" text-anchor=\"middle\" fill=\"teal\">Wording B</text><text x=\"246\" y=\"44\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">at time 4: stopped</text><text x=\"246\" y=\"60\" font-size=\"11\" text-anchor=\"middle\" fill=\"ink\">with answer 5</text><line x1=\"143\" y1=\"39\" x2=\"177\" y2=\"39\" stroke=\"acc\" stroke-width=\"2.5\" marker-start=\"url(#a)\" marker-end=\"url(#a)\"/><text x=\"160\" y=\"88\" font-size=\"12\" text-anchor=\"middle\" fill=\"acc\">bridge theorem: they agree</text><line x1=\"40\" y1=\"128\" x2=\"280\" y2=\"128\" stroke=\"mute\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"128\" r=\"7\" fill=\"soft\" stroke=\"ink\"/><circle cx=\"100\" cy=\"128\" r=\"7\" fill=\"soft\" stroke=\"ink\"/><circle cx=\"160\" cy=\"128\" r=\"7\" fill=\"soft\" stroke=\"ink\"/><circle cx=\"220\" cy=\"128\" r=\"9\" fill=\"acc\" stroke=\"ink\"/><circle cx=\"280\" cy=\"128\" r=\"7\" fill=\"teal\" stroke=\"ink\"/><text x=\"220\" y=\"111\" font-size=\"11\" text-anchor=\"middle\" fill=\"acc\">stop: 5</text><text x=\"280\" y=\"111\" font-size=\"11\" text-anchor=\"middle\" fill=\"mute\">stays 5</text><g font-size=\"11\" text-anchor=\"middle\" fill=\"ink\"><text x=\"40\" y=\"150\">0</text><text x=\"100\" y=\"150\">1</text><text x=\"160\" y=\"150\">2</text><text x=\"220\" y=\"150\">3</text><text x=\"280\" y=\"150\">4</text></g><text x=\"160\" y=\"169\" font-size=\"11\" text-anchor=\"middle\" fill=\"mute\">toy run, step by step</text></svg>",
-   "<svg viewBox='0 0 320 180' role='img' aria-label='Schematic bars: the clock budget stays above the steps needed at each size'><text x='20' y='18' font-size='11' fill='ink'>Schematic: clock covers steps at each size</text><rect x='50' y='30' width='10' height='10' fill='teal'/><text x='66' y='39' font-size='11' fill='ink'>steps needed</text><rect x='170' y='30' width='10' height='10' fill='soft' stroke='ink'/><text x='186' y='39' font-size='11' fill='ink'>clock budget</text><line x1='40' y1='150' x2='300' y2='150' stroke='ink'/><rect x='56' y='120' width='22' height='30' fill='teal'/><rect x='82' y='110' width='22' height='40' fill='soft' stroke='ink'/><rect x='136' y='95' width='22' height='55' fill='teal'/><rect x='162' y='82' width='22' height='68' fill='soft' stroke='ink'/><rect x='216' y='70' width='22' height='80' fill='teal'/><rect x='242' y='52' width='22' height='98' fill='soft' stroke='acc' stroke-width='2'/><text x='80' y='164' font-size='11' text-anchor='middle' fill='ink'>size 1</text><text x='160' y='164' font-size='11' text-anchor='middle' fill='ink'>size 2</text><text x='240' y='164' font-size='11' text-anchor='middle' fill='ink'>size 3</text></svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Schematic graph: one stage cost falls and another rises as a tuning parameter changes; the best choice is where they cross, fixing the exponent root twelve.\">\n  <defs>\n    <marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\">\n      <path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/>\n    </marker>\n  </defs>\n  <line x1=\"42\" y1=\"30\" x2=\"42\" y2=\"152\" stroke=\"mute\"/>\n  <line x1=\"42\" y1=\"152\" x2=\"290\" y2=\"152\" stroke=\"mute\"/>\n  <path d=\"M50,50 Q160,95 270,132\" fill=\"none\" stroke=\"teal\" stroke-width=\"2\"/>\n  <path d=\"M50,140 Q160,95 270,52\" fill=\"none\" stroke=\"ink\" stroke-width=\"2\"/>\n  <circle cx=\"160\" cy=\"93\" r=\"4.5\" fill=\"acc\" stroke=\"acc\"/>\n  <line x1=\"160\" y1=\"150\" x2=\"160\" y2=\"101\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n  <text x=\"14\" y=\"22\" font-size=\"11\" fill=\"mute\">cost exponent c</text>\n  <text x=\"96\" y=\"42\" font-size=\"11\" fill=\"teal\">stage 1 cost</text>\n  <text x=\"205\" y=\"40\" font-size=\"11\" fill=\"ink\">stage 2 cost</text>\n  <text x=\"250\" y=\"166\" font-size=\"11\" fill=\"mute\">parameter</text>\n  <text x=\"160\" y=\"167\" font-size=\"12\" fill=\"acc\" text-anchor=\"middle\">c = √12 ≈ 3.46</text>\n  <text x=\"14\" y=\"170\" font-size=\"11\" fill=\"mute\">schematic</text>\n</svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Three ingredient boxes — locality with the halting bridge, stage cost, and normalisation — feed arrows into a clock theorem box, which outputs the bound budget at most Lq of one half and root twelve.\"><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs><rect x=\"12\" y=\"18\" width=\"108\" height=\"32\" rx=\"4\" fill=\"card\" stroke=\"teal\"/><text x=\"66\" y=\"31\" font-size=\"11\" fill=\"ink\" text-anchor=\"middle\">locality,</text><text x=\"66\" y=\"44\" font-size=\"11\" fill=\"ink\" text-anchor=\"middle\">halting bridge</text><rect x=\"12\" y=\"64\" width=\"108\" height=\"32\" rx=\"4\" fill=\"card\" stroke=\"teal\"/><text x=\"66\" y=\"77\" font-size=\"11\" fill=\"ink\" text-anchor=\"middle\">stage cost</text><text x=\"66\" y=\"90\" font-size=\"11\" fill=\"ink\" text-anchor=\"middle\">of each run</text><rect x=\"12\" y=\"110\" width=\"108\" height=\"32\" rx=\"4\" fill=\"card\" stroke=\"teal\"/><text x=\"66\" y=\"130\" font-size=\"11\" fill=\"ink\" text-anchor=\"middle\">normalisation</text><line x1=\"122\" y1=\"34\" x2=\"147\" y2=\"70\" stroke=\"acc\" marker-end=\"url(#a)\"/><line x1=\"122\" y1=\"80\" x2=\"147\" y2=\"80\" stroke=\"acc\" marker-end=\"url(#a)\"/><line x1=\"122\" y1=\"126\" x2=\"147\" y2=\"90\" stroke=\"acc\" marker-end=\"url(#a)\"/><rect x=\"150\" y=\"60\" width=\"66\" height=\"40\" rx=\"4\" fill=\"soft\" stroke=\"teal\"/><text x=\"183\" y=\"77\" font-size=\"12\" fill=\"ink\" text-anchor=\"middle\">clock</text><text x=\"183\" y=\"92\" font-size=\"12\" fill=\"ink\" text-anchor=\"middle\">theorem</text><line x1=\"218\" y1=\"80\" x2=\"225\" y2=\"80\" stroke=\"acc\" marker-end=\"url(#a)\"/><rect x=\"227\" y=\"58\" width=\"85\" height=\"44\" rx=\"4\" fill=\"soft\" stroke=\"acc\"/><text x=\"269\" y=\"76\" font-size=\"11\" fill=\"ink\" text-anchor=\"middle\">budget ≤</text><text x=\"269\" y=\"92\" font-size=\"11\" fill=\"ink\" text-anchor=\"middle\">Lq[1/2, √12]</text><text x=\"160\" y=\"168\" font-size=\"11\" fill=\"mute\" text-anchor=\"middle\">schematic, not the full hypothesis list</text></svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A tally of thirty ticked squares, one per recorded result, with the three main results marked and a note that none are open.\"><defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs><text x=\"16\" y=\"18\" font-size=\"13\" fill=\"ink\">Lean: 30 of 30 results checked</text><g fill=\"soft\" stroke=\"teal\"><rect x=\"20\" y=\"34\" width=\"13\" height=\"13\"/><rect x=\"38\" y=\"34\" width=\"13\" height=\"13\"/><rect x=\"56\" y=\"34\" width=\"13\" height=\"13\"/><rect x=\"74\" y=\"34\" width=\"13\" height=\"13\" stroke=\"acc\"/><rect x=\"92\" y=\"34\" width=\"13\" height=\"13\" stroke=\"acc\"/><rect x=\"110\" y=\"34\" width=\"13\" height=\"13\" stroke=\"acc\"/><rect x=\"20\" y=\"52\" width=\"13\" height=\"13\"/><rect x=\"38\" y=\"52\" width=\"13\" height=\"13\"/><rect x=\"56\" y=\"52\" width=\"13\" height=\"13\"/><rect x=\"74\" y=\"52\" width=\"13\" height=\"13\"/><rect x=\"92\" y=\"52\" width=\"13\" height=\"13\"/><rect x=\"110\" y=\"52\" width=\"13\" height=\"13\"/><rect x=\"20\" y=\"70\" width=\"13\" height=\"13\"/><rect x=\"38\" y=\"70\" width=\"13\" height=\"13\"/><rect x=\"56\" y=\"70\" width=\"13\" height=\"13\"/><rect x=\"74\" y=\"70\" width=\"13\" height=\"13\"/><rect x=\"92\" y=\"70\" width=\"13\" height=\"13\"/><rect x=\"110\" y=\"70\" width=\"13\" height=\"13\"/><rect x=\"20\" y=\"88\" width=\"13\" height=\"13\"/><rect x=\"38\" y=\"88\" width=\"13\" height=\"13\"/><rect x=\"56\" y=\"88\" width=\"13\" height=\"13\"/><rect x=\"74\" y=\"88\" width=\"13\" height=\"13\"/><rect x=\"92\" y=\"88\" width=\"13\" height=\"13\"/><rect x=\"110\" y=\"88\" width=\"13\" height=\"13\"/><rect x=\"20\" y=\"106\" width=\"13\" height=\"13\"/><rect x=\"38\" y=\"106\" width=\"13\" height=\"13\"/><rect x=\"56\" y=\"106\" width=\"13\" height=\"13\"/><rect x=\"74\" y=\"106\" width=\"13\" height=\"13\"/><rect x=\"92\" y=\"106\" width=\"13\" height=\"13\"/><rect x=\"110\" y=\"106\" width=\"13\" height=\"13\"/></g><g fill=\"none\" stroke=\"teal\"><path d=\"M23,41L25.5,44L30,37\"/><path d=\"M41,41L43.5,44L48,37\"/><path d=\"M59,41L61.5,44L66,37\"/><path d=\"M77,41L79.5,44L84,37\"/><path d=\"M95,41L97.5,44L102,37\"/><path d=\"M113,41L115.5,44L120,37\"/><path d=\"M23,59L25.5,62L30,55\"/><path d=\"M41,59L43.5,62L48,55\"/><path d=\"M59,59L61.5,62L66,55\"/><path d=\"M77,59L79.5,62L84,55\"/><path d=\"M95,59L97.5,62L102,55\"/><path d=\"M113,59L115.5,62L120,55\"/><path d=\"M23,77L25.5,80L30,73\"/><path d=\"M41,77L43.5,80L48,73\"/><path d=\"M59,77L61.5,80L66,73\"/><path d=\"M77,77L79.5,80L84,73\"/><path d=\"M95,77L97.5,80L102,73\"/><path d=\"M113,77L115.5,80L120,73\"/><path d=\"M23,95L25.5,98L30,91\"/><path d=\"M41,95L43.5,98L48,91\"/><path d=\"M59,95L61.5,98L66,91\"/><path d=\"M77,95L79.5,98L84,91\"/><path d=\"M95,95L97.5,98L102,91\"/><path d=\"M113,95L115.5,98L120,91\"/><path d=\"M23,113L25.5,116L30,109\"/><path d=\"M41,113L43.5,116L48,109\"/><path d=\"M59,113L61.5,116L66,109\"/><path d=\"M77,113L79.5,116L84,109\"/><path d=\"M95,113L97.5,116L102,109\"/><path d=\"M113,113L115.5,116L120,109\"/></g><text x=\"142\" y=\"36\" font-size=\"11\" fill=\"mute\">the three main results:</text><g fill=\"acc\"><circle cx=\"144\" cy=\"53\" r=\"2.5\"/><circle cx=\"144\" cy=\"75\" r=\"2.5\"/><circle cx=\"144\" cy=\"97\" r=\"2.5\"/></g><text x=\"150\" y=\"57\" font-size=\"11\" fill=\"ink\">clock meets the rate</text><text x=\"150\" y=\"79\" font-size=\"11\" fill=\"ink\">buffer run ignores rest</text><text x=\"150\" y=\"101\" font-size=\"11\" fill=\"ink\">left run ignores right</text><path d=\"M158,144L131,124\" stroke=\"acc\" fill=\"none\" marker-end=\"url(#a)\"/><text x=\"20\" y=\"137\" font-size=\"11\" fill=\"mute\">one square = one result</text><text x=\"20\" y=\"158\" font-size=\"12\" fill=\"acc\">0 recorded as open</text></svg>"
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Adding a point to itself repeatedly is easy; recovering how many times it was added is the hard direction.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"26\" font-size=\"12\" fill=\"ink\">Easy direction</text>\n<circle cx=\"26\" cy=\"60\" r=\"5\" fill=\"teal\"/><text x=\"18\" y=\"82\" font-size=\"11\" fill=\"mute\">P</text>\n<circle cx=\"76\" cy=\"60\" r=\"5\" fill=\"teal\"/><text x=\"66\" y=\"82\" font-size=\"11\" fill=\"mute\">2P</text>\n<circle cx=\"126\" cy=\"60\" r=\"5\" fill=\"teal\"/><text x=\"116\" y=\"82\" font-size=\"11\" fill=\"mute\">3P</text>\n<text x=\"166\" y=\"64\" font-size=\"12\" fill=\"mute\">...</text>\n<circle cx=\"214\" cy=\"60\" r=\"5\" fill=\"acc\"/><text x=\"204\" y=\"82\" font-size=\"11\" fill=\"acc\">nP = Q</text>\n<line x1=\"34\" y1=\"60\" x2=\"66\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<line x1=\"84\" y1=\"60\" x2=\"116\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<line x1=\"134\" y1=\"60\" x2=\"160\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<line x1=\"190\" y1=\"60\" x2=\"204\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<text x=\"12\" y=\"124\" font-size=\"12\" fill=\"ink\">Hard direction</text>\n<line x1=\"214\" y1=\"140\" x2=\"40\" y2=\"140\" stroke=\"acc\" stroke-dasharray=\"5 4\" marker-end=\"url(#a)\"/>\n<text x=\"92\" y=\"134\" font-size=\"11\" fill=\"acc\">given P and Q, find n</text>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"mute\">much of today's encryption rests on this</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The input word holds the field, the curve and the two points, and nothing else.\">\n<text x=\"12\" y=\"24\" font-size=\"12\" fill=\"ink\">What is on the tape</text>\n<rect x=\"12\" y=\"34\" width=\"66\" height=\"34\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"30\" y=\"56\" font-size=\"11\" fill=\"ink\">field</text>\n<rect x=\"84\" y=\"34\" width=\"66\" height=\"34\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"100\" y=\"56\" font-size=\"11\" fill=\"ink\">curve</text>\n<rect x=\"156\" y=\"34\" width=\"54\" height=\"34\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"176\" y=\"56\" font-size=\"11\" fill=\"ink\">P</text>\n<rect x=\"216\" y=\"34\" width=\"54\" height=\"34\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"236\" y=\"56\" font-size=\"11\" fill=\"ink\">Q</text>\n<text x=\"12\" y=\"100\" font-size=\"12\" fill=\"ink\">What is not</text>\n<rect x=\"12\" y=\"110\" width=\"88\" height=\"30\" fill=\"none\" stroke=\"mute\" stroke-dasharray=\"5 4\"/>\n<text x=\"20\" y=\"130\" font-size=\"11\" fill=\"mute\">point count</text>\n<rect x=\"108\" y=\"110\" width=\"88\" height=\"30\" fill=\"none\" stroke=\"mute\" stroke-dasharray=\"5 4\"/>\n<text x=\"116\" y=\"130\" font-size=\"11\" fill=\"mute\">its factors</text>\n<rect x=\"204\" y=\"110\" width=\"66\" height=\"30\" fill=\"none\" stroke=\"mute\" stroke-dasharray=\"5 4\"/>\n<text x=\"212\" y=\"130\" font-size=\"11\" fill=\"mute\">any hint</text>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"acc\">rivals often assume these</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"One machine fixed in advance answers correctly for every field and curve, within its clock.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"24\" font-size=\"11\" fill=\"ink\">chosen first, once</text>\n<rect x=\"110\" y=\"32\" width=\"100\" height=\"40\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"128\" y=\"57\" font-size=\"12\" fill=\"ink\">one machine</text>\n<text x=\"12\" y=\"104\" font-size=\"11\" fill=\"mute\">every field</text>\n<text x=\"12\" y=\"122\" font-size=\"11\" fill=\"mute\">every curve</text>\n<text x=\"12\" y=\"140\" font-size=\"11\" fill=\"mute\">every pair</text>\n<line x1=\"86\" y1=\"112\" x2=\"126\" y2=\"80\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"196\" y=\"96\" width=\"110\" height=\"48\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"206\" y=\"118\" font-size=\"11\" fill=\"ink\">right answer,</text>\n<text x=\"206\" y=\"134\" font-size=\"11\" fill=\"ink\">in time</text>\n<line x1=\"186\" y1=\"80\" x2=\"226\" y2=\"90\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"12\" y=\"170\" font-size=\"11\" fill=\"teal\">no leftover assumptions here</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The theorem gives the shape of the bound but leaves its constant unnamed.\">\n<text x=\"12\" y=\"28\" font-size=\"12\" fill=\"ink\">What is proved</text>\n<rect x=\"12\" y=\"40\" width=\"130\" height=\"44\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"26\" y=\"68\" font-size=\"13\" fill=\"ink\">L[1/2, c]</text>\n<text x=\"160\" y=\"68\" font-size=\"12\" fill=\"mute\">for some c &gt; 0</text>\n<text x=\"12\" y=\"112\" font-size=\"12\" fill=\"ink\">What c is</text>\n<line x1=\"12\" y1=\"132\" x2=\"290\" y2=\"132\" stroke=\"mute\"/>\n<text x=\"12\" y=\"150\" font-size=\"11\" fill=\"mute\">0</text>\n<text x=\"150\" y=\"150\" font-size=\"11\" fill=\"mute\">3.46</text>\n<text x=\"270\" y=\"150\" font-size=\"11\" fill=\"mute\">huge</text>\n<text x=\"104\" y=\"124\" font-size=\"14\" fill=\"acc\">? ? ? ? ?</text>\n<text x=\"12\" y=\"172\" font-size=\"11\" fill=\"acc\">its value decides if real keys are at risk</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Two competing costs balance where the exponent equals the square root of twelve.\">\n<line x1=\"34\" y1=\"146\" x2=\"300\" y2=\"146\" stroke=\"mute\"/>\n<line x1=\"34\" y1=\"18\" x2=\"34\" y2=\"146\" stroke=\"mute\"/>\n<text x=\"286\" y=\"164\" font-size=\"11\" fill=\"mute\">t</text>\n<path d=\"M44,30 C80,92 120,122 180,134 C220,141 260,144 296,145\" fill=\"none\" stroke=\"teal\"/>\n<text x=\"56\" y=\"44\" font-size=\"11\" fill=\"teal\">10/t</text>\n<path d=\"M44,140 C90,104 130,86 170,82 C210,80 250,96 296,124\" fill=\"none\" stroke=\"acc\"/>\n<text x=\"214\" y=\"78\" font-size=\"11\" fill=\"acc\">6/t + t/2</text>\n<line x1=\"170\" y1=\"82\" x2=\"170\" y2=\"146\" stroke=\"mute\" stroke-dasharray=\"4 3\"/>\n<circle cx=\"170\" cy=\"82\" r=\"3\" fill=\"ink\"/>\n<text x=\"146\" y=\"164\" font-size=\"11\" fill=\"ink\">t = &#8730;12</text>\n<text x=\"12\" y=\"16\" font-size=\"11\" fill=\"ink\">cost</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The square root of twelve follows only from two premises that the Lean never proves.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"24\" font-size=\"12\" fill=\"ink\">Assumed, never proved</text>\n<rect x=\"12\" y=\"34\" width=\"124\" height=\"34\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\"/>\n<text x=\"22\" y=\"56\" font-size=\"11\" fill=\"acc\">the stage costs</text>\n<rect x=\"12\" y=\"76\" width=\"124\" height=\"34\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\"/>\n<text x=\"22\" y=\"98\" font-size=\"11\" fill=\"acc\">locality of a run</text>\n<line x1=\"140\" y1=\"72\" x2=\"176\" y2=\"72\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"182\" y=\"52\" width=\"120\" height=\"40\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"206\" y=\"77\" font-size=\"13\" fill=\"ink\">&#8730;12</text>\n<text x=\"12\" y=\"138\" font-size=\"11\" fill=\"mute\">supplied by the paper's prose</text>\n<text x=\"12\" y=\"162\" font-size=\"11\" fill=\"mute\">so each result here is an if-then</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"One release proves the algorithm with an unnamed constant, the other names the constant from unproved premises.\">\n<text x=\"12\" y=\"22\" font-size=\"11\" fill=\"ink\">machine-checked search</text>\n<rect x=\"12\" y=\"32\" width=\"134\" height=\"56\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"22\" y=\"54\" font-size=\"11\" fill=\"ink\">algorithm correct</text>\n<text x=\"22\" y=\"74\" font-size=\"11\" fill=\"acc\">but c unnamed</text>\n<text x=\"166\" y=\"22\" font-size=\"11\" fill=\"ink\">single-tape algorithm</text>\n<rect x=\"164\" y=\"32\" width=\"138\" height=\"56\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"174\" y=\"54\" font-size=\"11\" fill=\"ink\">c = &#8730;12</text>\n<text x=\"174\" y=\"74\" font-size=\"11\" fill=\"acc\">premises unproved</text>\n<rect x=\"12\" y=\"104\" width=\"290\" height=\"40\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\"/>\n<text x=\"22\" y=\"128\" font-size=\"12\" fill=\"acc\">neither gives a checked L[1/2, &#8730;12]</text>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"mute\">the repository's own table says so</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"All statements are checked, but only some of them are unconditional.\">\n<text x=\"12\" y=\"24\" font-size=\"12\" fill=\"ink\">56 of 56 checked by Lean</text>\n<rect x=\"12\" y=\"36\" width=\"148\" height=\"56\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"22\" y=\"58\" font-size=\"11\" fill=\"ink\">unconditional:</text>\n<text x=\"22\" y=\"76\" font-size=\"11\" fill=\"ink\">algorithm, L[1/2, c]</text>\n<rect x=\"168\" y=\"36\" width=\"134\" height=\"56\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"178\" y=\"58\" font-size=\"11\" fill=\"ink\">conditional:</text>\n<text x=\"178\" y=\"76\" font-size=\"10\" fill=\"ink\">everything about &#8730;12</text>\n<text x=\"12\" y=\"118\" font-size=\"11\" fill=\"mute\">no gaps, no escape hatches anywhere</text>\n<text x=\"12\" y=\"140\" font-size=\"11\" fill=\"acc\">but a checked if-then is still an if-then</text>\n<text x=\"12\" y=\"164\" font-size=\"11\" fill=\"mute\">primarily AI-generated; not yet reviewed</text>\n</svg>"
   ],
-  "_dfig": "65329e649ae7"
+  "_dfig": "f0a4b8001006"
  }
 }

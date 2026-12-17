@@ -1,0 +1,3 @@
+{
+ "why": "It is the accuracy half of the inner solver, and keeping it apart from the cost means a reader can see that correctness does not depend on any timing argument."
+}

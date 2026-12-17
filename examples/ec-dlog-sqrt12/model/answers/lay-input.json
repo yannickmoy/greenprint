@@ -1,0 +1,8 @@
+{
+ "t": "What the program is given",
+ "lay": "The input is one long {{bit_string|bit string}}: the field, then the curve's five coefficients, then the two points. What matters is what is absent. There is no count of the points on the curve, no breaking of that count into prime factors, and no hint of any kind — all of which rival methods are often allowed to assume.",
+ "idea": null,
+ "terms": {
+  "bit_string": "bit string"
+ }
+}

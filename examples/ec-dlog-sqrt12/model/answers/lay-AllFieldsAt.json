@@ -1,0 +1,8 @@
+{
+ "t": "Any finite field, however described",
+ "lay": "The same again, but for every {{finite_field|finite field}} rather than only those already written down in the expected form, the coordinates being read through a translation. One caveat the authors state: the work of producing that translation in the first place is not counted in the time.",
+ "idea": null,
+ "terms": {
+  "finite_field": "finite field"
+ }
+}

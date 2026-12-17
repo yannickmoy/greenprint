@@ -1,0 +1,9 @@
+{
+ "title": "From a polynomial solver to a uniform program",
+ "statement": "If $\\mathrm{Gauss.solve}$ is a polynomial solver, then $P\\,\\mathrm{scaledWord}\\,\\mathrm{run}$: there is a single program and a single exponent $k$ such that on every instance the program computes \\ref{solve} within $(\\mathrm{width} + 2)^k$ steps of the padded input word, where $\\mathrm{scaledWord}$ pads each instance's word to a budget determined by its field size. The hypothesis is exactly what \\ref{polynomial} provides.",
+ "proof": "Apply the program lemma for $\\mathrm{run}$ to the degree-cost bound obtained from the hypothesis.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,101 @@
+\chapter{The solver and its correctness}
+\label{chapter:solver}
+
+This chapter is the algorithm itself, as a function rather than as a machine. \ref{solve} maps an instance to the exact order of the base point together with the least logarithm or a report that none exists. The theorems around it establish that this function can be computed by one uniform program whose running time is polynomial in the width of a padded input word: \ref{polynomial} supplies the lattice solver's cost bound with no hypotheses left over, \ref{valid} its accuracy, \ref{pair_program} turns the cost bound into the program statement, and \ref{algorithm_program} discharges the hypothesis to leave an unconditional claim.\par That padding is where the subexponential bound is hidden, and it is worth seeing the trick: the word is padded to a budget that depends on the field size, so a bound polynomial in the padded width is a subexponential bound in the field size. \ref{shortcut_steps} adds a refinement that matters in practice rather than in the asymptotics -- when the base point has small order, measured against \ref{cutoff} and \ref{limit}, the machine finishes within a polynomial number of steps and never draws on the subexponential budget \ref{time} at all.
+
+\begin{theorem}[A short-order test runs first]
+\label{shortcut_steps}
+\lean{ECSolve.shortcut_steps}
+\leanok
+\uses{CurveInput, Machine, cutoff, input, io, limit, number, output, pair, solve, time}
+There exist a stack machine $M$ (\ref{Machine}) and naturals $b$ and $c$ such that for every instance \ref{CurveInput}, iterating $M$'s step function from its start state on the store holding $\mathrm{input}\,D$ (\ref{io}, \ref{input}) for exactly $(\mathrm{size}\,D.q + 3)^b$ steps when the order of $P$ is at most $\mathrm{cutoff}(\mathrm{limit}\,D)$ (\ref{cutoff}, \ref{limit}), and for $\mathrm{time}(D.q,c)$ steps otherwise (\ref{time}), reaches the halted configuration whose store holds the pair of the order and the logarithm computed by \ref{solve} (\ref{pair}, \ref{number}, \ref{output}). The content is the case split: on instances whose base point has small order the machine finishes within a polynomial number of steps, and only the remaining instances draw on the subexponential budget. The source notes that this test runs on the original word, before any padding.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{algorithm_program}
+Take the machine from $\mathrm{Shortcut.steps}$ applied to \ref{algorithm_program}, then rewrite the input and output words into their encoded forms and identify the shortcut's result with that of \ref{solve}.
+\end{proof}
+
+\begin{definition}[The solver]
+\label{solve}
+\lean{ECSolve.Algorithm.run}
+\leanok
+\uses{CurveInput, bits, cutoff}
+$\mathrm{Algorithm.run}$ sends an instance \ref{CurveInput} to an $\mathrm{Answer}$. It is defined by decoding the annihilator produced by the counting phase at its odd part, and the source states what the two components are: the exact order of $P$, and the least logarithm or no solution. This is the function that every theorem of this chapter is about; the machine theorems of the previous one are statements about a program computing it.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The short-order threshold]
+\label{cutoff}
+\lean{ECSolve.Normalize.cutoff}
+\leanok
+For a natural $d$, $\mathrm{cutoff}(d) = \max(17,\, 12d + 6)$. Below this bound on the order of $P$ the algorithm takes its short branch, and the source records that the same cutoff separates the points needed by the digit columns, so the threshold serves two purposes at once.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[The solver is a uniform program]
+\label{algorithm_program}
+\lean{ECSolve.algorithm_program}
+\leanok
+\uses{CurveInput, solve}
+$P\,\mathrm{scaledWord}\,\mathrm{Algorithm.run}$ holds unconditionally: one program with one polynomial bound computes \ref{solve} on every instance, measured against the padded input word. This is the statement the machine theorems consume; the padding to a budget depending on the field size is what lets a polynomial bound in the padded width become the subexponential clock of \ref{single_tape}.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{pair_program, polynomial}
+Combine \ref{pair_program} with \ref{polynomial}.
+\end{proof}
+
+\begin{lemma}[The instance used here]
+\label{polynomial}
+\lean{ECSolve.Gauss.polynomial}
+\leanok
+$\mathrm{Gauss.polynomial}$ asserts $\mathrm{PolynomialSolver}\,\mathrm{solve}$ for the solver actually used, with no hypotheses left to supply.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{polynomialProgram}
+Apply \ref{polynomialProgram} to the correctness of the HKZ reduction and to the Gram computation being a uniform program.
+\end{proof}
+
+\begin{lemma}[The solver runs in polynomial time]
+\label{polynomialProgram}
+\lean{ECSolve.Gauss.Program.polynomial}
+\leanok
+Given that a reduction $R$ is correct and that its Gram computation is a uniform program, $\mathrm{Gauss.Program.polynomial}$ asserts $\mathrm{PolynomialSolver}(\mathrm{solveWith}\,R)$: on any family of inputs whose phase costs are polynomially small, the solver is itself a uniform program with polynomially bounded width and loop counts. The source describes it as the specialisation needed for the field reconstruction.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{valid}
+Fix a family and its data, derive a scaling bound from the fitting and boundedness hypotheses, and feed it with the correctness and Gram hypotheses to the program lemma for the solver.
+\end{proof}
+
+\begin{lemma}[From a polynomial solver to a uniform program]
+\label{pair_program}
+\lean{ECSolve.Algorithm.pair_program}
+\leanok
+\uses{CurveInput, solve}
+If $\mathrm{Gauss.solve}$ is a polynomial solver, then $P\,\mathrm{scaledWord}\,\mathrm{run}$: there is a single program and a single exponent $k$ such that on every instance the program computes \ref{solve} within $(\mathrm{width} + 2)^k$ steps of the padded input word, where $\mathrm{scaledWord}$ pads each instance's word to a budget determined by its field size. The hypothesis is exactly what \ref{polynomial} provides.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{valid}
+Apply the program lemma for $\mathrm{run}$ to the degree-cost bound obtained from the hypothesis.
+\end{proof}
+
+\begin{lemma}[The scalar solver is accurate]
+\label{valid}
+\lean{ECSolve.Gauss.valid}
+\leanok
+$\mathrm{Gauss.valid}$ asserts $\mathrm{Valid}\,\mathrm{solve}$: for every degree $d$, every phase $P$ of that degree and every $b$, if $P.m$ is positive then the pair of integers returned by the solver is accurate to $b$ bits for that phase. It is the correctness half of the lattice solver, separate from any statement about its cost.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+It is $\mathrm{solveWith\_valid}$ applied to the correctness of the HKZ reduction.
+\end{proof}

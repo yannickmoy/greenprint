@@ -1,0 +1,9 @@
+{
+ "title": "One problem instance",
+ "statement": "A $\\mathrm{CurveInput}$ is a record of five fields: a $\\mathrm{Presentation}$ of a finite field, an affine Weierstrass curve $W$ over the field $K$ that presentation carries, a proof that $W$'s discriminant $\\Delta$ is nonzero, and two points $P$ and $Q$ of $W$. Because the discriminant condition is a field of the record, a singular curve is not an instance of the problem at all, rather than an instance the machine is required to reject; the same device carries the conditions on the presentation and on the points.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

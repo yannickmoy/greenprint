@@ -1,0 +1,8 @@
+{
+ "t": "The method itself",
+ "lay": "The procedure that does the work. Given a puzzle it returns two things: how many steps bring the base point back to the start, and the smallest {{logarithm|logarithm}}, or a report that none exists. Every result in this chapter is about this one function.",
+ "idea": null,
+ "terms": {
+  "logarithm": "logarithm"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "t": "A number written as bits",
+ "lay": "Numbers are written on the {{tape|tape}} one {{bit|bit}} at a time, lowest first, each preceded by a marker, with a double zero to say where the number ends.",
+ "idea": null,
+ "terms": {
+  "tape": "tape",
+  "bit": "bit"
+ }
+}

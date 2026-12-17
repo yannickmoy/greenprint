@@ -1,0 +1,9 @@
+{
+ "t": "The size the threshold is measured against",
+ "lay": "The threshold is applied to the square of the number of {{bit|bits}} needed to write the {{field_size|field size}}, so it grows slowly as the field grows.",
+ "idea": null,
+ "terms": {
+  "bit": "bits",
+  "field_size": "field size"
+ }
+}

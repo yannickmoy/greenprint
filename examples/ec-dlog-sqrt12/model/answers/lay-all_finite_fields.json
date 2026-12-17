@@ -1,0 +1,8 @@
+{
+ "t": "Carried over to every field",
+ "lay": "The result transported from fields written down in the expected form to all {{finite_field|finite fields}}: every finite field can be written that way, and the same machine then works for all of them.",
+ "idea": null,
+ "terms": {
+  "finite_field": "finite fields"
+ }
+}

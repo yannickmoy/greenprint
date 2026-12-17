@@ -1,0 +1,3 @@
+{
+ "why": "It is the algorithm itself, as a function. Everything in the chapter after it is an assertion that this function can be computed quickly, and the machine theorems are assertions about a program computing it."
+}

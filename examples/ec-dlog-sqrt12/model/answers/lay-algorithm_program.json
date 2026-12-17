@@ -1,0 +1,9 @@
+{
+ "t": "One program for the whole method",
+ "lay": "Putting the two together: there is one program, with one fixed polynomial bound, that computes the whole method on every puzzle. The padding is where the real content hides — the input is first stretched to a length depending on the {{field_size|field size}}, so a bound that is polynomial in the stretched length is {{l_notation|subexponential}} in the field itself.",
+ "idea": null,
+ "terms": {
+  "field_size": "field size",
+  "l_notation": "subexponential"
+ }
+}

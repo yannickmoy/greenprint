@@ -1,0 +1,9 @@
+{
+ "title": "The output word",
+ "statement": "$\\mathrm{output}$ sends $\\mathrm{none}$ to $\\mathrm{number}\\,0$ and $\\mathrm{some}\\,n$ to the pair of $\\mathrm{number}\\,n$ with $\\mathrm{number}\\,0$ (\\ref{pair}, \\ref{number}). Failure and success are therefore distinguishable words rather than a flag the reader must interpret: the file records that $\\mathrm{output}\\,\\mathrm{none}$ is $00$ and $\\mathrm{output}\\,(\\mathrm{some}\\,0)$ is $010000$, each by reflexivity.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -249,7 +249,7 @@ if(D.main){const n=D.nodes[D.main];$('#mainthm').innerHTML=`<div class="lbl">Mai
 document.title=D.title+' for newcomers';
 
 // story
-if(D.steps.length){$('#steps').innerHTML=D.steps.map(([h,t],i)=>`<li>${D.figs[i]?`<figure>${D.figs[i]}</figure>`:''}<h3>${esc(h)}</h3><p>${txt(t)}</p></li>`).join('');$('#storyh').textContent=`The proof in ${D.steps.length} steps`}
+if(D.steps.length){$('#steps').innerHTML=D.steps.map(([h,t],i)=>`<li>${D.figs[i]?`<figure>${D.figs[i]}</figure>`:''}<h3>${txt(h)}</h3><p>${txt(t)}</p></li>`).join('');$('#storyh').textContent=`The proof in ${D.steps.length} steps`}
 else{$('#story').hidden=true;$('#navstory').hidden=true}
 
 // legend + graph

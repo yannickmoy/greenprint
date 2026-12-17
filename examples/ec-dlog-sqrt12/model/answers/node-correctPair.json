@@ -1,0 +1,9 @@
+{
+ "title": "The order as well",
+ "statement": "$\\mathrm{correctPair}(D,r,z)$ asserts that $r$ is the least element of $\\{m : 0 < m \\text{ and } m \\cdot P = 0\\}$, that is, the exact additive order of $P$, and that $z$ satisfies \\ref{correct}. It is the specification of the output form that carries both numbers, and it is strictly stronger than \\ref{correct}, since the order is required even on the runs where no logarithm exists.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

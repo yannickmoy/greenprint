@@ -1,0 +1,9 @@
+{
+ "title": "Both outputs at the same rate",
+ "statement": "There exists a real $c > 0$ with $\\mathrm{OrderAndSearchAt}(c)$ (\\ref{OrderAndSearchAt}): the same kind of machine returns the exact additive order of $P$ alongside the logarithm, and does so even on the instances where no logarithm exists, within a clock of the same shape. As in \\ref{elliptic_discrete_logarithm} the constant is existential.",
+ "proof": "Apply $\\mathrm{Algorithm.pair\\_tape}$ to \\ref{algorithm_program} and exhibit the constant as in \\ref{elliptic_discrete_logarithm}.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

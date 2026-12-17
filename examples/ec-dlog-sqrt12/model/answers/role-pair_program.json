@@ -1,0 +1,3 @@
+{
+ "why": "It converts a statement about the inner solver into a statement about the whole method, which is the step that lets the machine theorems quantify over every instance at once."
+}

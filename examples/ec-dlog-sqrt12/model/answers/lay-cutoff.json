@@ -1,0 +1,6 @@
+{
+ "t": "When the short route applies",
+ "lay": "A threshold on how large the base point's period may be for the quick route to be taken. The same threshold also decides how many points the main calculation needs.",
+ "idea": null,
+ "terms": {}
+}

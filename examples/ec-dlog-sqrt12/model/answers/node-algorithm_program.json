@@ -1,0 +1,9 @@
+{
+ "title": "The solver is a uniform program",
+ "statement": "$P\\,\\mathrm{scaledWord}\\,\\mathrm{Algorithm.run}$ holds unconditionally: one program with one polynomial bound computes \\ref{solve} on every instance, measured against the padded input word. This is the statement the machine theorems consume; the padding to a budget depending on the field size is what lets a polynomial bound in the padded width become the subexponential clock of \\ref{single_tape}.",
+ "proof": "Combine \\ref{pair_program} with \\ref{polynomial}.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

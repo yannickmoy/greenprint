@@ -1,0 +1,9 @@
+{
+ "title": "A natural number as bits",
+ "statement": "$\\mathrm{number}(n)$ is $\\mathrm{digits}$ applied to the binary digits of $n$, where $\\mathrm{digits}$ writes each bit preceded by a $1$ and terminates with $00$. The low digit comes first. Every numeric leaf of the input and output words is written this way (\\ref{Bits}).",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

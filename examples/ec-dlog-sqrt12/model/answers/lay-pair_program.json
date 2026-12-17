@@ -1,0 +1,6 @@
+{
+ "t": "From quick solver to one program",
+ "lay": "If the inner solver is quick, then the whole method is a single program whose running time is polynomial in the width of a padded input.",
+ "idea": null,
+ "terms": {}
+}

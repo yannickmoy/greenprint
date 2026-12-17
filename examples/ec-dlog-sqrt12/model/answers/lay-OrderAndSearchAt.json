@@ -1,0 +1,10 @@
+{
+ "t": "The same, reporting the period too",
+ "lay": "The same statement with the richer output: the period as well as the {{logarithm|logarithm}}, within a {{clock|clock}} of the same {{growth_rate|rate}}. Getting the extra information does not cost a worse time class.",
+ "idea": null,
+ "terms": {
+  "logarithm": "logarithm",
+  "clock": "clock",
+  "growth_rate": "rate"
+ }
+}

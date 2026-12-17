@@ -1,0 +1,9 @@
+{
+ "t": "The generous time allowance",
+ "lay": "The step budget for the general case: two raised to a power that grows like the square root of the field's size measured on a {{logscale|log scale}}. This is the {{l_notation|subexponential}} allowance — far more than polynomial, far less than trying every possibility.",
+ "idea": null,
+ "terms": {
+  "logscale": "log scale",
+  "l_notation": "subexponential"
+ }
+}

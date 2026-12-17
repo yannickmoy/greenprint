@@ -1,0 +1,11 @@
+{
+ "t": "The algorithm works, at some rate",
+ "lay": "There is a {{growth_rate|rate}} c, greater than zero, at which the problem is solved: one fixed {{turing_machine|machine}} that for every field and curve returns the least {{logarithm|logarithm}} or reports there is none, within the matching {{clock|clock}}. This is the algorithm's correctness, and it is complete — nothing is assumed. What it does not say is what c is; the proof produces some positive value without naming it.",
+ "idea": null,
+ "terms": {
+  "growth_rate": "rate",
+  "turing_machine": "machine",
+  "logarithm": "logarithm",
+  "clock": "clock"
+ }
+}

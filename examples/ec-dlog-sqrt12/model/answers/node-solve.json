@@ -1,0 +1,9 @@
+{
+ "title": "The solver",
+ "statement": "$\\mathrm{Algorithm.run}$ sends an instance \\ref{CurveInput} to an $\\mathrm{Answer}$. It is defined by decoding the annihilator produced by the counting phase at its odd part, and the source states what the two components are: the exact order of $P$, and the least logarithm or no solution. This is the function that every theorem of this chapter is about; the machine theorems of the previous one are statements about a program computing it.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

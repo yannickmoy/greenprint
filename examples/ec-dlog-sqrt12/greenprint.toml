@@ -10,7 +10,7 @@ entry = "blueprint/src/web.tex"
 # bib = "blueprint/src/references.bib"   # found automatically if omitted
 
 [project]
-main = "rate_at_v1"   # the clock meets the published rate predicate
+main = "single_tape"   # the algorithm, stated in full; see the notice for what it does not fix
 # title = "..."              # defaults to the blueprint's \title
 # repo_dir = "../../../math"   # a clone of kzoacn/math at ec-dlog-sqrt12-v1; not needed, lean_links has every link
 # repo_url: https://github.com/kzoacn/math

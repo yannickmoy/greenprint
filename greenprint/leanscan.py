@@ -106,7 +106,9 @@ def scan_file(path: Path, rel: str) -> list[Decl]:
             text = "\n".join(lines[i:end])
             ns = ".".join(s for s in stack if not s.startswith("§"))
             if nm and keyword not in ("example",) and not (keyword == "instance" and nm.group(1).startswith(":")):
-                declared = nm.group(1)
+                # `theorem foo.{u} : ...` annotates the universes: the name is `foo`, and the dot
+                # belongs to the annotation, not to it.
+                declared = nm.group(1).rstrip(".")
                 full = declared[len("_root_."):] if declared.startswith("_root_.") else \
                     (ns + "." + declared if ns else declared)
                 clean = _strip_comments(text)

@@ -1,6 +1,6 @@
 {
  "schema": "greenprint-skeleton/1",
- "title": "Elliptic curve discrete logarithms: the Lean checks for an L_q[1/2, √12] bound",
+ "title": "Elliptic curve discrete logarithms: the algorithm, and where √12 comes from",
  "lean": {
   "root": "../../../math",
   "repo_url": "https://github.com/kzoacn/math",
@@ -29,8 +29,23 @@
  "chapters": [
   {
    "id": "claim",
-   "title": "What is claimed, and what these modules check",
+   "title": "What is claimed, and what the two developments check",
    "part": ""
+  },
+  {
+   "id": "problem",
+   "title": "The problem, written on a tape",
+   "part": "ECSolve/Specification.lean"
+  },
+  {
+   "id": "solver",
+   "title": "The solver and its correctness",
+   "part": "ECSolve/Algorithm.lean"
+  },
+  {
+   "id": "machine",
+   "title": "One machine for every curve, in $L_q[1/2,c]$ for some $c$",
+   "part": "ECSolve/Verification.lean"
   },
   {
    "id": "tape",
@@ -49,11 +64,47 @@
   },
   {
    "id": "interface",
-   "title": "Agreement with the machine theorem of Theorem 1.1",
+   "title": "Agreement with the machine theorem",
    "part": "AgainstV1.lean"
   }
  ],
  "nodes": [
+  {
+   "id": "single_tape",
+   "decl": "ECSolve.single_tape",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Verification.lean",
+   "line": 48,
+   "chapter": "claim",
+   "kind": "theorem",
+   "weight": 12
+  },
+  {
+   "id": "order_and_logarithm",
+   "decl": "ECSolve.order_and_logarithm",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Verification.lean",
+   "line": 35,
+   "chapter": "machine",
+   "kind": "theorem",
+   "weight": 9
+  },
+  {
+   "id": "all_finite_fields",
+   "decl": "ECSolve.all_finite_fields",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Verification.lean",
+   "line": 41,
+   "chapter": "machine",
+   "kind": "theorem",
+   "weight": 62
+  },
+  {
+   "id": "shortcut_steps",
+   "decl": "ECSolve.shortcut_steps",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Verification.lean",
+   "line": 78,
+   "chapter": "solver",
+   "kind": "theorem",
+   "weight": 55
+  },
   {
    "id": "rate_at_v1",
    "decl": "SqrtTwelveInterface.rate_at_v1",
@@ -61,7 +112,7 @@
    "line": 16,
    "chapter": "interface",
    "kind": "theorem",
-   "weight": 74
+   "weight": 53
   },
   {
    "id": "halts_at_v1",
@@ -70,7 +121,7 @@
    "line": 23,
    "chapter": "interface",
    "kind": "theorem",
-   "weight": 4
+   "weight": 1
   },
   {
    "id": "buffer_return",
@@ -91,6 +142,132 @@
    "weight": 3
   },
   {
+   "id": "CurveInput",
+   "decl": "ECSolve.Primary.CurveInput",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/PrimaryInput.lean",
+   "line": 73,
+   "chapter": "problem",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "halts",
+   "decl": "ECSolve.Specification.halts",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 73,
+   "chapter": "problem",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "input",
+   "decl": "ECSolve.Specification.input",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 43,
+   "chapter": "problem",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "output",
+   "decl": "ECSolve.Specification.output",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 51,
+   "chapter": "problem",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "OrderAndSearchAt",
+   "decl": "ECSolve.Specification.OrderAndSearchAt",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 93,
+   "chapter": "machine",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "AllFieldsAt",
+   "decl": "ECSolve.Specification.AllFieldsAt",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Coverage.lean",
+   "line": 24,
+   "chapter": "machine",
+   "kind": "definition",
+   "weight": 61
+  },
+  {
+   "id": "solve",
+   "decl": "ECSolve.Algorithm.run",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Algorithm.lean",
+   "line": 53,
+   "chapter": "solver",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "cutoff",
+   "decl": "ECSolve.Normalize.cutoff",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/NormalizeSmall.lean",
+   "line": 16,
+   "chapter": "solver",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "time",
+   "decl": "ECSolve.Primary.time",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/PrimaryTime.lean",
+   "line": 19,
+   "chapter": "rate",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "limit",
+   "decl": "ECSolve.Shortcut.limit",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Shortcut.lean",
+   "line": 90,
+   "chapter": "rate",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "number",
+   "decl": "ECSolve.Specification.number",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 28,
+   "chapter": "problem",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "pair",
+   "decl": "ECSolve.Specification.pair",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 31,
+   "chapter": "problem",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Machine",
+   "decl": "ECSolve.TraceCRT.BinaryPT.StackVM.Machine",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/TraceCRTMachine.lean",
+   "line": 521,
+   "chapter": "rate",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "io",
+   "decl": "ECSolve.TraceCRT.BinaryPT.StackVM.io",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/TraceCRTMachine.lean",
+   "line": 490,
+   "chapter": "rate",
+   "kind": "definition",
+   "weight": 3
+  },
+  {
    "id": "bits",
    "decl": "ECIdentity.Rate.bits",
    "file": "lean/ec-dlog-sqrt12/ECIdentity/Rate.lean",
@@ -104,7 +281,7 @@
    "decl": "ECSolve.Specification.rate",
    "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
    "line": 82,
-   "chapter": "claim",
+   "chapter": "problem",
    "kind": "definition",
    "weight": 1
   },
@@ -140,16 +317,7 @@
    "decl": "ECSolve.Specification.Bits",
    "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
    "line": 21,
-   "chapter": "claim",
-   "kind": "definition",
-   "weight": 1
-  },
-  {
-   "id": "halts",
-   "decl": "ECSolve.Specification.halts",
-   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
-   "line": 73,
-   "chapter": "claim",
+   "chapter": "problem",
    "kind": "definition",
    "weight": 1
   },
@@ -158,7 +326,7 @@
    "decl": "ECSolve.Specification.tape",
    "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
    "line": 68,
-   "chapter": "claim",
+   "chapter": "problem",
    "kind": "definition",
    "weight": 1
   },
@@ -214,7 +382,7 @@
    "line": 297,
    "chapter": "rate",
    "kind": "lemma",
-   "weight": 56
+   "weight": 39
   },
   {
    "id": "Reads",
@@ -259,7 +427,7 @@
    "line": 164,
    "chapter": "rate",
    "kind": "lemma",
-   "weight": 22
+   "weight": 19
   },
   {
    "id": "transfer",
@@ -268,7 +436,7 @@
    "line": 715,
    "chapter": "scale",
    "kind": "lemma",
-   "weight": 18
+   "weight": 13
   },
   {
    "id": "log_field_ratio",
@@ -277,7 +445,7 @@
    "line": 693,
    "chapter": "scale",
    "kind": "lemma",
-   "weight": 13
+   "weight": 12
   },
   {
    "id": "scale_ratio",
@@ -323,9 +491,237 @@
    "chapter": "rate",
    "kind": "lemma",
    "weight": 4
+  },
+  {
+   "id": "correct",
+   "decl": "ECSolve.Specification.correct",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 59,
+   "chapter": "problem",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "correctPair",
+   "decl": "ECSolve.Specification.correctPair",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 64,
+   "chapter": "problem",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "SearchAt",
+   "decl": "ECSolve.Specification.SearchAt",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Specification.lean",
+   "line": 88,
+   "chapter": "machine",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "elliptic_discrete_logarithm",
+   "decl": "ECSolve.elliptic_discrete_logarithm",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Verification.lean",
+   "line": 30,
+   "chapter": "claim",
+   "kind": "lemma",
+   "weight": 5
+  },
+  {
+   "id": "algorithm_program",
+   "decl": "ECSolve.algorithm_program",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Verification.lean",
+   "line": 22,
+   "chapter": "solver",
+   "kind": "lemma",
+   "weight": 1422
+  },
+  {
+   "id": "polynomial",
+   "decl": "ECSolve.Gauss.polynomial",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Gauss.lean",
+   "line": 23,
+   "chapter": "solver",
+   "kind": "lemma",
+   "weight": 982
+  },
+  {
+   "id": "polynomialProgram",
+   "decl": "ECSolve.Gauss.Program.polynomial",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/GaussProgram.lean",
+   "line": 120,
+   "chapter": "solver",
+   "kind": "lemma",
+   "weight": 541
+  },
+  {
+   "id": "pair_program",
+   "decl": "ECSolve.Algorithm.pair_program",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Integration.lean",
+   "line": 28,
+   "chapter": "solver",
+   "kind": "lemma",
+   "weight": 404
+  },
+  {
+   "id": "valid",
+   "decl": "ECSolve.Gauss.valid",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/GaussSolve.lean",
+   "line": 86,
+   "chapter": "solver",
+   "kind": "lemma",
+   "weight": 396
   }
  ],
  "edges": [
+  {
+   "from": "single_tape",
+   "to": "CurveInput",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "single_tape",
+   "to": "halts",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "single_tape",
+   "to": "input",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "single_tape",
+   "to": "output",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "single_tape",
+   "to": "elliptic_discrete_logarithm",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "order_and_logarithm",
+   "to": "OrderAndSearchAt",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "order_and_logarithm",
+   "to": "algorithm_program",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "all_finite_fields",
+   "to": "AllFieldsAt",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "all_finite_fields",
+   "to": "order_and_logarithm",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "solve",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "cutoff",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "CurveInput",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "time",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "limit",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "input",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "number",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "output",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "pair",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "Machine",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "io",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "shortcut_steps",
+   "to": "algorithm_program",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
   {
    "from": "rate_at_v1",
    "to": "bits",
@@ -460,6 +856,189 @@
    "via": []
   },
   {
+   "from": "halts",
+   "to": "Bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "halts",
+   "to": "tape",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "input",
+   "to": "CurveInput",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "input",
+   "to": "Bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "input",
+   "to": "number",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Specification.residues"
+   ]
+  },
+  {
+   "from": "input",
+   "to": "pair",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Specification.residues"
+   ]
+  },
+  {
+   "from": "output",
+   "to": "Bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "output",
+   "to": "number",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "output",
+   "to": "pair",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "OrderAndSearchAt",
+   "to": "correctPair",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "OrderAndSearchAt",
+   "to": "halts",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "OrderAndSearchAt",
+   "to": "input",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "OrderAndSearchAt",
+   "to": "output",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "OrderAndSearchAt",
+   "to": "rate",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "AllFieldsAt",
+   "to": "halts",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "AllFieldsAt",
+   "to": "input",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "AllFieldsAt",
+   "to": "output",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "AllFieldsAt",
+   "to": "rate",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "solve",
+   "to": "CurveInput",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "solve",
+   "to": "bits",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Algorithm.odd",
+    "ECSolve.Algorithm.fastPart",
+    "ECSolve.TraceCRT.BinaryPT.columns_pos",
+    "ECSolve.TraceCRT.BinaryPT.columns_eq"
+   ]
+  },
+  {
+   "from": "solve",
+   "to": "cutoff",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Algorithm.odd",
+    "ECSolve.Bounds.finiteScan",
+    "ECSolve.Normalize.shortOrder"
+   ]
+  },
+  {
+   "from": "limit",
+   "to": "CurveInput",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "number",
+   "to": "Bits",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Specification.digits"
+   ]
+  },
+  {
+   "from": "pair",
+   "to": "Bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
    "from": "A",
    "to": "a",
    "kind": "proof",
@@ -489,20 +1068,6 @@
     "SqrtTwelveRate.Y",
     "SqrtTwelveRate.g"
    ]
-  },
-  {
-   "from": "halts",
-   "to": "Bits",
-   "kind": "statement",
-   "from_lean": true,
-   "via": []
-  },
-  {
-   "from": "halts",
-   "to": "tape",
-   "kind": "proof",
-   "from_lean": true,
-   "via": []
   },
   {
    "from": "tape",
@@ -750,9 +1315,191 @@
     "SqrtTwelveRate.Y",
     "SqrtTwelveRate.g"
    ]
+  },
+  {
+   "from": "correct",
+   "to": "CurveInput",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "correctPair",
+   "to": "CurveInput",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "correctPair",
+   "to": "correct",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "SearchAt",
+   "to": "correct",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "SearchAt",
+   "to": "halts",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "SearchAt",
+   "to": "input",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "SearchAt",
+   "to": "output",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "SearchAt",
+   "to": "rate",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "elliptic_discrete_logarithm",
+   "to": "SearchAt",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "elliptic_discrete_logarithm",
+   "to": "algorithm_program",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.logarithm_program"
+   ]
+  },
+  {
+   "from": "algorithm_program",
+   "to": "solve",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "algorithm_program",
+   "to": "CurveInput",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Primary.scaledWord"
+   ]
+  },
+  {
+   "from": "algorithm_program",
+   "to": "pair_program",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "algorithm_program",
+   "to": "polynomial",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "polynomial",
+   "to": "polynomialProgram",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "polynomialProgram",
+   "to": "valid",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Gauss.Program.solve_program",
+    "ECSolve.Gauss.Program.measured_code",
+    "ECSolve.Gauss.Program.run_program",
+    "ECSolve.Gauss.Program.plans_sum_program",
+    "ECSolve.Gauss.Program.depth_program",
+    "ECSolve.Gauss.Program.Prepared"
+   ]
+  },
+  {
+   "from": "pair_program",
+   "to": "solve",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pair_program",
+   "to": "CurveInput",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Primary.scaledWord"
+   ]
+  },
+  {
+   "from": "pair_program",
+   "to": "valid",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Algorithm.run_program",
+    "ECSolve.Algorithm.odd_program",
+    "ECSolve.Algorithm.odd_eq",
+    "ECSolve.Algorithm.fastPart_eq",
+    "ECSolve.Algorithm.computes",
+    "ECSolve.Degree.prefixValue_correct",
+    "ECSolve.Degree.prefixWith_correct"
+   ]
   }
  ],
  "fragments": [
+  {
+   "source": "docstrings",
+   "nodes": [
+    "single_tape"
+   ],
+   "text": "Here the machine, the input and output bits, and the time scale\nare displayed together. The universal quantifier over fields and curves\nis inside the existential choice of the machine and clock."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "order_and_logarithm"
+   ],
+   "text": "The same time class allows the period to be output even on failure."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "all_finite_fields"
+   ],
+   "text": "Every finite field has a presentation by Specification.every_field.\nThe same machine works for every such presentation."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "shortcut_steps"
+   ],
+   "text": "A short-order test can run on the original word before any padding."
+  },
   {
    "source": "docstrings",
    "nodes": [
@@ -784,6 +1531,55 @@
   {
    "source": "docstrings",
    "nodes": [
+    "halts"
+   ],
+   "text": "Start in state 0. Halt with just the answer on the tape and the\nhead over its first symbol."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "AllFieldsAt"
+   ],
+   "text": "Coordinates are interpreted by the indicated isomorphism. No additional\ncurve, point, order or subgroup conditions appear inside the machine."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "solve"
+   ],
+   "text": "Computes the exact order and the least logarithm or no solution."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "cutoff"
+   ],
+   "text": "This cutoff also separates the points needed by the digit columns."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "time"
+   ],
+   "text": "The explicit square-root subexponential budget with a fixed multiplier."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "pair"
+   ],
+   "text": "A pair is 01 followed by the two codes in order."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Machine"
+   ],
+   "text": "Control symbols need only form a finite type. No unbounded data is\navailable to the transition function. Returning none halts the machine."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
     "bits"
    ],
    "text": "Input size with its additive Hasse margin."
@@ -808,13 +1604,6 @@
     "clock"
    ],
    "text": "The clock dominates every input size, including the finite initial range."
-  },
-  {
-   "source": "docstrings",
-   "nodes": [
-    "halts"
-   ],
-   "text": "Start in state 0. Halt with just the answer on the tape and the\nhead over its first symbol."
   },
   {
    "source": "docstrings",
@@ -906,12 +1695,47 @@
     "twoCosts_ratio"
    ],
    "text": "Real exponent functions allow separate vanishing errors in all three\nexponents. B may be either of the two rounded bases above."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "correct"
+   ],
+   "text": "No input promise about the relation between the two points."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "correctPair"
+   ],
+   "text": "One output carrying both the least positive period and the logarithm."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "SearchAt"
+   ],
+   "text": "A single finite transition table, with no advice depending on q."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "elliptic_discrete_logarithm"
+   ],
+   "text": "A fixed, finite, deterministic single-tape machine returns the least\nnonnegative discrete logarithm or the separate failure word."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "polynomialProgram"
+   ],
+   "text": "The specialization needed for the field reconstruction."
   }
  ],
  "stats": {
-  "closure": 103,
+  "closure": 3821,
   "cited": 0
  },
  "home": "https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1",
- "notice": "These pages explain the Lean modules of the release ec-dlog-sqrt12-v1 of kzoacn/math, which accompanies a preprint claiming an $L_q[1/2,\\sqrt{12}]$ time bound for elliptic curve discrete logarithms. Read the scope carefully. The modules do \\emph{not} prove that bound. They check two implications used in Section~10 of the paper and compare two definitions with the earlier machine theorem of ec-dlog-lean-v1, whose own time constant is unspecified. Every result below carries hypotheses that the Lean does not establish: the address bound of a run, and the stage costs of the algorithm. The paper's prose supplies them, and the project's README states that the checked implications do not establish the $\\sqrt{12}$ bound. The release also states that the work is primarily AI-generated and awaits human review. The statements here were written by a language model from the Lean source and checked against it by a separate model call; nobody has reviewed either the preprint's mathematics or this blueprint."
+ "notice": "These pages cover the two elliptic-curve discrete logarithm developments of kzoacn/math, which its own table lists side by side, because neither of them on its own supports the headline. The first, \\emph{machine-checked search} (ec-dlog-lean-v1), is the algorithm: one fixed deterministic single-tape machine that, for every explicitly presented finite field and every nonsingular curve on it, returns the least nonnegative discrete logarithm or reports that none exists, and halts within a clock whose rate is $L_q[1/2,c]$. That part is proved, with no hypotheses left over. What it does not fix is $c$: the constant is produced by the complexity compiler and appears only existentially, so the theorem says that \\emph{some} positive constant works, not which. The second, \\emph{single-tape algorithm} (ec-dlog-sqrt12-v1), is where the value $\\sqrt{12}$ comes from. It derives that exponent and compares its definitions with the machine theorem, but every statement in it carries hypotheses the Lean does not discharge — the address bound of a run, and the stage costs of the algorithm — which the paper's prose supplies. So the correctness of the algorithm is established with an unspecified constant, and the constant is derived from assumptions that are not established; no result here proves an $L_q[1/2,\\sqrt{12}]$ bound. The repository says this itself: its table notes that the Lean theorem leaves $c>0$ unspecified and that the $\\sqrt{12}$ bound awaits full formal verification. Both releases state that the work is primarily AI-generated and awaits human review, and ec-dlog-lean-v1 adds that no part of it has been both checked and understood by a human as of that version. The statements below were written by a language model from the Lean source and checked against it by separate model calls; nobody has reviewed either the mathematics or this blueprint."
 }

@@ -1,0 +1,8 @@
+{
+ "t": "The period as well",
+ "lay": "A stronger requirement: as well as the {{logarithm|logarithm}}, report how many times the first point must be added to itself to return to the start. This is demanded even when there is no logarithm to report.",
+ "idea": null,
+ "terms": {
+  "logarithm": "logarithm"
+ }
+}

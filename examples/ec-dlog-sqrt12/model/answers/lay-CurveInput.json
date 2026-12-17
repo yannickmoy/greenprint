@@ -1,0 +1,8 @@
+{
+ "t": "One puzzle to solve",
+ "lay": "A single instance of the problem: a {{finite_field|finite field}}, a curve over it, and two points on that curve. The requirement that the curve be well behaved is built into what counts as an instance, so a degenerate curve is not a hard case the program must detect — it is not a case at all.",
+ "idea": null,
+ "terms": {
+  "finite_field": "finite field"
+ }
+}

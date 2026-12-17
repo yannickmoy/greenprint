@@ -8,7 +8,7 @@
     "docstrings"
    ],
    "disagreements": [],
-   "_src": "c2098265a2d683cf"
+   "_src": "97b7dc909b2ed2df"
   },
   "halts_at_v1": {
    "title": "The same halting predicate",
@@ -18,7 +18,7 @@
     "docstrings"
    ],
    "disagreements": [],
-   "_src": "5db0a0274e8a29b6"
+   "_src": "a9ad548a5efa88f6"
   },
   "buffer_return": {
    "title": "A run inside a buffer ignores both sides",
@@ -28,7 +28,7 @@
     "docstrings"
    ],
    "disagreements": [],
-   "_src": "03d93d46b3c22cce"
+   "_src": "75c2892edae5f56f"
   },
   "left_return": {
    "title": "A run on the left ignores the right",
@@ -38,7 +38,7 @@
     "docstrings"
    ],
    "disagreements": [],
-   "_src": "89d5d94b6340cf5e"
+   "_src": "44187d81c09834d8"
   },
   "bits": {
    "title": "The bit size of a field",
@@ -46,7 +46,7 @@
    "used_sources": [],
    "proof": "",
    "disagreements": [],
-   "_src": "d3279341c5f3f3ef"
+   "_src": "7ade532026a2e00d"
   },
   "rate": {
    "title": "The $L_q[1/2,c]$ time bound",
@@ -56,7 +56,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "c4e2d44a7105f35b"
+   "_src": "dd2561236d453898"
   },
   "A": {
    "title": "The small-block radix $A(n)$",
@@ -64,7 +64,7 @@
    "used_sources": [],
    "proof": "",
    "disagreements": [],
-   "_src": "9ff70e3a52a5a792"
+   "_src": "6106f1c0e4b248e9"
   },
   "Schedule": {
    "title": "The stage costs of one run",
@@ -75,7 +75,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "c2b8e972712ffae6"
+   "_src": "fff84d14e6433fb2"
   },
   "clock": {
    "title": "The clock",
@@ -85,7 +85,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "cc8f154ed02b9879"
+   "_src": "e2deae356825e15c"
   },
   "Bits": {
    "title": "Bit strings",
@@ -93,7 +93,7 @@
    "used_sources": [],
    "proof": "",
    "disagreements": [],
-   "_src": "8df8a57b896fb0e2"
+   "_src": "3b63c4de66277b95"
   },
   "halts": {
    "title": "Halting with a given output",
@@ -103,7 +103,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "57ac2d3882131769"
+   "_src": "70519dcb539c4eb8"
   },
   "tape": {
    "title": "A bit string as a tape",
@@ -113,7 +113,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "092062cdad2c1ef0"
+   "_src": "fdf81879c34e5c7f"
   },
   "run": {
    "title": "The configuration after $n$ steps",
@@ -123,7 +123,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "43ba682cd58a1c71"
+   "_src": "b65234b7937c9026"
   },
   "a": {
    "title": "The small dimension $a(n)$",
@@ -131,7 +131,7 @@
    "used_sources": [],
    "proof": "",
    "disagreements": [],
-   "_src": "053c90a51912e66a"
+   "_src": "495507621885bbe8"
   },
   "buffer": {
    "title": "A buffer with the head at its right end",
@@ -141,7 +141,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "25f3d63523d45ee3"
+   "_src": "c34e1c679bc77cb7"
   },
   "position": {
    "title": "The head address after $i$ steps",
@@ -151,7 +151,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "cf369dd40f045799"
+   "_src": "8d00fca025b9654e"
   },
   "withRight": {
    "title": "Replacing the right half-tape",
@@ -161,7 +161,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "9b656ac5b33274d1"
+   "_src": "a8d6f64ca7bca4af"
   },
   "exact_clock": {
    "title": "From stage costs to the exponent",
@@ -171,7 +171,7 @@
     "guide"
    ],
    "disagreements": [],
-   "_src": "dbb27fb0f432f690"
+   "_src": "94c0d49fb024555b"
   },
   "Reads": {
    "title": "A run confined to a window",
@@ -181,7 +181,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "7d9670a7830f0776"
+   "_src": "30a6c512d1fa74c6"
   },
   "Frame": {
    "title": "Two runs in step with each other",
@@ -191,7 +191,7 @@
    ],
    "proof": "",
    "disagreements": [],
-   "_src": "a99ed4a06c4941d3"
+   "_src": "85d1c5e492415e4d"
   },
   "optimum": {
    "title": "$\\sqrt{12}$ minimises the exponent",
@@ -201,7 +201,7 @@
     "guide"
    ],
    "disagreements": [],
-   "_src": "6a01b1946cea4851"
+   "_src": "a0b903367a45eb28"
   },
   "local_run": {
    "title": "A confined run ignores the outside",
@@ -211,7 +211,7 @@
     "docstrings"
    ],
    "disagreements": [],
-   "_src": "d0a518e4d732f894"
+   "_src": "cfad444ce47556b6"
   },
   "total_limit": {
    "title": "The total cost on the scale",
@@ -221,7 +221,7 @@
     "guide"
    ],
    "disagreements": [],
-   "_src": "4bfdb901693c80c8"
+   "_src": "7a5e26fab724ee92"
   },
   "transfer": {
    "title": "From a cost bound to the exponential form",
@@ -229,7 +229,7 @@
    "proof": "By \\ref{log_field_ratio} the ratio $\\log F(\\mathrm{bits}(q))/\\mathrm{lScale}(q)$ tends to $k$, so it is eventually below $k+\\varepsilon$, that is $F(\\mathrm{bits}(q))\\le\\exp((k+\\varepsilon)\\mathrm{lScale}(q))$. Combine with the assumed bound on $\\mathrm{time}(q)$. The case $\\mathrm{time}(q)=0$ is immediate, the exponential being positive.",
    "used_sources": [],
    "disagreements": [],
-   "_src": "b61d2dc425680eb6"
+   "_src": "4198b74269fb6297"
   },
   "log_field_ratio": {
    "title": "Transporting a limit to the field size",
@@ -237,7 +237,7 @@
    "proof": "Compose the hypothesis with $q\\mapsto\\mathrm{bits}(q)$, which tends to infinity, and multiply by the ratio of \\ref{scale_ratio}, which tends to $1$. The factor $\\log 2$ converts the base-two logarithm in the numerator into the natural one.",
    "used_sources": [],
    "disagreements": [],
-   "_src": "5b893d3722faab73"
+   "_src": "b78ad6b7a5cc4307"
   },
   "scale_ratio": {
    "title": "Changing base keeps the constant",
@@ -247,7 +247,7 @@
     "docstrings"
    ],
    "disagreements": [],
-   "_src": "762de997a3e33ace"
+   "_src": "126b2fffb0dbde26"
   },
   "return_home": {
    "title": "Replaying a run that comes home",
@@ -257,7 +257,7 @@
     "docstrings"
    ],
    "disagreements": [],
-   "_src": "22779142cce6982e"
+   "_src": "24ad84f4bd697cfc"
   },
   "log_bits_ratio": {
    "title": "The two logarithms agree",
@@ -265,7 +265,7 @@
    "proof": "For $q\\ge16$ one has $\\log\\log q\\le\\log\\mathrm{bits}(q)\\le\\log\\log q+2\\log 2$: on the left because $\\log q\\le\\mathrm{bits}(q)\\log 2\\le\\mathrm{bits}(q)$, on the right because $\\mathrm{bits}(q)\\le4\\log q$ and $\\log4=2\\log2$, the logarithm being monotone in both cases. The two quantities thus differ by at most a constant, and $\\log\\log q\\to\\infty$, so their ratio tends to $1$.",
    "used_sources": [],
    "disagreements": [],
-   "_src": "317be7512934cce2"
+   "_src": "8848fc2ef002f64c"
   },
   "twoCosts_ratio": {
    "title": "The exponent of a two-term cost",
@@ -275,7 +275,7 @@
     "docstrings"
    ],
    "disagreements": [],
-   "_src": "b481779803d83b66"
+   "_src": "e17b0d0ecfde5f74"
   },
   "grouped_limit": {
    "title": "The radix on the scale $\\sqrt{n\\log_2 n}$",
@@ -283,7 +283,267 @@
    "proof": "First bound $\\log_2 B(n)$. Since $A(n)^2=2^{2k(n)}$ with $2k(n)\\ge n/a(n)$ by the ceiling, and since $B(n)\\le2A(n)^2$, one gets\n\\[\\frac{n}{a(n)}\\le\\log_2 B(n)\\le\\frac{n}{a(n)}+3,\\]\nthe upper bound using $k(n)<n/(2a(n))+1$. Raising to the power $g(n)$ and using $\\sqrt n\\le a(n)$ with $g(n)<a(n)/d(n)+1$ gives\n\\[\\frac{n}{d(n)}\\le\\log_2 Y(n)\\le\\frac{n}{d(n)}+4\\sqrt n+6 .\\]\nDivide by $\\mathrm{scale}(n)$ and squeeze. The main term tends to $1/\\sqrt{12}$ because $d$ is tuned to $\\sqrt{12}$: by construction $\\sqrt{12}\\,\\mathrm{raw}(n)\\le d(n)\\le\\sqrt{12}\\,\\mathrm{raw}(n)+2$, so $n/(d(n)\\,\\mathrm{scale}(n))\\to1/\\sqrt{12}$. The error terms $4\\sqrt n+6$ divided by $\\mathrm{scale}(n)$ tend to $0$.",
    "used_sources": [],
    "disagreements": [],
-   "_src": "585364283d9d4892"
+   "_src": "01e59e72ff0eb1f7"
+  },
+  "single_tape": {
+   "title": "The statement in full",
+   "statement": "There exist a real $c$, a proof that $c > 0$, sizes $a$ and $s$, a $\\mathrm{TM0}$ machine $M$ on $a+3$ symbols and $s+1$ states, and a clock $t : \\mathbb{N} \\to \\mathbb{N}$ such that all of the following hold:\\begin{enumerate}\\item $\\log t(q) / \\sqrt{\\log q \\cdot \\log\\log q} \\to c$ as $q \\to \\infty$;\\item for every $\\varepsilon > 0$, eventually $t(q) \\le \\exp\\!\\big((c+\\varepsilon)\\sqrt{\\log q \\cdot \\log\\log q}\\big)$;\\item for every $\\varepsilon > 0$, $t(q)/q^{\\varepsilon} \\to 0$;\\item for every instance \\ref{CurveInput} there is a $z$ with $z = \\mathrm{none}$ exactly when no $n$ has $n \\cdot P = Q$, with $z = \\mathrm{some}\\,n$ exactly when $n$ is the least such, and with $\\mathrm{halts}\\,M\\,(\\mathrm{input}\\,D)\\,(\\mathrm{output}\\,z)\\,(t\\,D.q)$ (\\ref{halts}, \\ref{input}, \\ref{output}).\\end{enumerate}This is \\ref{elliptic_discrete_logarithm} written out, with the definitions unfolded and one consequence added: item~3 says the clock is subexponential, growing more slowly than every fixed power of $q$. The source draws attention to the order of quantifiers, and it is the point of the theorem: the universal quantifier over fields and curves lies \\emph{inside} the existential choice of machine and clock, so a single finite table handles them all. What is not pinned down is the value of $c$, which the complexity compiler supplies and which appears here only existentially.",
+   "proof": "Destructure \\ref{elliptic_discrete_logarithm} into its machine, clock, rate and per-instance data, and reassemble it; the only new component is item~3, which follows from the rate by $\\mathrm{SizeRate.subpower}$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "3adad01930947c02"
+  },
+  "order_and_logarithm": {
+   "title": "Both outputs at the same rate",
+   "statement": "There exists a real $c > 0$ with $\\mathrm{OrderAndSearchAt}(c)$ (\\ref{OrderAndSearchAt}): the same kind of machine returns the exact additive order of $P$ alongside the logarithm, and does so even on the instances where no logarithm exists, within a clock of the same shape. As in \\ref{elliptic_discrete_logarithm} the constant is existential.",
+   "proof": "Apply $\\mathrm{Algorithm.pair\\_tape}$ to \\ref{algorithm_program} and exhibit the constant as in \\ref{elliptic_discrete_logarithm}.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "ae393ebea88d2c93"
+  },
+  "all_finite_fields": {
+   "title": "Transport to any finite field",
+   "statement": "There exists a real $c > 0$ with $\\mathrm{AllFieldsAt}(c)$ (\\ref{AllFieldsAt}): one machine and clock serve every finite field, not merely every presented one, the coordinates being read through a chosen isomorphism. The source records the two ingredients: every finite field admits a presentation, by $\\mathrm{Specification.every\\_field}$, and the same machine works for every such presentation.",
+   "proof": "Take $c$ from \\ref{order_and_logarithm} and apply the transport lemma $\\mathrm{OrderAndSearchAt.all\\_fields}$, which rewrites the order and logarithm conditions along the isomorphism; the machine, the clock and the rate are carried over unchanged.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "f35d712365fc4771"
+  },
+  "shortcut_steps": {
+   "title": "A short-order test runs first",
+   "statement": "There exist a stack machine $M$ (\\ref{Machine}) and naturals $b$ and $c$ such that for every instance \\ref{CurveInput}, iterating $M$'s step function from its start state on the store holding $\\mathrm{input}\\,D$ (\\ref{io}, \\ref{input}) for exactly $(\\mathrm{size}\\,D.q + 3)^b$ steps when the order of $P$ is at most $\\mathrm{cutoff}(\\mathrm{limit}\\,D)$ (\\ref{cutoff}, \\ref{limit}), and for $\\mathrm{time}(D.q,c)$ steps otherwise (\\ref{time}), reaches the halted configuration whose store holds the pair of the order and the logarithm computed by \\ref{solve} (\\ref{pair}, \\ref{number}, \\ref{output}). The content is the case split: on instances whose base point has small order the machine finishes within a polynomial number of steps, and only the remaining instances draw on the subexponential budget. The source notes that this test runs on the original word, before any padding.",
+   "proof": "Take the machine from $\\mathrm{Shortcut.steps}$ applied to \\ref{algorithm_program}, then rewrite the input and output words into their encoded forms and identify the shortcut's result with that of \\ref{solve}.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "bf2882d75941985d"
+  },
+  "CurveInput": {
+   "title": "One problem instance",
+   "statement": "A $\\mathrm{CurveInput}$ is a record of five fields: a $\\mathrm{Presentation}$ of a finite field, an affine Weierstrass curve $W$ over the field $K$ that presentation carries, a proof that $W$'s discriminant $\\Delta$ is nonzero, and two points $P$ and $Q$ of $W$. Because the discriminant condition is a field of the record, a singular curve is not an instance of the problem at all, rather than an instance the machine is required to reject; the same device carries the conditions on the presentation and on the points.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8615685d3c9bd348"
+  },
+  "input": {
+   "title": "The input word",
+   "statement": "For an instance \\ref{CurveInput}, $\\mathrm{input}(D)$ is the bit string pairing the field with the pair of the curve and the two points (\\ref{pair}): the field is the prime paired with the residues of the modulus, the curve is the five Weierstrass coefficients $a_1,a_2,a_3,a_4,a_6$ nested as pairs, and each point is either the number $0$, for the point at infinity, or the pair of its two coordinates. Coefficients and coordinates are written as field elements, that is, as the list of residues of their coefficients (\\ref{number}). This is the whole of what the machine is given: there is no group order, no factorisation of it, and no auxiliary advice anywhere in the word.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "10aa67484bd7ba89"
+  },
+  "output": {
+   "title": "The output word",
+   "statement": "$\\mathrm{output}$ sends $\\mathrm{none}$ to $\\mathrm{number}\\,0$ and $\\mathrm{some}\\,n$ to the pair of $\\mathrm{number}\\,n$ with $\\mathrm{number}\\,0$ (\\ref{pair}, \\ref{number}). Failure and success are therefore distinguishable words rather than a flag the reader must interpret: the file records that $\\mathrm{output}\\,\\mathrm{none}$ is $00$ and $\\mathrm{output}\\,(\\mathrm{some}\\,0)$ is $010000$, each by reflexivity.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "535c515a4d410c2c"
+  },
+  "OrderAndSearchAt": {
+   "title": "The same, with the order",
+   "statement": "$\\mathrm{OrderAndSearchAt}(c)$ is \\ref{SearchAt} with the output replaced: for every instance there are $r$ and $z$ with $\\mathrm{correctPair}(D,r,z)$ (\\ref{correctPair}), halting with the pair of $\\mathrm{number}\\,r$ and $\\mathrm{output}\\,z$ on the tape (\\ref{pair}, \\ref{number}). The machine, the clock and the rate are quantified exactly as before, so this asserts that both outputs are available within the same time class rather than within a worse one.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d3577fed3da65b16"
+  },
+  "AllFieldsAt": {
+   "title": "Every finite field, not only presented ones",
+   "statement": "$\\mathrm{AllFieldsAt}(c)$ asserts the existence of one machine and one clock of rate $c$ (\\ref{rate}) such that for every finite field $K$ with decidable equality, every presentation $F$, every ring isomorphism $e : F.K \\simeq K$, every affine curve $W$ over $K$ with $\\Delta \\ne 0$ and all points $P$, $Q$ of $W$, writing $D$ for the instance obtained by transporting along $e$, there are $r$ and $z$ such that $r$ is the least positive $i$ with $i \\cdot P = 0$, $z$ is $\\mathrm{none}$ exactly when no $i$ has $i \\cdot P = Q$, $z$ is $\\mathrm{some}\\,i$ exactly when $i$ is least with $i \\cdot P = Q$, and the machine halts on $\\mathrm{input}\\,D$ with both outputs within $t(|K|)$ steps (\\ref{halts}, \\ref{input}, \\ref{output}). The statement is about an abstract field, but the input word is still built from a chosen presentation and isomorphism: the source is explicit that computing coordinates from a black-box field lies outside this representation model, so the cost of producing the presentation is not priced here.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "374af620b5e4da55"
+  },
+  "solve": {
+   "title": "The solver",
+   "statement": "$\\mathrm{Algorithm.run}$ sends an instance \\ref{CurveInput} to an $\\mathrm{Answer}$. It is defined by decoding the annihilator produced by the counting phase at its odd part, and the source states what the two components are: the exact order of $P$, and the least logarithm or no solution. This is the function that every theorem of this chapter is about; the machine theorems of the previous one are statements about a program computing it.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "abe492bb84217c11"
+  },
+  "cutoff": {
+   "title": "The short-order threshold",
+   "statement": "For a natural $d$, $\\mathrm{cutoff}(d) = \\max(17,\\, 12d + 6)$. Below this bound on the order of $P$ the algorithm takes its short branch, and the source records that the same cutoff separates the points needed by the digit columns, so the threshold serves two purposes at once.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8f7b047668e93839"
+  },
+  "time": {
+   "title": "The subexponential budget",
+   "statement": "For naturals $q$ and $c$, $\\mathrm{time}(q,c) = 2^{\\mathrm{scalePower}(\\mathrm{bitSpan}\\,q)\\, \\cdot\\, c}$. The source describes this as the explicit square-root subexponential budget with a fixed multiplier, so the exponent is intended as an integer stand-in for a multiple of $\\sqrt{\\log q \\log\\log q}$; neither $\\mathrm{scalePower}$ nor $\\mathrm{bitSpan}$ is unfolded here, and the agreement with the real-valued rate is the business of \\ref{bits} and the lemmas beside it.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8d443a4c58725551"
+  },
+  "limit": {
+   "title": "The degree budget of an instance",
+   "statement": "For an instance \\ref{CurveInput}, $\\mathrm{limit}(D) = (\\mathrm{size}\\,D.q)^2$, the square of the bit length of the field size. It is the argument given to \\ref{cutoff} when the short branch is selected.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "980213fa78d3efd0"
+  },
+  "number": {
+   "title": "A natural number as bits",
+   "statement": "$\\mathrm{number}(n)$ is $\\mathrm{digits}$ applied to the binary digits of $n$, where $\\mathrm{digits}$ writes each bit preceded by a $1$ and terminates with $00$. The low digit comes first. Every numeric leaf of the input and output words is written this way (\\ref{Bits}).",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "eb148cc594349c50"
+  },
+  "pair": {
+   "title": "Two codes joined",
+   "statement": "$\\mathrm{pair}(x,y)$ is the bit string $01$ followed by $x$ and then $y$ (\\ref{Bits}). It is the only way the encodings below combine two things, so every structured word is a binary tree whose leaves are numbers.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "9f171cbf859ac0cd"
+  },
+  "Machine": {
+   "title": "The stack machine",
+   "statement": "A $\\mathrm{StackVM.Machine}$ is a record of a finite type $Q$ of states, a start state, and a transition function sending a state and a view to an optional next state and an action, halting when the next state is absent. It is the intermediate model in which the solver is first expressed, before the translation to a single tape.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "515c080e5e3777da"
+  },
+  "io": {
+   "title": "Its input and output store",
+   "statement": "$\\mathrm{io}(s,a)$ is the store of the stack machine whose first two components are the input word $s$ and the output word $a$, and whose three remaining components are empty. Writing a configuration this way is how a halting claim fixes the whole of the machine's memory, and not merely its two words.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "15e1bbac8820f117"
+  },
+  "correct": {
+   "title": "What a correct answer is",
+   "statement": "For an instance \\ref{CurveInput} and a candidate answer $z : \\mathrm{Option}\\,\\mathbb{N}$, $\\mathrm{correct}(D,z)$ is the conjunction of two biconditionals: $z = \\mathrm{none}$ if and only if there is no natural $j$ with $j \\cdot P = Q$; and for every natural $j$, $z = \\mathrm{some}\\,j$ if and only if $j \\cdot P = Q$ and $j \\le i$ for every $i$ with $i \\cdot P = Q$. Because both directions are required, this fixes the answer uniquely: the machine must report failure exactly when no logarithm exists, and otherwise return the least one. The source notes that nothing is promised about the relation between the two points, so deciding whether $Q$ lies in the subgroup generated by $P$ is part of the problem rather than an input promise.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "2d4248d8e4b2f430"
+  },
+  "correctPair": {
+   "title": "The order as well",
+   "statement": "$\\mathrm{correctPair}(D,r,z)$ asserts that $r$ is the least element of $\\{m : 0 < m \\text{ and } m \\cdot P = 0\\}$, that is, the exact additive order of $P$, and that $z$ satisfies \\ref{correct}. It is the specification of the output form that carries both numbers, and it is strictly stronger than \\ref{correct}, since the order is required even on the runs where no logarithm exists.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d2a1a2f137c3b982"
+  },
+  "SearchAt": {
+   "title": "Solvable at rate $c$",
+   "statement": "$\\mathrm{SearchAt}(c)$ asserts the existence of alphabet and state sizes $a$ and $s$, a Mathlib $\\mathrm{TM0}$ machine $M$ on $a+3$ symbols and $s+1$ states, and a clock $t : \\mathbb{N} \\to \\mathbb{N}$ with $\\mathrm{rate}\\,t\\,c$ (\\ref{rate}), such that for every instance \\ref{CurveInput} there is an answer $z$ with $\\mathrm{correct}(D,z)$ (\\ref{correct}) and $\\mathrm{halts}\\,M\\,(\\mathrm{input}\\,D)\\,(\\mathrm{output}\\,z)\\,(t\\,D.q)$ (\\ref{halts}, \\ref{input}, \\ref{output}). Two features of the order of quantifiers carry the content. The machine and the clock are chosen before the instance, so one finite transition table serves every field and every curve, with no advice depending on $q$, as the source says. And the budget is $t(D.q)$, a function of the field size alone, so instances over the same field share a bound while being allowed different running times.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "87c6e094796c5f63"
+  },
+  "elliptic_discrete_logarithm": {
+   "title": "The algorithm, packaged",
+   "statement": "There exists a real $c > 0$ with $\\mathrm{SearchAt}(c)$ (\\ref{SearchAt}): a fixed, finite, deterministic single-tape machine that for every presented finite field and every nonsingular curve over it returns the least nonnegative discrete logarithm, or the separate failure word when none exists, within a clock of rate $c$. The constant is existentially quantified and the proof does not name it, so the theorem asserts that \\emph{some} positive $c$ works and not which; this is the sense in which the repository's own table records that the Lean leaves $c>0$ unspecified.",
+   "proof": "Apply $\\mathrm{Algorithm.search\\_tape}$ to \\ref{algorithm_program}, which yields a natural $k$ and the statement at the rate built from it, then exhibit the constant as that rate and check it is positive, since it is a positive multiple of $\\max(1,k)$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "12a2d7e6bf9debcd"
+  },
+  "algorithm_program": {
+   "title": "The solver is a uniform program",
+   "statement": "$P\\,\\mathrm{scaledWord}\\,\\mathrm{Algorithm.run}$ holds unconditionally: one program with one polynomial bound computes \\ref{solve} on every instance, measured against the padded input word. This is the statement the machine theorems consume; the padding to a budget depending on the field size is what lets a polynomial bound in the padded width become the subexponential clock of \\ref{single_tape}.",
+   "proof": "Combine \\ref{pair_program} with \\ref{polynomial}.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "b3b616dc72d73d8b"
+  },
+  "polynomial": {
+   "title": "The instance used here",
+   "statement": "$\\mathrm{Gauss.polynomial}$ asserts $\\mathrm{PolynomialSolver}\\,\\mathrm{solve}$ for the solver actually used, with no hypotheses left to supply.",
+   "proof": "Apply \\ref{polynomialProgram} to the correctness of the HKZ reduction and to the Gram computation being a uniform program.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "9ce8418ca22ac0e5"
+  },
+  "polynomialProgram": {
+   "title": "The solver runs in polynomial time",
+   "statement": "Given that a reduction $R$ is correct and that its Gram computation is a uniform program, $\\mathrm{Gauss.Program.polynomial}$ asserts $\\mathrm{PolynomialSolver}(\\mathrm{solveWith}\\,R)$: on any family of inputs whose phase costs are polynomially small, the solver is itself a uniform program with polynomially bounded width and loop counts. The source describes it as the specialisation needed for the field reconstruction.",
+   "proof": "Fix a family and its data, derive a scaling bound from the fitting and boundedness hypotheses, and feed it with the correctness and Gram hypotheses to the program lemma for the solver.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "aecb3ec32457ddd8"
+  },
+  "pair_program": {
+   "title": "From a polynomial solver to a uniform program",
+   "statement": "If $\\mathrm{Gauss.solve}$ is a polynomial solver, then $P\\,\\mathrm{scaledWord}\\,\\mathrm{run}$: there is a single program and a single exponent $k$ such that on every instance the program computes \\ref{solve} within $(\\mathrm{width} + 2)^k$ steps of the padded input word, where $\\mathrm{scaledWord}$ pads each instance's word to a budget determined by its field size. The hypothesis is exactly what \\ref{polynomial} provides.",
+   "proof": "Apply the program lemma for $\\mathrm{run}$ to the degree-cost bound obtained from the hypothesis.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "02eecb68386cdc27"
+  },
+  "valid": {
+   "title": "The scalar solver is accurate",
+   "statement": "$\\mathrm{Gauss.valid}$ asserts $\\mathrm{Valid}\\,\\mathrm{solve}$: for every degree $d$, every phase $P$ of that degree and every $b$, if $P.m$ is positive then the pair of integers returned by the solver is accurate to $b$ bits for that phase. It is the correctness half of the lattice solver, separate from any statement about its cost.",
+   "proof": "It is $\\mathrm{solveWith\\_valid}$ applied to the correctness of the HKZ reduction.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "cc951632136557e2"
   }
  },
  "checks": {
@@ -436,28 +696,170 @@
    "verdict": "match",
    "note": "",
    "_src": "ae5e163cdb6768bc"
+  },
+  "single_tape": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e3fc34a9461e36d8"
+  },
+  "order_and_logarithm": {
+   "verdict": "match",
+   "note": "",
+   "_src": "81b773eccaf954f1"
+  },
+  "all_finite_fields": {
+   "verdict": "match",
+   "note": "",
+   "_src": "960b32b0ff778bdc"
+  },
+  "shortcut_steps": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6b565c92a3a1431d"
+  },
+  "CurveInput": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a59a4ae1c5ce070a"
+  },
+  "input": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a70bb5475ae7eac9"
+  },
+  "output": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a878bcd519897618"
+  },
+  "OrderAndSearchAt": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e01ab1db63d9f59f"
+  },
+  "AllFieldsAt": {
+   "verdict": "match",
+   "note": "",
+   "_src": "28b31b01385d3ea9"
+  },
+  "solve": {
+   "verdict": "match",
+   "note": "",
+   "_src": "15a6a4fcb90e57bc"
+  },
+  "cutoff": {
+   "verdict": "match",
+   "note": "",
+   "_src": "08b0654a549a2d0d"
+  },
+  "time": {
+   "verdict": "match",
+   "note": "",
+   "_src": "60ea5973688b4d0e"
+  },
+  "limit": {
+   "verdict": "match",
+   "note": "",
+   "_src": "fba00a785367a2b8"
+  },
+  "number": {
+   "verdict": "match",
+   "note": "",
+   "_src": "badbeaf658c15b58"
+  },
+  "pair": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1c541ed6d0f611f3"
+  },
+  "Machine": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5416d3352ad11095"
+  },
+  "io": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bd2cb03b556e7224"
+  },
+  "correct": {
+   "verdict": "match",
+   "note": "",
+   "_src": "19e4800a09ee3a9c"
+  },
+  "correctPair": {
+   "verdict": "match",
+   "note": "",
+   "_src": "ce09bba696add39f"
+  },
+  "SearchAt": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bb3681d6c6f9bff2"
+  },
+  "elliptic_discrete_logarithm": {
+   "verdict": "match",
+   "note": "",
+   "_src": "14765df1986d4080"
+  },
+  "algorithm_program": {
+   "verdict": "match",
+   "note": "",
+   "_src": "73847cbe9d20572d"
+  },
+  "polynomial": {
+   "verdict": "match",
+   "note": "",
+   "_src": "8fc3135dca1c2154"
+  },
+  "polynomialProgram": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d57efe619396cae0"
+  },
+  "pair_program": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d1f14b1ddd44fa60"
+  },
+  "valid": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2e2da05d242ae5c5"
   }
  },
  "chapters": {
   "claim": {
    "intro": "This chapter fixes the vocabulary in which the claim is stated, and it is the right place to be careful about what the claim is.\n\nThe problem is the elliptic curve discrete logarithm: given points $P$ and $Q$ on a curve over an explicitly presented finite field of size $q$, find the least $x\\ge0$ with $[x]P=Q$, or report that there is none. The cost model is a single deterministic Turing machine, counted in transitions, including preprocessing and cleanup. The target is a bound of the shape $L_q[1/2,c]=\\exp\\bigl((c+o(1))\\sqrt{\\log q\\,\\log\\log q}\\bigr)$, which is subexponential: slower-growing than any $q^{\\varepsilon}$ and faster than any polynomial in $\\log q$.\n\nThree of the four items here come from the \\emph{earlier} release of the project, which proved a bound of this shape with an unspecified constant (its Theorem 1.1). They are the normalisation $\\mathrm{rate}$, the encoding of a bit string on a tape, and the predicate \"this machine halts within $t$ steps with exactly this output\". The modules explained in these pages do not construct a machine and do not prove any bound for one. They prove two implications, and they check that their own definitions agree with these.",
-   "_src": "cddadda244853c07"
+   "_src": "778b2710c3b8eb4f"
   },
   "tape": {
    "intro": "The first implication is about Turing machines in general, with no reference to discrete logarithms.\n\nA one-tape machine is slow because the head has to walk. The paper's accounting splits the work into operations that sweep long arrays and work done locally at a node, and charges each separately. For that split to be legitimate, a computation that stays inside a small window must be unaffected by whatever sits outside it: otherwise one could not analyse a node in isolation, nor move a buffer around without changing what the machine does.\n\nThis chapter proves exactly that, for Lean's \\texttt{TM0} machines. The central notion is a window $W$ of addresses, measured from the head's starting cell and read off the machine's actual trace. If a run never steps outside $W$, then replacing the tape outside $W$ changes nothing that matters: not the states passed through, not the head's movements, not the number of steps, not even whether the machine halts at the end. The last point needs the window to contain the cell the head ends on, which is why the lemmas also require the head to come home.\n\nTwo special cases are what the paper uses: a run that stays weakly to the left ignores the whole right half-tape, and a run confined to a buffer of $|l|+1$ cells ignores both exterior halves. What the chapter does \\emph{not} supply is the hypothesis itself: a bound on the addresses that the algorithm's own run visits.",
-   "_src": "f875448e4b56fab4"
+   "_src": "d555748219d5e1db"
   },
   "rate": {
    "intro": "The second implication is the arithmetic that produces the number $\\sqrt{12}$.\n\nThe algorithm's digits are grouped into $d$ blocks of radix $Y$, with $d$ of order $\\alpha\\sqrt{n/\\log_2 n}$ for a tuning parameter $\\alpha$, where $n$ is the bit size. Section 10 of the paper claims a cost of the shape\n\\[T\\le D_*\\bigl(Y^{10}+Y^{6}n^{d/2}\\bigr),\\]\nwhere $D_*=2^{O(\\sqrt n)}$ absorbs factors too small to matter on the scale $\\sqrt{n\\log_2 n}$. The first term is the operations that reach the long arrays, the second the local evaluations at the nodes.\n\nNormalised, this gives an exponent of $\\max(10/\\alpha,\\ 6/\\alpha+\\alpha/2)$. Minimising over $\\alpha$ is a one-variable exercise: the second entry is at least $\\sqrt{12}$ for every $\\alpha>0$, with equality exactly at $\\alpha=\\sqrt{12}$, since their difference is $(\\alpha-\\sqrt{12})^2/(2\\alpha)$; and at that value the first entry, $10/\\sqrt{12}$, is strictly smaller. Hence the constant.\n\nThe chapter carries this through with the rounding the algorithm actually uses, and ends with a clock that dominates the step count at every size. Everything rests on \\ref{Schedule}, a hypothesis listing the five stage costs and the scan inequality. The Lean does not prove that hypothesis for any machine; the paper's prose does, and that is where the formal checks stop.",
-   "_src": "f053b857e9bb67e1"
+   "_src": "56ce34bbb2d0aa60"
   },
   "scale": {
    "intro": "A bookkeeping chapter, and a necessary one.\n\nThe algorithm is analysed in bits: the size is $n=\\mathrm{bits}(q)$, and logarithms are base two, so costs are naturally compared with $\\mathrm{scale}(n)=\\sqrt{n\\log_2 n}$. The claim, however, is stated in the field size: the scale is $\\mathrm{lScale}(q)=\\sqrt{\\log q\\,\\log\\log q}$, with natural logarithms. These two differ by the factor $\\log 2$ and by the rounding in $\\mathrm{bits}$.\n\nThe results here show that none of this changes the leading constant, and transport a limit from one normalisation to the other. The chapter closes with a general lemma about a cost of the form $B^{P}n^{Qd}+B^{R}$, which is where the $\\max$ of the previous chapter comes from: the normalised logarithm of a sum of two positive terms tends to the larger of the two limits.",
-   "_src": "934fb179f3e071d9"
+   "_src": "e1ae06e1d1d35260"
   },
   "interface": {
    "intro": "The last chapter is a consistency check between this supplement and the earlier release, and its value is narrow.\n\nThe earlier release (ec-dlog-lean-v1) contains a full Lean proof that some machine solves the problem within a bound of the shape $L_q[1/2,c]$, for a constant $c$ that the proof never pins down. The present modules compute the constant $\\sqrt{12}$, but for a different algorithm and only under hypotheses they do not discharge. Nothing joins the two: there is no Lean proof that the machine of the earlier release runs in $L_q[1/2,\\sqrt{12}]$, and none that the algorithm of the paper has the stage costs assumed here.\n\nWhat is checked is that the two sides speak the same language. The clock built in the previous chapter satisfies the published $\\mathrm{rate}$ predicate, not merely something resembling it; and the halting predicate of the published specification is, by unfolding, the same as the one the tape lemmas use. Both are statements about definitions. As the module's own docstring puts it, neither the correctness nor the running time of a concrete solver is assumed to follow from a definitional equality.",
-   "_src": "eddea10d677131a6"
+   "_src": "86b9b9237e174fdf"
+  },
+  "problem": {
+   "intro": "Before either development proves anything, the problem itself has to be written down, and this chapter is that statement. It imports neither the search algorithm nor the complexity compiler, so it can be read on its own and compared with the papers. An instance is \\ref{CurveInput}: a presented finite field, a nonsingular curve over it and two points, with the side conditions carried in the types rather than left to the machine to check. \\ref{input} and \\ref{output} fix the exact bit strings on the tapes, built from \\ref{number} and \\ref{pair}, and the input word is worth reading closely: it contains the prime, the modulus, the five Weierstrass coefficients and the two points, and nothing else -- no group order, no factorisation of one, no oracle.\\par \\ref{correct} says what a right answer is, and does so with biconditionals in both directions, so the answer is determined rather than merely permitted: failure exactly when no logarithm exists, and otherwise the least one. \\ref{correctPair} adds the exact order of the base point. \\ref{halts} and \\ref{rate} are the cost side: what it means to halt with a given word within a budget, and what it means for a clock to have rate $c$ on the $L_q[1/2,\\cdot]$ scale. Everything in the two chapters that follow is assembled from these seven definitions.",
+   "_src": "0f47896defca7e1b"
+  },
+  "solver": {
+   "intro": "This chapter is the algorithm itself, as a function rather than as a machine. \\ref{solve} maps an instance to the exact order of the base point together with the least logarithm or a report that none exists. The theorems around it establish that this function can be computed by one uniform program whose running time is polynomial in the width of a padded input word: \\ref{polynomial} supplies the lattice solver's cost bound with no hypotheses left over, \\ref{valid} its accuracy, \\ref{pair_program} turns the cost bound into the program statement, and \\ref{algorithm_program} discharges the hypothesis to leave an unconditional claim.\\par That padding is where the subexponential bound is hidden, and it is worth seeing the trick: the word is padded to a budget that depends on the field size, so a bound polynomial in the padded width is a subexponential bound in the field size. \\ref{shortcut_steps} adds a refinement that matters in practice rather than in the asymptotics -- when the base point has small order, measured against \\ref{cutoff} and \\ref{limit}, the machine finishes within a polynomial number of steps and never draws on the subexponential budget \\ref{time} at all.",
+   "_src": "44144f8a7dd4326f"
+  },
+  "machine": {
+   "intro": "Here the program of the previous chapter becomes a Turing machine and the claims take their final form. \\ref{SearchAt} and \\ref{OrderAndSearchAt} say what it is for the problem to be solvable at rate $c$, and the order of their quantifiers is the whole point: the machine and the clock are chosen first, and only then the field and the curve, so one finite transition table serves them all with no advice depending on the field size. \\ref{elliptic_discrete_logarithm} and \\ref{order_and_logarithm} assert that some positive $c$ admits such a machine.\\par \\ref{AllFieldsAt} and \\ref{all_finite_fields} widen this from presented fields to every finite field, the coordinates being read through a chosen isomorphism; the source is careful that producing the presentation in the first place is not priced. What none of these theorems does is name $c$. It is produced by the complexity compiler and appears only existentially, and that is exactly the gap the $\\sqrt{12}$ chapters try to close -- at the cost of hypotheses of their own that are never discharged.",
+   "_src": "8359d76fae46d6e0"
   }
  }
 }

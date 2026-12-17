@@ -1,0 +1,6 @@
+{
+ "t": "What counts as right",
+ "lay": "The answer is pinned down exactly, in both directions: report failure precisely when no multiple of the first point equals the second, and otherwise return the smallest multiple that works. Nothing is assumed in advance about whether the two points are related at all, so deciding that is part of the job.",
+ "idea": null,
+ "terms": {}
+}

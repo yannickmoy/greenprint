@@ -1,0 +1,12 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="All statements are checked, but only some of them are unconditional.">
+<text x="12" y="24" font-size="12" fill="ink">56 of 56 checked by Lean</text>
+<rect x="12" y="36" width="148" height="56" fill="soft" stroke="teal"/>
+<text x="22" y="58" font-size="11" fill="ink">unconditional:</text>
+<text x="22" y="76" font-size="11" fill="ink">algorithm, L[1/2, c]</text>
+<rect x="168" y="36" width="134" height="56" fill="soft" stroke="acc"/>
+<text x="178" y="58" font-size="11" fill="ink">conditional:</text>
+<text x="178" y="76" font-size="10" fill="ink">everything about &#8730;12</text>
+<text x="12" y="118" font-size="11" fill="mute">no gaps, no escape hatches anywhere</text>
+<text x="12" y="140" font-size="11" fill="acc">but a checked if-then is still an if-then</text>
+<text x="12" y="164" font-size="11" fill="mute">primarily AI-generated; not yet reviewed</text>
+</svg>

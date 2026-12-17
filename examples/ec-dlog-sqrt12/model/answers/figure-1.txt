@@ -1,0 +1,17 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="Adding a point to itself repeatedly is easy; recovering how many times it was added is the hard direction.">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="12" y="26" font-size="12" fill="ink">Easy direction</text>
+<circle cx="26" cy="60" r="5" fill="teal"/><text x="18" y="82" font-size="11" fill="mute">P</text>
+<circle cx="76" cy="60" r="5" fill="teal"/><text x="66" y="82" font-size="11" fill="mute">2P</text>
+<circle cx="126" cy="60" r="5" fill="teal"/><text x="116" y="82" font-size="11" fill="mute">3P</text>
+<text x="166" y="64" font-size="12" fill="mute">...</text>
+<circle cx="214" cy="60" r="5" fill="acc"/><text x="204" y="82" font-size="11" fill="acc">nP = Q</text>
+<line x1="34" y1="60" x2="66" y2="60" stroke="teal" marker-end="url(#a)"/>
+<line x1="84" y1="60" x2="116" y2="60" stroke="teal" marker-end="url(#a)"/>
+<line x1="134" y1="60" x2="160" y2="60" stroke="teal" marker-end="url(#a)"/>
+<line x1="190" y1="60" x2="204" y2="60" stroke="teal" marker-end="url(#a)"/>
+<text x="12" y="124" font-size="12" fill="ink">Hard direction</text>
+<line x1="214" y1="140" x2="40" y2="140" stroke="acc" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="92" y="134" font-size="11" fill="acc">given P and Q, find n</text>
+<text x="12" y="166" font-size="11" fill="mute">much of today's encryption rests on this</text>
+</svg>

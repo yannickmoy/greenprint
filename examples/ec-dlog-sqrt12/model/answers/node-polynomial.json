@@ -1,0 +1,9 @@
+{
+ "title": "The instance used here",
+ "statement": "$\\mathrm{Gauss.polynomial}$ asserts $\\mathrm{PolynomialSolver}\\,\\mathrm{solve}$ for the solver actually used, with no hypotheses left to supply.",
+ "proof": "Apply \\ref{polynomialProgram} to the correctness of the HKZ reduction and to the Gram computation being a uniform program.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

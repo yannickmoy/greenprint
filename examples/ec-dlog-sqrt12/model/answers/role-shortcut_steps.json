@@ -1,0 +1,3 @@
+{
+ "why": "It shows that easy instances never pay the full price: when the base point has small period the machine finishes in polynomial time, which matters in practice even though it does not change the worst case."
+}

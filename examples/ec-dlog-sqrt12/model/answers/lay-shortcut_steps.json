@@ -1,0 +1,6 @@
+{
+ "t": "Easy cases finish quickly",
+ "lay": "Before the heavy machinery runs, the machine tests whether the base point has a small period. If it has, the whole computation finishes in polynomial time; only the remaining puzzles use the generous allowance. The test runs on the original input, before any padding.",
+ "idea": null,
+ "terms": {}
+}

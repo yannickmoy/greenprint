@@ -1,0 +1,9 @@
+{
+ "title": "The subexponential budget",
+ "statement": "For naturals $q$ and $c$, $\\mathrm{time}(q,c) = 2^{\\mathrm{scalePower}(\\mathrm{bitSpan}\\,q)\\, \\cdot\\, c}$. The source describes this as the explicit square-root subexponential budget with a fixed multiplier, so the exponent is intended as an integer stand-in for a multiple of $\\sqrt{\\log q \\log\\log q}$; neither $\\mathrm{scalePower}$ nor $\\mathrm{bitSpan}$ is unfolded here, and the agreement with the real-valued rate is the business of \\ref{bits} and the lemmas beside it.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

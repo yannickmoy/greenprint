@@ -1,0 +1,9 @@
+{
+ "title": "The short-order threshold",
+ "statement": "For a natural $d$, $\\mathrm{cutoff}(d) = \\max(17,\\, 12d + 6)$. Below this bound on the order of $P$ the algorithm takes its short branch, and the source records that the same cutoff separates the points needed by the digit columns, so the threshold serves two purposes at once.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

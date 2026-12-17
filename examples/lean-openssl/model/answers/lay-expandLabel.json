@@ -1,0 +1,6 @@
+{
+ "t": "Making one key from a secret",
+ "lay": "Given a secret and a short label, this produces a value of exactly the requested length. Every secret and every key in the opening conversation comes from this one step with a different label. The size limits it needs are settled wherever it is used, so a combination the standard forbids cannot be written.",
+ "idea": null,
+ "terms": {}
+}

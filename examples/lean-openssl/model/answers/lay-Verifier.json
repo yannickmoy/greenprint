@@ -1,0 +1,8 @@
+{
+ "t": "A checker that can be played against",
+ "lay": "The checking algorithm is written so it can be read two ways: against a real {{hash|hash}} it is the ordinary check, and against an idealised one it becomes a participant in the mathematical game used to argue about security.",
+ "idea": null,
+ "terms": {
+  "hash": "hash"
+ }
+}

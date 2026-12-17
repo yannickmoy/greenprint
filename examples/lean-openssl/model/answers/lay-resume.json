@@ -1,0 +1,6 @@
+{
+ "t": "Pausing and picking up again",
+ "lay": "This runs the opening conversation until it next needs to wait for the server, or until it is done. If building a message fails, the randomness it had drawn is rewound, so the abandoned attempt does not consume it. This is the trick that lets one long conversation be spread across many separate requests.",
+ "idea": null,
+ "terms": {}
+}

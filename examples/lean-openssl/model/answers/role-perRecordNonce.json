@@ -1,0 +1,3 @@
+{
+ "why": "It gives each {{record|packet}} its own one-off number without anything extra being sent, which is what keeps the encryption safe across a long connection."
+}

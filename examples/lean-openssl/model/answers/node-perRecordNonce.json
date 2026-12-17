@@ -1,0 +1,9 @@
+{
+ "title": "The nonce of one record",
+ "statement": "Given a write IV of at least $8$ bytes and a 64-bit sequence number, $\\mathrm{perRecordNonce}$ is the exclusive-or of the IV with the sequence number written big-endian in $8$ bytes and left-padded with zeros to the IV's length. Each record is therefore sealed under a different nonce, derived from the record's position in the stream rather than carried in the record.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,63 @@
+\chapter{The cryptographic schemes the client uses}
+\label{chapter:crypto}
+
+The schemes themselves sit at the bottom of the development, each specified against its own standard rather than against TLS. \ref{HashFunction} is the interface the key schedule and HMAC require, with the block-size bound that HMAC needs built into the type. \ref{aes} is the block cipher under the record layer's AEAD, admitting only the three standard key sizes. \ref{KeyGen_internal} and \ref{clientKeyGen} are ML-KEM key generation and its combination with X25519 into the hybrid share the client offers, so that the exchange is as strong as whichever of the two components survives. \par \ref{publicKeyOk} and \ref{pssVerify} are the RSA side, and they are worth reading before the next chapter. Both are weaker than the RFC they implement, in ways the source marks: keys with small or even exponents are accepted, and so are signatures shorter than the modulus. These are not oversights in the model but descriptions of what OpenSSL does, and they are exactly what the security theorem must be proved in spite of. \ref{bits} is the measure of key size used throughout.
+
+\begin{definition}[A hash function]
+\label{HashFunction}
+\lean{Spec.HashFunction}
+\leanok
+A $\mathrm{HashFunction}$ is a record of an input block size $B$ in bytes, an output length $L$ in bytes, a function sending a byte string to exactly $L$ bytes, and two proofs: that $L$ is positive, and that $L \le B$. The second is what HMAC needs, since it pads a hashed key with $B-L$ zero bytes as FIPS~198-1~\S4 directs. Carrying the bound in the type means a hash whose output exceeds its block cannot be supplied where HMAC is used.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The bit length of a number]
+\label{bits}
+\lean{Spec.Modarith.bits}
+\leanok
+For a natural number $n$, $\mathrm{bits}(n)$ is $0$ when $n=0$ and $\lfloor\log_2 n\rfloor + 1$ otherwise, that is, the number of binary digits of $n$. It is the measure of key size throughout: the limits in \ref{publicKeyOk} and the cost bounds of \ref{pss_security} are stated in terms of it.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The RSA-PSS verifier]
+\label{pssVerify}
+\lean{Spec.RsaVerify.pssVerify}
+\leanok
+\uses{HashFunction, publicKeyOk}
+Given a hash function \ref{HashFunction}, a modulus $n$ and exponent $e$, a message $M$, a signature $S$, a salt length, and a mask-generation hash defaulting to the first, $\mathrm{pssVerify}$ returns whether $S$ is a valid RSA-PSS signature on $M$. Writing $\mathrm{modBits} = \mathrm{bits}(n)$, $k$ for the modulus length in octets and $\mathrm{emLen} = \lceil (\mathrm{modBits}-1)/8 \rceil$, it rejects at once if $S$ is longer than $k$ octets; converts $S$ to an integer and applies the RSA verification primitive, rejecting if that fails; converts the result to $\mathrm{emLen}$ octets, rejecting if it does not fit; and finally runs the PSS encoding check on $M$ against those octets at $\mathrm{modBits}-1$ bits and the given salt length. One departure from RFC~8017~\S8.1.2 is marked at step~1: a signature \emph{shorter} than $k$ octets is accepted, where the RFC requires the length to be exactly $k$. This is the function the repository's security theorem is about, and this deviation together with the admissible keys of \ref{publicKeyOk} is what that theorem has to accommodate.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Which RSA public keys are accepted]
+\label{publicKeyOk}
+\lean{Spec.RsaVerify.publicKeyOk}
+\leanok
+\uses{bits}
+For naturals $n$ and $e$, $\mathrm{publicKeyOk}$ is true when $n$ is odd, $e < n$, $\mathrm{bits}(n) \le 16384$ (\ref{bits}), and either $\mathrm{bits}(n) \le 3072$ or $\mathrm{bits}(e) \le 64$. These are the keys the RSA primitives accept. The conditions are weaker than RFC~8017~\S3.1, which the security argument of its \S5 assumes, in a way the source marks: an exponent below $3$ is admitted, and so is an even exponent. The size limits are OpenSSL's own, the RFC fixing none. This predicate is the reason the security theorem must be proved for the verifier as written rather than for textbook RSA-PSS.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The AES block cipher]
+\label{aes}
+\lean{Spec.Aes.aes}
+\leanok
+Given $Nk$ among $4$, $6$ and $8$, a key of $4Nk$ bytes and a $16$-byte input, with a proof that $Nk$ is one of those three values, $\mathrm{aes}$ is the $16$-byte output of the AES encryption of that block: AES-128, AES-192 or AES-256 respectively. It applies the cipher for the number of rounds belonging to $Nk$ to the expanded key schedule. The proof argument is supplied by decision at each call, so the three standard key sizes are the only ones the definition admits. This is the block cipher underneath the AEAD that \ref{protect} and \ref{unprotect} use.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[ML-KEM key generation]
+\label{KeyGen_internal}
+\lean{Spec.Fips203.KeyGen_internal}
+\leanok
+Given a parameter set and two $32$-byte seeds $d$ and $z$, $\mathrm{KeyGen\_internal}$ optionally returns an encapsulation key and a decapsulation key of the lengths that parameter set fixes. It runs the underlying public-key encryption key generation on $d$, and on success returns its encapsulation key together with the decapsulation key formed by concatenating the encryption decapsulation key, the encapsulation key, the hash of the encapsulation key, and $z$. The result is optional because the underlying generation is, which is why \ref{keyShare} must handle a $\mathrm{none}$ it cannot otherwise rule out.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The hybrid client share]
+\label{clientKeyGen}
+\lean{Spec.X25519MlKem768.clientKeyGen}
+\leanok
+\uses{KeyGen_internal}
+Given three $32$-byte values --- the two ML-KEM seeds $d$ and $z$, and the X25519 private key $a$ --- $\mathrm{clientKeyGen}$ optionally returns the client's share for the group $\mathrm{X25519MLKEM768}$ together with its ML-KEM decapsulation key. It runs ML-KEM key generation at the ML-KEM-768 parameters (\ref{KeyGen_internal}) and, on success, pairs the combined share formed from the ML-KEM encapsulation key and the X25519 public key of $a$ with that decapsulation key. The share is hybrid by construction: both components are sent, so the exchange is as strong as whichever of the two survives.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

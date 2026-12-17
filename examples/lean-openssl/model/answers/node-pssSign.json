@@ -1,0 +1,10 @@
+{
+ "title": "The PSS signer",
+ "statement": "Given a secret key and a message, $\\mathrm{pssSign}$ samples a salt of $L$ bytes uniformly and produces the PSS signature of the message under that salt, obtaining digests from the hash oracle. The salt is drawn as RFC~8017~\\S9.1.1 step~4 directs. This is the signer the theorem is proved about; it comes from the RFC, not from the OpenSSL model, since OpenSSL's client verifies signatures and does not produce them.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "readmes"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The Finished verify data",
+ "statement": "Given a cipher suite \\ref{Suite}, a base key of the suite's digest type and the handshake messages so far, $\\mathrm{verifyData}$ is the HMAC, under the suite's hash, of the transcript hash (\\ref{transcriptHash}) keyed by the finished key derived from the base key with the finished label (\\ref{expandLabel}). It is the value each side puts in its Finished message, and checking it is what ties the handshake keys to the exact transcript both sides saw.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

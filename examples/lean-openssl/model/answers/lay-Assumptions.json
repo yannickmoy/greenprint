@@ -1,0 +1,8 @@
+{
+ "t": "Which runs a promise covers",
+ "lay": "A promise about a program need not cover every situation. An {{assumptions|assumptions}} is simply a way of writing down which situations a particular promise is about: the settings, the sequence of requests, and what was observed.",
+ "idea": null,
+ "terms": {
+  "assumptions": "assumptions"
+ }
+}

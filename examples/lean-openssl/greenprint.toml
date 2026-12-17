@@ -1,0 +1,45 @@
+# greenprint configuration. Paths are relative to this file.
+
+[blueprint]
+entry = "blueprint/src/web.tex"   # written by greenprint blueprint from skeleton.json
+
+[project]
+main = "spec"   # the Lean model of the client: what the repository actually contains
+# title = "..."                 # defaults to the blueprint's \title
+# repo_dir = "../../../lean-openssl"   # a clone of AxiomMath/lean-openssl; not needed, lean_links has every link
+# repo_url: https://github.com/AxiomMath/lean-openssl
+commit = "a539d749c64cc7b23d894fa443c4c766e073c321"
+lean_links = "blueprint/lean-links.json"   # written by greenprint blueprint: each declaration at its source line
+
+[explain]
+audience = "a curious reader who knows what a web browser and a password are, and no cryptography"
+language = "English"
+# The default purpose line describes a development in pure mathematics, which this one is not.
+# It has to stay an accurate description of the work: it is context for the model, not a request
+# for different treatment, and it does not switch off any provider's filter.
+purpose = """Context: this is exposition of a published formal specification. The person running \
+this tool is writing a plain-language guide to an open-source Lean 4 development (Apache-2.0) \
+that models the TLS 1.3 client of OpenSSL and proves one security property of its RSA-PSS \
+signature verifier. The task is to read that published specification and describe faithfully \
+what it states, and in particular where it stops short of what its announcement claims. It \
+involves no exploitation of any system, no attack on any protocol or cryptographic scheme, no \
+advice on configuring or weakening one, and no computation on real data or real keys."""
+provider = "auto"
+via = "auto"
+chapters = "sections"
+figures = true
+
+[models]
+claude_api = "claude-sonnet-5-5"
+openai_api = "gpt-6.3-astra"
+claude_cli = ""
+codex_cli = ""
+
+[cli]
+claude = "claude"
+codex = "codex"
+timeout = 600
+
+[output]
+explanations = "explanations.json"
+page = "index.html"

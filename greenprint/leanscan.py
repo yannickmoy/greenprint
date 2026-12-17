@@ -12,15 +12,13 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .blueprint import DECL_START, ESCAPES, IDENT, split_statement
+from .blueprint import DECL_START, ESCAPES, IDENT, KEYWORDS, MODIFIERS, split_statement
 
-MODIFIERS = r"(?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped)\s+)*"
-TOP = re.compile(r"^(?:@\[[^\]]*\]\s*)?" + MODIFIERS +
-                 r"(theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom|example)\b")
+TOP = DECL_START
 NAME_AFTER = re.compile(r"\s+([^\s(\[{:]+)")
 BLOCK_START = re.compile(r"^(?:@\[|/--|/-!|namespace\b|end\b|section\b|open\b|variable\b|universe\b|set_option\b|"
                          r"noncomputable section|#|mutual\b|attribute\b|" + MODIFIERS +
-                         r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom|example)\b)")
+                         r"(?:" + KEYWORDS + r")\b)")
 
 
 @dataclass

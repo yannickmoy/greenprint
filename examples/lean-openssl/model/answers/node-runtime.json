@@ -1,0 +1,9 @@
+{
+ "title": "The random-oracle model",
+ "statement": "For an output length $L$, $\\mathrm{runtime}\\ L$ is the random-oracle interpretation of computations with uniform sampling and a hash oracle: each distinct input receives an independent uniform digest of $L$ bytes, and a repeated input receives the answer given before. Probabilities in the security theorem are taken with respect to this interpretation, so the theorem is a statement in the random-oracle model and not about any particular hash function.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

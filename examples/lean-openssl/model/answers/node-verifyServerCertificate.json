@@ -1,0 +1,9 @@
+{
+ "title": "Accepting the server's certificate",
+ "statement": "Given the configuration \\ref{Config}, the host's time $\\mathrm{now}$ in seconds, the session so far and the Certificate message, $\\mathrm{verifyServerCertificate}$ returns the updated session together with the server's public key, or aborts. It decodes the configured trust anchors, keeping those that parse; takes the configured host name as a DNS reference identifier; reads the certificate entries, aborting with $\\mathrm{decode\\_error}$ if the message carries none; builds and validates a certification path from the end-entity certificate through the others to an anchor, at the time $\\mathrm{now}$ and against that reference identifier, mapping any failure to its alert; and then inspects the leaf's public key. A key for key agreement, X25519 or X448, is rejected with $\\mathrm{illegal\\_parameter}$; any other recognised key is returned with the message recorded in the session; an unrecognised key gives $\\mathrm{bad\\_certificate}$. Two choices here follow OpenSSL rather than the standards, and the source marks both: an IPv4 address given as the host is treated as a DNS identifier, so it is matched against $\\mathrm{dNSName}$ entries, wildcards included, and never against an $\\mathrm{iPAddress}$ entry, where RFC~9525~\\S6.1.1 would have it the other way; and the rejection of a key-agreement leaf key is reported as $\\mathrm{illegal\\_parameter}$ rather than as one of the certificate alerts RFC~9846~\\S4.5.1.2 calls for.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

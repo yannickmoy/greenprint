@@ -1,0 +1,8 @@
+{
+ "t": "A machine with a price list",
+ "lay": "The {{reduction|converter}} in the security result has to be written for a small machine in which every step has a stated price, so that calling it efficient becomes an arithmetic fact rather than an assumption. What the machine does not supply is any proof that those prices match real hardware; the project says plainly that this is assumed.",
+ "idea": null,
+ "terms": {
+  "reduction": "converter"
+ }
+}

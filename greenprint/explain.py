@@ -57,11 +57,14 @@ class DryRun(Exception):
 
 
 # ----------------------------------------------------------------- prompts
-PURPOSE = ("Context: this is mathematical exposition. The person running this tool is doing research in "
-           "mathematics and writing explanations of a proof that has been published as a Lean formalisation. "
-           "The material is pure mathematics (statements, proofs and definitions, for example about primes, "
-           "L-functions or Galois representations). The task involves no software exploitation, no security or "
-           "cryptographic attack and no computation on real data: only reading mathematics and explaining it.")
+# Opens every prompt. It must stay an accurate description of the work: a project whose subject is
+# not pure mathematics (a protocol or a piece of software, say) sets its own in `[explain] purpose`.
+# It is context, not a request for different treatment, and does not disable any provider's filter.
+PURPOSE = ("Context: this is exposition of a published formal development. The person running this tool is "
+           "writing explanations of the statements, definitions and proofs of a development that has been "
+           "published as a Lean formalisation, working from its own source. The task is to read that source "
+           "and describe faithfully what it states and what it leaves unproved. It involves no exploitation "
+           "of any system, no attack on any protocol or cryptographic scheme, and no computation on real data.")
 
 
 def system_prompt(audience: str, language: str, purpose: str = PURPOSE) -> str:

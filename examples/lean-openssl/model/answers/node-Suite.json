@@ -1,0 +1,9 @@
+{
+ "title": "A cipher suite",
+ "statement": "A $\\mathrm{Suite}$ is a record holding the AEAD algorithm, the hash function \\ref{HashFunction}, and the key and IV lengths of a TLS~1.3 cipher suite, together with three proof fields: the hash's output length is below $256$, and the key and IV lengths are each at most $255$ times that output length. The bounds are exactly what the key-derivation function requires of an output length, so a cipher suite cannot be formed whose keys the schedule could not derive. Everything the key schedule and the record layer do is parameterised by one of these.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

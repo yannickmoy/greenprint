@@ -1,0 +1,9 @@
+{
+ "title": "The handshake, start to finish",
+ "statement": "Given a configuration \\ref{Config}, $\\mathrm{handshake}$ is the client's protocol program: the whole exchange from the first ClientHello to the point where application traffic keys are installed. In order, it builds and sends the ClientHello; receives a ServerHello; if that ServerHello is a HelloRetryRequest, sends a compatibility $\\mathrm{change\\_cipher\\_spec}$, builds and sends a second ClientHello, and receives another ServerHello; reads the ServerHello, deriving the handshake secrets, and installs the server's handshake read keys; reads EncryptedExtensions; receives either a CertificateRequest followed by a Certificate, or a Certificate directly; verifies the server's certificate chain against the configured anchors at the host's current time (\\ref{verifyServerCertificate}), obtaining the server's public key; verifies the CertificateVerify signature with that key (\\ref{verifyServerSignature}); receives the server's Finished, requires it to end its record, and checks its verify data; then, if a certificate was requested, builds an empty client Certificate, builds the client's Finished, sends a compatibility $\\mathrm{change\\_cipher\\_spec}$, installs the client's handshake write keys, sends the client's flight, and finally installs the application read and write keys. The compatibility $\\mathrm{change\\_cipher\\_spec}$ is sent at most once. Two points in this order follow OpenSSL rather than the standard, and the source marks both: on a HelloRetryRequest the compatibility record is sent before the second ClientHello is built, which RFC~9846 Appendix~E.4 leaves open; and in middlebox compatibility mode, OpenSSL's default, the client's write keys are installed only at this late point, so an alert provoked by the server's flight is sent in plaintext, which departs from RFC~9846 Appendix~A.1.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

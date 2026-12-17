@@ -1,0 +1,9 @@
+{
+ "title": "Strength and name of the chain",
+ "statement": "Given a reference identifier and a chain, $\\mathrm{clientChecks}$ returns the first failure among two tests, or nothing. It reports $\\mathrm{weak}$ if some certificate at a position after the first has a public key that is not strong enough, or if some certificate other than the last has a weak signature; so the first certificate's key and the last certificate's signature are both exempt, the former having been checked before the path was built. Otherwise it reports nothing if the first certificate's presented identifiers match the reference identifier as a service identity, or if the chain is empty, and $\\mathrm{identity}$ if they do not. The strength test is OpenSSL's policy at the configured security level: RFC~9846~\\S4.5.1.2 would permit any trust-anchor signature and unadvertised fallback signatures, and this accepts instead the certificate signatures it recognises at that level.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

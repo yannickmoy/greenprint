@@ -1,0 +1,4 @@
+{
+ "title": "The opening conversation",
+ "intro": "This chapter is the opening conversation itself, written out in order from the client's first message to the point where ordinary data can flow. Reading it in sequence is the quickest way to see what this client demands of a server. The rest of the chapter is the machinery that lets one long conversation be spread across many separate requests from the application."
+}

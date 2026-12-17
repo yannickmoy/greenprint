@@ -1,0 +1,3 @@
+{
+ "why": "It supplies the {{random_oracle|idealised hash}} in which the probabilities of the security result are measured, and so fixes exactly what the result is a statement about."
+}

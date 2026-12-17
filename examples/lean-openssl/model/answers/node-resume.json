@@ -1,0 +1,9 @@
+{
+ "title": "Running until the next receive",
+ "statement": "Given a protocol program, $\\mathrm{resume}$ runs it until it next waits to receive, or until it completes. It first records the current random bit generators; if the program fails, it restores them to those recorded values and re-raises the failure. The effect is that a flight whose construction fails leaves the generators as they stood at the start of that flight, so the bytes drawn for the abandoned attempt are drawn again rather than consumed. Requests already made of the host, and records already sent, are not undone. This is the mechanism that lets one protocol program span many library calls: each call resumes it at the point where it stopped for input.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

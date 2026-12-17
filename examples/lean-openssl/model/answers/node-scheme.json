@@ -1,0 +1,9 @@
+{
+ "title": "The signature scheme",
+ "statement": "Given an output length $L$, a distribution $G$ over two-prime keys \\ref{RsaKey} and a verifier \\ref{Verifier}, $\\mathrm{scheme}$ is the signature algorithm whose key generation draws from $G$ and derives the public and secret key, whose signing algorithm is \\ref{pssSign} regardless of the public key, and whose verification is the given verifier. Fixing the signer while leaving the verifier a parameter is what makes the theorem a statement about OpenSSL: the verifier instantiated is the model's own, and the signer is the standard one.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

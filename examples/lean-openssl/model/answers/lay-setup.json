@@ -1,0 +1,6 @@
+{
+ "t": "Opening a connection",
+ "lay": "Given the settings, this produces the starting state: it asks the host for the time, starts the sources of randomness, and leaves everything else empty.",
+ "idea": null,
+ "terms": {}
+}

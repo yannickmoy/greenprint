@@ -1,0 +1,3 @@
+{
+ "why": "It assembles the standard's signer with the model's own checker, which is what makes the security result a statement about OpenSSL rather than about the textbook scheme."
+}

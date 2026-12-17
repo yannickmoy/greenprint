@@ -1,0 +1,8 @@
+{
+ "t": "Which RSA keys are accepted",
+ "lay": "This says which {{rsa|RSA}} keys the model's checks will work with at all. It is more permissive than the written standard in two ways the source points out, accepting very small and even exponents, and it imposes size limits of OpenSSL's own choosing. This is why the security result later has to be proved for the checks as written rather than for the textbook version.",
+ "idea": null,
+ "terms": {
+  "rsa": "RSA"
+ }
+}

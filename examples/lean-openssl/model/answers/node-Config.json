@@ -1,0 +1,9 @@
+{
+ "title": "A supported client configuration",
+ "statement": "A $\\mathrm{Config}$ is a record describing the one connection the client is set up for. Its data are the named groups it advertises for key exchange, in order of preference; those of them for which the first ClientHello carries a key share; the signature schemes it advertises, in order of preference; the trust anchors, each a certificate in DER encoding; and the server's DNS name, used both as the $\\mathrm{server\\_name}$ extension and as the name the server's certificate must present. Alongside these it carries five proof fields, so that a value of the type cannot be ill-formed: the group list is non-empty and contained in the supported groups; the key-share list is non-empty and a sublist of the group list, hence in the same order; the signature-scheme list is non-empty and contained in the supported schemes; every trust anchor decodes as an X.509 certificate; and the DNS name is between $1$ and $255$ bytes. The upper bound on the name is not fixed by RFC~6066~\\S3 and follows OpenSSL. Because these obligations sit in the type, a claim about the client is a claim only about configurations meeting them.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,3 @@
+{
+ "why": "It is the interface the key schedule and the keyed version both need, with the size condition built in so an unsuitable function cannot be supplied."
+}

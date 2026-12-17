@@ -1,0 +1,9 @@
+{
+ "title": "A hash function",
+ "statement": "A $\\mathrm{HashFunction}$ is a record of an input block size $B$ in bytes, an output length $L$ in bytes, a function sending a byte string to exactly $L$ bytes, and two proofs: that $L$ is positive, and that $L \\le B$. The second is what HMAC needs, since it pads a hashed key with $B-L$ zero bytes as FIPS~198-1~\\S4 directs. Carrying the bound in the type means a hash whose output exceeds its block cannot be supplied where HMAC is used.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

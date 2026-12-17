@@ -1,0 +1,8 @@
+{
+ "t": "Reading until there is enough",
+ "lay": "This takes in whole {{record|records}} from the input until whatever is being waited for has arrived, the server has closed, or more input is needed. It can never spin forever, because it is allowed at most one more round than there are bytes waiting and each round consumes a record.",
+ "idea": null,
+ "terms": {
+  "record": "records"
+ }
+}

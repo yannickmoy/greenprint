@@ -1,0 +1,9 @@
+{
+ "t": "The handshake from start to finish",
+ "lay": "This is the whole opening conversation in order: the client says hello, the server replies, the client checks the server's {{certificate|certificate}} and {{signature|signature}}, both sides confirm they saw the same conversation, and the keys for ordinary data are put in place. Reading it in order is the quickest way to see what this client demands of a server. Three of its steps follow OpenSSL rather than the standard, including one with a visible consequence: in OpenSSL's default mode the client switches to its own encryption keys so late that a complaint about the server's reply is sent unencrypted.",
+ "idea": null,
+ "terms": {
+  "certificate": "certificate",
+  "signature": "signature"
+ }
+}

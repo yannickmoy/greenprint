@@ -1,0 +1,9 @@
+{
+ "title": "The specification itself",
+ "statement": "Given an address $\\mathrm{primaryDrbgAddress}$ of four bytes at which the primary random bit generator sits, $\\mathrm{spec}$ is the \\ref{TlsImplementation} whose state type is the client state \\ref{State}, whose $\\mathrm{setup}$ is \\ref{setup} at that address, whose $\\mathrm{step}$ is \\ref{step} at that address, and whose $\\mathrm{extractEvents}$ reads the events recorded in the state. This is the object the repository is built to define: a complete description, in Lean, of how OpenSSL's TLS~1.3 client answers each call an application makes. Everything in the chapters that follow is reached from one of its two components.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

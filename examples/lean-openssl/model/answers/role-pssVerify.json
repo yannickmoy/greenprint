@@ -1,0 +1,3 @@
+{
+ "why": "It is the step that decides whether a server's {{rsa|RSA}} {{signature|signature}} is genuine, and it is the one piece of the model that the security result is actually about."
+}

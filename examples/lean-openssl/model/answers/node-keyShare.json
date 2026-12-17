@@ -1,0 +1,9 @@
+{
+ "title": "Generating one key share",
+ "statement": "Given a named group, $\\mathrm{keyShare}$ draws from the private random bit generator and returns the key-share entry to put in the ClientHello together with the matching private key. For $\\mathrm{X25519MLKEM768}$ it draws $64$ bytes, splits them into two $32$-byte seeds, draws a further $32$ bytes for the X25519 part, and combines the ML-KEM and X25519 key generations (\\ref{clientKeyGen}). For $\\mathrm{x25519}$ it draws $32$ bytes and takes the corresponding public key. For any other group it aborts with an internal-error alert, which is consistent with \\ref{Config} admitting only supported groups. Two branches deserve notice: if ML-KEM key generation (\\ref{KeyGen_internal}) returns nothing, or if the combined generation does, the program returns $\\mathrm{loops}$ rather than failing. Those outcomes are unreachable for well-formed seeds, and the choice is deliberate: since \\ref{VerifiedImplementation} constrains an implementation only on runs where the specification finishes, a run reaching one of these branches is a run about which the specification makes no claim at all.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

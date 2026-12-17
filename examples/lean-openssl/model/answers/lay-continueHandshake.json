@@ -1,0 +1,6 @@
+{
+ "t": "Advancing by one request",
+ "lay": "When an application asks the client to continue, this either starts reading the next message or, if one is already half-read, finishes that one first. Finishing what is in progress before starting anything new is the whole point of the two cases.",
+ "idea": null,
+ "terms": {}
+}

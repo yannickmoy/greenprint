@@ -1,0 +1,9 @@
+{
+ "t": "What the client reports afterwards",
+ "lay": "Besides answering requests, the client records which of the server's {{handshake|handshake}} messages it accepted and, if the connection failed, which {{alert|alert}} it sent. A correct program has to reproduce this record too, not just the answers.",
+ "idea": null,
+ "terms": {
+  "handshake": "handshake",
+  "alert": "alert"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "t": "How many binary digits",
+ "lay": "This counts the binary digits of a whole number, which is the usual way of saying how big a key is: a 2048-digit key in this sense is what is normally called a 2048-bit key.",
+ "idea": null,
+ "terms": {}
+}

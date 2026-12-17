@@ -1,0 +1,3 @@
+{
+ "why": "By making \"never finishes\" an ordinary answer, it lets the correctness promise be stated as an equation, and lets the promise stay silent about runs that do not finish."
+}

@@ -1,0 +1,9 @@
+{
+ "title": "Checking the server's signature",
+ "statement": "Given the session, the public key certified for the server and the CertificateVerify message, $\\mathrm{verifyServerSignature}$ records the message in the session, or aborts. It decodes the signature scheme from the front of the message body; requires that the scheme is one CertificateVerify permits and that it fits the key, failing with $\\mathrm{illegal\\_parameter}$ otherwise; requires that the scheme was among those the client advertised, failing with $\\mathrm{handshake\\_failure}$; decodes the remainder as the signature; computes the transcript hash of the handshake so far under the negotiated suite (\\ref{transcriptHash}); and checks the signature over that hash with the certified key, failing with $\\mathrm{decrypt\\_error}$. The order matters and is OpenSSL's: the scheme is checked before the signature bytes are read, where RFC~9846~\\S6.2 does not prescribe an order, and a scheme that was never advertised draws $\\mathrm{handshake\\_failure}$, which neither \\S4.5.2 nor \\S6.2 specifies.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

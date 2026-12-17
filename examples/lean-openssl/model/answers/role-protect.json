@@ -1,0 +1,3 @@
+{
+ "why": "It is the outgoing half of the packet layer, and its refusals are what stop the client from ever sending something a receiver must reject."
+}

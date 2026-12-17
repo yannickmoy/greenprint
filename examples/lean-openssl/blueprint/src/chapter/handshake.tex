@@ -1,0 +1,49 @@
+\chapter{The handshake, from ClientHello to application traffic}
+\label{chapter:handshake}
+
+\ref{handshake} is the protocol program: the whole exchange from the first ClientHello to the installation of application traffic keys, written as one piece of straight-line code with the receives in it. Reading it in order is the quickest way to see what the client requires of a server, and three of its steps are marked in the source as following OpenSSL rather than the standard --- when the compatibility record is sent, and when the client's own write keys are installed, which in the default middlebox-compatibility mode is late enough that an alert about the server's flight goes out in plaintext. \par The remaining declarations are the machinery that lets one such program span many library calls. \ref{resume} runs it to the next receive and restores the random bit generators if a flight fails to build. \ref{continueHandshake} is what a connect call performs, and \ref{receiveRecords} consumes whole records until whatever is being waited for has arrived, with a loop bound that makes its termination evident. \ref{keyShare} generates the share offered in the ClientHello.
+
+\begin{definition}[The handshake, start to finish]
+\label{handshake}
+\lean{Spec.TlsConn.handshake}
+\leanok
+\uses{Config, Partial, State, Suite}
+Given a configuration \ref{Config}, $\mathrm{handshake}$ is the client's protocol program: the whole exchange from the first ClientHello to the point where application traffic keys are installed. In order, it builds and sends the ClientHello; receives a ServerHello; if that ServerHello is a HelloRetryRequest, sends a compatibility $\mathrm{change\_cipher\_spec}$, builds and sends a second ClientHello, and receives another ServerHello; reads the ServerHello, deriving the handshake secrets, and installs the server's handshake read keys; reads EncryptedExtensions; receives either a CertificateRequest followed by a Certificate, or a Certificate directly; verifies the server's certificate chain against the configured anchors at the host's current time (\ref{verifyServerCertificate}), obtaining the server's public key; verifies the CertificateVerify signature with that key (\ref{verifyServerSignature}); receives the server's Finished, requires it to end its record, and checks its verify data; then, if a certificate was requested, builds an empty client Certificate, builds the client's Finished, sends a compatibility $\mathrm{change\_cipher\_spec}$, installs the client's handshake write keys, sends the client's flight, and finally installs the application read and write keys. The compatibility $\mathrm{change\_cipher\_spec}$ is sent at most once. Two points in this order follow OpenSSL rather than the standard, and the source marks both: on a HelloRetryRequest the compatibility record is sent before the second ClientHello is built, which RFC~9846 Appendix~E.4 leaves open; and in middlebox compatibility mode, OpenSSL's default, the client's write keys are installed only at this late point, so an alert provoked by the server's flight is sent in plaintext, which departs from RFC~9846 Appendix~A.1.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Running until the next receive]
+\label{resume}
+\lean{Spec.TlsConn.resume}
+\leanok
+\uses{Partial, State, Suite}
+Given a protocol program, $\mathrm{resume}$ runs it until it next waits to receive, or until it completes. It first records the current random bit generators; if the program fails, it restores them to those recorded values and re-raises the failure. The effect is that a flight whose construction fails leaves the generators as they stood at the start of that flight, so the bytes drawn for the abandoned attempt are drawn again rather than consumed. Requests already made of the host, and records already sent, are not undone. This is the mechanism that lets one protocol program span many library calls: each call resumes it at the point where it stopped for input.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Advancing the handshake by one call]
+\label{continueHandshake}
+\lean{Spec.TlsConn.continueHandshake}
+\leanok
+\uses{Partial, State, receiveRecords}
+$\mathrm{continueHandshake}$ is what a connect call does. If no handshake message is partly read, it simply receives a handshake message. Otherwise a message is in progress, and it finishes that one: if the server's close has already been received it drops a record; otherwise it reads records with the goal of completing the current message (\ref{receiveRecords}), notes whether the close arrived during that reading and if so marks the call as wanting more input, propagates any failure from the reading, and, unless the close arrived, consumes one message. The two branches are why a post-handshake message already begun is completed before any new one is started.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Reading records until a goal is met]
+\label{receiveRecords}
+\lean{Spec.TlsConn.receiveRecords}
+\leanok
+\uses{Partial, State, handshake, unprotect}
+Given a goal describing what is being waited for, $\mathrm{receiveRecords}$ consumes whole records until that goal is met, the peer closes, or more input is needed. It loops at most one more time than there are bytes in the input BIO, which bounds the loop since each iteration consumes a record and the final attempt may find the input incomplete. Each iteration stops if the close has been received or the goal no longer wants more, and stops if no whole record can be read (\ref{unprotect}). Otherwise it dispatches on the record: a dropped record is ignored; an alert record is handled as an alert; application data is buffered, and if the goal was for zero bytes of application data the loop ends; handshake bytes are appended, and unless the goal is merely the rest of the current message, complete messages are drained. Handling alerts and dropping compatibility $\mathrm{change\_cipher\_spec}$ records in the middle of a fragmented handshake message is OpenSSL's choice where RFC~9846~\S5.1 is silent, the standard having forbidden the server to interleave them there at all; the exception is while a post-handshake header is incomplete or held.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Generating one key share]
+\label{keyShare}
+\lean{Spec.TlsConn.keyShare}
+\leanok
+\uses{Partial, State, Suite}
+Given a named group, $\mathrm{keyShare}$ draws from the private random bit generator and returns the key-share entry to put in the ClientHello together with the matching private key. For $\mathrm{X25519MLKEM768}$ it draws $64$ bytes, splits them into two $32$-byte seeds, draws a further $32$ bytes for the X25519 part, and combines the ML-KEM and X25519 key generations (\ref{clientKeyGen}). For $\mathrm{x25519}$ it draws $32$ bytes and takes the corresponding public key. For any other group it aborts with an internal-error alert, which is consistent with \ref{Config} admitting only supported groups. Two branches deserve notice: if ML-KEM key generation (\ref{KeyGen_internal}) returns nothing, or if the combined generation does, the program returns $\mathrm{loops}$ rather than failing. Those outcomes are unreachable for well-formed seeds, and the choice is deliberate: since \ref{VerifiedImplementation} constrains an implementation only on runs where the specification finishes, a run reaching one of these branches is a run about which the specification makes no claim at all.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

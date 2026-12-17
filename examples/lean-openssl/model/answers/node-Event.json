@@ -1,0 +1,9 @@
+{
+ "title": "What the client reports besides results",
+ "statement": "$\\mathrm{Event}$ has two constructors: one recording that the client took in a particular handshake message from the server, and one recording that the connection failed, carrying the fatal alert the client sent, if it sent one. Equality is decidable. Events are the second half of what \\ref{VerifiedImplementation} pins down: an implementation must reproduce not only the results of the calls but this sequence, in order, so the specification constrains which server messages the client accepted and how it failed, and not just what the application saw.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

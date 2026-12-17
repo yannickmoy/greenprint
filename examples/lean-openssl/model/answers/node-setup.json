@@ -1,0 +1,9 @@
+{
+ "title": "Opening a connection",
+ "statement": "Given the four-byte address of the primary random bit generator and a configuration \\ref{Config}, $\\mathrm{setup}$ produces the initial \\ref{State}, in $\\mathrm{PartialComp}$. It asks the host for the current time, forms the environment from that time and the address, initialises the generators in that environment, and returns the state with the configuration and the generators set and every other field at its default. This is the $\\mathrm{setup}$ component of \\ref{spec}.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

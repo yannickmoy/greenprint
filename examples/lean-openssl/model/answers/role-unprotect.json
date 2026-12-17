@@ -1,0 +1,3 @@
+{
+ "why": "It is the incoming half, and because a wrong answer here would let an attacker's packet through, the order of its checks is part of the model rather than an implementation detail."
+}

@@ -1,0 +1,8 @@
+{
+ "t": "Producing a signature",
+ "lay": "To sign, one draws a random value and combines it with the message before applying the private key. The random draw comes from the standard, not from OpenSSL's client, which only checks {{signature|signatures}} and never makes them.",
+ "idea": null,
+ "terms": {
+  "signature": "signatures"
+ }
+}

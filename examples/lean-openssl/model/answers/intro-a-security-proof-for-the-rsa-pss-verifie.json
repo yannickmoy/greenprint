@@ -1,0 +1,4 @@
+{
+ "title": "A security proof for one piece",
+ "intro": "This chapter is of a different kind from the rest. Everywhere else the repository says what the client does; here it proves something about one piece of it, namely that the model's own RSA signature check belongs to a scheme that cannot be forged, on the assumption that RSA itself cannot be broken. The project is candid about the limits of the result, and they should be read alongside it."
+}

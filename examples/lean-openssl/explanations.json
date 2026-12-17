@@ -1,0 +1,774 @@
+{
+ "nodes": {
+  "Partial": {
+   "t": "Finished, or still running",
+   "lay": "Every run in this model ends in one of exactly two ways: it finishes and hands back an answer, or it never finishes at all. Treating <b>never finishes</b> as an ordinary answer, instead of a missing one, is what lets the rest of the model talk about it.",
+   "idea": null,
+   "src": "6efe9f10a803",
+   "by": "answers in model",
+   "_d": "25a65d69f32d",
+   "why": "By making \"never finishes\" an ordinary answer, it lets the correctness promise be stated as an equation, and lets the promise stay silent about runs that do not finish.",
+   "_dw": "402e465e0de7"
+  },
+  "Assumptions": {
+   "t": "Which runs a promise covers",
+   "lay": "A promise about a program need not cover every situation. An {{assumptions|assumptions}} is simply a way of writing down which situations a particular promise is about: the settings, the sequence of requests, and what was observed.",
+   "idea": null,
+   "src": "06f2e0c3d35e",
+   "by": "answers in model",
+   "_d": "38d996bfacdf",
+   "why": "It is how a promise is narrowed to some runs rather than all of them, which is what lets an implementation state honestly which cases its proof covers.",
+   "_dw": "670e2d16e0bf"
+  },
+  "Config": {
+   "t": "The settings of one connection",
+   "lay": "The settings record which methods the client offers for agreeing on keys and for signatures, which authorities it trusts, and which {{dns_name|site name}} it expects. Alongside those it carries small proofs that the settings make sense, so settings that are self-contradictory, such as an empty list of methods or an over-long site name, cannot even be written down.",
+   "idea": null,
+   "src": "f1d0529cdaff",
+   "by": "answers in model",
+   "_d": "458de850e4d0",
+   "why": "It carries both the choices for a connection and the proofs that those choices make sense, so the rest of the model never has to handle settings that could not occur.",
+   "_dw": "fafab54e0675"
+  },
+  "Result": {
+   "t": "What a request gives back",
+   "lay": "An answer is a number, optionally with the bytes the call delivered or a count of the bytes it consumed. The model commits to the exact number returned, not merely to whether the call worked.",
+   "idea": null,
+   "src": "6de02e69fd51",
+   "by": "answers in model",
+   "_d": "9d7da7b4973e",
+   "why": "It is half of what a correct implementation must reproduce exactly, so it determines how much the correctness promise actually demands.",
+   "_dw": "eac24fbc4be6"
+  },
+  "Event": {
+   "t": "What the client reports afterwards",
+   "lay": "Besides answering requests, the client records which of the server's {{handshake|handshake}} messages it accepted and, if the connection failed, which {{alert|alert}} it sent. A correct program has to reproduce this record too, not just the answers.",
+   "idea": null,
+   "src": "21c0abefe34f",
+   "by": "answers in model",
+   "_d": "15207284904e",
+   "why": "It is the other half of what must be reproduced, and it is what makes the promise cover which of the server's messages were accepted, not merely what the application saw.",
+   "_dw": "5e5ea9994fdc"
+  },
+  "perRecordNonce": {
+   "t": "A fresh number for each packet",
+   "lay": "Each {{record|record}} is encrypted with a slightly different one-off number, obtained by combining a fixed value with the record's position in the stream. Nothing has to be sent for this, since both sides are counting.",
+   "idea": null,
+   "src": "15af38875321",
+   "by": "answers in model",
+   "_d": "512bfa871b4c",
+   "why": "It gives each {{record|packet}} its own one-off number without anything extra being sent, which is what keeps the encryption safe across a long connection.",
+   "_dw": "c1ada72f7a5f"
+  },
+  "HashFunction": {
+   "t": "A fingerprinting function",
+   "lay": "A {{hash|hash}} turns any amount of data into a short value of fixed length. Here it is paired with the small size condition that the keyed version of it needs, so an unsuitable one cannot be supplied.",
+   "idea": null,
+   "src": "240aacc8505c",
+   "by": "answers in model",
+   "_d": "18134cd05661",
+   "why": "It is the interface the key schedule and the keyed version both need, with the size condition built in so an unsuitable function cannot be supplied.",
+   "_dw": "5a006fa014c7"
+  },
+  "bits": {
+   "t": "How many binary digits",
+   "lay": "This counts the binary digits of a whole number, which is the usual way of saying how big a key is: a 2048-digit key in this sense is what is normally called a 2048-bit key.",
+   "idea": null,
+   "src": "aa59bf5a3a6d",
+   "by": "answers in model",
+   "_d": "6723180770d9",
+   "why": "It is the measure of key size used throughout, so the limits on acceptable keys and the cost bounds of the security result can be stated at all.",
+   "_dw": "9d972e1c1718"
+  },
+  "aes": {
+   "t": "The standard block cipher",
+   "lay": "{{aes|AES}} scrambles a fixed block of 16 bytes under a key, and is the engine underneath the encryption of each {{record|record}}. Only the three standard key sizes can be used here.",
+   "idea": null,
+   "src": "04ecced120f3",
+   "by": "answers in model",
+   "_d": "419dea7b62c4",
+   "why": "It is the engine underneath the encryption of every {{record|packet}}, so the confidentiality of ordinary traffic rests on it.",
+   "_dw": "00767e4584b2"
+  },
+  "KeyGen_internal": {
+   "t": "Making a post-quantum key pair",
+   "lay": "This makes a key pair for {{ml_kem|ML-KEM}}, the post-quantum method, from random seeds. It may report that it could not, which is why the step that calls it has to cope with that answer.",
+   "idea": null,
+   "src": "949112fd3e03",
+   "by": "answers in model",
+   "_d": "39357e2f3323",
+   "why": "It produces the {{ml_kem|post-quantum}} half of the client's key offer, which is what makes the connection resistant to an attacker who records it now and has a quantum computer later.",
+   "_dw": "cb1477d8993f"
+  },
+  "Prog": {
+   "t": "A machine with a price list",
+   "lay": "The {{reduction|converter}} in the security result has to be written for a small machine in which every step has a stated price, so that calling it efficient becomes an arithmetic fact rather than an assumption. What the machine does not supply is any proof that those prices match real hardware; the project says plainly that this is assumed.",
+   "idea": null,
+   "src": "92f028ab5ba4",
+   "by": "answers in model",
+   "_d": "63d6efef6f4f",
+   "why": "It is the machine on which the {{reduction|converter}} must run, which is what turns \"efficient\" from an assumption into an arithmetic bound that can be checked.",
+   "_dw": "7e7703803c7a"
+  },
+  "PublicKey": {
+   "t": "An RSA public key",
+   "lay": "An {{rsa|RSA}} public key is just two whole numbers. Nothing is required of them here; which pairs are actually accepted is settled separately.",
+   "idea": null,
+   "src": "fc1adb43cdab",
+   "by": "answers in model",
+   "_d": "330c36838510",
+   "why": "It is the pair of numbers a verifier is given, and keeping it free of conditions is what lets the permissive acceptance rule be stated separately.",
+   "_dw": "f542451f162e"
+  },
+  "RsaKey": {
+   "t": "A properly generated RSA key",
+   "lay": "A properly generated key is built from two distinct odd primes and an exponent meeting the usual conditions. Note the contrast with the keys the checking step accepts: honest keys satisfy more than the checker demands, so the two halves of the security result talk about different sets of keys.",
+   "idea": null,
+   "src": "0f71ae69a461",
+   "by": "answers in model",
+   "_d": "7e96edfe1a0c",
+   "why": "It describes the keys an honest signer would generate, which is what the completeness half of the security result quantifies over.",
+   "_dw": "a1b301aea139"
+  },
+  "runtime": {
+   "t": "The idealised hash",
+   "lay": "This is the reading in which the {{hash|hash}} behaves as an idealised one: each new input gets a fresh random answer, and a repeated input gets the same answer as before. The security result is a statement about this {{random_oracle|idealised setting}}, not about any particular real hash function.",
+   "idea": null,
+   "src": "3ad5e5344224",
+   "by": "answers in model",
+   "_d": "19f722b060d6",
+   "why": "It supplies the {{random_oracle|idealised hash}} in which the probabilities of the security result are measured, and so fixes exactly what the result is a statement about.",
+   "_dw": "e9a5251001e3"
+  },
+  "Implementation": {
+   "t": "What counts as a program here",
+   "lay": "A program, in this model, is four things: the kind of notes it keeps between requests, how it starts up from its settings, what it does for one request, and what it reports afterwards. Nothing about this description mentions web traffic, so the official model and any rival program are both programs in the same sense.",
+   "idea": null,
+   "src": "7333d57ab081",
+   "by": "answers in model",
+   "_d": "454e0700b54f",
+   "why": "It fixes what sort of object is being talked about, so that the yardstick and the thing measured against it are the same kind of thing.",
+   "_dw": "c88618d1110c"
+  },
+  "clientChecks": {
+   "t": "Strength and name",
+   "lay": "This adds two tests of its own: that no key or {{signature|signature}} along the chain is too weak, and that the first certificate really is for the site being visited. What counts as too weak is OpenSSL's own policy at the configured security level rather than anything the standard requires.",
+   "idea": null,
+   "src": "efba7d65d053",
+   "by": "answers in model",
+   "_d": "80dce74444bf",
+   "why": "It adds the client's own policy on top of the generic checks: that nothing in the chain is too weak, and that the certificate really is for the site being visited.",
+   "_dw": "438d9d3d8273"
+  },
+  "Suite": {
+   "t": "The agreed set of algorithms",
+   "lay": "A {{cipher_suite|cipher suite}} bundles the encryption method, the {{hash|hash}} and two key lengths. It also carries the small size limits that the key-making step needs, so a combination whose keys could not be made cannot be formed.",
+   "idea": null,
+   "src": "eabaf215e64f",
+   "by": "answers in model",
+   "_d": "34de71b34720",
+   "why": "It names the algorithms agreed for a connection and carries the size limits the key-making step needs, so an unusable combination cannot be formed.",
+   "_dw": "027003c0adc4"
+  },
+  "publicKeyOk": {
+   "t": "Which RSA keys are accepted",
+   "lay": "This says which {{rsa|RSA}} keys the model's checks will work with at all. It is more permissive than the written standard in two ways the source points out, accepting very small and even exponents, and it imposes size limits of OpenSSL's own choosing. This is why the security result later has to be proved for the checks as written rather than for the textbook version.",
+   "idea": null,
+   "src": "0aed487bea5e",
+   "by": "answers in model",
+   "_d": "9fd32c65d2d8",
+   "why": "It says which {{rsa|RSA}} keys the model's check will work with at all, and because it is more permissive than the standard, it is the reason the security result had to be proved for this check rather than the textbook one.",
+   "_dw": "51f26d984bfb"
+  },
+  "clientKeyGen": {
+   "t": "Making the combined key pair",
+   "lay": "For the modern option the client makes two key pairs, one {{ml_kem|post-quantum}} and one classical, and sends both halves together. The agreement is then as strong as whichever of the two survives, which is the point of combining them.",
+   "idea": null,
+   "src": "19a29d4abd60",
+   "by": "answers in model",
+   "_d": "c490af71c304",
+   "why": "It combines the post-quantum and classical halves into the single share the client sends, so the agreement is as strong as whichever of the two survives.",
+   "_dw": "1b60330b9b3a"
+  },
+  "Verifier": {
+   "t": "A checker that can be played against",
+   "lay": "The checking algorithm is written so it can be read two ways: against a real {{hash|hash}} it is the ordinary check, and against an idealised one it becomes a participant in the mathematical game used to argue about security.",
+   "idea": null,
+   "src": "36886783d366",
+   "by": "answers in model",
+   "_d": "9a0dddecf0bf",
+   "why": "Writing the check as a game participant is what allows the same algorithm to be read both as the concrete code and as the subject of a security argument.",
+   "_dw": "595d8d00c44d"
+  },
+  "fixedHashOracle": {
+   "t": "Using a real hash",
+   "lay": "This is the reading in which every {{hash|hash}} request is answered by an actual hash function, turning the game version of the checker back into the concrete algorithm.",
+   "idea": null,
+   "src": "4bef8bf664fc",
+   "by": "answers in model",
+   "_d": "ae90f55f19f6",
+   "why": "It is what turns the game version of the check back into the ordinary algorithm, which is how the result is tied to the model's actual code.",
+   "_dw": "ba3afd2dcf2b"
+  },
+  "pssSign": {
+   "t": "Producing a signature",
+   "lay": "To sign, one draws a random value and combines it with the message before applying the private key. The random draw comes from the standard, not from OpenSSL's client, which only checks {{signature|signatures}} and never makes them.",
+   "idea": null,
+   "src": "888cccddcbcd",
+   "by": "answers in model",
+   "_d": "d50bdf4a109e",
+   "why": "It is the signing algorithm the result is proved about, taken from the standard rather than from OpenSSL, whose client only checks signatures.",
+   "_dw": "5a25c55794ba"
+  },
+  "VerifiedImplementation": {
+   "t": "What “correct” means here",
+   "lay": "A program counts as correct when, in every situation the promise covers where the <em>official model</em> finishes, the program also finishes and gives back exactly the same answers and the same report, in the same order. Two things follow: where the official model never finishes, nothing at all is promised; and a program may narrow the promise to fewer situations by saying so.",
+   "idea": null,
+   "src": "f9cd3abaafcb",
+   "by": "answers in model",
+   "_d": "b67916d0b7e8",
+   "why": "This is where the whole meaning of \"correct\" lives, so every claim the repository makes about an implementation is a claim of this one shape.",
+   "_dw": "1c4ce324df34"
+  },
+  "handshake": {
+   "t": "The handshake from start to finish",
+   "lay": "This is the whole opening conversation in order: the client says hello, the server replies, the client checks the server's {{certificate|certificate}} and {{signature|signature}}, both sides confirm they saw the same conversation, and the keys for ordinary data are put in place. Reading it in order is the quickest way to see what this client demands of a server. Three of its steps follow OpenSSL rather than the standard, including one with a visible consequence: in OpenSSL's default mode the client switches to its own encryption keys so late that a complaint about the server's reply is sent unencrypted.",
+   "idea": null,
+   "src": "a7135b7d1509",
+   "by": "answers in model",
+   "_d": "7a017b575430",
+   "why": "It is the conversation that authenticates the server and establishes the keys, so everything protecting later traffic depends on it having gone correctly.",
+   "_dw": "ceb2467aa971"
+  },
+  "resume": {
+   "t": "Pausing and picking up again",
+   "lay": "This runs the opening conversation until it next needs to wait for the server, or until it is done. If building a message fails, the randomness it had drawn is rewound, so the abandoned attempt does not consume it. This is the trick that lets one long conversation be spread across many separate requests.",
+   "idea": null,
+   "src": "a8bf84b20edd",
+   "by": "answers in model",
+   "_d": "552b516087ac",
+   "why": "It lets one long conversation be paused and continued, and it keeps a failed attempt from quietly consuming randomness that should be reused.",
+   "_dw": "fc0c03cfcf35"
+  },
+  "transcriptHash": {
+   "t": "A fingerprint of the conversation",
+   "lay": "This is a short {{hash|fingerprint}} of every {{handshake|handshake}} message so far. It is the one value by which both sides commit to what was said: the server signs it, and both sides' closing checks are computed from it.",
+   "idea": null,
+   "src": "f642d8347360",
+   "by": "answers in model",
+   "_d": "6d97e62ab67b",
+   "why": "It is the single value by which both sides commit to everything said so far, and both the server's {{signature|signature}} and the closing checks are computed from it.",
+   "_dw": "202a66c41131"
+  },
+  "expandLabel": {
+   "t": "Making one key from a secret",
+   "lay": "Given a secret and a short label, this produces a value of exactly the requested length. Every secret and every key in the opening conversation comes from this one step with a different label. The size limits it needs are settled wherever it is used, so a combination the standard forbids cannot be written.",
+   "idea": null,
+   "src": "7e8aef4c56d0",
+   "by": "answers in model",
+   "_d": "b7c4ff6b90ec",
+   "why": "It is the one step from which every secret and every key of the conversation is produced, so a single definition settles the whole key schedule.",
+   "_dw": "47c9dd79e389"
+  },
+  "protect": {
+   "t": "Sealing one packet",
+   "lay": "This turns a piece of data into an encrypted {{record|record}}, or says that no such record may be sent. It refuses in five situations, among them data that is too long and a counter that has run out. One gap is recorded in the model: the sender notices when the counter is exhausted, but does not change keys at the earlier point the encryption method requires.",
+   "idea": null,
+   "src": "09e9d3bc91fe",
+   "by": "answers in model",
+   "_d": "de2416efbe0d",
+   "why": "It is the outgoing half of the packet layer, and its refusals are what stop the client from ever sending something a receiver must reject.",
+   "_dw": "1a4f2bc5c058"
+  },
+  "unprotect": {
+   "t": "Opening one received packet",
+   "lay": "This decrypts one incoming {{record|record}} or decides which complaint to send. It works through the possibilities in a fixed order: a header that does not parse, a record too short, an exhausted counter, a failed decryption, and finally several checks on what was inside. Two of these follow OpenSSL rather than the standard, including the point at which the length is checked.",
+   "idea": null,
+   "src": "b95507754dbd",
+   "by": "answers in model",
+   "_d": "e3b042377cf9",
+   "why": "It is the incoming half, and because a wrong answer here would let an attacker's packet through, the order of its checks is part of the model rather than an implementation detail.",
+   "_dw": "f671c5bfa2dd"
+  },
+  "pssVerify": {
+   "t": "Checking an RSA-PSS signature",
+   "lay": "This is the model's own check of an {{rsa|RSA}}-PSS {{signature|signature}}: undo the arithmetic with the public key, then confirm the result has the expected shape for the message. It departs from the standard in one marked way, accepting a signature shorter than the key, and this departure together with the permissive keys above is exactly what the security result has to live with.",
+   "idea": null,
+   "src": "09d7d81400f9",
+   "by": "answers in model",
+   "_d": "33ae0eea4c40",
+   "why": "It is the step that decides whether a server's {{rsa|RSA}} {{signature|signature}} is genuine, and it is the one piece of the model that the security result is actually about.",
+   "_dw": "654aad75d3a8"
+  },
+  "scheme": {
+   "t": "The scheme being studied",
+   "lay": "The scheme pairs the standard's way of signing with the model's own way of checking. Fixing the signer and leaving the checker adjustable is what makes the result a statement about OpenSSL rather than about the textbook scheme.",
+   "idea": null,
+   "src": "83d7d2ca4d40",
+   "by": "answers in model",
+   "_d": "fdf5e3bf84aa",
+   "why": "It assembles the standard's signer with the model's own checker, which is what makes the security result a statement about OpenSSL rather than about the textbook scheme.",
+   "_dw": "da50b57f0406"
+  },
+  "State": {
+   "t": "What is remembered between requests",
+   "lay": "This is everything the client carries from one request to the next: the settings, its sources of randomness, how far the {{handshake|handshake}} has got, the buffers in each direction, the keys in use, what has been received, the history of {{alert|alerts}}, and the report so far. Because the handshake's progress is just an entry in this record, the client can be paused whenever it needs more input and picked up again at the next request.",
+   "idea": null,
+   "src": "2c0f3109e67c",
+   "by": "answers in model",
+   "_d": "4454aef71749",
+   "why": "It holds everything the client remembers between requests, which is what allows a single long conversation to be carried out across many separate calls.",
+   "_dw": "93d44d521d66"
+  },
+  "validatePath": {
+   "t": "Checking a chain of certificates",
+   "lay": "This runs the checks on a chain in three stages and stops at the first failure: what each certificate is allowed to be used for, then the {{signature|signatures}} and expiry dates, then limits on the names and resources it may cover. Because it stops early, the reason reported is the first problem in that order, not necessarily the worst one.",
+   "idea": null,
+   "src": "9daaaec32057",
+   "by": "answers in model",
+   "_d": "c54e1a083ab5",
+   "why": "It is the general machinery for checking a chain up to a trusted authority, and the order of its stages determines which problem gets reported.",
+   "_dw": "071ba38d9f64"
+  },
+  "verifyData": {
+   "t": "The closing check",
+   "lay": "Each side ends the opening conversation by sending a short value computed from the conversation's {{hash|fingerprint}} and a key derived for the purpose. Matching it proves both sides saw the same conversation and hold the same keys.",
+   "idea": null,
+   "src": "20f3bf5f34b8",
+   "by": "answers in model",
+   "_d": "d97cb75beaaa",
+   "why": "It is what lets each side confirm that the other saw the same conversation, which is what rules out an attacker having altered the exchange in the middle.",
+   "_dw": "788c6d80e0ba"
+  },
+  "pss_security": {
+   "t": "Forging would mean breaking RSA",
+   "lay": "The result says that with an {{random_oracle|idealised hash}}, anyone who could forge a signature could be turned, by a small and cheap {{reduction|converter}} that runs them once, into someone who breaks {{rsa|RSA}} itself with almost the same chance of success, and it pins the converter's size and running cost down to concrete numbers. Three limits belong with it, all stated by the project: it rules out a signature on a message never signed but not a second signature on one already signed; the machine's price list was chosen by the authors and not shown to match real hardware; and the numbers are not claimed to be the best possible.",
+   "idea": "The repository says the argument follows the idea of a published paper by Jonsson, while noting that its own statement and constants differ. The proof itself sits in a directory the project marks as outside the small set of files it asks reviewers to audit, and it is not retold in these pages.",
+   "src": "0080f5cdb41d",
+   "by": "answers in model",
+   "_d": "b739b785ebed",
+   "why": "It is the one place where the repository proves a security property rather than describing behaviour, and it shows that the model's permissive signature check is nevertheless sound.",
+   "_dw": "ab51bd24ba93"
+  },
+  "setup": {
+   "t": "Opening a connection",
+   "lay": "Given the settings, this produces the starting state: it asks the host for the time, starts the sources of randomness, and leaves everything else empty.",
+   "idea": null,
+   "src": "34640db0367b",
+   "by": "answers in model",
+   "_d": "8095e1eabf68",
+   "why": "It is one of the two pieces the model is made of: without it there is no starting point for a connection.",
+   "_dw": "3038d6246e4f"
+  },
+  "errorCode": {
+   "t": "Explaining the last answer",
+   "lay": "When an application asks what the previous answer meant, this decides the reply by running through the possibilities in a fixed order: success, a recorded error, waiting for more input, a clean close, or anything else. One case follows OpenSSL rather than the written standard: if an {{alert|alert}} has already been ignored, a later clean close is reported as though the connection had been cut off.",
+   "idea": null,
+   "src": "ae5fbea87f97",
+   "by": "answers in model",
+   "_d": "11efc0227dd5",
+   "why": "Applications decide what to do next from this answer, so getting it right matters as much as the connection itself; it is also where one of OpenSSL's departures from the standard becomes visible to a program.",
+   "_dw": "17341f45083a"
+  },
+  "receiveRecords": {
+   "t": "Reading until there is enough",
+   "lay": "This takes in whole {{record|records}} from the input until whatever is being waited for has arrived, the server has closed, or more input is needed. It can never spin forever, because it is allowed at most one more round than there are bytes waiting and each round consumes a record.",
+   "idea": null,
+   "src": "bf51450c5dae",
+   "by": "answers in model",
+   "_d": "b505f493106b",
+   "why": "It gathers enough whole {{record|packets}} for the conversation to go on, and its bound on the number of rounds is what makes clear it cannot spin forever.",
+   "_dw": "3be3ed2d6c70"
+  },
+  "keyShare": {
+   "t": "Offering a key to agree on",
+   "lay": "To agree on a secret the client generates a key pair and sends the public half in its first message. For the modern option it generates two at once, one classical and one {{ml_kem|post-quantum}}, and sends both. In two situations that cannot actually arise the model deliberately says the program never finishes, which means the promise of correctness covers nothing there.",
+   "idea": null,
+   "src": "9350ca907d54",
+   "by": "answers in model",
+   "_d": "1b505a4ac27b",
+   "why": "It produces the key the client offers for agreeing on a secret, which is the first step towards every key used later in the connection.",
+   "_dw": "0e7626f44aa4"
+  },
+  "verifyServerCertificate": {
+   "t": "Accepting the server's certificate",
+   "lay": "Given the server's {{certificate|certificate}} and the current time, this builds a chain from that certificate up to an authority the settings trust, checks the chain and the site name, and hands back the server's {{public_key|public key}}. Two of its choices follow OpenSSL rather than the standards: an IP address given as the site name is matched as though it were a name, and a certificate carrying the wrong kind of key is turned away with a complaint the standard does not call for.",
+   "idea": null,
+   "src": "41f3dd5275cb",
+   "by": "answers in model",
+   "_d": "e744587d1660",
+   "why": "Without this the client would have no reason to believe it is talking to the right server, so it is the step that makes the whole connection meaningful rather than merely private.",
+   "_dw": "fcb001abcfc8"
+  },
+  "verifyServerSignature": {
+   "t": "Checking the server's signature",
+   "lay": "The server signs the conversation so far to prove it holds the private half of the key in its {{certificate|certificate}}. This checks that {{signature|signature}}, after first checking that the method used is permitted, fits the key, and was one the client offered. Checking the method before reading the signature, and the particular complaint sent when the method was never offered, are both OpenSSL's choices where the standard says nothing.",
+   "idea": null,
+   "src": "f737f3812598",
+   "by": "answers in model",
+   "_d": "405e45095378",
+   "why": "It is what ties the certified key to this particular conversation, proving the server holds the private half rather than merely presenting somebody's {{certificate|certificate}}.",
+   "_dw": "508baab1278a"
+  },
+  "continueHandshake": {
+   "t": "Advancing by one request",
+   "lay": "When an application asks the client to continue, this either starts reading the next message or, if one is already half-read, finishes that one first. Finishing what is in progress before starting anything new is the whole point of the two cases.",
+   "idea": null,
+   "src": "e8bca8ae7ecd",
+   "by": "answers in model",
+   "_d": "fb41c777034b",
+   "why": "It is what an application's request to continue actually does, and it ensures a message already half-read is finished before another is begun.",
+   "_dw": "9733ced32e92"
+  },
+  "Call": {
+   "t": "What an application can ask for",
+   "lay": "This lists every request an application may make of the library: hand it bytes from the network, take bytes to send, start or continue the {{handshake|handshake}}, read or write data, close the connection, or ask what the last answer meant. The library is described exactly as an application sees it, so moving bytes to and from the network is the application's job, not the client's.",
+   "idea": null,
+   "src": "428c7f2b5361",
+   "by": "answers in model",
+   "_d": "d520943e9e31",
+   "why": "It fixes the interface at which the whole model speaks: the model describes the library exactly as an application sees it.",
+   "_dw": "fd0b09863506"
+  },
+  "TlsImplementation": {
+   "t": "The pattern applied to this client",
+   "lay": "This is the general notion of a program, filled in with this client's own settings, requests, answers and reports. It adds nothing new; it just names the one case the rest of the work is about.",
+   "idea": null,
+   "src": "0c7dfeb36ec2",
+   "by": "answers in model",
+   "_d": "765e58a55390",
+   "why": "It pins the general notion of a program down to this client's own requests and answers, so that the model and any rival can be compared at all.",
+   "_dw": "831f0e58fbd3"
+  },
+  "step": {
+   "t": "Doing one request",
+   "lay": "Given the current state and one request, this produces the next state and the answer. It asks the host for the time first, so each request is carried out at the moment it is made, which is why whether a {{certificate|certificate}} has expired depends on when the application calls rather than on when the connection opened.",
+   "idea": null,
+   "src": "0d0b5f49f1ed",
+   "by": "answers in model",
+   "_d": "e0dd1f031af6",
+   "why": "It is the other piece, and it is where every request is actually carried out, so the entire observable behaviour of the client passes through it.",
+   "_dw": "10336c0f922f"
+  },
+  "spec": {
+   "t": "The official model of the client",
+   "lay": "This is what the repository exists to provide: a description, written out in {{lean|Lean}}, of how OpenSSL's {{tls|TLS}} 1.3 client answers each request an application makes. It is built from just two pieces, how the connection starts and what one request does, and everything else in these pages is reached from one of them.",
+   "idea": null,
+   "src": "56c67f85baf6",
+   "by": "answers in model",
+   "_d": "5745d9402463",
+   "why": "Everything else on these pages is reached from this one description, and it is the yardstick any program has to match. Without it, \"correct client\" would have no meaning to argue about.",
+   "_dw": "84078a945e5a"
+  },
+  "TlsVerifiedImplementation": {
+   "t": "Correctness for this client",
+   "lay": "This spells out what it would take for any program to be a correct {{tls|TLS}} 1.3 client: it must match the official model's answers and reports wherever that model finishes. A proof about OpenSSL's own compiled code would be exactly a thing of this kind.",
+   "idea": null,
+   "src": "7f266be91089",
+   "by": "answers in model",
+   "_d": "7b38a217580a",
+   "why": "It is the exact target any real implementation would have to hit, so it is the statement a proof about OpenSSL's own code would have to establish.",
+   "_dw": "26617a830b7e"
+  },
+  "verified": {
+   "t": "The model, checked against itself",
+   "lay": "This takes the official model and offers it as a program that meets the correctness requirement. It does so by naming the model as the program, which makes the requirement say that the model agrees with the model, so nothing needs to be shown and nothing is. The useful part is practical: it can be compiled and run, which is what the repository's example HTTPS client does. It says nothing about any program other than the model itself.",
+   "idea": null,
+   "src": "e62da88252cd",
+   "by": "answers in model",
+   "_d": "b0b221f7c405",
+   "why": "It supplies the repository's runnable reference client by compiling the model, which the example HTTPS program uses. It also shows, by being the only thing of its kind here, what the correctness requirement looks like when it is met trivially.",
+   "_dw": "ebaad41907c0"
+  }
+ },
+ "glossary": {
+  "assumptions": {
+   "name": "assumptions",
+   "d": "A written statement of which situations a particular promise covers. It is what lets a proof say honestly that it holds for some runs and not for all of them.",
+   "by": "answers in model",
+   "_d": "bf34c8b09488"
+  },
+  "dns_name": {
+   "name": "site name",
+   "d": "The name of the server being visited, such as example.com. The client sends it and requires the server's certificate to present a matching name.",
+   "by": "answers in model",
+   "_d": "dacaffee9d0f"
+  },
+  "handshake": {
+   "name": "handshake",
+   "d": "The opening conversation of a connection: the two sides agree on algorithms, agree on keys, and the client checks who the server is, before any ordinary data is sent.",
+   "by": "answers in model",
+   "_d": "c673114f6e62"
+  },
+  "alert": {
+   "name": "alert",
+   "d": "A short message a TLS party sends to say something is wrong, or that it is closing the connection. Which alert is sent, and whether it is encrypted, is part of what this model pins down.",
+   "by": "answers in model",
+   "_d": "40940cd73163"
+  },
+  "record": {
+   "name": "record (packet)",
+   "d": "The unit in which TLS sends data: a small header followed by encrypted contents. A connection is a stream of these in each direction.",
+   "by": "answers in model",
+   "_d": "e6799b6c1c59"
+  },
+  "hash": {
+   "name": "fingerprint (hash)",
+   "d": "A function turning any amount of data into a short value of fixed length, such that finding two inputs with the same value is infeasible. Used to commit to a conversation without repeating it.",
+   "by": "answers in model",
+   "_d": "83aa8f3ed99b"
+  },
+  "aes": {
+   "name": "AES",
+   "d": "The standard block cipher: it scrambles 16 bytes at a time under a key. Nearly all encrypted web traffic rests on it.",
+   "by": "answers in model",
+   "_d": "90d638862ce2"
+  },
+  "ml_kem": {
+   "name": "ML-KEM (post-quantum)",
+   "d": "A recently standardised method for agreeing on a secret that is designed to resist a quantum computer. This client offers it alongside a classical method, sending both, so the result is as strong as whichever survives.",
+   "by": "answers in model",
+   "_d": "bddff87bb448"
+  },
+  "reduction": {
+   "name": "converter (reduction)",
+   "d": "A wrapper that turns an attacker against one thing into an attacker against another. It is how a security claim is argued: if breaking this were possible, breaking that would be too.",
+   "by": "answers in model",
+   "_d": "b00710008c87"
+  },
+  "rsa": {
+   "name": "RSA",
+   "d": "The oldest widely used public-key method, resting on the difficulty of undoing a particular arithmetic operation without knowing the factors of a large number.",
+   "by": "answers in model",
+   "_d": "13c6993875cb"
+  },
+  "random_oracle": {
+   "name": "idealised hash setting",
+   "d": "A standard way of reasoning about security in which the hash is replaced by something that answers every new question with a fresh random value. Results proved this way are strong evidence but not statements about any real hash function.",
+   "by": "answers in model",
+   "_d": "9bda978a3810"
+  },
+  "signature": {
+   "name": "signature",
+   "d": "A value only the holder of a private key could have produced for a given message, and that anyone holding the public key can check. It is how a server proves its identity.",
+   "by": "answers in model",
+   "_d": "65f50e809f45"
+  },
+  "cipher_suite": {
+   "name": "cipher suite",
+   "d": "The particular set of algorithms a connection agrees to use: one encryption method and one hash, with the key sizes that go with them.",
+   "by": "answers in model",
+   "_d": "c02f9479dcec"
+  },
+  "certificate": {
+   "name": "certificate",
+   "d": "A document presenting a public key together with the name it belongs to, signed by an authority. A client accepts one by following a chain of such signatures up to an authority it already trusts.",
+   "by": "answers in model",
+   "_d": "b38c7d61ed55"
+  },
+  "public_key": {
+   "name": "public key",
+   "d": "The half of a key pair that can be published. Anyone can use it to check a signature or to encrypt, but only the holder of the matching private half can sign or decrypt.",
+   "by": "answers in model",
+   "_d": "8a3191c343e1"
+  },
+  "lean": {
+   "name": "Lean",
+   "d": "A language in which mathematics and claims about programs are written so precisely that a computer checks every step of the argument. A proof it accepts has no gaps, though it can still be a proof of the wrong thing.",
+   "by": "answers in model",
+   "_d": "e59fdba73bab"
+  },
+  "tls": {
+   "name": "TLS",
+   "d": "The protocol behind the padlock in a browser. Version 1.3 is the current one: it agrees on keys with the server, checks who the server is, and then encrypts everything sent in either direction.",
+   "by": "answers in model",
+   "_d": "7b970a53fd1e"
+  }
+ },
+ "terms": {
+  "assumptions": "assumptions",
+  "dns_name": "site name",
+  "handshake": "handshake",
+  "alert": "alert",
+  "record": "record",
+  "hash": "hash",
+  "aes": "AES",
+  "ml_kem": "ML-KEM",
+  "reduction": "converter",
+  "rsa": "RSA",
+  "random_oracle": "idealised hash setting",
+  "signature": "signature",
+  "cipher_suite": "cipher suite",
+  "certificate": "certificate",
+  "public_key": "public key",
+  "lean": "Lean",
+  "tls": "TLS"
+ },
+ "chapters": [
+  {
+   "id": "what-this-repository-contains-and-what-i",
+   "title": "What this repository contains, and what it does not",
+   "intro": "",
+   "nodes": [
+    "verified",
+    "TlsVerifiedImplementation",
+    "spec",
+    "TlsImplementation"
+   ],
+   "source": "What this repository contains, and what it does not"
+  },
+  {
+   "id": "what-it-means-for-a-client-to-be-correct",
+   "title": "What it means for a client to be correct",
+   "intro": "",
+   "nodes": [
+    "Partial",
+    "VerifiedImplementation",
+    "Implementation",
+    "Assumptions"
+   ],
+   "source": "What it means for a client to be correct"
+  },
+  {
+   "id": "what-an-application-sees-when-it-calls-t",
+   "title": "What an application sees when it calls the library",
+   "intro": "",
+   "nodes": [
+    "Event",
+    "Config",
+    "State",
+    "step",
+    "setup",
+    "Call",
+    "Result",
+    "errorCode"
+   ],
+   "source": "What an application sees when it calls the library"
+  },
+  {
+   "id": "the-handshake-from-clienthello-to-applic",
+   "title": "The handshake, from ClientHello to application traffic",
+   "intro": "",
+   "nodes": [
+    "resume",
+    "keyShare",
+    "handshake",
+    "continueHandshake",
+    "receiveRecords"
+   ],
+   "source": "The handshake, from ClientHello to application traffic"
+  },
+  {
+   "id": "deciding-whose-certificate-to-accept",
+   "title": "Deciding whose certificate to accept",
+   "intro": "",
+   "nodes": [
+    "verifyServerCertificate",
+    "verifyServerSignature",
+    "validatePath",
+    "clientChecks"
+   ],
+   "source": "Deciding whose certificate to accept"
+  },
+  {
+   "id": "from-the-transcript-to-the-record-keys",
+   "title": "From the transcript to the record keys",
+   "intro": "",
+   "nodes": [
+    "verifyData",
+    "protect",
+    "transcriptHash",
+    "expandLabel",
+    "Suite",
+    "perRecordNonce",
+    "unprotect"
+   ],
+   "source": "From the transcript to the record keys"
+  },
+  {
+   "id": "the-cryptographic-schemes-the-client-use",
+   "title": "The cryptographic schemes the client uses",
+   "intro": "",
+   "nodes": [
+    "clientKeyGen",
+    "HashFunction",
+    "bits",
+    "pssVerify",
+    "publicKeyOk",
+    "aes",
+    "KeyGen_internal"
+   ],
+   "source": "The cryptographic schemes the client uses"
+  },
+  {
+   "id": "a-security-proof-for-the-rsa-pss-verifie",
+   "title": "A security proof for the RSA-PSS verifier",
+   "intro": "",
+   "nodes": [
+    "pss_security",
+    "Prog",
+    "PublicKey",
+    "RsaKey",
+    "Verifier",
+    "fixedHashOracle",
+    "runtime",
+    "scheme",
+    "pssSign"
+   ],
+   "source": "A security proof for the RSA-PSS verifier"
+  }
+ ],
+ "_dch": "a9f529da6776",
+ "meta": {
+  "model": "answers in model",
+  "audience": "a curious reader who knows what a web browser and a password are, and no cryptography",
+  "language": "English"
+ },
+ "story": {
+  "intro": "This project writes down, in the proof language {{lean|Lean}}, exactly what OpenSSL's {{tls|TLS}} 1.3 client is supposed to do when a program asks it to open a secure connection, and states precisely what it would mean for a piece of software to get that right. It also proves one genuine security result about a small part of it. What makes it interesting is as much what it leaves out as what it contains: the model is here, and the proof that OpenSSL's own code matches the model is not.",
+  "steps": [
+   [
+    "The question",
+    "Almost every padlock in a web browser is produced by the same few pieces of software, and OpenSSL is the most widely used of them. Testing such software shows that it works in the situations somebody thought to try. The ambition here is different: to state what correct behaviour <em>is</em>, so precisely that a machine can check a claim about it."
+   ],
+   [
+    "Writing down what “correct” means",
+    "You cannot prove a program correct until you have said what correct means, and saying so is most of the work. The project writes a second, careful description of the client in {{lean|Lean}}, a language in which a computer checks every step of an argument. That description is the yardstick; it is not OpenSSL's code, and it is deliberately much shorter and easier to read."
+   ],
+   [
+    "The promise, stated carefully",
+    "A program counts as correct here when, for every sequence of requests on which the yardstick finishes, the program also finishes and returns exactly the same answers, in the same order, along with the same record of which of the server's messages it accepted. The direction matters: where the yardstick itself never finishes, nothing whatever is promised. That is why this is called a <em>partial</em> notion of correctness."
+   ],
+   [
+    "What the client actually does",
+    "The yardstick then spells out the client in full: the opening conversation from the first hello to the moment ordinary data can flow; the decision about whose {{certificate|certificate}} to trust; the way a short {{hash|fingerprint}} of the conversation is turned into keys; and the sealing and opening of each {{record|packet}}. It is written so the client can be paused whenever it needs more data from the network and resumed at the next request, which is how the real library behaves."
+   ],
+   [
+    "Where the model follows OpenSSL, not the rulebook",
+    "A model of a real program is not the same as a model of the standard, and the difference shows up more than a dozen times. An IP address used as a site name is matched as though it were a name. A clean shutdown can be reported to the application as though the connection had been cut. In OpenSSL's default mode the client switches to its own encryption keys so late that a complaint about the server's reply goes out unencrypted. Each of these is written into the source as a deliberate departure, which is arguably the most useful thing the model offers a reader: a list of the places where reading the standard would mislead you."
+   ],
+   [
+    "One real security proof",
+    "Separately, the project proves something that is not about agreement with a yardstick at all. It shows that the model's own check of an {{rsa|RSA}} signature belongs to a scheme nobody can forge, provided RSA itself cannot be broken: anyone able to forge a signature could be turned into someone able to break RSA, at a cost the theorem pins down to concrete numbers. This matters because the check as written accepts some keys and signatures the standard does not, so the textbook security argument would not have applied to it."
+   ],
+   [
+    "Where Lean actually stands",
+    "Every one of the 48 statements on these pages is formalised in {{lean|Lean}}, and the machine has checked each of them; there are no gaps, no assumed steps and no escape hatches in the parts shown here. But the count cannot tell you what those statements are about, and three limits matter more than the number. First, the only program in this repository carrying the correctness stamp is the yardstick itself, offered as its own implementation, so the requirement reduces to the yardstick agreeing with the yardstick and is discharged without doing any work. The proof that OpenSSL's own compiled code matches the yardstick, the roughly 11 million lines of Lean described in the December 2026 announcement, is not in this repository, and the release says nothing about publishing it. Second, what is stated covers one fixed configuration of the client and says nothing about runs that never finish. Third, the signature result rules out forging a signature on a message never signed, but not a second signature on one already signed, and its cost accounting rests on a price list the authors chose and did not show to match real hardware; the project says so itself, and says that AI agents wrote that proof. Nobody has independently reviewed either the Lean or these pages."
+   ]
+  ],
+  "by": "answers in model",
+  "_d": "3dacf0acf620",
+  "_dp": "d971cbe5d4f3",
+  "_dn": "7e4f6e6c5a57",
+  "figures": [
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Testing covers scattered cases while a single statement covers every run.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"16\" y=\"26\" font-size=\"12\" fill=\"ink\">Testing</text>\n<rect x=\"16\" y=\"36\" width=\"118\" height=\"104\" fill=\"none\" stroke=\"mute\"/>\n<circle cx=\"38\" cy=\"62\" r=\"3\" fill=\"teal\"/><circle cx=\"58\" cy=\"78\" r=\"3\" fill=\"teal\"/>\n<circle cx=\"34\" cy=\"96\" r=\"3\" fill=\"teal\"/><circle cx=\"66\" cy=\"54\" r=\"3\" fill=\"teal\"/>\n<circle cx=\"52\" cy=\"112\" r=\"3\" fill=\"teal\"/><circle cx=\"80\" cy=\"92\" r=\"3\" fill=\"teal\"/>\n<circle cx=\"30\" cy=\"124\" r=\"3\" fill=\"teal\"/><circle cx=\"72\" cy=\"120\" r=\"3\" fill=\"teal\"/>\n<text x=\"24\" y=\"156\" font-size=\"11\" fill=\"mute\">cases tried</text>\n<line x1=\"144\" y1=\"88\" x2=\"180\" y2=\"88\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"196\" y=\"26\" font-size=\"12\" fill=\"ink\">One statement</text>\n<rect x=\"196\" y=\"36\" width=\"108\" height=\"104\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"214\" y=\"92\" font-size=\"12\" fill=\"ink\">every run</text>\n<text x=\"206\" y=\"156\" font-size=\"11\" fill=\"mute\">machine-checked</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"OpenSSL's large body of code beside a much shorter Lean description, with the question whether they agree.\">\n<text x=\"16\" y=\"24\" font-size=\"12\" fill=\"ink\">OpenSSL code</text>\n<rect x=\"16\" y=\"34\" width=\"104\" height=\"112\" fill=\"soft\" stroke=\"mute\"/>\n<line x1=\"28\" y1=\"50\" x2=\"108\" y2=\"50\" stroke=\"mute\"/><line x1=\"28\" y1=\"62\" x2=\"108\" y2=\"62\" stroke=\"mute\"/>\n<line x1=\"28\" y1=\"74\" x2=\"100\" y2=\"74\" stroke=\"mute\"/><line x1=\"28\" y1=\"86\" x2=\"108\" y2=\"86\" stroke=\"mute\"/>\n<line x1=\"28\" y1=\"98\" x2=\"94\" y2=\"98\" stroke=\"mute\"/><line x1=\"28\" y1=\"110\" x2=\"108\" y2=\"110\" stroke=\"mute\"/>\n<line x1=\"28\" y1=\"122\" x2=\"102\" y2=\"122\" stroke=\"mute\"/><line x1=\"28\" y1=\"134\" x2=\"88\" y2=\"134\" stroke=\"mute\"/>\n<text x=\"200\" y=\"24\" font-size=\"12\" fill=\"ink\">Lean yardstick</text>\n<rect x=\"200\" y=\"34\" width=\"104\" height=\"52\" fill=\"soft\" stroke=\"teal\"/>\n<line x1=\"212\" y1=\"50\" x2=\"292\" y2=\"50\" stroke=\"teal\"/><line x1=\"212\" y1=\"62\" x2=\"276\" y2=\"62\" stroke=\"teal\"/>\n<line x1=\"212\" y1=\"74\" x2=\"286\" y2=\"74\" stroke=\"teal\"/>\n<text x=\"206\" y=\"104\" font-size=\"11\" fill=\"mute\">short, readable</text>\n<text x=\"146\" y=\"92\" font-size=\"15\" fill=\"acc\">=?</text>\n<text x=\"128\" y=\"168\" font-size=\"11\" fill=\"acc\">this question is the job</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"When the yardstick finishes the program must match it; when the yardstick never finishes nothing is promised.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"14\" y=\"24\" font-size=\"12\" fill=\"ink\">Yardstick finishes</text>\n<rect x=\"14\" y=\"34\" width=\"84\" height=\"36\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"28\" y=\"57\" font-size=\"11\" fill=\"ink\">answers A</text>\n<line x1=\"102\" y1=\"52\" x2=\"140\" y2=\"52\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"146\" y=\"34\" width=\"124\" height=\"36\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"158\" y=\"57\" font-size=\"11\" fill=\"ink\">program gives A</text>\n<text x=\"14\" y=\"112\" font-size=\"12\" fill=\"ink\">Yardstick never ends</text>\n<rect x=\"14\" y=\"122\" width=\"84\" height=\"36\" fill=\"none\" stroke=\"mute\"/>\n<text x=\"38\" y=\"145\" font-size=\"11\" fill=\"mute\">loops</text>\n<line x1=\"102\" y1=\"140\" x2=\"140\" y2=\"140\" stroke=\"mute\"/>\n<rect x=\"146\" y=\"122\" width=\"124\" height=\"36\" fill=\"none\" stroke=\"mute\"/>\n<text x=\"158\" y=\"145\" font-size=\"11\" fill=\"mute\">nothing promised</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The handshake in order: hello, server reply, certificate, signature, finished, then encrypted data.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"16\" y=\"24\" font-size=\"12\" fill=\"ink\">client</text>\n<text x=\"268\" y=\"24\" font-size=\"12\" fill=\"ink\">server</text>\n<line x1=\"40\" y1=\"32\" x2=\"40\" y2=\"166\" stroke=\"mute\"/>\n<line x1=\"280\" y1=\"32\" x2=\"280\" y2=\"166\" stroke=\"mute\"/>\n<line x1=\"44\" y1=\"48\" x2=\"274\" y2=\"48\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<text x=\"92\" y=\"44\" font-size=\"11\" fill=\"ink\">hello + key offer</text>\n<line x1=\"276\" y1=\"74\" x2=\"46\" y2=\"74\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<text x=\"106\" y=\"70\" font-size=\"11\" fill=\"ink\">hello + key</text>\n<line x1=\"276\" y1=\"98\" x2=\"46\" y2=\"98\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<text x=\"92\" y=\"94\" font-size=\"11\" fill=\"ink\">certificate, signature</text>\n<line x1=\"276\" y1=\"122\" x2=\"46\" y2=\"122\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<text x=\"124\" y=\"118\" font-size=\"11\" fill=\"ink\">finished</text>\n<line x1=\"44\" y1=\"146\" x2=\"274\" y2=\"146\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"96\" y=\"142\" font-size=\"11\" fill=\"acc\">finished, then data</text>\n<text x=\"56\" y=\"166\" font-size=\"11\" fill=\"mute\">keys installed here</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"At several points the model follows OpenSSL's behaviour rather than the written standard.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"24\" font-size=\"12\" fill=\"ink\">Standard says</text>\n<text x=\"186\" y=\"24\" font-size=\"12\" fill=\"ink\">OpenSSL does</text>\n<rect x=\"12\" y=\"34\" width=\"116\" height=\"30\" fill=\"none\" stroke=\"mute\"/>\n<text x=\"20\" y=\"54\" font-size=\"11\" fill=\"mute\">IP is an address</text>\n<rect x=\"186\" y=\"34\" width=\"122\" height=\"30\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"194\" y=\"54\" font-size=\"11\" fill=\"ink\">IP is a name</text>\n<line x1=\"132\" y1=\"49\" x2=\"180\" y2=\"49\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"12\" y=\"74\" width=\"116\" height=\"30\" fill=\"none\" stroke=\"mute\"/>\n<text x=\"20\" y=\"94\" font-size=\"11\" fill=\"mute\">clean close is 6</text>\n<rect x=\"186\" y=\"74\" width=\"122\" height=\"30\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"194\" y=\"94\" font-size=\"11\" fill=\"ink\">looks cut off</text>\n<line x1=\"132\" y1=\"89\" x2=\"180\" y2=\"89\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"12\" y=\"114\" width=\"116\" height=\"30\" fill=\"none\" stroke=\"mute\"/>\n<text x=\"20\" y=\"134\" font-size=\"11\" fill=\"mute\">alert encrypted</text>\n<rect x=\"186\" y=\"114\" width=\"122\" height=\"30\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"194\" y=\"134\" font-size=\"11\" fill=\"ink\">sent in clear</text>\n<line x1=\"132\" y1=\"129\" x2=\"180\" y2=\"129\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"mute\">the model records each one</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A converter turns anyone who forges a signature into someone who breaks RSA.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"34\" font-size=\"11\" fill=\"ink\">If RSA holds, no forger exists</text>\n<rect x=\"12\" y=\"62\" width=\"84\" height=\"54\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"30\" y=\"86\" font-size=\"12\" fill=\"ink\">forger</text>\n<text x=\"22\" y=\"104\" font-size=\"11\" fill=\"mute\">fakes a sig</text>\n<line x1=\"100\" y1=\"89\" x2=\"116\" y2=\"89\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"120\" y=\"56\" width=\"96\" height=\"66\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"134\" y=\"80\" font-size=\"12\" fill=\"ink\">converter</text>\n<text x=\"130\" y=\"98\" font-size=\"11\" fill=\"mute\">runs it once</text>\n<text x=\"130\" y=\"114\" font-size=\"11\" fill=\"mute\">small, cheap</text>\n<line x1=\"220\" y1=\"89\" x2=\"226\" y2=\"89\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"230\" y=\"62\" width=\"78\" height=\"54\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"240\" y=\"86\" font-size=\"11\" fill=\"ink\">breaks RSA</text>\n<text x=\"242\" y=\"104\" font-size=\"11\" fill=\"mute\">same odds</text>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"mute\">holds for an idealised hash</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The correctness requirement is met only by the model compared with itself; the proof about OpenSSL's code is absent.\">\n<text x=\"12\" y=\"24\" font-size=\"12\" fill=\"ink\">Programs that are &#8220;correct&#8221;</text>\n<rect x=\"12\" y=\"34\" width=\"296\" height=\"110\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"26\" y=\"52\" width=\"124\" height=\"54\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"36\" y=\"76\" font-size=\"12\" fill=\"ink\">model vs model</text>\n<text x=\"36\" y=\"94\" font-size=\"11\" fill=\"mute\">proof is one line</text>\n<rect x=\"170\" y=\"52\" width=\"124\" height=\"54\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\"/>\n<text x=\"178\" y=\"76\" font-size=\"11\" fill=\"acc\">OpenSSL vs model</text>\n<text x=\"194\" y=\"94\" font-size=\"11\" fill=\"acc\">not included</text>\n<text x=\"26\" y=\"130\" font-size=\"11\" fill=\"mute\">compiles and runs</text>\n<text x=\"170\" y=\"130\" font-size=\"11\" fill=\"mute\">about 11M lines</text>\n<text x=\"12\" y=\"170\" font-size=\"11\" fill=\"ink\">All 48 statements here checked by Lean</text>\n</svg>"
+  ],
+  "_dfig": "3e0a5a9ad6f1"
+ }
+}

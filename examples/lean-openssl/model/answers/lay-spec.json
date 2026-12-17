@@ -1,0 +1,9 @@
+{
+ "t": "The official model of the client",
+ "lay": "This is what the repository exists to provide: a description, written out in {{lean|Lean}}, of how OpenSSL's {{tls|TLS}} 1.3 client answers each request an application makes. It is built from just two pieces, how the connection starts and what one request does, and everything else in these pages is reached from one of them.",
+ "idea": null,
+ "terms": {
+  "lean": "Lean",
+  "tls": "TLS"
+ }
+}

@@ -1,0 +1,4 @@
+{
+ "title": "What “correct” means",
+ "intro": "Before any client can be called correct, correct has to be defined, and this chapter contains the whole of that definition in four small pieces, none of them about web traffic. The shape of the definition decides everything the repository can claim: it promises that a program matches the model wherever the model finishes, and says nothing at all about situations where the model never finishes."
+}

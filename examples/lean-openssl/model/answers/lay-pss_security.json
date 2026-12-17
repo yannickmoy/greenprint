@@ -1,0 +1,10 @@
+{
+ "t": "Forging would mean breaking RSA",
+ "lay": "The result says that with an {{random_oracle|idealised hash}}, anyone who could forge a signature could be turned, by a small and cheap {{reduction|converter}} that runs them once, into someone who breaks {{rsa|RSA}} itself with almost the same chance of success, and it pins the converter's size and running cost down to concrete numbers. Three limits belong with it, all stated by the project: it rules out a signature on a message never signed but not a second signature on one already signed; the machine's price list was chosen by the authors and not shown to match real hardware; and the numbers are not claimed to be the best possible.",
+ "idea": "The repository says the argument follows the idea of a published paper by Jonsson, while noting that its own statement and constants differ. The proof itself sits in a directory the project marks as outside the small set of files it asks reviewers to audit, and it is not retold in these pages.",
+ "terms": {
+  "random_oracle": "idealised hash setting",
+  "reduction": "converter",
+  "rsa": "RSA"
+ }
+}

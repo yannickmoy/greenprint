@@ -1,0 +1,9 @@
+{
+ "t": "The standard block cipher",
+ "lay": "{{aes|AES}} scrambles a fixed block of 16 bytes under a key, and is the engine underneath the encryption of each {{record|record}}. Only the three standard key sizes can be used here.",
+ "idea": null,
+ "terms": {
+  "aes": "AES",
+  "record": "record"
+ }
+}

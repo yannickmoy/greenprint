@@ -1,0 +1,6 @@
+{
+ "t": "What “correct” means here",
+ "lay": "A program counts as correct when, in every situation the promise covers where the <em>official model</em> finishes, the program also finishes and gives back exactly the same answers and the same report, in the same order. Two things follow: where the official model never finishes, nothing at all is promised; and a program may narrow the promise to fewer situations by saying so.",
+ "idea": null,
+ "terms": {}
+}

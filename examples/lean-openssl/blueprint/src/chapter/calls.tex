@@ -1,0 +1,73 @@
+\chapter{What an application sees when it calls the library}
+\label{chapter:calls}
+
+A specification has to be a specification of something observable, and this chapter fixes what that is. The client is described as OpenSSL presents it to an application through a memory BIO: \ref{Call} lists the entry points, one constructor each, \ref{Result} the shapes of answer they return, and \ref{Event} what the client additionally reports, namely which server messages it accepted and how it failed. \ref{Config} is the configuration fixed when the connection opens, and it carries its own well-formedness proofs, so that an unsupported group or an over-long host name cannot be expressed. \par \ref{State} is the record carried between calls, and \ref{setup} and \ref{step} are the two functions that \ref{spec} is made of; everything else in the development is reached from one of them. Because the protocol's progress is a field of that record rather than a position in a running program, the client can be suspended whenever it needs input and resumed at the next call, which is what \ref{resume} and \ref{continueHandshake} exploit. \ref{errorCode} is the classification an application sees, and it is the chapter's first example of a recorded deviation: it follows OpenSSL where OpenSSL departs from the standard, rather than quietly correcting it.
+
+\begin{definition}[A supported client configuration]
+\label{Config}
+\lean{Spec.TlsConn.Config}
+\leanok
+A $\mathrm{Config}$ is a record describing the one connection the client is set up for. Its data are the named groups it advertises for key exchange, in order of preference; those of them for which the first ClientHello carries a key share; the signature schemes it advertises, in order of preference; the trust anchors, each a certificate in DER encoding; and the server's DNS name, used both as the $\mathrm{server\_name}$ extension and as the name the server's certificate must present. Alongside these it carries five proof fields, so that a value of the type cannot be ill-formed: the group list is non-empty and contained in the supported groups; the key-share list is non-empty and a sublist of the group list, hence in the same order; the signature-scheme list is non-empty and contained in the supported schemes; every trust anchor decodes as an X.509 certificate; and the DNS name is between $1$ and $255$ bytes. The upper bound on the name is not fixed by RFC~6066~\S3 and follows OpenSSL. Because these obligations sit in the type, a claim about the client is a claim only about configurations meeting them.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[What the application can ask for]
+\label{Call}
+\lean{Spec.TlsConn.Call}
+\leanok
+\uses{Result, continueHandshake}
+$\mathrm{Call}$ lists the operations an application may perform after setup, one constructor per OpenSSL entry point: appending bytes received from the server to the input memory BIO; draining up to $n$ bytes from the output BIO; starting or resuming the handshake with whatever input is available; reading up to $n$ bytes of application data; writing application data; sending $\mathrm{close\_notify}$, where a second such call instead waits for the peer to close; and classifying the previous return value. Equality of calls is decidable. The list fixes the interface at which the specification speaks: it describes the library as an application sees it through a memory BIO, so that moving bytes to and from the network is the application's business and not the client's.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[What a call returns]
+\label{Result}
+\lean{Spec.TlsConn.Result}
+\leanok
+$\mathrm{Result}$ has three constructors, covering the shapes an OpenSSL call's answer can take: a return value alone; a return value together with the bytes the call placed in the application's buffer; and a return value together with a count of the bytes the call consumed. Equality is decidable. A run of the client is judged by the list of these values it produces, so the specification commits to the exact integer each call returns, not merely to success or failure.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[What the client reports besides results]
+\label{Event}
+\lean{Spec.TlsConn.Event}
+\leanok
+$\mathrm{Event}$ has two constructors: one recording that the client took in a particular handshake message from the server, and one recording that the connection failed, carrying the fatal alert the client sent, if it sent one. Equality is decidable. Events are the second half of what \ref{VerifiedImplementation} pins down: an implementation must reproduce not only the results of the calls but this sequence, in order, so the specification constrains which server messages the client accepted and how it failed, and not just what the application saw.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A connection between two calls]
+\label{State}
+\lean{Spec.TlsConn.State}
+\leanok
+\uses{Config, Partial, Suite, handshake, resume}
+$\mathrm{State}$ is the record the client carries from one library call to the next. Two fields have no default: the configuration \ref{Config} fixed at setup, and the random bit generators. The remainder default to empty or initial values: the stage of the protocol program, which starts at $\mathrm{start}$ and records how far the handshake has progressed; the two memory BIOs; the record layer in both directions, including the traffic keys and sequence numbers; the buffered handshake and application data; the history of alerts and shutdown; the status left by the last call, such as whether it wants more input; and the list of events observed so far, in order. The last field is what \ref{spec} hands back as its events. That the protocol's progress is a field of an ordinary record, rather than a position in a running program, is what lets the client be suspended and resumed at each call.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Executing one library call]
+\label{step}
+\lean{Spec.TlsConn.step}
+\leanok
+\uses{Call, Partial, Result, State, errorCode}
+Given the address of the primary random bit generator, a state \ref{State} and a call \ref{Call}, $\mathrm{step}$ produces the next state paired with the call's \ref{Result}, in $\mathrm{PartialComp}$. It asks the host for the current time, forms the environment from that time and the address, runs the call in that environment against the state, and returns the new state and the result. Each call is therefore executed at the host's time at the moment of the call, which is what makes certificate validity depend on when the application calls rather than on when the connection opened. This is the $\mathrm{step}$ component of \ref{spec}, and with \ref{setup} it is the whole of the client's observable behaviour.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Opening a connection]
+\label{setup}
+\lean{Spec.TlsConn.setup}
+\leanok
+\uses{Config, Partial, State}
+Given the four-byte address of the primary random bit generator and a configuration \ref{Config}, $\mathrm{setup}$ produces the initial \ref{State}, in $\mathrm{PartialComp}$. It asks the host for the current time, forms the environment from that time and the address, initialises the generators in that environment, and returns the state with the configuration and the generators set and every other field at its default. This is the $\mathrm{setup}$ component of \ref{spec}.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Classifying the last return value]
+\label{errorCode}
+\lean{Spec.TlsConn.errorCode}
+\leanok
+\uses{State}
+Given a state \ref{State} and the integer $\mathrm{ret}$ returned by the last call, $\mathrm{errorCode}$ gives OpenSSL's classification of it. The cases are taken in order: a positive $\mathrm{ret}$ gives $0$; otherwise a recorded error gives $1$; otherwise a call that wants more input with the input BIO exhausted gives $2$; otherwise, if the server's close has been received and the last ignored alert, if any, was $\mathrm{close\_notify}$, the answer is $6$; and in every remaining case it is $5$. The fourth case is a documented deviation from RFC~9846~\S6: after an alert other than $\mathrm{close\_notify}$ has been ignored, a subsequent $\mathrm{close\_notify}$ yields $5$ rather than $6$, so an orderly shutdown is reported to the application as a truncation. The specification follows OpenSSL here rather than the RFC, which is the point of a specification written against an implementation: where the two disagree, the disagreement is recorded rather than silently repaired.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

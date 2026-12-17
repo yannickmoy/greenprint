@@ -1,0 +1,3 @@
+{
+ "why": "It is the signing algorithm the result is proved about, taken from the standard rather than from OpenSSL, whose client only checks signatures."
+}

@@ -1,0 +1,8 @@
+{
+ "t": "Doing one request",
+ "lay": "Given the current state and one request, this produces the next state and the answer. It asks the host for the time first, so each request is carried out at the moment it is made, which is why whether a {{certificate|certificate}} has expired depends on when the application calls rather than on when the connection opened.",
+ "idea": null,
+ "terms": {
+  "certificate": "certificate"
+ }
+}

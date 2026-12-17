@@ -1,0 +1,18 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="The handshake in order: hello, server reply, certificate, signature, finished, then encrypted data.">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="16" y="24" font-size="12" fill="ink">client</text>
+<text x="268" y="24" font-size="12" fill="ink">server</text>
+<line x1="40" y1="32" x2="40" y2="166" stroke="mute"/>
+<line x1="280" y1="32" x2="280" y2="166" stroke="mute"/>
+<line x1="44" y1="48" x2="274" y2="48" stroke="teal" marker-end="url(#a)"/>
+<text x="92" y="44" font-size="11" fill="ink">hello + key offer</text>
+<line x1="276" y1="74" x2="46" y2="74" stroke="teal" marker-end="url(#a)"/>
+<text x="106" y="70" font-size="11" fill="ink">hello + key</text>
+<line x1="276" y1="98" x2="46" y2="98" stroke="teal" marker-end="url(#a)"/>
+<text x="92" y="94" font-size="11" fill="ink">certificate, signature</text>
+<line x1="276" y1="122" x2="46" y2="122" stroke="teal" marker-end="url(#a)"/>
+<text x="124" y="118" font-size="11" fill="ink">finished</text>
+<line x1="44" y1="146" x2="274" y2="146" stroke="acc" marker-end="url(#a)"/>
+<text x="96" y="142" font-size="11" fill="acc">finished, then data</text>
+<text x="56" y="166" font-size="11" fill="mute">keys installed here</text>
+</svg>

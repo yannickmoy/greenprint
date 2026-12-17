@@ -1,0 +1,9 @@
+{
+ "title": "A connection between two calls",
+ "statement": "$\\mathrm{State}$ is the record the client carries from one library call to the next. Two fields have no default: the configuration \\ref{Config} fixed at setup, and the random bit generators. The remainder default to empty or initial values: the stage of the protocol program, which starts at $\\mathrm{start}$ and records how far the handshake has progressed; the two memory BIOs; the record layer in both directions, including the traffic keys and sequence numbers; the buffered handshake and application data; the history of alerts and shutdown; the status left by the last call, such as whether it wants more input; and the list of events observed so far, in order. The last field is what \\ref{spec} hands back as its events. That the protocol's progress is a field of an ordinary record, rather than a position in a running program, is what lets the client be suspended and resumed at each call.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

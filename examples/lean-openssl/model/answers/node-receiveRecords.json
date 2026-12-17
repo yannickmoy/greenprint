@@ -1,0 +1,9 @@
+{
+ "title": "Reading records until a goal is met",
+ "statement": "Given a goal describing what is being waited for, $\\mathrm{receiveRecords}$ consumes whole records until that goal is met, the peer closes, or more input is needed. It loops at most one more time than there are bytes in the input BIO, which bounds the loop since each iteration consumes a record and the final attempt may find the input incomplete. Each iteration stops if the close has been received or the goal no longer wants more, and stops if no whole record can be read (\\ref{unprotect}). Otherwise it dispatches on the record: a dropped record is ignored; an alert record is handled as an alert; application data is buffered, and if the goal was for zero bytes of application data the loop ends; handshake bytes are appended, and unless the goal is merely the rest of the current message, complete messages are drained. Handling alerts and dropping compatibility $\\mathrm{change\\_cipher\\_spec}$ records in the middle of a fragmented handshake message is OpenSSL's choice where RFC~9846~\\S5.1 is silent, the standard having forbidden the server to interleave them there at all; the exception is while a post-handshake header is incomplete or held.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

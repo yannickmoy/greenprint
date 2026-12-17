@@ -1,0 +1,9 @@
+{
+ "title": "Sealing a record",
+ "statement": "Given a cipher suite \\ref{Suite}, a key, an IV of at least $8$ bytes, a sequence number, a content type, the content and an amount of padding, $\\mathrm{protect}$ returns the bytes of the record, or nothing. It returns nothing in five cases: the content type is not one that may be protected; the content is empty and the type is not application data; the content exceeds the maximum plaintext length; the content together with its padding exceeds that same maximum, the content-type byte being counted on both sides of the comparison and so cancelling; or the sequence number has reached its last value. Otherwise it seals the inner plaintext, formed from the content, the type and the padding, under the key and the nonce for that sequence number (\\ref{perRecordNonce}, \\ref{aes}). The failure cases are precisely what a sender must not send, so they are absences of a record rather than errors. One limit of the model is marked in the source: the sender checks exhaustion of the sequence number but neither updates its keys nor stops at the earlier usage bound that AES-GCM requires, which departs from RFC~9846~\\S5.5.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

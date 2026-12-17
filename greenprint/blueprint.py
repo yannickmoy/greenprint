@@ -49,12 +49,13 @@ AUTHORITY = {"author": "the authors of the proof or its formalisation", "communi
              "community-ai": "a community write-up produced with an AI assistant",
              "machine": "a machine-written text"}
 DEF_KEYWORDS = ("def", "abbrev", "structure", "class", "inductive", "instance", "opaque", "notation")
-DECL_START = re.compile(
-    r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|unsafe|partial|nonrec)\s+)*"
-    r"(theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom|example)\b")
+# Declaration modifiers, in any order. `public` and `private` are the visibility modifiers of
+# Lean's module system (`module`, `public import`), used throughout a project built that way.
+MODIFIERS = (r"(?:(?:private|protected|public|noncomputable|unsafe|partial|nonrec|scoped)\s+)*")
+KEYWORDS = r"theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom|example"
+DECL_START = re.compile(r"^(?:@\[[^\]]*\]\s*)?" + MODIFIERS + r"(" + KEYWORDS + r")\b")
 STOP = re.compile(r"^(?:@\[|/--|namespace\b|end\b|section\b|open\b|variable\b|universe\b|set_option\b|"
-                  r"#|(?:(?:private|protected|noncomputable|unsafe|partial|nonrec)\s+)*"
-                  r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom|example)\b)")
+                  r"#|" + MODIFIERS + r"(?:" + KEYWORDS + r")\b)")
 IDENT = re.compile(r"[^\s()\[\]{}⟨⟩,:;=<>|`\"@$^*+/~&%#!?·∘→←↔∀∃λ∧∨¬≠≤≥∈∉⊆⊂∑∏√∫\\]+")
 ESCAPES = re.compile(r"\b(sorry|admit|native_decide|sorryAx)\b|^\s*axiom\b", re.M)
 
@@ -490,13 +491,21 @@ LEAN STATEMENT ({x.name}, {x.keyword}), formalising the same result:
 """ for x in also)
     together = ("\nThe informal statement is formalised by these declarations together; it matches when "
                 "they say together what it says.\n" if also else "")
+    # A definition's content is its body, and the informal statement describes that body, so the
+    # checker has to see it. For a theorem the signature already carries the whole claim.
+    body = f"""
+LEAN DEFINITION BODY:
+{d.body}
+""" if d.is_definition and d.body.strip() else ""
+    asks = ("the Lean statements say" if also else
+            "the Lean definition does" if body else "the Lean statement says")
     return f"""LEAN STATEMENT ({d.name}, {d.keyword}):
 {d.statement}
-{more}{together}
+{body}{more}{together}
 INFORMAL STATEMENT IN THE BLUEPRINT:
 {statement}
 
-Does the informal statement say exactly what the Lean statement{'s say' if also else ' says'}?"""
+Does the informal statement say exactly what {asks}?"""
 
 
 CHAPTER_FORMAT = """Answer with JSON: {"intro": "one or two paragraphs (LaTeX) introducing the chapter for a mathematician: what it does, how it fits the whole proof, and where its ideas come from; refer to nodes only as \\ref{id}"}"""

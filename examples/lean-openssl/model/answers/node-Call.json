@@ -1,0 +1,9 @@
+{
+ "title": "What the application can ask for",
+ "statement": "$\\mathrm{Call}$ lists the operations an application may perform after setup, one constructor per OpenSSL entry point: appending bytes received from the server to the input memory BIO; draining up to $n$ bytes from the output BIO; starting or resuming the handshake with whatever input is available; reading up to $n$ bytes of application data; writing application data; sending $\\mathrm{close\\_notify}$, where a second such call instead waits for the peer to close; and classifying the previous return value. Equality of calls is decidable. The list fixes the interface at which the specification speaks: it describes the library as an application sees it through a memory BIO, so that moving bytes to and from the network is the application's business and not the client's.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

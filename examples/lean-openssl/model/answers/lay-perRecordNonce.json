@@ -1,0 +1,8 @@
+{
+ "t": "A fresh number for each packet",
+ "lay": "Each {{record|record}} is encrypted with a slightly different one-off number, obtained by combining a fixed value with the record's position in the stream. Nothing has to be sent for this, since both sides are counting.",
+ "idea": null,
+ "terms": {
+  "record": "record"
+ }
+}

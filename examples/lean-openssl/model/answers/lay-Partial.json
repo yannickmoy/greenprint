@@ -1,0 +1,6 @@
+{
+ "t": "Finished, or still running",
+ "lay": "Every run in this model ends in one of exactly two ways: it finishes and hands back an answer, or it never finishes at all. Treating <b>never finishes</b> as an ordinary answer, instead of a missing one, is what lets the rest of the model talk about it.",
+ "idea": null,
+ "terms": {}
+}

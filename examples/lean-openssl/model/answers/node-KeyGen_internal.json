@@ -1,0 +1,9 @@
+{
+ "title": "ML-KEM key generation",
+ "statement": "Given a parameter set and two $32$-byte seeds $d$ and $z$, $\\mathrm{KeyGen\\_internal}$ optionally returns an encapsulation key and a decapsulation key of the lengths that parameter set fixes. It runs the underlying public-key encryption key generation on $d$, and on success returns its encapsulation key together with the decapsulation key formed by concatenating the encryption decapsulation key, the encapsulation key, the hash of the encapsulation key, and $z$. The result is optional because the underlying generation is, which is why \\ref{keyShare} must handle a $\\mathrm{none}$ it cannot otherwise rule out.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

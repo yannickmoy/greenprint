@@ -1,0 +1,3 @@
+{
+ "why": "It holds everything the client remembers between requests, which is what allows a single long conversation to be carried out across many separate calls."
+}

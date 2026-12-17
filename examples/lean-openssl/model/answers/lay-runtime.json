@@ -1,0 +1,9 @@
+{
+ "t": "The idealised hash",
+ "lay": "This is the reading in which the {{hash|hash}} behaves as an idealised one: each new input gets a fresh random answer, and a repeated input gets the same answer as before. The security result is a statement about this {{random_oracle|idealised setting}}, not about any particular real hash function.",
+ "idea": null,
+ "terms": {
+  "hash": "hash",
+  "random_oracle": "idealised hash setting"
+ }
+}

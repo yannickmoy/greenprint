@@ -1,0 +1,4 @@
+{
+ "title": "The underlying algorithms",
+ "intro": "The individual algorithms sit at the bottom of the work, each described against its own standard rather than against TLS. Worth reading before the next chapter are the two RSA pieces: both accept more than the standard they implement allows, in ways the source marks, and those extra cases are exactly what the security result that follows has to tolerate."
+}

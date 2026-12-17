@@ -1,0 +1,9 @@
+{
+ "title": "Correctness for this client",
+ "statement": "For an address $\\mathrm{primaryDrbgAddress}$, $\\mathrm{Spec.TlsConn.VerifiedImplementation}$ abbreviates \\ref{VerifiedImplementation} applied to \\ref{spec} at that address. A value of this type is a program together with a proof that, on every run the proof's assumptions cover for which the specification finishes, the program finishes with the same results and the same events. A proof that OpenSSL's own compiled client is correct would be a value of exactly this type.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

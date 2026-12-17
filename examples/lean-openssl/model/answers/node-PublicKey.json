@@ -1,0 +1,9 @@
+{
+ "title": "An RSA public key",
+ "statement": "A $\\mathrm{PublicKey}$ is a pair of naturals: a modulus $n$ and an exponent $e$. Nothing is required of them at this type; which pairs the verifier accepts is settled separately by \\ref{publicKeyOk}.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

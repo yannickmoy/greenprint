@@ -1,0 +1,85 @@
+\chapter{A security proof for the RSA-PSS verifier}
+\label{chapter:rsapss}
+
+The final chapter is of a different kind from the rest. Everywhere else the repository says what the client does; here it proves something about one piece of it, namely that \ref{pssVerify} is the verifier of a secure signature scheme. \ref{RsaKey} and \ref{PublicKey} fix the keys, \ref{scheme} assembles the scheme from the RFC's signer \ref{pssSign} and the model's own verifier \ref{Verifier}, and \ref{runtime} and \ref{fixedHashOracle} are the two ways of reading such a verifier: as a participant in a random-oracle game, or as the concrete algorithm. \ref{Prog} is the machine on which the reduction is required to run, so that efficiency is an arithmetic bound rather than an assumption. \par \ref{pss_security} is the theorem. In the random-oracle model, any adversary forging a signature yields, at a cost polynomial in the key size and the number of queries, an algorithm inverting RSA with almost the same probability, and the statement pins the reduction's size and cost down to concrete constants. The project is candid about the limits, and they should be read with the result: the unforgeability is standard rather than strong, so a second signature on an already-signed message is not ruled out; the prices of the cost machine were chosen by the authors and are not shown to match real hardware; the bounds are not tight; and the project states that AI agents wrote the proof. The proof term lives in a directory the repository marks as outside its trusted surface, and this blueprint does not cover it.
+
+\begin{theorem}[RSA-PSS is unforgeable]
+\label{pss_security}
+\lean{RsaPss.pss_security}
+\leanok
+\uses{HashFunction, Prog, PublicKey, RsaKey, Verifier, bits, fixedHashOracle, pssVerify, publicKeyOk, runtime, scheme}
+There exists a verifier $\mathrm{verify}$, for every output length, satisfying three things at once.\begin{enumerate}\item \emph{It is the model's verifier.} Under any fixed hash function (\ref{fixedHashOracle}), $\mathrm{verify}$ returns on every public key, message and signature exactly what \ref{pssVerify} returns. So the theorem is about the algorithm in the OpenSSL model, with its deviations, and not about an idealised one.\item \emph{Honest signatures verify.} For every key distribution $G$ and every $L$, if every key in the support satisfies $\mathrm{publicKeyOk}$ (\ref{publicKeyOk}) and $2L + 2 \le \lceil(\mathrm{bits}(n)-1)/8\rceil$, then \ref{scheme} is perfectly complete in the random-oracle model (\ref{runtime}).\item \emph{Forging implies inverting RSA.} There exists a reduction, a program \ref{Prog} depending only on $L$ and the two query bounds, such that for every $G$ whose keys have at most $k$ bits, and every adversary making at most $qSign$ signing and $qHash$ hash queries, three bounds hold. First, the adversary's unforgeability advantage is at most the advantage of that reduction, running the adversary once, against the RSA inversion game for $G$, plus a loss term divided by $2^{8L}$; writing $\mathrm{maskBlocks}$ for the number of mask blocks and $qReal$, $qProg$ for the induced query counts, the loss is $\binom{qReal}{2} + (qHash + qSign + 2)(qProg + \mathrm{maskBlocks} + 2) + 2\,qSign\,qProg + 1$, so it is quadratic in the number of queries. Second, the program's size is at most $3500 + 2\lceil\mathrm{bits}(Q+L)/8\rceil$ where $Q = qHash + qSign$, which rules out a reduction that merely tabulates private keys. Third, on every key in the support and every $y$ below its modulus, the reduction calls the adversary at most once and its cost is at most $2^{10}(qProg + 8L + 8)T_f + 2^{12}w^3 + 2^6$ times the octets it writes, where $T_f$ is the price of one modular exponentiation and $w$ bounds the octets of its own numbers. Concretely, for $k = 2048$, $L = 32$ and $Q < 2^{128}$, the advantage is at most the RSA advantage plus $(Q+1)^2/2^{250}$, the size at most $3510$, and for public exponents below $2^{17}$ the cost at most $2^{32}(Q + 2^9) + 2^6$ times the octets written.\end{enumerate}Taken together these say: in the random-oracle model, any adversary that forges with noticeable probability yields, at a cost polynomial in the key size and the number of queries, an algorithm inverting RSA with almost the same probability. Three limits are worth stating alongside it, and the project states all three itself. The unforgeability proved is standard, not strong: it rules out a signature on a message never signed, not a second signature on a message already signed, where [Jonsson] proves the stronger form. The prices of the cost machine were chosen by the authors and are not shown to match real hardware. And the bounds are not claimed to be tight.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation); the repository's README files, including spec/README.md and security-proofs/rsa-pss/README.md (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+The proof is the term $\mathrm{Proofs.security}$, in the repository's $\mathrm{RsaPss/Proofs/}$ directory, which this blueprint does not cover: the project names a small set of trusted files to audit and ships a checker asserting that the statement above depends on nothing inside $\mathrm{Proofs/}$, so the statement can be read on its own. The repository credits the reduction's idea to [Jonsson], Theorem~9.1, while stating that its own statement and constants differ, and the concrete figures in the theorem --- the quadratic loss and the roughly $2^{8}(qHash + 2\,qSign + 8L)$ modular exponentiations the cost prices --- are consistent with a reduction of that shape. How the Lean proof actually proceeds has not been read for this blueprint and is not described here.
+\end{proof}
+
+\begin{definition}[A program of the cost machine]
+\label{Prog}
+\lean{Machine.Prog}
+\leanok
+A $\mathrm{Prog}$ is a list of handlers together with a main statement. Register $0$ is the channel through which the adversary is answered: a query to oracle $i$ writes its input into register $0$, runs the $i$-th handler, and returns whatever register $0$ then holds. The point of running the reduction on such a machine, rather than as a Lean function, is that each step has a declared price, so that ``efficient'' can be stated as an arithmetic bound rather than assumed. What the machine does not supply is a justification of those prices: that real hardware performs each step in time proportional to its price is the cost model's central assumption, and the project states that it is assumed and not proved.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation); the repository's README files, including spec/README.md and security-proofs/rsa-pss/README.md (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[An RSA public key]
+\label{PublicKey}
+\lean{RsaPss.PublicKey}
+\leanok
+A $\mathrm{PublicKey}$ is a pair of naturals: a modulus $n$ and an exponent $e$. Nothing is required of them at this type; which pairs the verifier accepts is settled separately by \ref{publicKeyOk}.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A two-prime RSA key]
+\label{RsaKey}
+\lean{RsaPss.RsaKey}
+\leanok
+An $\mathrm{RsaKey}$ is a record of three naturals $p$, $q$ and $e$ together with five proofs: that $p$ is an odd prime, that $q$ is an odd prime, that $p \ne q$, that $3 \le e < pq$, and that $e$ is coprime to $\mathrm{lcm}(p-1, q-1)$. These are the keys of RFC~8017~\S3.1 restricted to two primes, as the reduction of [Jonsson]~\S4.1 assumes. Note the contrast with \ref{publicKeyOk}: honestly generated keys satisfy $3 \le e$, while the verifier accepts smaller and even exponents, so the theorem's completeness and unforgeability halves quantify over different sets of keys.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation); the repository's README files, including spec/README.md and security-proofs/rsa-pss/README.md (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A verifier as a game participant]
+\label{Verifier}
+\lean{RsaPss.Verifier}
+\leanok
+\uses{PublicKey}
+For an output length $L$, a $\mathrm{Verifier}\ L$ takes a public key \ref{PublicKey}, a message and a signature, and returns a boolean in the oracle computation monad with access to uniform sampling and to a hash oracle of output length $L$. Phrasing verification as an oracle computation rather than a plain function is what lets the same algorithm be read in two ways: against a fixed hash function it is the concrete verifier, and against a random oracle it is a participant in the security game.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Answering with a real hash]
+\label{fixedHashOracle}
+\lean{RsaPss.fixedHashOracle}
+\leanok
+\uses{HashFunction}
+Given a hash function \ref{HashFunction}, $\mathrm{fixedHashOracle}$ is the interpretation that forwards sampling queries and answers every hash query by applying that function. It is how an oracle computation is brought back down to the concrete algorithm: running a verifier under this interpretation leaves a computation with no hash oracle left to answer.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The random-oracle model]
+\label{runtime}
+\lean{RsaPss.runtime}
+\leanok
+For an output length $L$, $\mathrm{runtime}\ L$ is the random-oracle interpretation of computations with uniform sampling and a hash oracle: each distinct input receives an independent uniform digest of $L$ bytes, and a repeated input receives the answer given before. Probabilities in the security theorem are taken with respect to this interpretation, so the theorem is a statement in the random-oracle model and not about any particular hash function.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The signature scheme]
+\label{scheme}
+\lean{RsaPss.scheme}
+\leanok
+\uses{PublicKey, RsaKey, Verifier, pssSign}
+Given an output length $L$, a distribution $G$ over two-prime keys \ref{RsaKey} and a verifier \ref{Verifier}, $\mathrm{scheme}$ is the signature algorithm whose key generation draws from $G$ and derives the public and secret key, whose signing algorithm is \ref{pssSign} regardless of the public key, and whose verification is the given verifier. Fixing the signer while leaving the verifier a parameter is what makes the theorem a statement about OpenSSL: the verifier instantiated is the model's own, and the signer is the standard one.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The PSS signer]
+\label{pssSign}
+\lean{RsaPss.pssSign}
+\leanok
+\uses{bits}
+Given a secret key and a message, $\mathrm{pssSign}$ samples a salt of $L$ bytes uniformly and produces the PSS signature of the message under that salt, obtaining digests from the hash oracle. The salt is drawn as RFC~8017~\S9.1.1 step~4 directs. This is the signer the theorem is proved about; it comes from the RFC, not from the OpenSSL model, since OpenSSL's client verifies signatures and does not produce them.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation); the repository's README files, including spec/README.md and security-proofs/rsa-pss/README.md (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

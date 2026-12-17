@@ -1,0 +1,1583 @@
+{
+ "schema": "greenprint-skeleton/1",
+ "title": "OpenSSL's TLS 1.3 client: what Lean says a correct one is",
+ "lean": {
+  "root": "../../../lean-openssl",
+  "repo_url": "https://github.com/AxiomMath/lean-openssl",
+  "commit": "a539d749c64cc7b23d894fa443c4c766e073c321"
+ },
+ "sources": [
+  {
+   "id": "docstrings",
+   "title": "the docstrings of the Lean code",
+   "author": "Axiom Math",
+   "url": "https://github.com/AxiomMath/lean-openssl",
+   "licence": "Apache-2.0",
+   "authority": "author",
+   "reuse": "quote"
+  },
+  {
+   "id": "readmes",
+   "title": "the repository's README files, including spec/README.md and security-proofs/rsa-pss/README.md",
+   "author": "Axiom Math",
+   "url": "https://github.com/AxiomMath/lean-openssl",
+   "licence": "Apache-2.0",
+   "authority": "author",
+   "reuse": "quote"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "claim",
+   "title": "What this repository contains, and what it does not",
+   "part": ""
+  },
+  {
+   "id": "obligation",
+   "title": "What it means for a client to be correct",
+   "part": "spec-framework/Implementation.lean"
+  },
+  {
+   "id": "calls",
+   "title": "What an application sees when it calls the library",
+   "part": "spec/tls/Connection.lean"
+  },
+  {
+   "id": "handshake",
+   "title": "The handshake, from ClientHello to application traffic",
+   "part": "spec/tls/Client.lean"
+  },
+  {
+   "id": "identity",
+   "title": "Deciding whose certificate to accept",
+   "part": "spec/tls/Messages/Authentication.lean"
+  },
+  {
+   "id": "secrets",
+   "title": "From the transcript to the record keys",
+   "part": "spec/tls/KeySchedule.lean"
+  },
+  {
+   "id": "crypto",
+   "title": "The cryptographic schemes the client uses",
+   "part": "spec/signature/"
+  },
+  {
+   "id": "rsapss",
+   "title": "A security proof for the RSA-PSS verifier",
+   "part": "security-proofs/rsa-pss/RsaPss.lean"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "verified",
+   "decl": "TlsReference.verified",
+   "file": "tls-app/TlsReference.lean",
+   "line": 17,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 6
+  },
+  {
+   "id": "spec",
+   "decl": "Spec.TlsConn.spec",
+   "file": "spec/Spec.lean",
+   "line": 23,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 996
+  },
+  {
+   "id": "pss_security",
+   "decl": "RsaPss.pss_security",
+   "file": "security-proofs/rsa-pss/RsaPss.lean",
+   "line": 70,
+   "chapter": "rsapss",
+   "kind": "theorem",
+   "weight": 56
+  },
+  {
+   "id": "TlsVerifiedImplementation",
+   "decl": "Spec.TlsConn.VerifiedImplementation",
+   "file": "spec/Spec.lean",
+   "line": 31,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 5
+  },
+  {
+   "id": "TlsImplementation",
+   "decl": "Spec.TlsConn.Implementation",
+   "file": "spec/Spec.lean",
+   "line": 20,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Prog",
+   "decl": "Machine.Prog",
+   "file": "security-proofs/machine/Machine.lean",
+   "line": 107,
+   "chapter": "rsapss",
+   "kind": "definition",
+   "weight": 9
+  },
+  {
+   "id": "PublicKey",
+   "decl": "RsaPss.PublicKey",
+   "file": "security-proofs/rsa-pss/RsaPss/KeyGeneration.lean",
+   "line": 13,
+   "chapter": "rsapss",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "RsaKey",
+   "decl": "RsaPss.RsaKey",
+   "file": "security-proofs/rsa-pss/RsaPss/KeyGeneration.lean",
+   "line": 23,
+   "chapter": "rsapss",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Verifier",
+   "decl": "RsaPss.Verifier",
+   "file": "security-proofs/rsa-pss/RsaPss.lean",
+   "line": 42,
+   "chapter": "rsapss",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "fixedHashOracle",
+   "decl": "RsaPss.fixedHashOracle",
+   "file": "security-proofs/rsa-pss/RsaPss.lean",
+   "line": 53,
+   "chapter": "rsapss",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "runtime",
+   "decl": "RsaPss.runtime",
+   "file": "security-proofs/rsa-pss/RsaPss.lean",
+   "line": 57,
+   "chapter": "rsapss",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "scheme",
+   "decl": "RsaPss.scheme",
+   "file": "security-proofs/rsa-pss/RsaPss.lean",
+   "line": 46,
+   "chapter": "rsapss",
+   "kind": "definition",
+   "weight": 7
+  },
+  {
+   "id": "HashFunction",
+   "decl": "Spec.HashFunction",
+   "file": "spec/base/HashFunction.lean",
+   "line": 15,
+   "chapter": "crypto",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "bits",
+   "decl": "Spec.Modarith.bits",
+   "file": "spec/base/IntegerEncoding.lean",
+   "line": 23,
+   "chapter": "crypto",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "pssVerify",
+   "decl": "Spec.RsaVerify.pssVerify",
+   "file": "spec/signature/rsaverify/RsaVerify.lean",
+   "line": 192,
+   "chapter": "crypto",
+   "kind": "definition",
+   "weight": 3
+  },
+  {
+   "id": "publicKeyOk",
+   "decl": "Spec.RsaVerify.publicKeyOk",
+   "file": "spec/signature/rsaverify/RsaVerify.lean",
+   "line": 51,
+   "chapter": "crypto",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Implementation",
+   "decl": "Spec.Implementation",
+   "file": "spec-framework/Implementation.lean",
+   "line": 20,
+   "chapter": "obligation",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "VerifiedImplementation",
+   "decl": "Spec.VerifiedImplementation",
+   "file": "spec-framework/Implementation.lean",
+   "line": 64,
+   "chapter": "obligation",
+   "kind": "definition",
+   "weight": 4
+  },
+  {
+   "id": "Partial",
+   "decl": "Spec.Partial",
+   "file": "spec-framework/Partial.lean",
+   "line": 14,
+   "chapter": "obligation",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Assumptions",
+   "decl": "Spec.Assumptions",
+   "file": "spec-framework/Assumptions.lean",
+   "line": 16,
+   "chapter": "obligation",
+   "kind": "definition",
+   "weight": 3
+  },
+  {
+   "id": "Config",
+   "decl": "Spec.TlsConn.Config",
+   "file": "spec/tls/Config.lean",
+   "line": 34,
+   "chapter": "calls",
+   "kind": "definition",
+   "weight": 3
+  },
+  {
+   "id": "Call",
+   "decl": "Spec.TlsConn.Call",
+   "file": "spec/tls/Calls.lean",
+   "line": 12,
+   "chapter": "calls",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Result",
+   "decl": "Spec.TlsConn.Result",
+   "file": "spec/tls/Calls.lean",
+   "line": 30,
+   "chapter": "calls",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Event",
+   "decl": "Spec.TlsConn.Event",
+   "file": "spec/tls/Events.lean",
+   "line": 75,
+   "chapter": "calls",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "State",
+   "decl": "Spec.TlsConn.State",
+   "file": "spec/tls/Connection/State.lean",
+   "line": 117,
+   "chapter": "calls",
+   "kind": "definition",
+   "weight": 8
+  },
+  {
+   "id": "step",
+   "decl": "Spec.TlsConn.step",
+   "file": "spec/tls/Connection.lean",
+   "line": 100,
+   "chapter": "calls",
+   "kind": "definition",
+   "weight": 4
+  },
+  {
+   "id": "setup",
+   "decl": "Spec.TlsConn.setup",
+   "file": "spec/tls/Connection.lean",
+   "line": 107,
+   "chapter": "calls",
+   "kind": "definition",
+   "weight": 7
+  },
+  {
+   "id": "errorCode",
+   "decl": "Spec.TlsConn.errorCode",
+   "file": "spec/tls/Connection.lean",
+   "line": 80,
+   "chapter": "calls",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "handshake",
+   "decl": "Spec.TlsConn.handshake",
+   "file": "spec/tls/Client.lean",
+   "line": 25,
+   "chapter": "handshake",
+   "kind": "definition",
+   "weight": 650
+  },
+  {
+   "id": "resume",
+   "decl": "Spec.TlsConn.resume",
+   "file": "spec/tls/Connection/Driver.lean",
+   "line": 43,
+   "chapter": "handshake",
+   "kind": "definition",
+   "weight": 5
+  },
+  {
+   "id": "continueHandshake",
+   "decl": "Spec.TlsConn.continueHandshake",
+   "file": "spec/tls/Connection/Driver.lean",
+   "line": 184,
+   "chapter": "handshake",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "receiveRecords",
+   "decl": "Spec.TlsConn.receiveRecords",
+   "file": "spec/tls/Connection/Driver.lean",
+   "line": 154,
+   "chapter": "handshake",
+   "kind": "definition",
+   "weight": 10
+  },
+  {
+   "id": "keyShare",
+   "decl": "Spec.TlsConn.keyShare",
+   "file": "spec/tls/Messages/ClientHello.lean",
+   "line": 89,
+   "chapter": "handshake",
+   "kind": "definition",
+   "weight": 62
+  },
+  {
+   "id": "verifyServerCertificate",
+   "decl": "Spec.TlsConn.verifyServerCertificate",
+   "file": "spec/tls/Messages/Authentication.lean",
+   "line": 129,
+   "chapter": "identity",
+   "kind": "definition",
+   "weight": 320
+  },
+  {
+   "id": "verifyServerSignature",
+   "decl": "Spec.TlsConn.verifyServerSignature",
+   "file": "spec/tls/Messages/Authentication.lean",
+   "line": 179,
+   "chapter": "identity",
+   "kind": "definition",
+   "weight": 58
+  },
+  {
+   "id": "validatePath",
+   "decl": "Spec.CertChain.validatePath",
+   "file": "spec/pki/certchain/CertChain.lean",
+   "line": 255,
+   "chapter": "identity",
+   "kind": "definition",
+   "weight": 193
+  },
+  {
+   "id": "clientChecks",
+   "decl": "Spec.TlsClient.clientChecks",
+   "file": "spec/tls/CertificatePolicy.lean",
+   "line": 111,
+   "chapter": "identity",
+   "kind": "definition",
+   "weight": 17
+  },
+  {
+   "id": "transcriptHash",
+   "decl": "Spec.Tls13.transcriptHash",
+   "file": "spec/tls/KeySchedule.lean",
+   "line": 129,
+   "chapter": "secrets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "expandLabel",
+   "decl": "Spec.Tls13.expandLabel",
+   "file": "spec/tls/KeySchedule.lean",
+   "line": 115,
+   "chapter": "secrets",
+   "kind": "definition",
+   "weight": 6
+  },
+  {
+   "id": "verifyData",
+   "decl": "Spec.Tls13.verifyData",
+   "file": "spec/tls/KeySchedule.lean",
+   "line": 194,
+   "chapter": "secrets",
+   "kind": "definition",
+   "weight": 3
+  },
+  {
+   "id": "Suite",
+   "decl": "Spec.Tls13.Suite",
+   "file": "spec/tls/KeySchedule.lean",
+   "line": 53,
+   "chapter": "secrets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "protect",
+   "decl": "Spec.Tlsrecord.protect",
+   "file": "spec/tls/Records/Protection.lean",
+   "line": 169,
+   "chapter": "secrets",
+   "kind": "definition",
+   "weight": 9
+  },
+  {
+   "id": "unprotect",
+   "decl": "Spec.Tlsrecord.unprotect",
+   "file": "spec/tls/Records/Protection.lean",
+   "line": 182,
+   "chapter": "secrets",
+   "kind": "definition",
+   "weight": 10
+  },
+  {
+   "id": "perRecordNonce",
+   "decl": "Spec.Tlsrecord.perRecordNonce",
+   "file": "spec/tls/Records/Protection.lean",
+   "line": 111,
+   "chapter": "secrets",
+   "kind": "definition",
+   "weight": 2
+  },
+  {
+   "id": "aes",
+   "decl": "Spec.Aes.aes",
+   "file": "spec/symmetric-encryption/aes/Aes.lean",
+   "line": 145,
+   "chapter": "crypto",
+   "kind": "definition",
+   "weight": 20
+  },
+  {
+   "id": "KeyGen_internal",
+   "decl": "Spec.Fips203.KeyGen_internal",
+   "file": "spec/key-exchange/mlkem/MlKem.lean",
+   "line": 108,
+   "chapter": "crypto",
+   "kind": "definition",
+   "weight": 45
+  },
+  {
+   "id": "clientKeyGen",
+   "decl": "Spec.X25519MlKem768.clientKeyGen",
+   "file": "spec/key-exchange/x25519mlkem768/X25519MlKem768.lean",
+   "line": 41,
+   "chapter": "crypto",
+   "kind": "definition",
+   "weight": 3
+  },
+  {
+   "id": "pssSign",
+   "decl": "RsaPss.pssSign",
+   "file": "security-proofs/rsa-pss/RsaPss/Signer.lean",
+   "line": 78,
+   "chapter": "rsapss",
+   "kind": "definition",
+   "weight": 6
+  }
+ ],
+ "edges": [
+  {
+   "from": "verified",
+   "to": "TlsVerifiedImplementation",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "spec",
+   "to": "TlsImplementation",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "spec",
+   "to": "setup",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "spec",
+   "to": "step",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "Prog",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "PublicKey",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "RsaKey",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "Verifier",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "fixedHashOracle",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "runtime",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "scheme",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "HashFunction",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "pssVerify",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pss_security",
+   "to": "publicKeyOk",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "TlsVerifiedImplementation",
+   "to": "spec",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "TlsVerifiedImplementation",
+   "to": "VerifiedImplementation",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "TlsImplementation",
+   "to": "Implementation",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "TlsImplementation",
+   "to": "Call",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Verifier",
+   "to": "PublicKey",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "fixedHashOracle",
+   "to": "HashFunction",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "scheme",
+   "to": "PublicKey",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "scheme",
+   "to": "RsaKey",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "scheme",
+   "to": "Verifier",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "scheme",
+   "to": "pssSign",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pssVerify",
+   "to": "HashFunction",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pssVerify",
+   "to": "publicKeyOk",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "Spec.RsaVerify.rsavp1"
+   ]
+  },
+  {
+   "from": "publicKeyOk",
+   "to": "bits",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Implementation",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.PartialComp",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "VerifiedImplementation",
+   "to": "Assumptions",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "VerifiedImplementation",
+   "to": "Implementation",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Call",
+   "to": "Result",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.writeEx"
+   ]
+  },
+  {
+   "from": "Call",
+   "to": "continueHandshake",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.writeEx",
+    "Spec.TlsConn.completeHandshake"
+   ]
+  },
+  {
+   "from": "State",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.Stage",
+    "Spec.TlsConn.Receiver",
+    "Spec.TlsConn.ClientComp",
+    "Spec.loops",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "State",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.Stage",
+    "Spec.TlsConn.Receiver",
+    "Spec.TlsConn.ClientComp",
+    "Spec.TlsConn.ClientAction",
+    "Spec.TlsConn.updateReadKeys",
+    "Spec.TlsConn.installReadKeys",
+    "Spec.TlsConn.Secret"
+   ]
+  },
+  {
+   "from": "State",
+   "to": "Config",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "State",
+   "to": "handshake",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.Stage"
+   ]
+  },
+  {
+   "from": "State",
+   "to": "resume",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.Stage",
+    "Spec.TlsConn.Receiver"
+   ]
+  },
+  {
+   "from": "step",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.PartialComp",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "step",
+   "to": "Call",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "step",
+   "to": "Result",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "step",
+   "to": "State",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "step",
+   "to": "errorCode",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.execute"
+   ]
+  },
+  {
+   "from": "setup",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.PartialComp",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "setup",
+   "to": "Config",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "setup",
+   "to": "State",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "errorCode",
+   "to": "State",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "handshake",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.loops",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "handshake",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.TlsConn.ClientAction",
+    "Spec.TlsConn.updateReadKeys",
+    "Spec.TlsConn.installReadKeys",
+    "Spec.TlsConn.Secret"
+   ]
+  },
+  {
+   "from": "handshake",
+   "to": "Config",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "handshake",
+   "to": "State",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.TlsConn.ClientAction",
+    "Spec.TlsConn.updateReadKeys",
+    "Spec.TlsConn.installReadKeys",
+    "Spec.TlsConn.Op"
+   ]
+  },
+  {
+   "from": "resume",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.loops",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "resume",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.TlsConn.ClientAction",
+    "Spec.TlsConn.updateReadKeys",
+    "Spec.TlsConn.installReadKeys",
+    "Spec.TlsConn.Secret"
+   ]
+  },
+  {
+   "from": "resume",
+   "to": "State",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.TlsConn.ClientAction",
+    "Spec.TlsConn.updateReadKeys",
+    "Spec.TlsConn.installReadKeys",
+    "Spec.TlsConn.Op"
+   ]
+  },
+  {
+   "from": "continueHandshake",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.AlertOp",
+    "Spec.TlsConn.Op",
+    "Spec.PartialComp",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "continueHandshake",
+   "to": "State",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.AlertOp",
+    "Spec.TlsConn.Op"
+   ]
+  },
+  {
+   "from": "continueHandshake",
+   "to": "receiveRecords",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "receiveRecords",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.AlertOp",
+    "Spec.TlsConn.Op",
+    "Spec.PartialComp",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "receiveRecords",
+   "to": "State",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.AlertOp",
+    "Spec.TlsConn.Op"
+   ]
+  },
+  {
+   "from": "receiveRecords",
+   "to": "handshake",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.Reading"
+   ]
+  },
+  {
+   "from": "receiveRecords",
+   "to": "unprotect",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.readRecord",
+    "Spec.TlsConn.readWith",
+    "Spec.TlsConn.openFragment"
+   ]
+  },
+  {
+   "from": "keyShare",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.loops",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "keyShare",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.TlsConn.ClientAction",
+    "Spec.TlsConn.updateReadKeys",
+    "Spec.TlsConn.installReadKeys",
+    "Spec.TlsConn.Secret"
+   ]
+  },
+  {
+   "from": "keyShare",
+   "to": "State",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.TlsConn.ClientAction",
+    "Spec.TlsConn.updateReadKeys",
+    "Spec.TlsConn.installReadKeys",
+    "Spec.TlsConn.Op"
+   ]
+  },
+  {
+   "from": "verifyServerCertificate",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.loops",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "verifyServerCertificate",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.Session"
+   ]
+  },
+  {
+   "from": "verifyServerCertificate",
+   "to": "Config",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "verifyServerCertificate",
+   "to": "State",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.TlsConn.ClientAction",
+    "Spec.TlsConn.updateReadKeys",
+    "Spec.TlsConn.installReadKeys",
+    "Spec.TlsConn.Op"
+   ]
+  },
+  {
+   "from": "verifyServerSignature",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.loops",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "verifyServerSignature",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.Session"
+   ]
+  },
+  {
+   "from": "verifyServerSignature",
+   "to": "State",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.TlsConn.ClientComp",
+    "Spec.TlsConn.ClientAction",
+    "Spec.TlsConn.updateReadKeys",
+    "Spec.TlsConn.installReadKeys",
+    "Spec.TlsConn.Op"
+   ]
+  },
+  {
+   "from": "validatePath",
+   "to": "bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.CertChain.Failure",
+    "Spec.Keys.explicitParameters",
+    "Spec.Keys.publicKey",
+    "Spec.Fips204.pkLength"
+   ]
+  },
+  {
+   "from": "validatePath",
+   "to": "Partial",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.CertChain.Draws",
+    "Spec.loops",
+    "Spec.PartialT"
+   ]
+  },
+  {
+   "from": "validatePath",
+   "to": "pssVerify",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "Spec.CertChain.checkSignaturesAndTimes",
+    "Spec.Keys.certificateSignedByWith",
+    "Spec.Keys.verifySignatureWith",
+    "Spec.Keys.pssSignatureValid"
+   ]
+  },
+  {
+   "from": "clientChecks",
+   "to": "bits",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.CertChain.Failure",
+    "Spec.Keys.explicitParameters",
+    "Spec.Keys.publicKey",
+    "Spec.Fips204.pkLength"
+   ]
+  },
+  {
+   "from": "transcriptHash",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "expandLabel",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "verifyData",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "verifyData",
+   "to": "expandLabel",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "Spec.Tls13.finishedKey"
+   ]
+  },
+  {
+   "from": "verifyData",
+   "to": "transcriptHash",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Suite",
+   "to": "HashFunction",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "Spec.Hkdf.HashLen"
+   ]
+  },
+  {
+   "from": "protect",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "protect",
+   "to": "aes",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "Spec.Tlsrecord.sealRecord",
+    "Spec.Tlsrecord.aeadEncrypt",
+    "Spec.AesModes.aesGcmEncrypt"
+   ]
+  },
+  {
+   "from": "protect",
+   "to": "perRecordNonce",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "Spec.Tlsrecord.sealRecord"
+   ]
+  },
+  {
+   "from": "unprotect",
+   "to": "Suite",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "unprotect",
+   "to": "aes",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "Spec.Tlsrecord.aeadDecrypt",
+    "Spec.AesModes.aesGcmDecrypt"
+   ]
+  },
+  {
+   "from": "unprotect",
+   "to": "perRecordNonce",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "clientKeyGen",
+   "to": "KeyGen_internal",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "pssSign",
+   "to": "bits",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "RsaPss.pssSignWith"
+   ]
+  }
+ ],
+ "fragments": [
+  {
+   "source": "docstrings",
+   "nodes": [
+    "verified"
+   ],
+   "text": "Run the TLS client spec with the supplied primary DRBG address."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "spec"
+   ],
+   "text": "The spec, with the primary DRBG at `primaryDrbgAddress`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "pss_security"
+   ],
+   "text": "RSA-PSS in the random-oracle model for every distribution of two-prime [RFC 8017] keys.\n[Jonsson] inspired the reduction. We prove EUF-CMA."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "TlsVerifiedImplementation"
+   ],
+   "text": "An implementation, with the proof that its results and events are the spec's where the spec\nends, with the primary DRBG at one address."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "TlsImplementation"
+   ],
+   "text": "A program with the spec's configs, calls, results and events."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Prog"
+   ],
+   "text": "Register 0 answers the queries of the adversary: a query to oracle `i` writes its input to\nregister 0, runs `handlers[i]`, and returns register 0."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "RsaKey"
+   ],
+   "text": "An RSA key as in [RFC 8017], Section 3.1, restricted to two primes as in [Jonsson],\nSection 4.1."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Verifier"
+   ],
+   "text": "The verifier: Given a public key, message and signature, outputs whether the signature is valid."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "fixedHashOracle"
+   ],
+   "text": "Forward sampling and answer each hash query using the supplied function."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "runtime"
+   ],
+   "text": "Repeated hash queries get the same answer. Each new input gets a uniform digest."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "scheme"
+   ],
+   "text": "The scheme we prove secure. It uses the given key generator and verifier, and hard-codes\n    `pssSign` as the signing algorithm."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "HashFunction"
+   ],
+   "text": "A hash function on byte strings, with an input block of `B` bytes and an output of `L`\nbytes."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "pssVerify"
+   ],
+   "text": "`RSASSA-PSS-VERIFY ((n, e), M, S)` at the salt length `sLen`, with MGF1 over `mgfHash`: `true`\nis \"valid signature\"."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "publicKeyOk"
+   ],
+   "text": "The public keys `(n, e)` that RSAVP1 and RSAEP accept, also with `e < 3`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Implementation"
+   ],
+   "text": "A program with the configs `Config`, the calls `Call`, the results `Result`, and the events\n`Event`: what the program reports about a run besides the results, for example the messages that\nthe server sent (none, unless it says otherwise). A statement can make no claim about the runs of\na spec with some events (`Assumptions`)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "VerifiedImplementation"
+   ],
+   "text": "An implementation, with the proof that where `spec` ends with results and events, it ends\nwith the same results and the same events, in the same order."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Partial"
+   ],
+   "text": "A value, or `loops`: a loop that does not end."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Assumptions"
+   ],
+   "text": "The runs that a proof covers, with the configs `Config`, the calls `Call`, the results\n`Result` and the events `Event`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Config"
+   ],
+   "text": "A supported client configuration."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Call"
+   ],
+   "text": "The application calls available after setup."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Result"
+   ],
+   "text": "The return value and any output parameters of a call."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Event"
+   ],
+   "text": "What the client reports about a run besides the results."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "State"
+   ],
+   "text": "A TLS client connection between two OpenSSL calls."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "step"
+   ],
+   "text": "Execute one library call at the host's current time."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "setup"
+   ],
+   "text": "Initialize the client's DRBGs and connection before its first library call."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "errorCode"
+   ],
+   "text": "The OpenSSL error code for a return value and the state left by the last call."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "handshake"
+   ],
+   "text": "Authenticate the server and establish application traffic keys through the\nTLS handshake. The compatibility CCS is sent at most once."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "resume"
+   ],
+   "text": "Run to the next receive or completion. Failed ClientHello construction leaves the DRBGs\nat the start of that flight. Host requests and previously sent records still take effect."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "continueHandshake"
+   ],
+   "text": "Advance the initial handshake or finish the one post-handshake message already in progress."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "receiveRecords"
+   ],
+   "text": "Read whole records until the goal is met, the peer closes, or more input is needed."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "verifyServerCertificate"
+   ],
+   "text": "Validate the server's certificate message,\ncertification path and name at the call's time, then return the leaf public key."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "verifyServerSignature"
+   ],
+   "text": "Check the server's CertificateVerify\nsignature over the handshake transcript with its certified key."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "clientChecks"
+   ],
+   "text": "Check the chain's strength, then the leaf's service identity."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Suite"
+   ],
+   "text": "The AEAD, the hash and the two lengths of a cipher suite."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "protect"
+   ],
+   "text": "`none` for what a sender must not send, and for keys the AEAD does not take."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "unprotect"
+   ],
+   "text": "One received record."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "perRecordNonce"
+   ],
+   "text": "`iv_length` is at least 8, the length of the sequence number."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "aes"
+   ],
+   "text": "AES-128, AES-192 or AES-256, for `Nk = 4`, `6` or `8`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "KeyGen_internal"
+   ],
+   "text": "`(ek, dk)`, with `dk = dk_PKE ‖ ek ‖ H(ek) ‖ z`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "clientKeyGen"
+   ],
+   "text": "From the random `d`, `z` of `ML-KEM.KeyGen` and the X25519 private key `a`: the client's\nshare and its decapsulation key."
+  }
+ ],
+ "stats": {
+  "closure": 1074,
+  "cited": 0
+ },
+ "home": "https://github.com/AxiomMath/lean-openssl",
+ "notice": "These pages explain \\textsc{lean-openssl}, the Lean 4 specification that Axiom Math and the OpenSSL Foundation released on 16 December 2026 alongside their announcement of a formal proof of functional correctness for the OpenSSL TLS 1.3 client. Read the scope carefully, because the repository and the announcement are not the same artifact. This repository says what a correct client \\emph{is}: a model of the TLS 1.3 client of OpenSSL 4.1.0, written in Lean, together with the condition an implementation must meet to agree with it. The proof that OpenSSL's own code meets that condition — the roughly 11 million lines of Lean over 345,000 lines of WebAssembly described in the announcement — is \\emph{not} here, and the release makes no statement about publishing it. The only implementation in the repository that carries the correctness proof is \\texttt{TlsReference.verified}, which is the specification compiled and checked against itself; its proof obligation is discharged by the identity function. Three further limits are worth keeping in mind: correctness is \\emph{partial}, claiming nothing about runs that do not finish; it is stated for one fixed configuration of the client, not for OpenSSL's options in general; and the RSA-PSS theorem proves standard rather than strong unforgeability, over a cost model whose prices the authors chose themselves and did not prove to match real hardware. The project's own README states these RSA-PSS limitations and says that AI agents wrote that proof. The statements below were written by a language model from the Lean source and checked against it by separate model calls; nobody has independently reviewed either the Lean or this blueprint."
+}

@@ -1,0 +1,3 @@
+{
+ "why": "It is the one place where the repository proves a security property rather than describing behaviour, and it shows that the model's permissive signature check is nevertheless sound."
+}

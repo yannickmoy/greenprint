@@ -1,0 +1,9 @@
+{
+ "title": "The bit length of a number",
+ "statement": "For a natural number $n$, $\\mathrm{bits}(n)$ is $0$ when $n=0$ and $\\lfloor\\log_2 n\\rfloor + 1$ otherwise, that is, the number of binary digits of $n$. It is the measure of key size throughout: the limits in \\ref{publicKeyOk} and the cost bounds of \\ref{pss_security} are stated in terms of it.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

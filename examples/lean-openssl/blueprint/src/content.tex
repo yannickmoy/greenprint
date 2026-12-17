@@ -1,0 +1,11 @@
+% Written by greenprint blueprint from a skeleton; edit the answers, not this file, which is overwritten.
+\blueprintnotice{These pages explain \textsc{lean-openssl}, the Lean 4 specification that Axiom Math and the OpenSSL Foundation released on 16 December 2026 alongside their announcement of a formal proof of functional correctness for the OpenSSL TLS 1.3 client. Read the scope carefully, because the repository and the announcement are not the same artifact. This repository says what a correct client \emph{is}: a model of the TLS 1.3 client of OpenSSL 4.1.0, written in Lean, together with the condition an implementation must meet to agree with it. The proof that OpenSSL's own code meets that condition — the roughly 11 million lines of Lean over 345,000 lines of WebAssembly described in the announcement — is \emph{not} here, and the release makes no statement about publishing it. The only implementation in the repository that carries the correctness proof is \texttt{TlsReference.verified}, which is the specification compiled and checked against itself; its proof obligation is discharged by the identity function. Three further limits are worth keeping in mind: correctness is \emph{partial}, claiming nothing about runs that do not finish; it is stated for one fixed configuration of the client, not for OpenSSL's options in general; and the RSA-PSS theorem proves standard rather than strong unforgeability, over a cost model whose prices the authors chose themselves and did not prove to match real hardware. The project's own README states these RSA-PSS limitations and says that AI agents wrote that proof. The statements below were written by a language model from the Lean source and checked against it by separate model calls; nobody has independently reviewed either the Lean or this blueprint.}
+
+\input{chapter/claim}
+\input{chapter/obligation}
+\input{chapter/calls}
+\input{chapter/handshake}
+\input{chapter/identity}
+\input{chapter/secrets}
+\input{chapter/crypto}
+\input{chapter/rsapss}

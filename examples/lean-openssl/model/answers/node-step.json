@@ -1,0 +1,9 @@
+{
+ "title": "Executing one library call",
+ "statement": "Given the address of the primary random bit generator, a state \\ref{State} and a call \\ref{Call}, $\\mathrm{step}$ produces the next state paired with the call's \\ref{Result}, in $\\mathrm{PartialComp}$. It asks the host for the current time, forms the environment from that time and the address, runs the call in that environment against the state, and returns the new state and the result. Each call is therefore executed at the host's time at the moment of the call, which is what makes certificate validity depend on when the application calls rather than on when the connection opened. This is the $\\mathrm{step}$ component of \\ref{spec}, and with \\ref{setup} it is the whole of the client's observable behaviour.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

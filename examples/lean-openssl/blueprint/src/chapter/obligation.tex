@@ -1,0 +1,39 @@
+\chapter{What it means for a client to be correct}
+\label{chapter:obligation}
+
+Before a client can be called correct, correct has to mean something. This chapter contains the whole of the definition, and it is deliberately small: four declarations, none of them about TLS. \ref{Implementation} says what a program is --- a state type, a setup function, a step function and a way of reading events off a state --- with both functions returning their answer in a type that admits non-termination, namely \ref{Partial}. \ref{Assumptions} is the device by which a claim is restricted to some runs rather than all of them. \par \ref{VerifiedImplementation} assembles these into the correctness obligation itself, and its exact shape governs everything the repository can claim. It is an implication in one direction: where the specification finishes with certain results and events, the implementation must finish with the same ones, in the same order. Where the specification does not finish, nothing whatever is claimed, which is why the choice in \ref{keyShare} to return $\mathrm{loops}$ on unreachable branches is not an oversight but a deliberate narrowing. The framework comes from the repository's own spec-framework directory and is independent of the protocol; it would serve equally for a specification of anything else with a call interface.
+
+\begin{definition}[What counts as a client program]
+\label{Implementation}
+\lean{Spec.Implementation}
+\leanok
+\uses{Partial}
+An $\mathrm{Implementation}$ over configuration, call, result and event types is a record of four fields: a type $\mathrm{State}$ of internal states; a function $\mathrm{setup}$ sending a configuration to an initial state; a function $\mathrm{step}$ sending a state and one call to a new state paired with a result; and a function $\mathrm{extractEvents}$ reading a list of events off a state, which defaults to the empty list. Both $\mathrm{setup}$ and $\mathrm{step}$ return their answer in $\mathrm{PartialComp}$: a computation that may consult the host and that may fail to terminate, so its outcome lies in \ref{Partial}. Events are whatever the program reports about a run besides its results. Nothing here is specific to TLS; the specification and any implementation of it are both values of this one type.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The correctness obligation]
+\label{VerifiedImplementation}
+\lean{Spec.VerifiedImplementation}
+\leanok
+\uses{Assumptions, Implementation}
+Fix a specification $\mathrm{spec}$, itself an \ref{Implementation}. A $\mathrm{VerifiedImplementation}\ \mathrm{spec}$ is a record of three fields: a program $\mathrm{impl}$ of the same type; a predicate $\mathrm{assumptions}$ (\ref{Assumptions}) restricting the runs under claim, which defaults to the predicate that is always true, that is, to all runs; and a proof $\mathrm{correct}$ of
+\[\forall\,\mathrm{cfg}\ \mathrm{host}\ \mathrm{calls}\ \mathrm{results}\ \mathrm{events},\ \mathrm{assumptions}\ \cdots \to \mathrm{spec.run}\ \mathrm{cfg}\ \mathrm{host}\ \mathrm{calls} = \mathrm{done}\,(\mathrm{results},\mathrm{events}) \to \mathrm{impl.run}\ \mathrm{cfg}\ \mathrm{host}\ \mathrm{calls} = \mathrm{done}\,(\mathrm{results},\mathrm{events}).\]Three features of this statement decide how much it claims. It is an implication in one direction only: it constrains $\mathrm{impl}$ on those runs where the \emph{specification} finishes, and says nothing whatever about runs where the specification returns $\mathrm{loops}$. On the runs it does cover it is demanding, requiring not merely that $\mathrm{impl}$ agree when it finishes but that it finish, with the same results and the same events in the same order. And it is relative to $\mathrm{assumptions}$, so an implementation may narrow the claim to a subset of runs by supplying a stronger predicate than the default. This record is the whole content of ``this program is a correct TLS~1.3 client'' in this development: to verify a program is to construct a value of this type for it.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A result, or no result at all]
+\label{Partial}
+\lean{Spec.Partial}
+\leanok
+For a type $\alpha$, the type $\mathrm{Partial}\,\alpha$ has exactly two shapes of value: $\mathrm{done}\,a$, carrying a result $a:\alpha$, and $\mathrm{loops}$, standing for a computation that never finishes. It is the type in which every run in this development reports its outcome, so that \emph{not finishing} is an ordinary value rather than an absent one. Equality on $\mathrm{Partial}\,\alpha$ is decidable whenever it is on $\alpha$.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The runs a proof covers]
+\label{Assumptions}
+\lean{Spec.Assumptions}
+\leanok
+For types $\mathrm{Config}$, $\mathrm{Call}$, $\mathrm{Result}$ and $\mathrm{Event}$, an element of $\mathrm{Assumptions}$ is a predicate taking five arguments --- a configuration, a host, a list of calls, a list of results and a list of events --- and returning a proposition. It is how a claim about a program is restricted to some runs instead of all of them: the proposition says which combinations of input and observed outcome the claim is about. The host is the source of everything outside the program, such as the bytes arriving from the network.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

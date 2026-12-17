@@ -1,0 +1,9 @@
+{
+ "title": "The AES block cipher",
+ "statement": "Given $Nk$ among $4$, $6$ and $8$, a key of $4Nk$ bytes and a $16$-byte input, with a proof that $Nk$ is one of those three values, $\\mathrm{aes}$ is the $16$-byte output of the AES encryption of that block: AES-128, AES-192 or AES-256 respectively. It applies the cipher for the number of rounds belonging to $Nk$ to the expanded key schedule. The proof argument is supplied by decision at each call, so the three standard key sizes are the only ones the definition admits. This is the block cipher underneath the AEAD that \\ref{protect} and \\ref{unprotect} use.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

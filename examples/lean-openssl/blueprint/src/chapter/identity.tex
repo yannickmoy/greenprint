@@ -1,0 +1,40 @@
+\chapter{Deciding whose certificate to accept}
+\label{chapter:identity}
+
+Everything the handshake achieves rests on the client correctly deciding whose certificate it is looking at, and this chapter is that decision. \ref{verifyServerCertificate} takes the Certificate message and the host's time, validates a path from the leaf to a configured anchor, checks the name, and returns the leaf's public key; \ref{verifyServerSignature} then checks the CertificateVerify signature with that key over the transcript hash. \ref{validatePath} is the generic path validation beneath the first of these, and \ref{clientChecks} is the application-supplied part of it: key strength along the chain, and the leaf's service identity. \par This is where the specification diverges most often from the documents, and every divergence is recorded in the source rather than smoothed over: an IPv4 address given as the host is matched as a DNS name, a key-agreement key in a leaf certificate draws an alert the standard does not ask for, a signature scheme that was never advertised draws a handshake failure, and chain strength is judged at OpenSSL's configured security level. Each is a place where a reader of the RFCs alone would predict the wrong behaviour.
+
+\begin{definition}[Accepting the server's certificate]
+\label{verifyServerCertificate}
+\lean{Spec.TlsConn.verifyServerCertificate}
+\leanok
+\uses{Config, Partial, State, Suite}
+Given the configuration \ref{Config}, the host's time $\mathrm{now}$ in seconds, the session so far and the Certificate message, $\mathrm{verifyServerCertificate}$ returns the updated session together with the server's public key, or aborts. It decodes the configured trust anchors, keeping those that parse; takes the configured host name as a DNS reference identifier; reads the certificate entries, aborting with $\mathrm{decode\_error}$ if the message carries none; builds and validates a certification path from the end-entity certificate through the others to an anchor, at the time $\mathrm{now}$ and against that reference identifier, mapping any failure to its alert; and then inspects the leaf's public key. A key for key agreement, X25519 or X448, is rejected with $\mathrm{illegal\_parameter}$; any other recognised key is returned with the message recorded in the session; an unrecognised key gives $\mathrm{bad\_certificate}$. Two choices here follow OpenSSL rather than the standards, and the source marks both: an IPv4 address given as the host is treated as a DNS identifier, so it is matched against $\mathrm{dNSName}$ entries, wildcards included, and never against an $\mathrm{iPAddress}$ entry, where RFC~9525~\S6.1.1 would have it the other way; and the rejection of a key-agreement leaf key is reported as $\mathrm{illegal\_parameter}$ rather than as one of the certificate alerts RFC~9846~\S4.5.1.2 calls for.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Checking the server's signature]
+\label{verifyServerSignature}
+\lean{Spec.TlsConn.verifyServerSignature}
+\leanok
+\uses{Partial, State, Suite}
+Given the session, the public key certified for the server and the CertificateVerify message, $\mathrm{verifyServerSignature}$ records the message in the session, or aborts. It decodes the signature scheme from the front of the message body; requires that the scheme is one CertificateVerify permits and that it fits the key, failing with $\mathrm{illegal\_parameter}$ otherwise; requires that the scheme was among those the client advertised, failing with $\mathrm{handshake\_failure}$; decodes the remainder as the signature; computes the transcript hash of the handshake so far under the negotiated suite (\ref{transcriptHash}); and checks the signature over that hash with the certified key, failing with $\mathrm{decrypt\_error}$. The order matters and is OpenSSL's: the scheme is checked before the signature bytes are read, where RFC~9846~\S6.2 does not prescribe an order, and a scheme that was never advertised draws $\mathrm{handshake\_failure}$, which neither \S4.5.2 nor \S6.2 specifies.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Validating a certification path]
+\label{validatePath}
+\lean{Spec.CertChain.validatePath}
+\leanok
+\uses{Partial, bits, pssVerify}
+For a monad $M$, $\mathrm{validatePath}$ takes a collection of cryptographic operations in $M$, a predicate saying what each certificate must be good for, an application-supplied check on the whole chain, a current time, and the chain itself, and returns either nothing, meaning the path is acceptable, or the first failure found. It proceeds in three stages, each short-circuiting. First the extension checks and the application's own check are run, and the earlier failure of the two is returned if there is one. Otherwise the signatures and validity periods along the chain are checked at the given time (\ref{pssVerify} among the signature algorithms), and any failure returned. Otherwise the name constraints and then the resource limits are checked, and the first failure of those two returned. The staging is the substance of the definition: a chain is rejected on the earliest ground, so the failure reported is the first in this order rather than the most serious.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Strength and name of the chain]
+\label{clientChecks}
+\lean{Spec.TlsClient.clientChecks}
+\leanok
+\uses{bits}
+Given a reference identifier and a chain, $\mathrm{clientChecks}$ returns the first failure among two tests, or nothing. It reports $\mathrm{weak}$ if some certificate at a position after the first has a public key that is not strong enough, or if some certificate other than the last has a weak signature; so the first certificate's key and the last certificate's signature are both exempt, the former having been checked before the path was built. Otherwise it reports nothing if the first certificate's presented identifiers match the reference identifier as a service identity, or if the chain is empty, and $\mathrm{identity}$ if they do not. The strength test is OpenSSL's policy at the configured security level: RFC~9846~\S4.5.1.2 would permit any trust-anchor signature and unadvertised fallback signatures, and this accepts instead the certificate signatures it recognises at that level.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

@@ -1,0 +1,3 @@
+{
+ "why": "Without this the client would have no reason to believe it is talking to the right server, so it is the step that makes the whole connection meaningful rather than merely private."
+}

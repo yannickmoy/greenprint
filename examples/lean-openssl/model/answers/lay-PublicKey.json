@@ -1,0 +1,8 @@
+{
+ "t": "An RSA public key",
+ "lay": "An {{rsa|RSA}} public key is just two whole numbers. Nothing is required of them here; which pairs are actually accepted is settled separately.",
+ "idea": null,
+ "terms": {
+  "rsa": "RSA"
+ }
+}

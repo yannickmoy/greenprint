@@ -1,0 +1,3 @@
+{
+ "why": "It adds the client's own policy on top of the generic checks: that nothing in the chain is too weak, and that the certificate really is for the site being visited."
+}

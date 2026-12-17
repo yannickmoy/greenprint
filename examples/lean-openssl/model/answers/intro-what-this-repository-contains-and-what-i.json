@@ -1,0 +1,4 @@
+{
+ "title": "What is here, and what is not",
+ "intro": "This chapter sets out the one thing the repository really provides: a written-out model, in Lean, of how OpenSSL's TLS 1.3 client answers each request. It also shows the only program in the repository that carries the correctness stamp, and why that stamp is weaker than it looks: the program offered is the model itself, so the requirement reduces to the model agreeing with the model. The proof about OpenSSL's own compiled code, the one the December announcement describes, would be a second thing of the same kind and is not included."
+}

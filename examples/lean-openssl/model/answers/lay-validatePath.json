@@ -1,0 +1,8 @@
+{
+ "t": "Checking a chain of certificates",
+ "lay": "This runs the checks on a chain in three stages and stops at the first failure: what each certificate is allowed to be used for, then the {{signature|signatures}} and expiry dates, then limits on the names and resources it may cover. Because it stops early, the reason reported is the first problem in that order, not necessarily the worst one.",
+ "idea": null,
+ "terms": {
+  "signature": "signatures"
+ }
+}

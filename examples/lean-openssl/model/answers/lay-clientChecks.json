@@ -1,0 +1,8 @@
+{
+ "t": "Strength and name",
+ "lay": "This adds two tests of its own: that no key or {{signature|signature}} along the chain is too weak, and that the first certificate really is for the site being visited. What counts as too weak is OpenSSL's own policy at the configured security level rather than anything the standard requires.",
+ "idea": null,
+ "terms": {
+  "signature": "signature"
+ }
+}

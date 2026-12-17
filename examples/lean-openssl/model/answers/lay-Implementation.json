@@ -1,0 +1,6 @@
+{
+ "t": "What counts as a program here",
+ "lay": "A program, in this model, is four things: the kind of notes it keeps between requests, how it starts up from its settings, what it does for one request, and what it reports afterwards. Nothing about this description mentions web traffic, so the official model and any rival program are both programs in the same sense.",
+ "idea": null,
+ "terms": {}
+}

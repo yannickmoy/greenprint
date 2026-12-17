@@ -1,0 +1,8 @@
+{
+ "t": "A properly generated RSA key",
+ "lay": "A properly generated key is built from two distinct odd primes and an exponent meeting the usual conditions. Note the contrast with the keys the checking step accepts: honest keys satisfy more than the checker demands, so the two halves of the security result talk about different sets of keys.",
+ "idea": null,
+ "terms": {
+  "rsa": "RSA"
+ }
+}

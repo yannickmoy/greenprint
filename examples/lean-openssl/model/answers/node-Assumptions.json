@@ -1,0 +1,9 @@
+{
+ "title": "The runs a proof covers",
+ "statement": "For types $\\mathrm{Config}$, $\\mathrm{Call}$, $\\mathrm{Result}$ and $\\mathrm{Event}$, an element of $\\mathrm{Assumptions}$ is a predicate taking five arguments --- a configuration, a host, a list of calls, a list of results and a list of events --- and returning a proposition. It is how a claim about a program is restricted to some runs instead of all of them: the proposition says which combinations of input and observed outcome the claim is about. The host is the source of everything outside the program, such as the bytes arriving from the network.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

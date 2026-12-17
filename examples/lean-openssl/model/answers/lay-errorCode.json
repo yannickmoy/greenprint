@@ -1,0 +1,8 @@
+{
+ "t": "Explaining the last answer",
+ "lay": "When an application asks what the previous answer meant, this decides the reply by running through the possibilities in a fixed order: success, a recorded error, waiting for more input, a clean close, or anything else. One case follows OpenSSL rather than the written standard: if an {{alert|alert}} has already been ignored, a later clean close is reported as though the connection had been cut off.",
+ "idea": null,
+ "terms": {
+  "alert": "alert"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "t": "What is remembered between requests",
+ "lay": "This is everything the client carries from one request to the next: the settings, its sources of randomness, how far the {{handshake|handshake}} has got, the buffers in each direction, the keys in use, what has been received, the history of {{alert|alerts}}, and the report so far. Because the handshake's progress is just an entry in this record, the client can be paused whenever it needs more input and picked up again at the next request.",
+ "idea": null,
+ "terms": {
+  "handshake": "handshake",
+  "alert": "alerts"
+ }
+}

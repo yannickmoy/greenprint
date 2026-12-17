@@ -1,0 +1,15 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="Testing covers scattered cases while a single statement covers every run.">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="16" y="26" font-size="12" fill="ink">Testing</text>
+<rect x="16" y="36" width="118" height="104" fill="none" stroke="mute"/>
+<circle cx="38" cy="62" r="3" fill="teal"/><circle cx="58" cy="78" r="3" fill="teal"/>
+<circle cx="34" cy="96" r="3" fill="teal"/><circle cx="66" cy="54" r="3" fill="teal"/>
+<circle cx="52" cy="112" r="3" fill="teal"/><circle cx="80" cy="92" r="3" fill="teal"/>
+<circle cx="30" cy="124" r="3" fill="teal"/><circle cx="72" cy="120" r="3" fill="teal"/>
+<text x="24" y="156" font-size="11" fill="mute">cases tried</text>
+<line x1="144" y1="88" x2="180" y2="88" stroke="acc" marker-end="url(#a)"/>
+<text x="196" y="26" font-size="12" fill="ink">One statement</text>
+<rect x="196" y="36" width="108" height="104" fill="soft" stroke="acc"/>
+<text x="214" y="92" font-size="12" fill="ink">every run</text>
+<text x="206" y="156" font-size="11" fill="mute">machine-checked</text>
+</svg>

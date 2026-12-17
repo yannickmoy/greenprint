@@ -1,0 +1,9 @@
+{
+ "t": "The agreed set of algorithms",
+ "lay": "A {{cipher_suite|cipher suite}} bundles the encryption method, the {{hash|hash}} and two key lengths. It also carries the small size limits that the key-making step needs, so a combination whose keys could not be made cannot be formed.",
+ "idea": null,
+ "terms": {
+  "cipher_suite": "cipher suite",
+  "hash": "hash"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "t": "Accepting the server's certificate",
+ "lay": "Given the server's {{certificate|certificate}} and the current time, this builds a chain from that certificate up to an authority the settings trust, checks the chain and the site name, and hands back the server's {{public_key|public key}}. Two of its choices follow OpenSSL rather than the standards: an IP address given as the site name is matched as though it were a name, and a certificate carrying the wrong kind of key is turned away with a complaint the standard does not call for.",
+ "idea": null,
+ "terms": {
+  "certificate": "certificate",
+  "public_key": "public key"
+ }
+}

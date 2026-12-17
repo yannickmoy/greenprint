@@ -1,0 +1,8 @@
+{
+ "t": "Making the combined key pair",
+ "lay": "For the modern option the client makes two key pairs, one {{ml_kem|post-quantum}} and one classical, and sends both halves together. The agreement is then as strong as whichever of the two survives, which is the point of combining them.",
+ "idea": null,
+ "terms": {
+  "ml_kem": "post-quantum"
+ }
+}

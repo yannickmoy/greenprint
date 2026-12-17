@@ -1,0 +1,4 @@
+{
+ "title": "Deciding whom to trust",
+ "intro": "Everything the opening conversation achieves rests on the client correctly deciding whose certificate it is looking at, and this chapter is that decision: build a chain to a trusted authority, check the dates and signatures, check the name, then check the server's own signature with the key so obtained. This is where the model departs most often from the written standards, and every departure is recorded in the source rather than quietly smoothed over."
+}

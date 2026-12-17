@@ -1,0 +1,10 @@
+{
+ "title": "A two-prime RSA key",
+ "statement": "An $\\mathrm{RsaKey}$ is a record of three naturals $p$, $q$ and $e$ together with five proofs: that $p$ is an odd prime, that $q$ is an odd prime, that $p \\ne q$, that $3 \\le e < pq$, and that $e$ is coprime to $\\mathrm{lcm}(p-1, q-1)$. These are the keys of RFC~8017~\\S3.1 restricted to two primes, as the reduction of [Jonsson]~\\S4.1 assumes. Note the contrast with \\ref{publicKeyOk}: honestly generated keys satisfy $3 \\le e$, while the verifier accepts smaller and even exponents, so the theorem's completeness and unforgeability halves quantify over different sets of keys.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "readmes"
+ ],
+ "disagreements": []
+}

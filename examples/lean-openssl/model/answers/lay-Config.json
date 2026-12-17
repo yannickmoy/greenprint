@@ -1,0 +1,8 @@
+{
+ "t": "The settings of one connection",
+ "lay": "The settings record which methods the client offers for agreeing on keys and for signatures, which authorities it trusts, and which {{dns_name|site name}} it expects. Alongside those it carries small proofs that the settings make sense, so settings that are self-contradictory, such as an empty list of methods or an over-long site name, cannot even be written down.",
+ "idea": null,
+ "terms": {
+  "dns_name": "site name"
+ }
+}

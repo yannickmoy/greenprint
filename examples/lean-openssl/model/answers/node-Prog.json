@@ -1,0 +1,10 @@
+{
+ "title": "A program of the cost machine",
+ "statement": "A $\\mathrm{Prog}$ is a list of handlers together with a main statement. Register $0$ is the channel through which the adversary is answered: a query to oracle $i$ writes its input into register $0$, runs the $i$-th handler, and returns whatever register $0$ then holds. The point of running the reduction on such a machine, rather than as a Lean function, is that each step has a declared price, so that ``efficient'' can be stated as an arithmetic bound rather than assumed. What the machine does not supply is a justification of those prices: that real hardware performs each step in time proportional to its price is the cost model's central assumption, and the project states that it is assumed and not proved.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "readmes"
+ ],
+ "disagreements": []
+}

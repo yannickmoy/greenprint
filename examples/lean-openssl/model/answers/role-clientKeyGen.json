@@ -1,0 +1,3 @@
+{
+ "why": "It combines the post-quantum and classical halves into the single share the client sends, so the agreement is as strong as whichever of the two survives."
+}

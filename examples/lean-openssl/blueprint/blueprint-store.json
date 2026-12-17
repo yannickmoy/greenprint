@@ -1,0 +1,764 @@
+{
+ "nodes": {
+  "verified": {
+   "title": "The reference client, verified trivially",
+   "statement": "For an address $\\mathrm{primaryDrbgAddress}$, $\\mathrm{verified}$ is a value of \\ref{TlsVerifiedImplementation} at that address, built by taking $\\mathrm{impl}$ to be \\ref{spec} itself and discharging the $\\mathrm{correct}$ obligation with the identity function: the proof term ignores its five arguments and the assumption, and returns the hypothesis unchanged as the conclusion. This is sound, and it is worth being exact about what it establishes. Because $\\mathrm{impl}$ is literally the specification, the hypothesis $\\mathrm{spec.run}\\ \\cdots = \\mathrm{done}\\,(\\mathrm{results},\\mathrm{events})$ and the conclusion $\\mathrm{impl.run}\\ \\cdots = \\mathrm{done}\\,(\\mathrm{results},\\mathrm{events})$ are the same proposition, so no work is required and none is done. What the definition yields is a runnable client, the specification compiled; it asserts nothing about any program other than the specification.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "42aac6911238946f"
+  },
+  "spec": {
+   "title": "The specification itself",
+   "statement": "Given an address $\\mathrm{primaryDrbgAddress}$ of four bytes at which the primary random bit generator sits, $\\mathrm{spec}$ is the \\ref{TlsImplementation} whose state type is the client state \\ref{State}, whose $\\mathrm{setup}$ is \\ref{setup} at that address, whose $\\mathrm{step}$ is \\ref{step} at that address, and whose $\\mathrm{extractEvents}$ reads the events recorded in the state. This is the object the repository is built to define: a complete description, in Lean, of how OpenSSL's TLS~1.3 client answers each call an application makes. Everything in the chapters that follow is reached from one of its two components.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "a5a2ebaf0cc88c49"
+  },
+  "pss_security": {
+   "title": "RSA-PSS is unforgeable",
+   "statement": "There exists a verifier $\\mathrm{verify}$, for every output length, satisfying three things at once.\\begin{enumerate}\\item \\emph{It is the model's verifier.} Under any fixed hash function (\\ref{fixedHashOracle}), $\\mathrm{verify}$ returns on every public key, message and signature exactly what \\ref{pssVerify} returns. So the theorem is about the algorithm in the OpenSSL model, with its deviations, and not about an idealised one.\\item \\emph{Honest signatures verify.} For every key distribution $G$ and every $L$, if every key in the support satisfies $\\mathrm{publicKeyOk}$ (\\ref{publicKeyOk}) and $2L + 2 \\le \\lceil(\\mathrm{bits}(n)-1)/8\\rceil$, then \\ref{scheme} is perfectly complete in the random-oracle model (\\ref{runtime}).\\item \\emph{Forging implies inverting RSA.} There exists a reduction, a program \\ref{Prog} depending only on $L$ and the two query bounds, such that for every $G$ whose keys have at most $k$ bits, and every adversary making at most $qSign$ signing and $qHash$ hash queries, three bounds hold. First, the adversary's unforgeability advantage is at most the advantage of that reduction, running the adversary once, against the RSA inversion game for $G$, plus a loss term divided by $2^{8L}$; writing $\\mathrm{maskBlocks}$ for the number of mask blocks and $qReal$, $qProg$ for the induced query counts, the loss is $\\binom{qReal}{2} + (qHash + qSign + 2)(qProg + \\mathrm{maskBlocks} + 2) + 2\\,qSign\\,qProg + 1$, so it is quadratic in the number of queries. Second, the program's size is at most $3500 + 2\\lceil\\mathrm{bits}(Q+L)/8\\rceil$ where $Q = qHash + qSign$, which rules out a reduction that merely tabulates private keys. Third, on every key in the support and every $y$ below its modulus, the reduction calls the adversary at most once and its cost is at most $2^{10}(qProg + 8L + 8)T_f + 2^{12}w^3 + 2^6$ times the octets it writes, where $T_f$ is the price of one modular exponentiation and $w$ bounds the octets of its own numbers. Concretely, for $k = 2048$, $L = 32$ and $Q < 2^{128}$, the advantage is at most the RSA advantage plus $(Q+1)^2/2^{250}$, the size at most $3510$, and for public exponents below $2^{17}$ the cost at most $2^{32}(Q + 2^9) + 2^6$ times the octets written.\\end{enumerate}Taken together these say: in the random-oracle model, any adversary that forges with noticeable probability yields, at a cost polynomial in the key size and the number of queries, an algorithm inverting RSA with almost the same probability. Three limits are worth stating alongside it, and the project states all three itself. The unforgeability proved is standard, not strong: it rules out a signature on a message never signed, not a second signature on a message already signed, where [Jonsson] proves the stronger form. The prices of the cost machine were chosen by the authors and are not shown to match real hardware. And the bounds are not claimed to be tight.",
+   "proof": "The proof is the term $\\mathrm{Proofs.security}$, in the repository's $\\mathrm{RsaPss/Proofs/}$ directory, which this blueprint does not cover: the project names a small set of trusted files to audit and ships a checker asserting that the statement above depends on nothing inside $\\mathrm{Proofs/}$, so the statement can be read on its own. The repository credits the reduction's idea to [Jonsson], Theorem~9.1, while stating that its own statement and constants differ, and the concrete figures in the theorem --- the quadratic loss and the roughly $2^{8}(qHash + 2\\,qSign + 8L)$ modular exponentiations the cost prices --- are consistent with a reduction of that shape. How the Lean proof actually proceeds has not been read for this blueprint and is not described here.",
+   "used_sources": [
+    "docstrings",
+    "readmes"
+   ],
+   "disagreements": [],
+   "_src": "dc23a49835cab8a8"
+  },
+  "TlsVerifiedImplementation": {
+   "title": "Correctness for this client",
+   "statement": "For an address $\\mathrm{primaryDrbgAddress}$, $\\mathrm{Spec.TlsConn.VerifiedImplementation}$ abbreviates \\ref{VerifiedImplementation} applied to \\ref{spec} at that address. A value of this type is a program together with a proof that, on every run the proof's assumptions cover for which the specification finishes, the program finishes with the same results and the same events. A proof that OpenSSL's own compiled client is correct would be a value of exactly this type.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "b4136fdab8dc2d54"
+  },
+  "TlsImplementation": {
+   "title": "The framework at the TLS types",
+   "statement": "$\\mathrm{Spec.TlsConn.Implementation}$ is an abbreviation for \\ref{Implementation} instantiated at this development's own four types: the configurations \\ref{Config}, the calls \\ref{Call} an application makes, the results \\ref{Result} it gets back, and the events \\ref{Event} the client reports. It introduces nothing new; it names the one instance of the generic notion that the rest of the development works with.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8dc84f54c3080e2e"
+  },
+  "Prog": {
+   "title": "A program of the cost machine",
+   "statement": "A $\\mathrm{Prog}$ is a list of handlers together with a main statement. Register $0$ is the channel through which the adversary is answered: a query to oracle $i$ writes its input into register $0$, runs the $i$-th handler, and returns whatever register $0$ then holds. The point of running the reduction on such a machine, rather than as a Lean function, is that each step has a declared price, so that ``efficient'' can be stated as an arithmetic bound rather than assumed. What the machine does not supply is a justification of those prices: that real hardware performs each step in time proportional to its price is the cost model's central assumption, and the project states that it is assumed and not proved.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "readmes"
+   ],
+   "disagreements": [],
+   "_src": "55bdcd2b6abd3f3d"
+  },
+  "PublicKey": {
+   "title": "An RSA public key",
+   "statement": "A $\\mathrm{PublicKey}$ is a pair of naturals: a modulus $n$ and an exponent $e$. Nothing is required of them at this type; which pairs the verifier accepts is settled separately by \\ref{publicKeyOk}.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "50c71bd6b591e1e3"
+  },
+  "RsaKey": {
+   "title": "A two-prime RSA key",
+   "statement": "An $\\mathrm{RsaKey}$ is a record of three naturals $p$, $q$ and $e$ together with five proofs: that $p$ is an odd prime, that $q$ is an odd prime, that $p \\ne q$, that $3 \\le e < pq$, and that $e$ is coprime to $\\mathrm{lcm}(p-1, q-1)$. These are the keys of RFC~8017~\\S3.1 restricted to two primes, as the reduction of [Jonsson]~\\S4.1 assumes. Note the contrast with \\ref{publicKeyOk}: honestly generated keys satisfy $3 \\le e$, while the verifier accepts smaller and even exponents, so the theorem's completeness and unforgeability halves quantify over different sets of keys.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "readmes"
+   ],
+   "disagreements": [],
+   "_src": "38ffde6be3d9aa58"
+  },
+  "Verifier": {
+   "title": "A verifier as a game participant",
+   "statement": "For an output length $L$, a $\\mathrm{Verifier}\\ L$ takes a public key \\ref{PublicKey}, a message and a signature, and returns a boolean in the oracle computation monad with access to uniform sampling and to a hash oracle of output length $L$. Phrasing verification as an oracle computation rather than a plain function is what lets the same algorithm be read in two ways: against a fixed hash function it is the concrete verifier, and against a random oracle it is a participant in the security game.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "1d7913faa7d04e5d"
+  },
+  "fixedHashOracle": {
+   "title": "Answering with a real hash",
+   "statement": "Given a hash function \\ref{HashFunction}, $\\mathrm{fixedHashOracle}$ is the interpretation that forwards sampling queries and answers every hash query by applying that function. It is how an oracle computation is brought back down to the concrete algorithm: running a verifier under this interpretation leaves a computation with no hash oracle left to answer.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "45d8940562f06a0f"
+  },
+  "runtime": {
+   "title": "The random-oracle model",
+   "statement": "For an output length $L$, $\\mathrm{runtime}\\ L$ is the random-oracle interpretation of computations with uniform sampling and a hash oracle: each distinct input receives an independent uniform digest of $L$ bytes, and a repeated input receives the answer given before. Probabilities in the security theorem are taken with respect to this interpretation, so the theorem is a statement in the random-oracle model and not about any particular hash function.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "04d607fe4370c4f8"
+  },
+  "scheme": {
+   "title": "The signature scheme",
+   "statement": "Given an output length $L$, a distribution $G$ over two-prime keys \\ref{RsaKey} and a verifier \\ref{Verifier}, $\\mathrm{scheme}$ is the signature algorithm whose key generation draws from $G$ and derives the public and secret key, whose signing algorithm is \\ref{pssSign} regardless of the public key, and whose verification is the given verifier. Fixing the signer while leaving the verifier a parameter is what makes the theorem a statement about OpenSSL: the verifier instantiated is the model's own, and the signer is the standard one.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "2d049caad54782af"
+  },
+  "HashFunction": {
+   "title": "A hash function",
+   "statement": "A $\\mathrm{HashFunction}$ is a record of an input block size $B$ in bytes, an output length $L$ in bytes, a function sending a byte string to exactly $L$ bytes, and two proofs: that $L$ is positive, and that $L \\le B$. The second is what HMAC needs, since it pads a hashed key with $B-L$ zero bytes as FIPS~198-1~\\S4 directs. Carrying the bound in the type means a hash whose output exceeds its block cannot be supplied where HMAC is used.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "cc33ef20d06b2c6c"
+  },
+  "bits": {
+   "title": "The bit length of a number",
+   "statement": "For a natural number $n$, $\\mathrm{bits}(n)$ is $0$ when $n=0$ and $\\lfloor\\log_2 n\\rfloor + 1$ otherwise, that is, the number of binary digits of $n$. It is the measure of key size throughout: the limits in \\ref{publicKeyOk} and the cost bounds of \\ref{pss_security} are stated in terms of it.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "289e70699353f39d"
+  },
+  "pssVerify": {
+   "title": "The RSA-PSS verifier",
+   "statement": "Given a hash function \\ref{HashFunction}, a modulus $n$ and exponent $e$, a message $M$, a signature $S$, a salt length, and a mask-generation hash defaulting to the first, $\\mathrm{pssVerify}$ returns whether $S$ is a valid RSA-PSS signature on $M$. Writing $\\mathrm{modBits} = \\mathrm{bits}(n)$, $k$ for the modulus length in octets and $\\mathrm{emLen} = \\lceil (\\mathrm{modBits}-1)/8 \\rceil$, it rejects at once if $S$ is longer than $k$ octets; converts $S$ to an integer and applies the RSA verification primitive, rejecting if that fails; converts the result to $\\mathrm{emLen}$ octets, rejecting if it does not fit; and finally runs the PSS encoding check on $M$ against those octets at $\\mathrm{modBits}-1$ bits and the given salt length. One departure from RFC~8017~\\S8.1.2 is marked at step~1: a signature \\emph{shorter} than $k$ octets is accepted, where the RFC requires the length to be exactly $k$. This is the function the repository's security theorem is about, and this deviation together with the admissible keys of \\ref{publicKeyOk} is what that theorem has to accommodate.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "1b9e08f1a91dada8"
+  },
+  "publicKeyOk": {
+   "title": "Which RSA public keys are accepted",
+   "statement": "For naturals $n$ and $e$, $\\mathrm{publicKeyOk}$ is true when $n$ is odd, $e < n$, $\\mathrm{bits}(n) \\le 16384$ (\\ref{bits}), and either $\\mathrm{bits}(n) \\le 3072$ or $\\mathrm{bits}(e) \\le 64$. These are the keys the RSA primitives accept. The conditions are weaker than RFC~8017~\\S3.1, which the security argument of its \\S5 assumes, in a way the source marks: an exponent below $3$ is admitted, and so is an even exponent. The size limits are OpenSSL's own, the RFC fixing none. This predicate is the reason the security theorem must be proved for the verifier as written rather than for textbook RSA-PSS.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "c23a902cda390ecd"
+  },
+  "Implementation": {
+   "title": "What counts as a client program",
+   "statement": "An $\\mathrm{Implementation}$ over configuration, call, result and event types is a record of four fields: a type $\\mathrm{State}$ of internal states; a function $\\mathrm{setup}$ sending a configuration to an initial state; a function $\\mathrm{step}$ sending a state and one call to a new state paired with a result; and a function $\\mathrm{extractEvents}$ reading a list of events off a state, which defaults to the empty list. Both $\\mathrm{setup}$ and $\\mathrm{step}$ return their answer in $\\mathrm{PartialComp}$: a computation that may consult the host and that may fail to terminate, so its outcome lies in \\ref{Partial}. Events are whatever the program reports about a run besides its results. Nothing here is specific to TLS; the specification and any implementation of it are both values of this one type.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "b94146085ca40a3d"
+  },
+  "VerifiedImplementation": {
+   "title": "The correctness obligation",
+   "statement": "Fix a specification $\\mathrm{spec}$, itself an \\ref{Implementation}. A $\\mathrm{VerifiedImplementation}\\ \\mathrm{spec}$ is a record of three fields: a program $\\mathrm{impl}$ of the same type; a predicate $\\mathrm{assumptions}$ (\\ref{Assumptions}) restricting the runs under claim, which defaults to the predicate that is always true, that is, to all runs; and a proof $\\mathrm{correct}$ of\n\\[\\forall\\,\\mathrm{cfg}\\ \\mathrm{host}\\ \\mathrm{calls}\\ \\mathrm{results}\\ \\mathrm{events},\\ \\mathrm{assumptions}\\ \\cdots \\to \\mathrm{spec.run}\\ \\mathrm{cfg}\\ \\mathrm{host}\\ \\mathrm{calls} = \\mathrm{done}\\,(\\mathrm{results},\\mathrm{events}) \\to \\mathrm{impl.run}\\ \\mathrm{cfg}\\ \\mathrm{host}\\ \\mathrm{calls} = \\mathrm{done}\\,(\\mathrm{results},\\mathrm{events}).\\]Three features of this statement decide how much it claims. It is an implication in one direction only: it constrains $\\mathrm{impl}$ on those runs where the \\emph{specification} finishes, and says nothing whatever about runs where the specification returns $\\mathrm{loops}$. On the runs it does cover it is demanding, requiring not merely that $\\mathrm{impl}$ agree when it finishes but that it finish, with the same results and the same events in the same order. And it is relative to $\\mathrm{assumptions}$, so an implementation may narrow the claim to a subset of runs by supplying a stronger predicate than the default. This record is the whole content of ``this program is a correct TLS~1.3 client'' in this development: to verify a program is to construct a value of this type for it.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "c0912ff5e54a7d4c"
+  },
+  "Partial": {
+   "title": "A result, or no result at all",
+   "statement": "For a type $\\alpha$, the type $\\mathrm{Partial}\\,\\alpha$ has exactly two shapes of value: $\\mathrm{done}\\,a$, carrying a result $a:\\alpha$, and $\\mathrm{loops}$, standing for a computation that never finishes. It is the type in which every run in this development reports its outcome, so that \\emph{not finishing} is an ordinary value rather than an absent one. Equality on $\\mathrm{Partial}\\,\\alpha$ is decidable whenever it is on $\\alpha$.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "14b7ccdd80755fab"
+  },
+  "Assumptions": {
+   "title": "The runs a proof covers",
+   "statement": "For types $\\mathrm{Config}$, $\\mathrm{Call}$, $\\mathrm{Result}$ and $\\mathrm{Event}$, an element of $\\mathrm{Assumptions}$ is a predicate taking five arguments --- a configuration, a host, a list of calls, a list of results and a list of events --- and returning a proposition. It is how a claim about a program is restricted to some runs instead of all of them: the proposition says which combinations of input and observed outcome the claim is about. The host is the source of everything outside the program, such as the bytes arriving from the network.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "49461239e24f22ce"
+  },
+  "Config": {
+   "title": "A supported client configuration",
+   "statement": "A $\\mathrm{Config}$ is a record describing the one connection the client is set up for. Its data are the named groups it advertises for key exchange, in order of preference; those of them for which the first ClientHello carries a key share; the signature schemes it advertises, in order of preference; the trust anchors, each a certificate in DER encoding; and the server's DNS name, used both as the $\\mathrm{server\\_name}$ extension and as the name the server's certificate must present. Alongside these it carries five proof fields, so that a value of the type cannot be ill-formed: the group list is non-empty and contained in the supported groups; the key-share list is non-empty and a sublist of the group list, hence in the same order; the signature-scheme list is non-empty and contained in the supported schemes; every trust anchor decodes as an X.509 certificate; and the DNS name is between $1$ and $255$ bytes. The upper bound on the name is not fixed by RFC~6066~\\S3 and follows OpenSSL. Because these obligations sit in the type, a claim about the client is a claim only about configurations meeting them.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "c0cb3aa539c4d6ff"
+  },
+  "Call": {
+   "title": "What the application can ask for",
+   "statement": "$\\mathrm{Call}$ lists the operations an application may perform after setup, one constructor per OpenSSL entry point: appending bytes received from the server to the input memory BIO; draining up to $n$ bytes from the output BIO; starting or resuming the handshake with whatever input is available; reading up to $n$ bytes of application data; writing application data; sending $\\mathrm{close\\_notify}$, where a second such call instead waits for the peer to close; and classifying the previous return value. Equality of calls is decidable. The list fixes the interface at which the specification speaks: it describes the library as an application sees it through a memory BIO, so that moving bytes to and from the network is the application's business and not the client's.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "6931fd07cf4c2ea5"
+  },
+  "Result": {
+   "title": "What a call returns",
+   "statement": "$\\mathrm{Result}$ has three constructors, covering the shapes an OpenSSL call's answer can take: a return value alone; a return value together with the bytes the call placed in the application's buffer; and a return value together with a count of the bytes the call consumed. Equality is decidable. A run of the client is judged by the list of these values it produces, so the specification commits to the exact integer each call returns, not merely to success or failure.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "e007b3c678e5ffba"
+  },
+  "Event": {
+   "title": "What the client reports besides results",
+   "statement": "$\\mathrm{Event}$ has two constructors: one recording that the client took in a particular handshake message from the server, and one recording that the connection failed, carrying the fatal alert the client sent, if it sent one. Equality is decidable. Events are the second half of what \\ref{VerifiedImplementation} pins down: an implementation must reproduce not only the results of the calls but this sequence, in order, so the specification constrains which server messages the client accepted and how it failed, and not just what the application saw.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "2bc82ac31d157db1"
+  },
+  "State": {
+   "title": "A connection between two calls",
+   "statement": "$\\mathrm{State}$ is the record the client carries from one library call to the next. Two fields have no default: the configuration \\ref{Config} fixed at setup, and the random bit generators. The remainder default to empty or initial values: the stage of the protocol program, which starts at $\\mathrm{start}$ and records how far the handshake has progressed; the two memory BIOs; the record layer in both directions, including the traffic keys and sequence numbers; the buffered handshake and application data; the history of alerts and shutdown; the status left by the last call, such as whether it wants more input; and the list of events observed so far, in order. The last field is what \\ref{spec} hands back as its events. That the protocol's progress is a field of an ordinary record, rather than a position in a running program, is what lets the client be suspended and resumed at each call.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "df14db113410c90e"
+  },
+  "step": {
+   "title": "Executing one library call",
+   "statement": "Given the address of the primary random bit generator, a state \\ref{State} and a call \\ref{Call}, $\\mathrm{step}$ produces the next state paired with the call's \\ref{Result}, in $\\mathrm{PartialComp}$. It asks the host for the current time, forms the environment from that time and the address, runs the call in that environment against the state, and returns the new state and the result. Each call is therefore executed at the host's time at the moment of the call, which is what makes certificate validity depend on when the application calls rather than on when the connection opened. This is the $\\mathrm{step}$ component of \\ref{spec}, and with \\ref{setup} it is the whole of the client's observable behaviour.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "c9512a77ce355651"
+  },
+  "setup": {
+   "title": "Opening a connection",
+   "statement": "Given the four-byte address of the primary random bit generator and a configuration \\ref{Config}, $\\mathrm{setup}$ produces the initial \\ref{State}, in $\\mathrm{PartialComp}$. It asks the host for the current time, forms the environment from that time and the address, initialises the generators in that environment, and returns the state with the configuration and the generators set and every other field at its default. This is the $\\mathrm{setup}$ component of \\ref{spec}.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d284b686756c1f37"
+  },
+  "errorCode": {
+   "title": "Classifying the last return value",
+   "statement": "Given a state \\ref{State} and the integer $\\mathrm{ret}$ returned by the last call, $\\mathrm{errorCode}$ gives OpenSSL's classification of it. The cases are taken in order: a positive $\\mathrm{ret}$ gives $0$; otherwise a recorded error gives $1$; otherwise a call that wants more input with the input BIO exhausted gives $2$; otherwise, if the server's close has been received and the last ignored alert, if any, was $\\mathrm{close\\_notify}$, the answer is $6$; and in every remaining case it is $5$. The fourth case is a documented deviation from RFC~9846~\\S6: after an alert other than $\\mathrm{close\\_notify}$ has been ignored, a subsequent $\\mathrm{close\\_notify}$ yields $5$ rather than $6$, so an orderly shutdown is reported to the application as a truncation. The specification follows OpenSSL here rather than the RFC, which is the point of a specification written against an implementation: where the two disagree, the disagreement is recorded rather than silently repaired.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "28e8160212aeb88d"
+  },
+  "handshake": {
+   "title": "The handshake, start to finish",
+   "statement": "Given a configuration \\ref{Config}, $\\mathrm{handshake}$ is the client's protocol program: the whole exchange from the first ClientHello to the point where application traffic keys are installed. In order, it builds and sends the ClientHello; receives a ServerHello; if that ServerHello is a HelloRetryRequest, sends a compatibility $\\mathrm{change\\_cipher\\_spec}$, builds and sends a second ClientHello, and receives another ServerHello; reads the ServerHello, deriving the handshake secrets, and installs the server's handshake read keys; reads EncryptedExtensions; receives either a CertificateRequest followed by a Certificate, or a Certificate directly; verifies the server's certificate chain against the configured anchors at the host's current time (\\ref{verifyServerCertificate}), obtaining the server's public key; verifies the CertificateVerify signature with that key (\\ref{verifyServerSignature}); receives the server's Finished, requires it to end its record, and checks its verify data; then, if a certificate was requested, builds an empty client Certificate, builds the client's Finished, sends a compatibility $\\mathrm{change\\_cipher\\_spec}$, installs the client's handshake write keys, sends the client's flight, and finally installs the application read and write keys. The compatibility $\\mathrm{change\\_cipher\\_spec}$ is sent at most once. Two points in this order follow OpenSSL rather than the standard, and the source marks both: on a HelloRetryRequest the compatibility record is sent before the second ClientHello is built, which RFC~9846 Appendix~E.4 leaves open; and in middlebox compatibility mode, OpenSSL's default, the client's write keys are installed only at this late point, so an alert provoked by the server's flight is sent in plaintext, which departs from RFC~9846 Appendix~A.1.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "0a320c07cac957b4"
+  },
+  "resume": {
+   "title": "Running until the next receive",
+   "statement": "Given a protocol program, $\\mathrm{resume}$ runs it until it next waits to receive, or until it completes. It first records the current random bit generators; if the program fails, it restores them to those recorded values and re-raises the failure. The effect is that a flight whose construction fails leaves the generators as they stood at the start of that flight, so the bytes drawn for the abandoned attempt are drawn again rather than consumed. Requests already made of the host, and records already sent, are not undone. This is the mechanism that lets one protocol program span many library calls: each call resumes it at the point where it stopped for input.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "978949e7596cc89b"
+  },
+  "continueHandshake": {
+   "title": "Advancing the handshake by one call",
+   "statement": "$\\mathrm{continueHandshake}$ is what a connect call does. If no handshake message is partly read, it simply receives a handshake message. Otherwise a message is in progress, and it finishes that one: if the server's close has already been received it drops a record; otherwise it reads records with the goal of completing the current message (\\ref{receiveRecords}), notes whether the close arrived during that reading and if so marks the call as wanting more input, propagates any failure from the reading, and, unless the close arrived, consumes one message. The two branches are why a post-handshake message already begun is completed before any new one is started.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8beecfb3622fdee4"
+  },
+  "receiveRecords": {
+   "title": "Reading records until a goal is met",
+   "statement": "Given a goal describing what is being waited for, $\\mathrm{receiveRecords}$ consumes whole records until that goal is met, the peer closes, or more input is needed. It loops at most one more time than there are bytes in the input BIO, which bounds the loop since each iteration consumes a record and the final attempt may find the input incomplete. Each iteration stops if the close has been received or the goal no longer wants more, and stops if no whole record can be read (\\ref{unprotect}). Otherwise it dispatches on the record: a dropped record is ignored; an alert record is handled as an alert; application data is buffered, and if the goal was for zero bytes of application data the loop ends; handshake bytes are appended, and unless the goal is merely the rest of the current message, complete messages are drained. Handling alerts and dropping compatibility $\\mathrm{change\\_cipher\\_spec}$ records in the middle of a fragmented handshake message is OpenSSL's choice where RFC~9846~\\S5.1 is silent, the standard having forbidden the server to interleave them there at all; the exception is while a post-handshake header is incomplete or held.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "7e9996e7f0e680bf"
+  },
+  "keyShare": {
+   "title": "Generating one key share",
+   "statement": "Given a named group, $\\mathrm{keyShare}$ draws from the private random bit generator and returns the key-share entry to put in the ClientHello together with the matching private key. For $\\mathrm{X25519MLKEM768}$ it draws $64$ bytes, splits them into two $32$-byte seeds, draws a further $32$ bytes for the X25519 part, and combines the ML-KEM and X25519 key generations (\\ref{clientKeyGen}). For $\\mathrm{x25519}$ it draws $32$ bytes and takes the corresponding public key. For any other group it aborts with an internal-error alert, which is consistent with \\ref{Config} admitting only supported groups. Two branches deserve notice: if ML-KEM key generation (\\ref{KeyGen_internal}) returns nothing, or if the combined generation does, the program returns $\\mathrm{loops}$ rather than failing. Those outcomes are unreachable for well-formed seeds, and the choice is deliberate: since \\ref{VerifiedImplementation} constrains an implementation only on runs where the specification finishes, a run reaching one of these branches is a run about which the specification makes no claim at all.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "978d700aac880f49"
+  },
+  "verifyServerCertificate": {
+   "title": "Accepting the server's certificate",
+   "statement": "Given the configuration \\ref{Config}, the host's time $\\mathrm{now}$ in seconds, the session so far and the Certificate message, $\\mathrm{verifyServerCertificate}$ returns the updated session together with the server's public key, or aborts. It decodes the configured trust anchors, keeping those that parse; takes the configured host name as a DNS reference identifier; reads the certificate entries, aborting with $\\mathrm{decode\\_error}$ if the message carries none; builds and validates a certification path from the end-entity certificate through the others to an anchor, at the time $\\mathrm{now}$ and against that reference identifier, mapping any failure to its alert; and then inspects the leaf's public key. A key for key agreement, X25519 or X448, is rejected with $\\mathrm{illegal\\_parameter}$; any other recognised key is returned with the message recorded in the session; an unrecognised key gives $\\mathrm{bad\\_certificate}$. Two choices here follow OpenSSL rather than the standards, and the source marks both: an IPv4 address given as the host is treated as a DNS identifier, so it is matched against $\\mathrm{dNSName}$ entries, wildcards included, and never against an $\\mathrm{iPAddress}$ entry, where RFC~9525~\\S6.1.1 would have it the other way; and the rejection of a key-agreement leaf key is reported as $\\mathrm{illegal\\_parameter}$ rather than as one of the certificate alerts RFC~9846~\\S4.5.1.2 calls for.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8530ff89a608e8ee"
+  },
+  "verifyServerSignature": {
+   "title": "Checking the server's signature",
+   "statement": "Given the session, the public key certified for the server and the CertificateVerify message, $\\mathrm{verifyServerSignature}$ records the message in the session, or aborts. It decodes the signature scheme from the front of the message body; requires that the scheme is one CertificateVerify permits and that it fits the key, failing with $\\mathrm{illegal\\_parameter}$ otherwise; requires that the scheme was among those the client advertised, failing with $\\mathrm{handshake\\_failure}$; decodes the remainder as the signature; computes the transcript hash of the handshake so far under the negotiated suite (\\ref{transcriptHash}); and checks the signature over that hash with the certified key, failing with $\\mathrm{decrypt\\_error}$. The order matters and is OpenSSL's: the scheme is checked before the signature bytes are read, where RFC~9846~\\S6.2 does not prescribe an order, and a scheme that was never advertised draws $\\mathrm{handshake\\_failure}$, which neither \\S4.5.2 nor \\S6.2 specifies.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "38d8a78fbe6030b3"
+  },
+  "validatePath": {
+   "title": "Validating a certification path",
+   "statement": "For a monad $M$, $\\mathrm{validatePath}$ takes a collection of cryptographic operations in $M$, a predicate saying what each certificate must be good for, an application-supplied check on the whole chain, a current time, and the chain itself, and returns either nothing, meaning the path is acceptable, or the first failure found. It proceeds in three stages, each short-circuiting. First the extension checks and the application's own check are run, and the earlier failure of the two is returned if there is one. Otherwise the signatures and validity periods along the chain are checked at the given time (\\ref{pssVerify} among the signature algorithms), and any failure returned. Otherwise the name constraints and then the resource limits are checked, and the first failure of those two returned. The staging is the substance of the definition: a chain is rejected on the earliest ground, so the failure reported is the first in this order rather than the most serious.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "00386f3a344ddf54"
+  },
+  "clientChecks": {
+   "title": "Strength and name of the chain",
+   "statement": "Given a reference identifier and a chain, $\\mathrm{clientChecks}$ returns the first failure among two tests, or nothing. It reports $\\mathrm{weak}$ if some certificate at a position after the first has a public key that is not strong enough, or if some certificate other than the last has a weak signature; so the first certificate's key and the last certificate's signature are both exempt, the former having been checked before the path was built. Otherwise it reports nothing if the first certificate's presented identifiers match the reference identifier as a service identity, or if the chain is empty, and $\\mathrm{identity}$ if they do not. The strength test is OpenSSL's policy at the configured security level: RFC~9846~\\S4.5.1.2 would permit any trust-anchor signature and unadvertised fallback signatures, and this accepts instead the certificate signatures it recognises at that level.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "598403e36eeeafcc"
+  },
+  "transcriptHash": {
+   "title": "The transcript hash",
+   "statement": "Given a cipher suite \\ref{Suite} and the concatenated bytes of the handshake messages so far, $\\mathrm{transcriptHash}$ is the suite's hash of those bytes, as a list. It is the single value by which the handshake commits to everything that has been said: the server's signature is over it, and both Finished messages are computed from it.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "929fd0e43f75cc36"
+  },
+  "expandLabel": {
+   "title": "Deriving a labelled value",
+   "statement": "Given a cipher suite \\ref{Suite}, a secret of the suite's digest type, a label, a context and a desired $\\mathrm{length}$, together with proofs that the label is valid, that the context is at most $255$ bytes and that $\\mathrm{length}$ is at most $255$ times the hash length, $\\mathrm{expandLabel}$ returns exactly $\\mathrm{length}$ bytes. It builds the structure carrying the length as a 16-bit number, the label prefixed by the TLS~1.3 string, and the context, then runs the key-derivation expansion on the secret and the encoding of that structure. The three hypotheses are discharged at every call site rather than checked at run time, so a derivation that the standard does not permit cannot be written. This one function, with different labels, produces every secret and every key of the handshake.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "577ae51cd3ccaa03"
+  },
+  "verifyData": {
+   "title": "The Finished verify data",
+   "statement": "Given a cipher suite \\ref{Suite}, a base key of the suite's digest type and the handshake messages so far, $\\mathrm{verifyData}$ is the HMAC, under the suite's hash, of the transcript hash (\\ref{transcriptHash}) keyed by the finished key derived from the base key with the finished label (\\ref{expandLabel}). It is the value each side puts in its Finished message, and checking it is what ties the handshake keys to the exact transcript both sides saw.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "54c421c2c6b71d64"
+  },
+  "Suite": {
+   "title": "A cipher suite",
+   "statement": "A $\\mathrm{Suite}$ is a record holding the AEAD algorithm, the hash function \\ref{HashFunction}, and the key and IV lengths of a TLS~1.3 cipher suite, together with three proof fields: the hash's output length is below $256$, and the key and IV lengths are each at most $255$ times that output length. The bounds are exactly what the key-derivation function requires of an output length, so a cipher suite cannot be formed whose keys the schedule could not derive. Everything the key schedule and the record layer do is parameterised by one of these.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8bdf8c327c7ead88"
+  },
+  "protect": {
+   "title": "Sealing a record",
+   "statement": "Given a cipher suite \\ref{Suite}, a key, an IV of at least $8$ bytes, a sequence number, a content type, the content and an amount of padding, $\\mathrm{protect}$ returns the bytes of the record, or nothing. It returns nothing in five cases: the content type is not one that may be protected; the content is empty and the type is not application data; the content exceeds the maximum plaintext length; the content together with its padding exceeds that same maximum, the content-type byte being counted on both sides of the comparison and so cancelling; or the sequence number has reached its last value. Otherwise it seals the inner plaintext, formed from the content, the type and the padding, under the key and the nonce for that sequence number (\\ref{perRecordNonce}, \\ref{aes}). The failure cases are precisely what a sender must not send, so they are absences of a record rather than errors. One limit of the model is marked in the source: the sender checks exhaustion of the sequence number but neither updates its keys nor stops at the earlier usage bound that AES-GCM requires, which departs from RFC~9846~\\S5.5.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "3cae2ab76f9dd9f4"
+  },
+  "unprotect": {
+   "title": "Opening a received record",
+   "statement": "Given a cipher suite \\ref{Suite}, a key, an IV of at least $8$ bytes, a sequence number and the bytes of one record, $\\mathrm{unprotect}$ returns the inner plaintext or the alert to send. It decodes the record header, giving $\\mathrm{decode\\_error}$ if that fails or if the declared length does not match the bytes present; rejects a header that is not permitted, with the alert that header calls for; gives $\\mathrm{bad\\_record\\_mac}$ if the ciphertext is too short to hold a tag and a content type; gives $\\mathrm{internal\\_error}$ if the sequence number has reached its last value; decrypts under the nonce for that sequence number, giving $\\mathrm{bad\\_record\\_mac}$ on failure (\\ref{perRecordNonce}, \\ref{aes}); splits off the padding, giving $\\mathrm{unexpected\\_message}$ if the inner plaintext has no content type; and then rejects content over the maximum length with $\\mathrm{record\\_overflow}$, a type that may not be protected with $\\mathrm{unexpected\\_message}$, and empty content of a type other than application data with $\\mathrm{unexpected\\_message}$. Two of these follow OpenSSL rather than the standard, and the source marks both: the alert for a record too short to carry a content type is not fixed by RFC~9846~\\S5.2, and the length is checked after the padding has been stripped rather than before, where RFC~9846~\\S5.4 counts the content type and padding within the bound.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d262eeda79934592"
+  },
+  "perRecordNonce": {
+   "title": "The nonce of one record",
+   "statement": "Given a write IV of at least $8$ bytes and a 64-bit sequence number, $\\mathrm{perRecordNonce}$ is the exclusive-or of the IV with the sequence number written big-endian in $8$ bytes and left-padded with zeros to the IV's length. Each record is therefore sealed under a different nonce, derived from the record's position in the stream rather than carried in the record.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "bc359d082fd181f0"
+  },
+  "aes": {
+   "title": "The AES block cipher",
+   "statement": "Given $Nk$ among $4$, $6$ and $8$, a key of $4Nk$ bytes and a $16$-byte input, with a proof that $Nk$ is one of those three values, $\\mathrm{aes}$ is the $16$-byte output of the AES encryption of that block: AES-128, AES-192 or AES-256 respectively. It applies the cipher for the number of rounds belonging to $Nk$ to the expanded key schedule. The proof argument is supplied by decision at each call, so the three standard key sizes are the only ones the definition admits. This is the block cipher underneath the AEAD that \\ref{protect} and \\ref{unprotect} use.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "83770a616eb455a7"
+  },
+  "KeyGen_internal": {
+   "title": "ML-KEM key generation",
+   "statement": "Given a parameter set and two $32$-byte seeds $d$ and $z$, $\\mathrm{KeyGen\\_internal}$ optionally returns an encapsulation key and a decapsulation key of the lengths that parameter set fixes. It runs the underlying public-key encryption key generation on $d$, and on success returns its encapsulation key together with the decapsulation key formed by concatenating the encryption decapsulation key, the encapsulation key, the hash of the encapsulation key, and $z$. The result is optional because the underlying generation is, which is why \\ref{keyShare} must handle a $\\mathrm{none}$ it cannot otherwise rule out.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "ebdb7651cffc8419"
+  },
+  "clientKeyGen": {
+   "title": "The hybrid client share",
+   "statement": "Given three $32$-byte values --- the two ML-KEM seeds $d$ and $z$, and the X25519 private key $a$ --- $\\mathrm{clientKeyGen}$ optionally returns the client's share for the group $\\mathrm{X25519MLKEM768}$ together with its ML-KEM decapsulation key. It runs ML-KEM key generation at the ML-KEM-768 parameters (\\ref{KeyGen_internal}) and, on success, pairs the combined share formed from the ML-KEM encapsulation key and the X25519 public key of $a$ with that decapsulation key. The share is hybrid by construction: both components are sent, so the exchange is as strong as whichever of the two survives.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "cb9b7f0c058e8368"
+  },
+  "pssSign": {
+   "title": "The PSS signer",
+   "statement": "Given a secret key and a message, $\\mathrm{pssSign}$ samples a salt of $L$ bytes uniformly and produces the PSS signature of the message under that salt, obtaining digests from the hash oracle. The salt is drawn as RFC~8017~\\S9.1.1 step~4 directs. This is the signer the theorem is proved about; it comes from the RFC, not from the OpenSSL model, since OpenSSL's client verifies signatures and does not produce them.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "readmes"
+   ],
+   "disagreements": [],
+   "_src": "8831fdb86c5d00ce"
+  }
+ },
+ "checks": {
+  "verified": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f6a6cf25320ca182"
+  },
+  "spec": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bdcc66a7d4986993"
+  },
+  "pss_security": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d2adbb5b66e09b1c"
+  },
+  "TlsVerifiedImplementation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d3c137622ec97b49"
+  },
+  "TlsImplementation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b97f8b2b36ce9fad"
+  },
+  "Prog": {
+   "verdict": "match",
+   "note": "",
+   "_src": "7cfdd3e0f0a9421c"
+  },
+  "PublicKey": {
+   "verdict": "match",
+   "note": "",
+   "_src": "23d73118d3c22256"
+  },
+  "RsaKey": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0890c8f73bfff5ab"
+  },
+  "Verifier": {
+   "verdict": "match",
+   "note": "",
+   "_src": "58991829ab5fb86d"
+  },
+  "fixedHashOracle": {
+   "verdict": "match",
+   "note": "",
+   "_src": "cc56a3ed9a9ae0ed"
+  },
+  "runtime": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c6ec2ec0a8df0a01"
+  },
+  "scheme": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0cea27db1a5187b5"
+  },
+  "HashFunction": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b476b95614dbca45"
+  },
+  "bits": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6bad93d7f373468c"
+  },
+  "pssVerify": {
+   "verdict": "match",
+   "note": "",
+   "_src": "086267cb38fb757f"
+  },
+  "publicKeyOk": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a0b222a5ee67d6e8"
+  },
+  "Implementation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "df9c76ca8d7cc98c"
+  },
+  "VerifiedImplementation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4d04caa63efd759d"
+  },
+  "Partial": {
+   "verdict": "match",
+   "note": "",
+   "_src": "22ee424b711626e0"
+  },
+  "Assumptions": {
+   "verdict": "match",
+   "note": "",
+   "_src": "896c20740365ad8f"
+  },
+  "Config": {
+   "verdict": "match",
+   "note": "",
+   "_src": "dda7cdac116e352a"
+  },
+  "Call": {
+   "verdict": "match",
+   "note": "",
+   "_src": "695e9a5526a7313b"
+  },
+  "Result": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2b308d17cb64ed86"
+  },
+  "Event": {
+   "verdict": "match",
+   "note": "",
+   "_src": "ebb3b1bc91f770c4"
+  },
+  "State": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4e189e2b97b4b656"
+  },
+  "step": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f2cf14933e03c5aa"
+  },
+  "setup": {
+   "verdict": "match",
+   "note": "",
+   "_src": "8bca45b8eeae6bba"
+  },
+  "errorCode": {
+   "verdict": "match",
+   "note": "",
+   "_src": "eb5f3eeccbdb0dae"
+  },
+  "handshake": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b074693f9b66d9af"
+  },
+  "resume": {
+   "verdict": "match",
+   "note": "",
+   "_src": "564c1f6ea5059dbf"
+  },
+  "continueHandshake": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a6e1c78f8593163d"
+  },
+  "receiveRecords": {
+   "verdict": "match",
+   "note": "",
+   "_src": "12d201b832b5ca7f"
+  },
+  "keyShare": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a763f46db2380b28"
+  },
+  "verifyServerCertificate": {
+   "verdict": "match",
+   "note": "",
+   "_src": "ad1c4b5a30b2ab5f"
+  },
+  "verifyServerSignature": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4bc760026b32b7c0"
+  },
+  "validatePath": {
+   "verdict": "match",
+   "note": "",
+   "_src": "13efa6291609706c"
+  },
+  "clientChecks": {
+   "verdict": "match",
+   "note": "",
+   "_src": "822bc19121a6be5c"
+  },
+  "transcriptHash": {
+   "verdict": "match",
+   "note": "",
+   "_src": "8f7cd9b29c51f354"
+  },
+  "expandLabel": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e27665a674b1a291"
+  },
+  "verifyData": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c87d2e6ad7c05daa"
+  },
+  "Suite": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c1279bdd3b6f58af"
+  },
+  "protect": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5ff27541965110db"
+  },
+  "unprotect": {
+   "verdict": "match",
+   "note": "",
+   "_src": "21a613c46b4afa83"
+  },
+  "perRecordNonce": {
+   "verdict": "match",
+   "note": "",
+   "_src": "62f76cab719a6457"
+  },
+  "aes": {
+   "verdict": "match",
+   "note": "",
+   "_src": "69590508a04d27e2"
+  },
+  "KeyGen_internal": {
+   "verdict": "match",
+   "note": "",
+   "_src": "ebabe4414c270ddc"
+  },
+  "clientKeyGen": {
+   "verdict": "match",
+   "note": "",
+   "_src": "514a8b9a53b382e7"
+  },
+  "pssSign": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1b8e12ccf29bb458"
+  }
+ },
+ "chapters": {
+  "claim": {
+   "intro": "This chapter sets out what the repository holds. \\ref{spec} is the object it exists to define: a complete description, in Lean, of how the TLS~1.3 client of OpenSSL~4.1.0 answers each call an application makes. \\ref{TlsImplementation} and \\ref{TlsVerifiedImplementation} are the generic notions of the next chapter instantiated at this client's own types, the second of them being the property a program must have to be a correct client. \\par \\ref{verified} is where the reader should slow down. It is the only value of that correctness type anywhere in the repository, and it is built by taking the program to be the specification itself, so its proof obligation is discharged by the identity function: the hypothesis and the conclusion are the same proposition. This is sound and it is useful, since compiling it yields a runnable reference client, which the repository's HTTPS example uses. It is not, however, a statement about any other program. The proof that OpenSSL's own compiled code satisfies this same property -- the roughly 11 million lines of Lean described in the announcement of 16 December 2026 -- would be a second value of the type, and it is not part of this release.",
+   "_src": "28b9a21f50b58978"
+  },
+  "obligation": {
+   "intro": "Before a client can be called correct, correct has to mean something. This chapter contains the whole of the definition, and it is deliberately small: four declarations, none of them about TLS. \\ref{Implementation} says what a program is --- a state type, a setup function, a step function and a way of reading events off a state --- with both functions returning their answer in a type that admits non-termination, namely \\ref{Partial}. \\ref{Assumptions} is the device by which a claim is restricted to some runs rather than all of them. \\par \\ref{VerifiedImplementation} assembles these into the correctness obligation itself, and its exact shape governs everything the repository can claim. It is an implication in one direction: where the specification finishes with certain results and events, the implementation must finish with the same ones, in the same order. Where the specification does not finish, nothing whatever is claimed, which is why the choice in \\ref{keyShare} to return $\\mathrm{loops}$ on unreachable branches is not an oversight but a deliberate narrowing. The framework comes from the repository's own spec-framework directory and is independent of the protocol; it would serve equally for a specification of anything else with a call interface.",
+   "_src": "dc1c9d27266aac34"
+  },
+  "calls": {
+   "intro": "A specification has to be a specification of something observable, and this chapter fixes what that is. The client is described as OpenSSL presents it to an application through a memory BIO: \\ref{Call} lists the entry points, one constructor each, \\ref{Result} the shapes of answer they return, and \\ref{Event} what the client additionally reports, namely which server messages it accepted and how it failed. \\ref{Config} is the configuration fixed when the connection opens, and it carries its own well-formedness proofs, so that an unsupported group or an over-long host name cannot be expressed. \\par \\ref{State} is the record carried between calls, and \\ref{setup} and \\ref{step} are the two functions that \\ref{spec} is made of; everything else in the development is reached from one of them. Because the protocol's progress is a field of that record rather than a position in a running program, the client can be suspended whenever it needs input and resumed at the next call, which is what \\ref{resume} and \\ref{continueHandshake} exploit. \\ref{errorCode} is the classification an application sees, and it is the chapter's first example of a recorded deviation: it follows OpenSSL where OpenSSL departs from the standard, rather than quietly correcting it.",
+   "_src": "5c19c98e837208dd"
+  },
+  "handshake": {
+   "intro": "\\ref{handshake} is the protocol program: the whole exchange from the first ClientHello to the installation of application traffic keys, written as one piece of straight-line code with the receives in it. Reading it in order is the quickest way to see what the client requires of a server, and three of its steps are marked in the source as following OpenSSL rather than the standard --- when the compatibility record is sent, and when the client's own write keys are installed, which in the default middlebox-compatibility mode is late enough that an alert about the server's flight goes out in plaintext. \\par The remaining declarations are the machinery that lets one such program span many library calls. \\ref{resume} runs it to the next receive and restores the random bit generators if a flight fails to build. \\ref{continueHandshake} is what a connect call performs, and \\ref{receiveRecords} consumes whole records until whatever is being waited for has arrived, with a loop bound that makes its termination evident. \\ref{keyShare} generates the share offered in the ClientHello.",
+   "_src": "1f9d98f40497e3f3"
+  },
+  "identity": {
+   "intro": "Everything the handshake achieves rests on the client correctly deciding whose certificate it is looking at, and this chapter is that decision. \\ref{verifyServerCertificate} takes the Certificate message and the host's time, validates a path from the leaf to a configured anchor, checks the name, and returns the leaf's public key; \\ref{verifyServerSignature} then checks the CertificateVerify signature with that key over the transcript hash. \\ref{validatePath} is the generic path validation beneath the first of these, and \\ref{clientChecks} is the application-supplied part of it: key strength along the chain, and the leaf's service identity. \\par This is where the specification diverges most often from the documents, and every divergence is recorded in the source rather than smoothed over: an IPv4 address given as the host is matched as a DNS name, a key-agreement key in a leaf certificate draws an alert the standard does not ask for, a signature scheme that was never advertised draws a handshake failure, and chain strength is judged at OpenSSL's configured security level. Each is a place where a reader of the RFCs alone would predict the wrong behaviour.",
+   "_src": "f598b9362865ee17"
+  },
+  "secrets": {
+   "intro": "This chapter is the arithmetic that turns a transcript into keys, and then keys into protected records. \\ref{Suite} fixes the AEAD, the hash and the two lengths, carrying the bounds the derivation needs. \\ref{transcriptHash} is the single value by which the handshake commits to everything said so far, and \\ref{expandLabel} is the one derivation function from which, with different labels, every secret and every key of the handshake is produced; its three hypotheses are discharged at each call site, so a derivation the standard forbids cannot be written down. \\ref{verifyData} is what each side puts in its Finished message. \\par \\ref{protect} and \\ref{unprotect} are the record layer in the two directions, and they are not symmetric. Sealing returns nothing at all for what a sender must not send, so those cases are absences rather than errors; opening returns the alert to be sent, and its order of checks is itself part of the specification. Both are built on \\ref{perRecordNonce}, which derives each record's nonce from its position in the stream. Two more deviations are recorded here, one of them substantive: the sender checks that the sequence number has not run out but neither rekeys nor stops at the earlier usage bound that AES-GCM requires.",
+   "_src": "70491ff751a6514a"
+  },
+  "crypto": {
+   "intro": "The schemes themselves sit at the bottom of the development, each specified against its own standard rather than against TLS. \\ref{HashFunction} is the interface the key schedule and HMAC require, with the block-size bound that HMAC needs built into the type. \\ref{aes} is the block cipher under the record layer's AEAD, admitting only the three standard key sizes. \\ref{KeyGen_internal} and \\ref{clientKeyGen} are ML-KEM key generation and its combination with X25519 into the hybrid share the client offers, so that the exchange is as strong as whichever of the two components survives. \\par \\ref{publicKeyOk} and \\ref{pssVerify} are the RSA side, and they are worth reading before the next chapter. Both are weaker than the RFC they implement, in ways the source marks: keys with small or even exponents are accepted, and so are signatures shorter than the modulus. These are not oversights in the model but descriptions of what OpenSSL does, and they are exactly what the security theorem must be proved in spite of. \\ref{bits} is the measure of key size used throughout.",
+   "_src": "c47b929fce34d937"
+  },
+  "rsapss": {
+   "intro": "The final chapter is of a different kind from the rest. Everywhere else the repository says what the client does; here it proves something about one piece of it, namely that \\ref{pssVerify} is the verifier of a secure signature scheme. \\ref{RsaKey} and \\ref{PublicKey} fix the keys, \\ref{scheme} assembles the scheme from the RFC's signer \\ref{pssSign} and the model's own verifier \\ref{Verifier}, and \\ref{runtime} and \\ref{fixedHashOracle} are the two ways of reading such a verifier: as a participant in a random-oracle game, or as the concrete algorithm. \\ref{Prog} is the machine on which the reduction is required to run, so that efficiency is an arithmetic bound rather than an assumption. \\par \\ref{pss_security} is the theorem. In the random-oracle model, any adversary forging a signature yields, at a cost polynomial in the key size and the number of queries, an algorithm inverting RSA with almost the same probability, and the statement pins the reduction's size and cost down to concrete constants. The project is candid about the limits, and they should be read with the result: the unforgeability is standard rather than strong, so a second signature on an already-signed message is not ruled out; the prices of the cost machine were chosen by the authors and are not shown to match real hardware; the bounds are not tight; and the project states that AI agents wrote the proof. The proof term lives in a directory the repository marks as outside its trusted surface, and this blueprint does not cover it.",
+   "_src": "84baf0962be695c3"
+  }
+ }
+}

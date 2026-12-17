@@ -1,0 +1,9 @@
+{
+ "title": "The correctness obligation",
+ "statement": "Fix a specification $\\mathrm{spec}$, itself an \\ref{Implementation}. A $\\mathrm{VerifiedImplementation}\\ \\mathrm{spec}$ is a record of three fields: a program $\\mathrm{impl}$ of the same type; a predicate $\\mathrm{assumptions}$ (\\ref{Assumptions}) restricting the runs under claim, which defaults to the predicate that is always true, that is, to all runs; and a proof $\\mathrm{correct}$ of\n\\[\\forall\\,\\mathrm{cfg}\\ \\mathrm{host}\\ \\mathrm{calls}\\ \\mathrm{results}\\ \\mathrm{events},\\ \\mathrm{assumptions}\\ \\cdots \\to \\mathrm{spec.run}\\ \\mathrm{cfg}\\ \\mathrm{host}\\ \\mathrm{calls} = \\mathrm{done}\\,(\\mathrm{results},\\mathrm{events}) \\to \\mathrm{impl.run}\\ \\mathrm{cfg}\\ \\mathrm{host}\\ \\mathrm{calls} = \\mathrm{done}\\,(\\mathrm{results},\\mathrm{events}).\\]Three features of this statement decide how much it claims. It is an implication in one direction only: it constrains $\\mathrm{impl}$ on those runs where the \\emph{specification} finishes, and says nothing whatever about runs where the specification returns $\\mathrm{loops}$. On the runs it does cover it is demanding, requiring not merely that $\\mathrm{impl}$ agree when it finishes but that it finish, with the same results and the same events in the same order. And it is relative to $\\mathrm{assumptions}$, so an implementation may narrow the claim to a subset of runs by supplying a stronger predicate than the default. This record is the whole content of ``this program is a correct TLS~1.3 client'' in this development: to verify a program is to construct a value of this type for it.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

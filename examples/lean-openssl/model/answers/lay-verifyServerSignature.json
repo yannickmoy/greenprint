@@ -1,0 +1,9 @@
+{
+ "t": "Checking the server's signature",
+ "lay": "The server signs the conversation so far to prove it holds the private half of the key in its {{certificate|certificate}}. This checks that {{signature|signature}}, after first checking that the method used is permitted, fits the key, and was one the client offered. Checking the method before reading the signature, and the particular complaint sent when the method was never offered, are both OpenSSL's choices where the standard says nothing.",
+ "idea": null,
+ "terms": {
+  "certificate": "certificate",
+  "signature": "signature"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "lean": {
+  "name": "Lean",
+  "d": "A language in which mathematics and claims about programs are written so precisely that a computer checks every step of the argument. A proof it accepts has no gaps, though it can still be a proof of the wrong thing."
+ },
+ "tls": {
+  "name": "TLS",
+  "d": "The protocol behind the padlock in a browser. Version 1.3 is the current one: it agrees on keys with the server, checks who the server is, and then encrypts everything sent in either direction."
+ },
+ "certificate": {
+  "name": "certificate",
+  "d": "A document presenting a public key together with the name it belongs to, signed by an authority. A client accepts one by following a chain of such signatures up to an authority it already trusts."
+ },
+ "public_key": {
+  "name": "public key",
+  "d": "The half of a key pair that can be published. Anyone can use it to check a signature or to encrypt, but only the holder of the matching private half can sign or decrypt."
+ },
+ "signature": {
+  "name": "signature",
+  "d": "A value only the holder of a private key could have produced for a given message, and that anyone holding the public key can check. It is how a server proves its identity."
+ },
+ "hash": {
+  "name": "fingerprint (hash)",
+  "d": "A function turning any amount of data into a short value of fixed length, such that finding two inputs with the same value is infeasible. Used to commit to a conversation without repeating it."
+ },
+ "record": {
+  "name": "record (packet)",
+  "d": "The unit in which TLS sends data: a small header followed by encrypted contents. A connection is a stream of these in each direction."
+ },
+ "cipher_suite": {
+  "name": "cipher suite",
+  "d": "The particular set of algorithms a connection agrees to use: one encryption method and one hash, with the key sizes that go with them."
+ },
+ "aes": {
+  "name": "AES",
+  "d": "The standard block cipher: it scrambles 16 bytes at a time under a key. Nearly all encrypted web traffic rests on it."
+ },
+ "ml_kem": {
+  "name": "ML-KEM (post-quantum)",
+  "d": "A recently standardised method for agreeing on a secret that is designed to resist a quantum computer. This client offers it alongside a classical method, sending both, so the result is as strong as whichever survives."
+ },
+ "rsa": {
+  "name": "RSA",
+  "d": "The oldest widely used public-key method, resting on the difficulty of undoing a particular arithmetic operation without knowing the factors of a large number."
+ },
+ "random_oracle": {
+  "name": "idealised hash setting",
+  "d": "A standard way of reasoning about security in which the hash is replaced by something that answers every new question with a fresh random value. Results proved this way are strong evidence but not statements about any real hash function."
+ },
+ "reduction": {
+  "name": "converter (reduction)",
+  "d": "A wrapper that turns an attacker against one thing into an attacker against another. It is how a security claim is argued: if breaking this were possible, breaking that would be too."
+ },
+ "assumptions": {
+  "name": "assumptions",
+  "d": "A written statement of which situations a particular promise covers. It is what lets a proof say honestly that it holds for some runs and not for all of them."
+ },
+ "alert": {
+  "name": "alert",
+  "d": "A short message a TLS party sends to say something is wrong, or that it is closing the connection. Which alert is sent, and whether it is encrypted, is part of what this model pins down."
+ },
+ "handshake": {
+  "name": "handshake",
+  "d": "The opening conversation of a connection: the two sides agree on algorithms, agree on keys, and the client checks who the server is, before any ordinary data is sent."
+ },
+ "dns_name": {
+  "name": "site name",
+  "d": "The name of the server being visited, such as example.com. The client sends it and requires the server's certificate to present a matching name."
+ }
+}

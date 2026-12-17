@@ -1,0 +1,9 @@
+{
+ "t": "A fingerprint of the conversation",
+ "lay": "This is a short {{hash|fingerprint}} of every {{handshake|handshake}} message so far. It is the one value by which both sides commit to what was said: the server signs it, and both sides' closing checks are computed from it.",
+ "idea": null,
+ "terms": {
+  "hash": "fingerprint",
+  "handshake": "handshake"
+ }
+}

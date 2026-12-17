@@ -1,0 +1,9 @@
+{
+ "title": "What counts as a client program",
+ "statement": "An $\\mathrm{Implementation}$ over configuration, call, result and event types is a record of four fields: a type $\\mathrm{State}$ of internal states; a function $\\mathrm{setup}$ sending a configuration to an initial state; a function $\\mathrm{step}$ sending a state and one call to a new state paired with a result; and a function $\\mathrm{extractEvents}$ reading a list of events off a state, which defaults to the empty list. Both $\\mathrm{setup}$ and $\\mathrm{step}$ return their answer in $\\mathrm{PartialComp}$: a computation that may consult the host and that may fail to terminate, so its outcome lies in \\ref{Partial}. Events are whatever the program reports about a run besides its results. Nothing here is specific to TLS; the specification and any implementation of it are both values of this one type.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

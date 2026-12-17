@@ -1,0 +1,4 @@
+{
+ "title": "From conversation to keys",
+ "intro": "This chapter is the arithmetic that turns the conversation so far into keys, and then keys into encrypted packets. A single fingerprint of the conversation, and a single key-making step used with different labels, produce everything the handshake needs. The two directions of the packet layer are deliberately not symmetric, and one real gap is recorded here: the sender never changes keys at the point the encryption method requires."
+}

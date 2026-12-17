@@ -1,0 +1,9 @@
+{
+ "title": "Opening a received record",
+ "statement": "Given a cipher suite \\ref{Suite}, a key, an IV of at least $8$ bytes, a sequence number and the bytes of one record, $\\mathrm{unprotect}$ returns the inner plaintext or the alert to send. It decodes the record header, giving $\\mathrm{decode\\_error}$ if that fails or if the declared length does not match the bytes present; rejects a header that is not permitted, with the alert that header calls for; gives $\\mathrm{bad\\_record\\_mac}$ if the ciphertext is too short to hold a tag and a content type; gives $\\mathrm{internal\\_error}$ if the sequence number has reached its last value; decrypts under the nonce for that sequence number, giving $\\mathrm{bad\\_record\\_mac}$ on failure (\\ref{perRecordNonce}, \\ref{aes}); splits off the padding, giving $\\mathrm{unexpected\\_message}$ if the inner plaintext has no content type; and then rejects content over the maximum length with $\\mathrm{record\\_overflow}$, a type that may not be protected with $\\mathrm{unexpected\\_message}$, and empty content of a type other than application data with $\\mathrm{unexpected\\_message}$. Two of these follow OpenSSL rather than the standard, and the source marks both: the alert for a record too short to carry a content type is not fixed by RFC~9846~\\S5.2, and the length is checked after the padding has been stripped rather than before, where RFC~9846~\\S5.4 counts the content type and padding within the bound.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

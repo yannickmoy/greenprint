@@ -1,0 +1,9 @@
+{
+ "title": "Classifying the last return value",
+ "statement": "Given a state \\ref{State} and the integer $\\mathrm{ret}$ returned by the last call, $\\mathrm{errorCode}$ gives OpenSSL's classification of it. The cases are taken in order: a positive $\\mathrm{ret}$ gives $0$; otherwise a recorded error gives $1$; otherwise a call that wants more input with the input BIO exhausted gives $2$; otherwise, if the server's close has been received and the last ignored alert, if any, was $\\mathrm{close\\_notify}$, the answer is $6$; and in every remaining case it is $5$. The fourth case is a documented deviation from RFC~9846~\\S6: after an alert other than $\\mathrm{close\\_notify}$ has been ignored, a subsequent $\\mathrm{close\\_notify}$ yields $5$ rather than $6$, so an orderly shutdown is reported to the application as a truncation. The specification follows OpenSSL here rather than the RFC, which is the point of a specification written against an implementation: where the two disagree, the disagreement is recorded rather than silently repaired.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

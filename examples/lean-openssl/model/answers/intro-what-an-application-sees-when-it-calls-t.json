@@ -1,0 +1,4 @@
+{
+ "title": "What an application sees",
+ "intro": "A model has to be a model of something observable, and this chapter fixes what that is: the requests an application can make, the answers it gets, and what the client reports afterwards. The settings carry their own proofs of sensibility, so nonsense settings cannot be written down. Because the state of the conversation is kept as an ordinary record, the client can be paused whenever it needs more input and resumed at the next request."
+}

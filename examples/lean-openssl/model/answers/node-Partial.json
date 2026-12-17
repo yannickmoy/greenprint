@@ -1,0 +1,9 @@
+{
+ "title": "A result, or no result at all",
+ "statement": "For a type $\\alpha$, the type $\\mathrm{Partial}\\,\\alpha$ has exactly two shapes of value: $\\mathrm{done}\\,a$, carrying a result $a:\\alpha$, and $\\mathrm{loops}$, standing for a computation that never finishes. It is the type in which every run in this development reports its outcome, so that \\emph{not finishing} is an ordinary value rather than an absent one. Equality on $\\mathrm{Partial}\\,\\alpha$ is decidable whenever it is on $\\alpha$.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

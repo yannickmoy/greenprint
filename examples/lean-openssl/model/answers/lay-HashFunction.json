@@ -1,0 +1,8 @@
+{
+ "t": "A fingerprinting function",
+ "lay": "A {{hash|hash}} turns any amount of data into a short value of fixed length. Here it is paired with the small size condition that the keyed version of it needs, so an unsuitable one cannot be supplied.",
+ "idea": null,
+ "terms": {
+  "hash": "hash"
+ }
+}

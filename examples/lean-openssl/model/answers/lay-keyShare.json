@@ -1,0 +1,8 @@
+{
+ "t": "Offering a key to agree on",
+ "lay": "To agree on a secret the client generates a key pair and sends the public half in its first message. For the modern option it generates two at once, one classical and one {{ml_kem|post-quantum}}, and sends both. In two situations that cannot actually arise the model deliberately says the program never finishes, which means the promise of correctness covers nothing there.",
+ "idea": null,
+ "terms": {
+  "ml_kem": "post-quantum"
+ }
+}

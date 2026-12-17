@@ -1,0 +1,9 @@
+{
+ "title": "Which RSA public keys are accepted",
+ "statement": "For naturals $n$ and $e$, $\\mathrm{publicKeyOk}$ is true when $n$ is odd, $e < n$, $\\mathrm{bits}(n) \\le 16384$ (\\ref{bits}), and either $\\mathrm{bits}(n) \\le 3072$ or $\\mathrm{bits}(e) \\le 64$. These are the keys the RSA primitives accept. The conditions are weaker than RFC~8017~\\S3.1, which the security argument of its \\S5 assumes, in a way the source marks: an exponent below $3$ is admitted, and so is an even exponent. The size limits are OpenSSL's own, the RFC fixing none. This predicate is the reason the security theorem must be proved for the verifier as written rather than for textbook RSA-PSS.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

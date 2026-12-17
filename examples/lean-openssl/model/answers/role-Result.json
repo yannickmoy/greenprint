@@ -1,0 +1,3 @@
+{
+ "why": "It is half of what a correct implementation must reproduce exactly, so it determines how much the correctness promise actually demands."
+}

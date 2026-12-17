@@ -1,0 +1,8 @@
+{
+ "t": "Sealing one packet",
+ "lay": "This turns a piece of data into an encrypted {{record|record}}, or says that no such record may be sent. It refuses in five situations, among them data that is too long and a counter that has run out. One gap is recorded in the model: the sender notices when the counter is exhausted, but does not change keys at the earlier point the encryption method requires.",
+ "idea": null,
+ "terms": {
+  "record": "record"
+ }
+}

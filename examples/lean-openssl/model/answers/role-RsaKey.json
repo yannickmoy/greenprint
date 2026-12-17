@@ -1,0 +1,3 @@
+{
+ "why": "It describes the keys an honest signer would generate, which is what the completeness half of the security result quantifies over."
+}

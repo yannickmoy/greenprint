@@ -1,0 +1,6 @@
+{
+ "t": "The scheme being studied",
+ "lay": "The scheme pairs the standard's way of signing with the model's own way of checking. Fixing the signer and leaving the checker adjustable is what makes the result a statement about OpenSSL rather than about the textbook scheme.",
+ "idea": null,
+ "terms": {}
+}

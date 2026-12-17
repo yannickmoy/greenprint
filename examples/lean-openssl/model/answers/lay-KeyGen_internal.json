@@ -1,0 +1,8 @@
+{
+ "t": "Making a post-quantum key pair",
+ "lay": "This makes a key pair for {{ml_kem|ML-KEM}}, the post-quantum method, from random seeds. It may report that it could not, which is why the step that calls it has to cope with that answer.",
+ "idea": null,
+ "terms": {
+  "ml_kem": "ML-KEM"
+ }
+}

@@ -1,0 +1,3 @@
+{
+ "why": "It is the machine on which the {{reduction|converter}} must run, which is what turns \"efficient\" from an assumption into an arithmetic bound that can be checked."
+}

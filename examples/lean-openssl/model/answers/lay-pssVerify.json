@@ -1,0 +1,9 @@
+{
+ "t": "Checking an RSA-PSS signature",
+ "lay": "This is the model's own check of an {{rsa|RSA}}-PSS {{signature|signature}}: undo the arithmetic with the public key, then confirm the result has the expected shape for the message. It departs from the standard in one marked way, accepting a signature shorter than the key, and this departure together with the permissive keys above is exactly what the security result has to live with.",
+ "idea": null,
+ "terms": {
+  "rsa": "RSA",
+  "signature": "signature"
+ }
+}

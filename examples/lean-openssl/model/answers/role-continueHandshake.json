@@ -1,0 +1,3 @@
+{
+ "why": "It is what an application's request to continue actually does, and it ensures a message already half-read is finished before another is begun."
+}

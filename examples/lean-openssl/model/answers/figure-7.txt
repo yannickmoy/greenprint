@@ -1,0 +1,13 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="The correctness requirement is met only by the model compared with itself; the proof about OpenSSL's code is absent.">
+<text x="12" y="24" font-size="12" fill="ink">Programs that are &#8220;correct&#8221;</text>
+<rect x="12" y="34" width="296" height="110" fill="none" stroke="mute"/>
+<rect x="26" y="52" width="124" height="54" fill="soft" stroke="teal"/>
+<text x="36" y="76" font-size="12" fill="ink">model vs model</text>
+<text x="36" y="94" font-size="11" fill="mute">proof is one line</text>
+<rect x="170" y="52" width="124" height="54" fill="none" stroke="acc" stroke-dasharray="5 4"/>
+<text x="178" y="76" font-size="11" fill="acc">OpenSSL vs model</text>
+<text x="194" y="94" font-size="11" fill="acc">not included</text>
+<text x="26" y="130" font-size="11" fill="mute">compiles and runs</text>
+<text x="170" y="130" font-size="11" fill="mute">about 11M lines</text>
+<text x="12" y="170" font-size="11" fill="ink">All 48 statements here checked by Lean</text>
+</svg>

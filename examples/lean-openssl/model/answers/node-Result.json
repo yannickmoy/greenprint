@@ -1,0 +1,9 @@
+{
+ "title": "What a call returns",
+ "statement": "$\\mathrm{Result}$ has three constructors, covering the shapes an OpenSSL call's answer can take: a return value alone; a return value together with the bytes the call placed in the application's buffer; and a return value together with a count of the bytes the call consumed. Equality is decidable. A run of the client is judged by the list of these values it produces, so the specification commits to the exact integer each call returns, not merely to success or failure.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

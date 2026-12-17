@@ -1,0 +1,9 @@
+{
+ "title": "Validating a certification path",
+ "statement": "For a monad $M$, $\\mathrm{validatePath}$ takes a collection of cryptographic operations in $M$, a predicate saying what each certificate must be good for, an application-supplied check on the whole chain, a current time, and the chain itself, and returns either nothing, meaning the path is acceptable, or the first failure found. It proceeds in three stages, each short-circuiting. First the extension checks and the application's own check are run, and the earlier failure of the two is returned if there is one. Otherwise the signatures and validity periods along the chain are checked at the given time (\\ref{pssVerify} among the signature algorithms), and any failure returned. Otherwise the name constraints and then the resource limits are checked, and the first failure of those two returned. The staging is the substance of the definition: a chain is rejected on the earliest ground, so the failure reported is the first in this order rather than the most serious.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

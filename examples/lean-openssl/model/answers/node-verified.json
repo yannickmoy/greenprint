@@ -1,0 +1,9 @@
+{
+ "title": "The reference client, verified trivially",
+ "statement": "For an address $\\mathrm{primaryDrbgAddress}$, $\\mathrm{verified}$ is a value of \\ref{TlsVerifiedImplementation} at that address, built by taking $\\mathrm{impl}$ to be \\ref{spec} itself and discharging the $\\mathrm{correct}$ obligation with the identity function: the proof term ignores its five arguments and the assumption, and returns the hypothesis unchanged as the conclusion. This is sound, and it is worth being exact about what it establishes. Because $\\mathrm{impl}$ is literally the specification, the hypothesis $\\mathrm{spec.run}\\ \\cdots = \\mathrm{done}\\,(\\mathrm{results},\\mathrm{events})$ and the conclusion $\\mathrm{impl.run}\\ \\cdots = \\mathrm{done}\\,(\\mathrm{results},\\mathrm{events})$ are the same proposition, so no work is required and none is done. What the definition yields is a runnable client, the specification compiled; it asserts nothing about any program other than the specification.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

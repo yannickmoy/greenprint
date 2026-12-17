@@ -1,0 +1,9 @@
+{
+ "title": "The transcript hash",
+ "statement": "Given a cipher suite \\ref{Suite} and the concatenated bytes of the handshake messages so far, $\\mathrm{transcriptHash}$ is the suite's hash of those bytes, as a list. It is the single value by which the handshake commits to everything that has been said: the server's signature is over it, and both Finished messages are computed from it.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

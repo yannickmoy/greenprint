@@ -1,0 +1,8 @@
+{
+ "t": "What an application can ask for",
+ "lay": "This lists every request an application may make of the library: hand it bytes from the network, take bytes to send, start or continue the {{handshake|handshake}}, read or write data, close the connection, or ask what the last answer meant. The library is described exactly as an application sees it, so moving bytes to and from the network is the application's job, not the client's.",
+ "idea": null,
+ "terms": {
+  "handshake": "handshake"
+ }
+}

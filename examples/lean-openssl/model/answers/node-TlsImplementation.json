@@ -1,0 +1,9 @@
+{
+ "title": "The framework at the TLS types",
+ "statement": "$\\mathrm{Spec.TlsConn.Implementation}$ is an abbreviation for \\ref{Implementation} instantiated at this development's own four types: the configurations \\ref{Config}, the calls \\ref{Call} an application makes, the results \\ref{Result} it gets back, and the events \\ref{Event} the client reports. It introduces nothing new; it names the one instance of the generic notion that the rest of the development works with.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

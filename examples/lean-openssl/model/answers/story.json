@@ -1,0 +1,41 @@
+{
+ "intro": "This project writes down, in the proof language {{lean|Lean}}, exactly what OpenSSL's {{tls|TLS}} 1.3 client is supposed to do when a program asks it to open a secure connection, and states precisely what it would mean for a piece of software to get that right. It also proves one genuine security result about a small part of it. What makes it interesting is as much what it leaves out as what it contains: the model is here, and the proof that OpenSSL's own code matches the model is not.",
+ "steps": [
+  [
+   "The question",
+   "Almost every padlock in a web browser is produced by the same few pieces of software, and OpenSSL is the most widely used of them. Testing such software shows that it works in the situations somebody thought to try. The ambition here is different: to state what correct behaviour <em>is</em>, so precisely that a machine can check a claim about it."
+  ],
+  [
+   "Writing down what “correct” means",
+   "You cannot prove a program correct until you have said what correct means, and saying so is most of the work. The project writes a second, careful description of the client in {{lean|Lean}}, a language in which a computer checks every step of an argument. That description is the yardstick; it is not OpenSSL's code, and it is deliberately much shorter and easier to read."
+  ],
+  [
+   "The promise, stated carefully",
+   "A program counts as correct here when, for every sequence of requests on which the yardstick finishes, the program also finishes and returns exactly the same answers, in the same order, along with the same record of which of the server's messages it accepted. The direction matters: where the yardstick itself never finishes, nothing whatever is promised. That is why this is called a <em>partial</em> notion of correctness."
+  ],
+  [
+   "What the client actually does",
+   "The yardstick then spells out the client in full: the opening conversation from the first hello to the moment ordinary data can flow; the decision about whose {{certificate|certificate}} to trust; the way a short {{hash|fingerprint}} of the conversation is turned into keys; and the sealing and opening of each {{record|packet}}. It is written so the client can be paused whenever it needs more data from the network and resumed at the next request, which is how the real library behaves."
+  ],
+  [
+   "Where the model follows OpenSSL, not the rulebook",
+   "A model of a real program is not the same as a model of the standard, and the difference shows up more than a dozen times. An IP address used as a site name is matched as though it were a name. A clean shutdown can be reported to the application as though the connection had been cut. In OpenSSL's default mode the client switches to its own encryption keys so late that a complaint about the server's reply goes out unencrypted. Each of these is written into the source as a deliberate departure, which is arguably the most useful thing the model offers a reader: a list of the places where reading the standard would mislead you."
+  ],
+  [
+   "One real security proof",
+   "Separately, the project proves something that is not about agreement with a yardstick at all. It shows that the model's own check of an {{rsa|RSA}} signature belongs to a scheme nobody can forge, provided RSA itself cannot be broken: anyone able to forge a signature could be turned into someone able to break RSA, at a cost the theorem pins down to concrete numbers. This matters because the check as written accepts some keys and signatures the standard does not, so the textbook security argument would not have applied to it."
+  ],
+  [
+   "Where Lean actually stands",
+   "Every one of the 48 statements on these pages is formalised in {{lean|Lean}}, and the machine has checked each of them; there are no gaps, no assumed steps and no escape hatches in the parts shown here. But the count cannot tell you what those statements are about, and three limits matter more than the number. First, the only program in this repository carrying the correctness stamp is the yardstick itself, offered as its own implementation, so the requirement reduces to the yardstick agreeing with the yardstick and is discharged without doing any work. The proof that OpenSSL's own compiled code matches the yardstick, the roughly 11 million lines of Lean described in the December 2026 announcement, is not in this repository, and the release says nothing about publishing it. Second, what is stated covers one fixed configuration of the client and says nothing about runs that never finish. Third, the signature result rules out forging a signature on a message never signed, but not a second signature on one already signed, and its cost accounting rests on a price list the authors chose and did not show to match real hardware; the project says so itself, and says that AI agents wrote that proof. Nobody has independently reviewed either the Lean or these pages."
+  ]
+ ],
+ "terms": {
+  "lean": "Lean",
+  "tls": "TLS",
+  "certificate": "certificate",
+  "hash": "fingerprint",
+  "record": "packet",
+  "rsa": "RSA"
+ }
+}

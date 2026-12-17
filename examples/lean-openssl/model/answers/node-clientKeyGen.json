@@ -1,0 +1,9 @@
+{
+ "title": "The hybrid client share",
+ "statement": "Given three $32$-byte values --- the two ML-KEM seeds $d$ and $z$, and the X25519 private key $a$ --- $\\mathrm{clientKeyGen}$ optionally returns the client's share for the group $\\mathrm{X25519MLKEM768}$ together with its ML-KEM decapsulation key. It runs ML-KEM key generation at the ML-KEM-768 parameters (\\ref{KeyGen_internal}) and, on success, pairs the combined share formed from the ML-KEM encapsulation key and the X25519 public key of $a$ with that decapsulation key. The share is hybrid by construction: both components are sent, so the exchange is as strong as whichever of the two survives.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

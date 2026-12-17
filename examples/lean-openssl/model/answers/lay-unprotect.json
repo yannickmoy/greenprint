@@ -1,0 +1,8 @@
+{
+ "t": "Opening one received packet",
+ "lay": "This decrypts one incoming {{record|record}} or decides which complaint to send. It works through the possibilities in a fixed order: a header that does not parse, a record too short, an exhausted counter, a failed decryption, and finally several checks on what was inside. Two of these follow OpenSSL rather than the standard, including the point at which the length is checked.",
+ "idea": null,
+ "terms": {
+  "record": "record"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "t": "What a request gives back",
+ "lay": "An answer is a number, optionally with the bytes the call delivered or a count of the bytes it consumed. The model commits to the exact number returned, not merely to whether the call worked.",
+ "idea": null,
+ "terms": {}
+}

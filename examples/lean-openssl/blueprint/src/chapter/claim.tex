@@ -1,0 +1,40 @@
+\chapter{What this repository contains, and what it does not}
+\label{chapter:claim}
+
+This chapter sets out what the repository holds. \ref{spec} is the object it exists to define: a complete description, in Lean, of how the TLS~1.3 client of OpenSSL~4.1.0 answers each call an application makes. \ref{TlsImplementation} and \ref{TlsVerifiedImplementation} are the generic notions of the next chapter instantiated at this client's own types, the second of them being the property a program must have to be a correct client. \par \ref{verified} is where the reader should slow down. It is the only value of that correctness type anywhere in the repository, and it is built by taking the program to be the specification itself, so its proof obligation is discharged by the identity function: the hypothesis and the conclusion are the same proposition. This is sound and it is useful, since compiling it yields a runnable reference client, which the repository's HTTPS example uses. It is not, however, a statement about any other program. The proof that OpenSSL's own compiled code satisfies this same property -- the roughly 11 million lines of Lean described in the announcement of 16 December 2026 -- would be a second value of the type, and it is not part of this release.
+
+\begin{definition}[The reference client, verified trivially]
+\label{verified}
+\lean{TlsReference.verified}
+\leanok
+\uses{TlsVerifiedImplementation}
+For an address $\mathrm{primaryDrbgAddress}$, $\mathrm{verified}$ is a value of \ref{TlsVerifiedImplementation} at that address, built by taking $\mathrm{impl}$ to be \ref{spec} itself and discharging the $\mathrm{correct}$ obligation with the identity function: the proof term ignores its five arguments and the assumption, and returns the hypothesis unchanged as the conclusion. This is sound, and it is worth being exact about what it establishes. Because $\mathrm{impl}$ is literally the specification, the hypothesis $\mathrm{spec.run}\ \cdots = \mathrm{done}\,(\mathrm{results},\mathrm{events})$ and the conclusion $\mathrm{impl.run}\ \cdots = \mathrm{done}\,(\mathrm{results},\mathrm{events})$ are the same proposition, so no work is required and none is done. What the definition yields is a runnable client, the specification compiled; it asserts nothing about any program other than the specification.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The specification itself]
+\label{spec}
+\lean{Spec.TlsConn.spec}
+\leanok
+\uses{TlsImplementation, setup, step}
+Given an address $\mathrm{primaryDrbgAddress}$ of four bytes at which the primary random bit generator sits, $\mathrm{spec}$ is the \ref{TlsImplementation} whose state type is the client state \ref{State}, whose $\mathrm{setup}$ is \ref{setup} at that address, whose $\mathrm{step}$ is \ref{step} at that address, and whose $\mathrm{extractEvents}$ reads the events recorded in the state. This is the object the repository is built to define: a complete description, in Lean, of how OpenSSL's TLS~1.3 client answers each call an application makes. Everything in the chapters that follow is reached from one of its two components.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Correctness for this client]
+\label{TlsVerifiedImplementation}
+\lean{Spec.TlsConn.VerifiedImplementation}
+\leanok
+\uses{VerifiedImplementation, spec}
+For an address $\mathrm{primaryDrbgAddress}$, $\mathrm{Spec.TlsConn.VerifiedImplementation}$ abbreviates \ref{VerifiedImplementation} applied to \ref{spec} at that address. A value of this type is a program together with a proof that, on every run the proof's assumptions cover for which the specification finishes, the program finishes with the same results and the same events. A proof that OpenSSL's own compiled client is correct would be a value of exactly this type.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The framework at the TLS types]
+\label{TlsImplementation}
+\lean{Spec.TlsConn.Implementation}
+\leanok
+\uses{Call, Implementation}
+$\mathrm{Spec.TlsConn.Implementation}$ is an abbreviation for \ref{Implementation} instantiated at this development's own four types: the configurations \ref{Config}, the calls \ref{Call} an application makes, the results \ref{Result} it gets back, and the events \ref{Event} the client reports. It introduces nothing new; it names the one instance of the generic notion that the rest of the development works with.
+\provenance{the Lean code; the docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

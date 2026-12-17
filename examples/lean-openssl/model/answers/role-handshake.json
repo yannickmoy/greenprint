@@ -1,0 +1,3 @@
+{
+ "why": "It is the conversation that authenticates the server and establishes the keys, so everything protecting later traffic depends on it having gone correctly."
+}

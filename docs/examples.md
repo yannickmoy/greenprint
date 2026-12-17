@@ -20,6 +20,10 @@ Its `entry` can point either at the LaTeX sources or at the [published blueprint
 
 This one is greenprint used to pin down scope. All 30 statements match their Lean declarations — and the page still says plainly that every one is an implication whose hypotheses the Lean never discharges, so the headline bound is not formalised. A count of "30 of 30 formalised" is easy to misread, and the story's last step exists to stop that.
 
+**[lean-openssl](https://yannickmoy.github.io/greenprint/examples/lean-openssl/)** — Axiom Math and the OpenSSL Foundation's Lean 4 model of the OpenSSL TLS 1.3 client ([AxiomMath/lean-openssl](https://github.com/AxiomMath/lean-openssl)), released beside their December 2026 announcement of a formal proof of its correctness. 48 milestones in 8 chapters, out of 4,986 declarations.
+
+Not mathematics, so it sets its own `[explain] purpose`. Its job is the gap between an announcement and an artifact: the repository defines what a correct client is, and the proof that OpenSSL's WebAssembly meets that definition is not in it. The one program carrying the correctness stamp is the model compared with itself, its obligation discharged by the identity function. What the model does give a reader is 260 marked departures from the RFCs — the places where reading the standard predicts the wrong behaviour.
+
 ## From a blueprint in a format greenprint can't read
 
 **[prime-gaps](https://yannickmoy.github.io/greenprint/examples/prime-gaps/)** — Axiom Math's blueprint of their proof that prime gaps of at most 246 occur infinitely often, conditional on Bombieri–Vinogradov. Their page is their own design, with every formula already typeset by KaTeX and no TeX left in it, so `greenprint/katex2tex.py` reconstructs the LaTeX from the HTML.

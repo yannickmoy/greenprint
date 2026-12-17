@@ -1,0 +1,9 @@
+{
+ "title": "Answering with a real hash",
+ "statement": "Given a hash function \\ref{HashFunction}, $\\mathrm{fixedHashOracle}$ is the interpretation that forwards sampling queries and answers every hash query by applying that function. It is how an oracle computation is brought back down to the concrete algorithm: running a verifier under this interpretation leaves a computation with no hash oracle left to answer.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

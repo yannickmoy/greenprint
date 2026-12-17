@@ -1,0 +1,6 @@
+{
+ "t": "The model, checked against itself",
+ "lay": "This takes the official model and offers it as a program that meets the correctness requirement. It does so by naming the model as the program, which makes the requirement say that the model agrees with the model, so nothing needs to be shown and nothing is. The useful part is practical: it can be compiled and run, which is what the repository's example HTTPS client does. It says nothing about any program other than the model itself.",
+ "idea": null,
+ "terms": {}
+}

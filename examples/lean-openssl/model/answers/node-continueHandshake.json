@@ -1,0 +1,9 @@
+{
+ "title": "Advancing the handshake by one call",
+ "statement": "$\\mathrm{continueHandshake}$ is what a connect call does. If no handshake message is partly read, it simply receives a handshake message. Otherwise a message is in progress, and it finishes that one: if the server's close has already been received it drops a record; otherwise it reads records with the goal of completing the current message (\\ref{receiveRecords}), notes whether the close arrived during that reading and if so marks the call as wanting more input, propagates any failure from the reading, and, unless the close arrived, consumes one message. The two branches are why a post-handshake message already begun is completed before any new one is started.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

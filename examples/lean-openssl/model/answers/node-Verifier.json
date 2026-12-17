@@ -1,0 +1,9 @@
+{
+ "title": "A verifier as a game participant",
+ "statement": "For an output length $L$, a $\\mathrm{Verifier}\\ L$ takes a public key \\ref{PublicKey}, a message and a signature, and returns a boolean in the oracle computation monad with access to uniform sampling and to a hash oracle of output length $L$. Phrasing verification as an oracle computation rather than a plain function is what lets the same algorithm be read in two ways: against a fixed hash function it is the concrete verifier, and against a random oracle it is a participant in the security game.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="When the yardstick finishes the program must match it; when the yardstick never finishes nothing is promised.">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="14" y="24" font-size="12" fill="ink">Yardstick finishes</text>
+<rect x="14" y="34" width="84" height="36" fill="soft" stroke="teal"/>
+<text x="28" y="57" font-size="11" fill="ink">answers A</text>
+<line x1="102" y1="52" x2="140" y2="52" stroke="acc" marker-end="url(#a)"/>
+<rect x="146" y="34" width="124" height="36" fill="soft" stroke="teal"/>
+<text x="158" y="57" font-size="11" fill="ink">program gives A</text>
+<text x="14" y="112" font-size="12" fill="ink">Yardstick never ends</text>
+<rect x="14" y="122" width="84" height="36" fill="none" stroke="mute"/>
+<text x="38" y="145" font-size="11" fill="mute">loops</text>
+<line x1="102" y1="140" x2="140" y2="140" stroke="mute"/>
+<rect x="146" y="122" width="124" height="36" fill="none" stroke="mute"/>
+<text x="158" y="145" font-size="11" fill="mute">nothing promised</text>
+</svg>

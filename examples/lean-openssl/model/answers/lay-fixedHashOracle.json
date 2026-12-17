@@ -1,0 +1,8 @@
+{
+ "t": "Using a real hash",
+ "lay": "This is the reading in which every {{hash|hash}} request is answered by an actual hash function, turning the game version of the checker back into the concrete algorithm.",
+ "idea": null,
+ "terms": {
+  "hash": "hash"
+ }
+}

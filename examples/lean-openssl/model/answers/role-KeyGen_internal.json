@@ -1,0 +1,3 @@
+{
+ "why": "It produces the {{ml_kem|post-quantum}} half of the client's key offer, which is what makes the connection resistant to an attacker who records it now and has a quantum computer later."
+}

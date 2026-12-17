@@ -1,0 +1,8 @@
+{
+ "t": "The closing check",
+ "lay": "Each side ends the opening conversation by sending a short value computed from the conversation's {{hash|fingerprint}} and a key derived for the purpose. Matching it proves both sides saw the same conversation and hold the same keys.",
+ "idea": null,
+ "terms": {
+  "hash": "fingerprint"
+ }
+}

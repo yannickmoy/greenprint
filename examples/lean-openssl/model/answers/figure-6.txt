@@ -1,0 +1,17 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="A converter turns anyone who forges a signature into someone who breaks RSA.">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="12" y="34" font-size="11" fill="ink">If RSA holds, no forger exists</text>
+<rect x="12" y="62" width="84" height="54" fill="soft" stroke="mute"/>
+<text x="30" y="86" font-size="12" fill="ink">forger</text>
+<text x="22" y="104" font-size="11" fill="mute">fakes a sig</text>
+<line x1="100" y1="89" x2="116" y2="89" stroke="acc" marker-end="url(#a)"/>
+<rect x="120" y="56" width="96" height="66" fill="soft" stroke="teal"/>
+<text x="134" y="80" font-size="12" fill="ink">converter</text>
+<text x="130" y="98" font-size="11" fill="mute">runs it once</text>
+<text x="130" y="114" font-size="11" fill="mute">small, cheap</text>
+<line x1="220" y1="89" x2="226" y2="89" stroke="acc" marker-end="url(#a)"/>
+<rect x="230" y="62" width="78" height="54" fill="soft" stroke="acc"/>
+<text x="240" y="86" font-size="11" fill="ink">breaks RSA</text>
+<text x="242" y="104" font-size="11" fill="mute">same odds</text>
+<text x="12" y="166" font-size="11" fill="mute">holds for an idealised hash</text>
+</svg>

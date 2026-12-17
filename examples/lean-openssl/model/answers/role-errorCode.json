@@ -1,0 +1,3 @@
+{
+ "why": "Applications decide what to do next from this answer, so getting it right matters as much as the connection itself; it is also where one of OpenSSL's departures from the standard becomes visible to a program."
+}

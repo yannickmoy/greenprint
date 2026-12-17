@@ -1,0 +1,8 @@
+{
+ "t": "Correctness for this client",
+ "lay": "This spells out what it would take for any program to be a correct {{tls|TLS}} 1.3 client: it must match the official model's answers and reports wherever that model finishes. A proof about OpenSSL's own compiled code would be exactly a thing of this kind.",
+ "idea": null,
+ "terms": {
+  "tls": "TLS"
+ }
+}

@@ -1,0 +1,3 @@
+{
+ "why": "It says which {{rsa|RSA}} keys the model's check will work with at all, and because it is more permissive than the standard, it is the reason the security result had to be proved for this check rather than the textbook one."
+}

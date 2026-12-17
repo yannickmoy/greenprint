@@ -1,0 +1,9 @@
+{
+ "title": "The RSA-PSS verifier",
+ "statement": "Given a hash function \\ref{HashFunction}, a modulus $n$ and exponent $e$, a message $M$, a signature $S$, a salt length, and a mask-generation hash defaulting to the first, $\\mathrm{pssVerify}$ returns whether $S$ is a valid RSA-PSS signature on $M$. Writing $\\mathrm{modBits} = \\mathrm{bits}(n)$, $k$ for the modulus length in octets and $\\mathrm{emLen} = \\lceil (\\mathrm{modBits}-1)/8 \\rceil$, it rejects at once if $S$ is longer than $k$ octets; converts $S$ to an integer and applies the RSA verification primitive, rejecting if that fails; converts the result to $\\mathrm{emLen}$ octets, rejecting if it does not fit; and finally runs the PSS encoding check on $M$ against those octets at $\\mathrm{modBits}-1$ bits and the given salt length. One departure from RFC~8017~\\S8.1.2 is marked at step~1: a signature \\emph{shorter} than $k$ octets is accepted, where the RFC requires the length to be exactly $k$. This is the function the repository's security theorem is about, and this deviation together with the admissible keys of \\ref{publicKeyOk} is what that theorem has to accommodate.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

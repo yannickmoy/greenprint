@@ -1,0 +1,6 @@
+{
+ "t": "The safe version of a ratio",
+ "lay": "The quantity that says how much bigger the net value at a multiple of an index is than at the index itself. Written as a ratio it would be meaningless exactly where the net vanishes — which is exactly where the algorithm needs it. Written this way it is defined everywhere.",
+ "idea": null,
+ "terms": {}
+}

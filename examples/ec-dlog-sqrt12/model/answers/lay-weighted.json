@@ -1,0 +1,6 @@
+{
+ "t": "The one number the machine computes",
+ "lay": "Pick a chain of waypoints from zero up to a chosen endpoint. This builds a single number out of the net values along that chain. It is the only thing the search actually evaluates.",
+ "idea": null,
+ "terms": {}
+}

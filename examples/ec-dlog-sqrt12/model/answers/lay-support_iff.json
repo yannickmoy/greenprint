@@ -1,0 +1,6 @@
+{
+ "t": "The test at the heart of the method",
+ "lay": "Here is the payoff. That single number is non-zero exactly when the index is a solution to the problem. So instead of trying candidate multiples one by one, the machine evaluates one expression and reads off the answer — with no division anywhere and no need to check whether any intermediate value vanished.",
+ "idea": null,
+ "terms": {}
+}

@@ -1,0 +1,8 @@
+{
+ "t": "What such a record guarantees",
+ "lay": "Eleven conditions. Two say the answer is right: the period really is the period, and the {{logarithm|logarithm}} really is one. The other nine bound the work — each stage's length, the size of every value queried, and a total of at most about three times the number of binary digits of the period, plus two. Only which values are non-zero ever matters, never how large they are.",
+ "idea": null,
+ "terms": {
+  "logarithm": "logarithm"
+ }
+}

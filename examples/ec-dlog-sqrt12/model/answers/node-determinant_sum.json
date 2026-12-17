@@ -1,0 +1,10 @@
+{
+ "title": "A telescoping sum",
+ "statement": "For sequences $p, q$ in a commutative ring, a length $n$ and the hypothesis $q(0) = 0$,\\[ \\sum_{i<n} \\big(q(i{+}1)p(i) - q(i)p(i{+}1)\\big)\\prod_{j \\in \\mathrm{rest}(n,i)} p(j) = q(n)\\prod_{j<n} p(j), \\]where $\\mathrm{rest}(n,i)$ is $\\{0,\\dots,n\\}$ with $i$ and $i+1$ removed. It is pure algebra, with no net and no curve in sight: each summand is a difference of consecutive terms of $k \\mapsto q(k)\\prod_{j \\ne k} p(j)$, so the sum collapses, and $q(0) = 0$ removes the lower end. Nothing is divided anywhere, which is why the conclusion holds whether or not any $p(j)$ vanishes.",
+ "proof": "Put $F(k) = q(k)\\prod_{j \\in \\{0,\\dots,n\\}\\setminus\\{k\\}} p(j)$. Each summand on the left is $F(i{+}1) - F(i)$, since removing $i$ and $i+1$ from the index set and restoring one of them accounts for the two products. The sum therefore telescopes to $F(n) - F(0)$, and $F(0) = 0$ because $q(0) = 0$.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

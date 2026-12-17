@@ -1,0 +1,10 @@
+{
+ "title": "The identity after specialisation",
+ "statement": "Under the hypotheses of \\ref{regular_identity} and for any ring homomorphism $\\sigma$, the same identity holds with $\\sigma$ applied throughout: $\\mathrm{weighted}(\\sigma \\circ W, e, V, a, \\sigma \\circ C, n)$ equals $\\sigma(C(a(n)))\\,\\sigma(W(a(n)V + 2e))\\prod_{j<n}\\sigma(W(a(j)V + e))^2$. The cancellation of $W(V)$ happened upstream, in the domain where it is nonzero; no condition is imposed on $\\sigma(W(V))$, which may well be zero. This is what lets a statement proved over a universal ring be used over the small finite field the algorithm actually computes in.",
+ "proof": "Apply $\\sigma$ to both sides of \\ref{regular_identity} and distribute it over the sum and the products.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

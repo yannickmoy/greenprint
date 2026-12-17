@@ -1,0 +1,14 @@
+{
+ "elliptic_net": {
+  "name": "elliptic net",
+  "d": "A family of numbers indexed by whole numbers (or by vectors of them), obeying a fixed relation among any three indices. Introduced for elliptic curves by Katherine Stange in 2011. Its defining virtue here: the number at an index is zero exactly when the matching combination of points is the identity."
+ },
+ "ward": {
+  "name": "Ward relation",
+  "d": "The three-term relation an elliptic net must satisfy, named after Morgan Ward. It is what makes the whole family determined by a few starting values, and what every identity in this chapter is derived from."
+ },
+ "division_polynomial": {
+  "name": "division polynomial",
+  "d": "A classical polynomial attached to an elliptic curve whose roots are the points of a given finite order. It supplies the coefficients used to relate the net's value at a multiple of an index to its value at the index."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "title": "The division polynomial, homogenised",
+ "statement": "For a Weierstrass curve $E$, an odd $b$ and ring elements $X$, $Z$, $\\mathrm{form}(E,b,X,Z)$ is \\ref{homogeneous} applied to the coefficients of $E$'s odd division polynomial $\\psi_b$ at degree \\ref{formalDegree}. The module proves the two facts it is designed for: it commutes with ring homomorphisms, and at $Z = 0$ it equals $b\\,X^{\\ell_b}$, only the top coefficient surviving. The second is what gives the value at a zero of the net its closed form.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

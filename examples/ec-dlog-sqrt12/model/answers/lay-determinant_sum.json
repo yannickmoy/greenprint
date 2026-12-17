@@ -1,0 +1,6 @@
+{
+ "t": "A long sum that folds up",
+ "lay": "Pure algebra, with no curve anywhere in it: a particular long alternating sum of products collapses to a single term, because each piece is the difference of two consecutive terms of one sequence. Nothing is ever divided, so it holds whether or not any individual factor happens to be zero.",
+ "idea": null,
+ "terms": {}
+}

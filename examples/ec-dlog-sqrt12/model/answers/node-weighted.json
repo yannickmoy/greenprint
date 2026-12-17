@@ -1,0 +1,10 @@
+{
+ "title": "The weighted sum along a chain",
+ "statement": "For a net $W$, a distinguished $e$, an index $V$, a chain $a$ of naturals, weights $C$ and a length $n$,\\[ \\mathrm{weighted} = \\sum_{i<n} C\\big(a(i{+}1) - a(i)\\big)\\, W\\big(a(i{+}1)V + a(i)V + 2e\\big) \\prod_{j \\in \\mathrm{rest}(n,i)} W\\big(a(j)V + e\\big)^2 . \\]This is $\\Omega(v)$ of equation~(3.9). The chain $a$ plays the role of the endpoints $0 = A_0 < A_1 < \\dots < A_t = M$, and $C$ of the quotients $C_{b_j,v}$ for the differences. Each term omits two of the squared factors, which is what matches it to \\ref{determinant_sum}.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

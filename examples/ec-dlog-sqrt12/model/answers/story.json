@@ -14,6 +14,10 @@
    "The first release gives the method and proves it right. There is one fixed {{turing_machine|machine}} — chosen before any particular field or curve, with no table tailored to the field's size — which on every puzzle halts with the correct answer within its {{clock|clock}}, and that clock grows more slowly than any fixed power of the {{field_size|field size}}. There are no leftover hypotheses here. This part is finished work."
   ],
   [
+   "How it searches, instead of trying every multiple",
+   "The method rests on an idea of Katherine Stange's from 2011: an {{elliptic_net|elliptic net}}. Attach a number to each index, following a few simple rules — chiefly a fixed three-term relation among any three indices. These numbers are arranged so that the one at index n is zero <em>exactly</em> when n times the first point equals the second. Finding the {{logarithm|logarithm}} turns into finding where this family of numbers vanishes, and vanishing can be detected by calculating rather than by searching. The obstacle is that the natural way to use the relation divides by the very value that is zero at the answer. The paper's third section is devoted to clearing those denominators once and for all, so that a single expression — one sum along a chain of waypoints, with no division anywhere — is non-zero precisely at a solution."
+  ],
+  [
    "The constant nobody names",
    "The time bound has the shape {{l_notation|L[1/2, c]}} for a constant c, and the theorem says only that <em>some</em> c greater than zero works. The constant comes out of the machinery that turns the method into a machine, and the statement never says what it is. For cryptography that distinction is everything: whether a method threatens real key sizes depends entirely on the value of c, and a proof that some positive constant exists tells you nothing about it."
   ],
@@ -43,6 +47,7 @@
   "field_size": "field size",
   "l_notation": "L[1/2, c]",
   "tape": "tape",
-  "lean": "Lean"
+  "lean": "Lean",
+  "elliptic_net": "elliptic net"
  }
 }

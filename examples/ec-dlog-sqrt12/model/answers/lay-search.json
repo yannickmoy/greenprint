@@ -1,0 +1,6 @@
+{
+ "t": "One search, certified",
+ "lay": "Exactly one record satisfies the rules, and every record satisfying them is guaranteed correct. Uniqueness and correctness come together, so the search has no choices to make: the record is fixed by the net values, and those are fixed by the curve.",
+ "idea": null,
+ "terms": {}
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The digit driver matches the specification",
+ "statement": "Given an accurate initialisation, a valid scalar solver, an encoding of the field, a pool of distinct seeds long enough for the radix and digit count, an odd radix, a realisation of the parameters and a description of exactly which net values vanish, the driver's output on any word equals the prefix list the specification demands. The hypothesis $\\forall v,\\ W(v) = 0 \\iff \\pi(v) = 0$ is the link to this chapter: the driver is correct precisely because the vanishing of the net is the group relation, which is what \\ref{support} establishes.",
+ "proof": "Build the auxiliary family from the pool, which is long enough by the seed bound, and rewrite the driver's parameters into it using the realisation hypotheses. Obtain a control from the vanishing description, which gives recoverability of the coefficients for an odd radix. The result then follows from correctness of the box computation, whose two remaining obligations are the row correctness of the family and the accuracy of the initialisation on each branch.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,6 @@
+{
+ "t": "The digit machinery matches its specification",
+ "lay": "The component that produces digits in bulk agrees exactly with what the specification demands. One of its hypotheses is the link back to this chapter: it assumes the net vanishes precisely at the indices that are solutions, which is what the support test establishes.",
+ "idea": null,
+ "terms": {}
+}

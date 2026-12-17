@@ -43,7 +43,7 @@ from greenprint.skeleton import build             # noqa: E402
 
 REPO = "https://github.com/kzoacn/math"
 RELEASE = REPO + "/releases/tag/ec-dlog-sqrt12-v1"
-FOLDERS = ["lean/ec-dlog-sqrt12", "lean/ec-dlog-lean/certified"]
+FOLDERS = ["lean/ec-dlog-sqrt12", "lean/ec-dlog-lean/certified", "lean/ec-dlog-lean/formal"]
 
 # The sqrt(12) side: the two implications of Section 10 and the two tape lemmas under them.
 ROOTS_SQRT12 = ["SqrtTwelveInterface.rate_at_v1", "SqrtTwelveInterface.halts_at_v1",
@@ -51,7 +51,12 @@ ROOTS_SQRT12 = ["SqrtTwelveInterface.rate_at_v1", "SqrtTwelveInterface.halts_at_
 # The machine-checked search: the expanded statement, the packaged ones, and field transport.
 ROOTS_SEARCH = ["ECSolve.single_tape", "ECSolve.order_and_logarithm", "ECSolve.all_finite_fields",
                 "ECSolve.shortcut_steps"]
-ROOTS = ROOTS_SEARCH + ROOTS_SQRT12
+# The elliptic net of Section 3 of the paper, after Stange (2011). These need roots of their own:
+# `ECSolve/Verification.lean` and `Algorithm.lean` never mention `Frame`, so nothing above reaches
+# the net identities, and a dominator tree over the uses graph shows only what its roots reach.
+ROOTS_NETS = ["ECSolve.Frame.support", "ECSolve.Frame.search", "ECIdentity.Telescope.support_iff"]
+
+ROOTS = ROOTS_SEARCH + ROOTS_SQRT12 + ROOTS_NETS
 
 # Every node this example had when it covered the sqrt(12) tree alone. They are pinned so that
 # widening the roots cannot drop one and silently discard the explanation written for it.
@@ -80,11 +85,22 @@ PINS = KEPT + [
     "ECSolve.elliptic_discrete_logarithm",
     # The solver and the obligation that prices it.
     "ECSolve.Algorithm.run", "ECSolve.algorithm_program",
+    # Section 3.1-3.2: the net, the Ward relation it obeys, and the regular odd quotient that
+    # replaces division by a value that may vanish.
+    "ECIdentity.Telescope.NetLaw", "ECIdentity.Uniqueness.FullIdentity",
+    "ECIdentity.Telescope.polarized", "ECIdentity.Division.formalDegree",
+    "ECIdentity.Division.form", "ECIdentity.Division.numerator", "ECIdentity.Division.regular",
+    "ECIdentity.Division.regular_at_zero", "ECIdentity.Telescope.homogeneous",
+    # Section 3.3: division-free telescoping, and the test it yields.
+    "ECIdentity.Telescope.determinant_sum", "ECIdentity.Telescope.weighted",
+    "ECIdentity.Telescope.regular_identity", "ECIdentity.Telescope.specialized_identity",
+    "ECIdentity.Telescope.support_iff", "ECSolve.Frame.mass", "ECSolve.Frame.support",
 ]
 
 CHAPTERS = [
     ("claim", "What is claimed, and what the two developments check", ""),
     ("problem", "The problem, written on a tape", "ECSolve/Specification.lean"),
+    ("nets", "An elliptic net supported on the solutions", "ECIdentity/Telescope.lean"),
     ("solver", "The solver and its correctness", "ECSolve/Algorithm.lean"),
     ("machine", "One machine for every curve, in $L_q[1/2,c]$ for some $c$",
      "ECSolve/Verification.lean"),
@@ -112,6 +128,14 @@ BY_NAME = [
     ("ECSolve.order_and_logarithm", "machine"),
     ("ECSolve.all_finite_fields", "machine"),
     ("ECSolve.multi_tape", "machine"),
+    ("ECIdentity.Telescope.", "nets"),
+    ("ECIdentity.Search.", "nets"),
+    ("ECIdentity.Division.", "nets"),
+    ("ECIdentity.Uniqueness.", "nets"),
+    ("ECSolve.Frame.mass", "nets"),
+    ("ECSolve.Frame.support", "nets"),
+    ("ECSolve.Frame.search", "nets"),
+    ("ECSolve.Degree.", "solver"),
     ("ECSolve.shortcut_steps", "solver"),
     ("ECSolve.Algorithm.", "solver"),
     ("ECSolve.algorithm_program", "solver"),
@@ -166,12 +190,19 @@ GUIDE = (
     "the project's proof guide (proof-guide.md) and README files, CC BY 4.0, "
     "\u00a9 Kaiyi Zhang; see " + RELEASE
 )
+PAPER = (
+    "the preprint \"Elliptic Curve Discrete Logarithms in L[1/2] Time\" (16 December 2026), "
+    "CC BY 4.0, \u00a9 Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "
+    "\"Elliptic nets and elliptic curves\", Algebra & Number Theory 5 (2011), 197-229"
+)
+PAPER_URL = (REPO + "/blob/main/preprints/"
+             "Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--repo", required=True, help="a clone of kzoacn/math at tag ec-dlog-sqrt12-v1")
-    ap.add_argument("--size", type=int, default=56)
+    ap.add_argument("--size", type=int, default=74)
     ap.add_argument("-o", "--output", default="skeleton.json")
     a = ap.parse_args()
     root = Path(a.repo)
@@ -205,6 +236,8 @@ def main():
          "url": REPO + "/tree/ec-dlog-sqrt12-v1/lean/ec-dlog-sqrt12", "licence": "MIT",
          "authority": "author", "reuse": "quote"},
         {"id": "guide", "title": GUIDE, "author": "Kaiyi Zhang", "url": RELEASE,
+         "licence": "CC BY 4.0", "authority": "author", "reuse": "quote"},
+        {"id": "paper", "title": PAPER, "author": "Kaiyi Zhang", "url": PAPER_URL,
          "licence": "CC BY 4.0", "authority": "author", "reuse": "quote"},
     ]
     out.write_text(json.dumps(sk, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

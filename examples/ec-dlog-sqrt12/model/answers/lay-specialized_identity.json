@@ -1,0 +1,8 @@
+{
+ "t": "And it survives the move to a small field",
+ "lay": "The same identity continues to hold after everything is carried over into the small {{finite_field|finite field}} the machine really computes in. The one division-like step happened earlier, in a setting where it was safe, and nothing needs to be assumed about what survives.",
+ "idea": null,
+ "terms": {
+  "finite_field": "finite field"
+ }
+}

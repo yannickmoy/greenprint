@@ -44,7 +44,7 @@ $P\,\mathrm{scaledWord}\,\mathrm{Algorithm.run}$ holds unconditionally: one prog
 \end{lemma}
 \begin{proof}
 \leanok
-\uses{pair_program, polynomial}
+\uses{computes, polynomial}
 Combine \ref{pair_program} with \ref{polynomial}.
 \end{proof}
 
@@ -61,6 +61,19 @@ $\mathrm{Gauss.polynomial}$ asserts $\mathrm{PolynomialSolver}\,\mathrm{solve}$ 
 Apply \ref{polynomialProgram} to the correctness of the HKZ reduction and to the Gram computation being a uniform program.
 \end{proof}
 
+\begin{lemma}[The decoder is correct]
+\label{computes}
+\lean{ECSolve.Algorithm.computes}
+\leanok
+For a presentation $F$, a radix $B$, a digit count $d$ and a bound $m < B^d$, with the pool large enough for the field, $B$ odd and $m$ odd, the decoder built from the prefix value computes correctly on every admissible curve: its answer agrees at the initial chart and at every later index within range.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{driver_correct}
+Fix a curve and its hypotheses and apply the correctness of the prefix value (\ref{driver_correct}), taking its conclusion at the first chart and at each subsequent index.
+\end{proof}
+
 \begin{lemma}[The solver runs in polynomial time]
 \label{polynomialProgram}
 \lean{ECSolve.Gauss.Program.polynomial}
@@ -70,32 +83,18 @@ Given that a reduction $R$ is correct and that its Gram computation is a uniform
 \end{lemma}
 \begin{proof}
 \leanok
-\uses{valid}
 Fix a family and its data, derive a scaling bound from the fitting and boundedness hypotheses, and feed it with the correctness and Gram hypotheses to the program lemma for the solver.
 \end{proof}
 
-\begin{lemma}[From a polynomial solver to a uniform program]
-\label{pair_program}
-\lean{ECSolve.Algorithm.pair_program}
+\begin{lemma}[The digit driver matches the specification]
+\label{driver_correct}
+\lean{ECSolve.Degree.driver_correct}
 \leanok
-\uses{CurveInput, solve}
-If $\mathrm{Gauss.solve}$ is a polynomial solver, then $P\,\mathrm{scaledWord}\,\mathrm{run}$: there is a single program and a single exponent $k$ such that on every instance the program computes \ref{solve} within $(\mathrm{width} + 2)^k$ steps of the padded input word, where $\mathrm{scaledWord}$ pads each instance's word to a budget determined by its field size. The hypothesis is exactly what \ref{polynomial} provides.
+Given an accurate initialisation, a valid scalar solver, an encoding of the field, a pool of distinct seeds long enough for the radix and digit count, an odd radix, a realisation of the parameters and a description of exactly which net values vanish, the driver's output on any word equals the prefix list the specification demands. The hypothesis $\forall v,\ W(v) = 0 \iff \pi(v) = 0$ is the link to this chapter: the driver is correct precisely because the vanishing of the net is the group relation, which is what \ref{support} establishes.
 \provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
 \end{lemma}
 \begin{proof}
 \leanok
-\uses{valid}
-Apply the program lemma for $\mathrm{run}$ to the degree-cost bound obtained from the hypothesis.
-\end{proof}
-
-\begin{lemma}[The scalar solver is accurate]
-\label{valid}
-\lean{ECSolve.Gauss.valid}
-\leanok
-$\mathrm{Gauss.valid}$ asserts $\mathrm{Valid}\,\mathrm{solve}$: for every degree $d$, every phase $P$ of that degree and every $b$, if $P.m$ is positive then the pair of integers returned by the solver is accurate to $b$ bits for that phase. It is the correctness half of the lattice solver, separate from any statement about its cost.
-\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
-\end{lemma}
-\begin{proof}
-\leanok
-It is $\mathrm{solveWith\_valid}$ applied to the correctness of the HKZ reduction.
+\uses{FullIdentity, regular_at_zero}
+Build the auxiliary family from the pool, which is long enough by the seed bound, and rewrite the driver's parameters into it using the realisation hypotheses. Obtain a control from the vanishing description, which gives recoverability of the coefficients for an odd radix. The result then follows from correctness of the box computation, whose two remaining obligations are the row correctness of the family and the accuracy of the initialisation on each branch.
 \end{proof}

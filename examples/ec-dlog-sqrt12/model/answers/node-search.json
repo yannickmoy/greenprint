@@ -1,0 +1,9 @@
+{
+ "title": "One search, certified",
+ "statement": "Under the chain hypotheses of \\ref{support}, with $a(n)$ annihilating both the base point and the image of $u$, there is exactly one transcript $d$ with $\\mathrm{Trace}$ of the two scans at $a(n)$ (\\ref{Trace}), and every such $d$ is $\\mathrm{Certified}$ for the base point, the image of $u$ and $a(n)$ (\\ref{Certified}). Uniqueness and correctness are proved together, so the search has no choices to make: the transcript is determined by the weights, and the weights are determined by the net.",
+ "proof": "Apply the detection lemma to the zero index and to $u$, then combine the two with the trajectory lemma for weighted searches.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

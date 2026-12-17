@@ -1,0 +1,6 @@
+{
+ "t": "The coordinate with its denominator cleared",
+ "lay": "A combination of three neighbouring net values. Where the net does not vanish it is the point's x-coordinate multiplied up so that no division is needed; where the net does vanish it is still perfectly well defined, and equals the product of the two neighbours with a minus sign. One formula, both cases.",
+ "idea": null,
+ "terms": {}
+}

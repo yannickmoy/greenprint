@@ -1,0 +1,10 @@
+{
+ "title": "The sum detects a solution",
+ "statement": "Assume $W$ satisfies \\ref{NetLaw} over a domain with $W(V) \\ne 0$, a chain $a$ from $0$, weights with $W(kV) = W(V)C(k)$, a specialisation $\\sigma$ and a group homomorphism $\\pi$ such that $\\sigma(W(u)) = 0$ if and only if $\\pi(u) = 0$; assume further that $a(n)$ annihilates $\\pi(V)$, that $\\pi(e) \\ne 0$ and $\\pi(e) + \\pi(e) \\ne 0$, and that $C(a(n))$ is given by \\ref{homogeneous} of some coefficients at degree $d$ in $\\mathrm{numerator}$ and $W(V)^2$ (\\ref{numerator}), with the leading coefficient surviving $\\sigma$. Then\\[ \\mathrm{weighted}(\\sigma \\circ W, e, V, a, \\sigma \\circ C, n) \\ne 0 \\iff \\pi(V) = 0 . \\]This is the second half of Proposition~3.2, and it is the point of the whole chapter: a single ring element, computed without any division and without any test for an intermediate zero, is nonzero exactly when the index $V$ maps to the identity, that is, exactly at a solution.",
+ "proof": "Rewrite with \\ref{specialized_identity}. If $\\pi(V) \\ne 0$ then $\\sigma(W(V)) \\ne 0$, while $\\sigma(W(a(n)V)) = 0$ by the annihilation hypothesis, so $\\sigma(C(a(n))) = 0$ and the product vanishes. Conversely, if $\\pi(V) = 0$ then $\\sigma(W(V)) = 0$, the homogeneous form degenerates to its leading term by \\ref{regular_at_zero}, and the remaining factors are nonzero because $\\pi(e)$ and $\\pi(e)+\\pi(e)$ are.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

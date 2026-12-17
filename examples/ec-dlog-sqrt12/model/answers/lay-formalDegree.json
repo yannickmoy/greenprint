@@ -1,0 +1,6 @@
+{
+ "t": "How long the helper polynomial is",
+ "lay": "The degree used for the helper polynomial attached to a whole number b. Using the nominal degree rather than the actual one keeps it from depending on whether the top coefficient happens to survive in whichever number system is in play.",
+ "idea": null,
+ "terms": {}
+}

@@ -1,0 +1,6 @@
+{
+ "t": "Evaluating without dividing",
+ "lay": "A way of evaluating a polynomial that keeps the numerator and the denominator as two separate arguments instead of dividing one by the other. The result is defined even when the denominator is zero, which is the whole reason for doing it this way.",
+ "idea": null,
+ "terms": {}
+}

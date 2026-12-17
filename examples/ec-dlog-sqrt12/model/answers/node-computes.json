@@ -1,0 +1,9 @@
+{
+ "title": "The decoder is correct",
+ "statement": "For a presentation $F$, a radix $B$, a digit count $d$ and a bound $m < B^d$, with the pool large enough for the field, $B$ odd and $m$ odd, the decoder built from the prefix value computes correctly on every admissible curve: its answer agrees at the initial chart and at every later index within range.",
+ "proof": "Fix a curve and its hypotheses and apply the correctness of the prefix value (\\ref{driver_correct}), taking its conclusion at the first chart and at each subsequent index.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

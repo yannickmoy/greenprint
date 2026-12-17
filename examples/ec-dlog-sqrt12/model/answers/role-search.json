@@ -1,0 +1,3 @@
+{
+ "why": "It establishes that the record is unique and correct together, so the search is deterministic and needs no choices, which is what lets it be compiled into a fixed machine."
+}

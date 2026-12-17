@@ -24,6 +24,15 @@
    "licence": "CC BY 4.0",
    "authority": "author",
    "reuse": "quote"
+  },
+  {
+   "id": "paper",
+   "title": "the preprint \"Elliptic Curve Discrete Logarithms in L[1/2] Time\" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, \"Elliptic nets and elliptic curves\", Algebra & Number Theory 5 (2011), 197-229",
+   "author": "Kaiyi Zhang",
+   "url": "https://github.com/kzoacn/math/blob/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf",
+   "licence": "CC BY 4.0",
+   "authority": "author",
+   "reuse": "quote"
   }
  ],
  "chapters": [
@@ -36,6 +45,11 @@
    "id": "problem",
    "title": "The problem, written on a tape",
    "part": "ECSolve/Specification.lean"
+  },
+  {
+   "id": "nets",
+   "title": "An elliptic net supported on the solutions",
+   "part": "ECIdentity/Telescope.lean"
   },
   {
    "id": "solver",
@@ -140,6 +154,33 @@
    "chapter": "tape",
    "kind": "theorem",
    "weight": 3
+  },
+  {
+   "id": "support",
+   "decl": "ECSolve.Frame.support",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Gate.lean",
+   "line": 117,
+   "chapter": "nets",
+   "kind": "theorem",
+   "weight": 1
+  },
+  {
+   "id": "search",
+   "decl": "ECSolve.Frame.search",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Search.lean",
+   "line": 82,
+   "chapter": "nets",
+   "kind": "theorem",
+   "weight": 28
+  },
+  {
+   "id": "support_iff",
+   "decl": "ECIdentity.Telescope.support_iff",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Telescope.lean",
+   "line": 149,
+   "chapter": "nets",
+   "kind": "theorem",
+   "weight": 7
   },
   {
    "id": "CurveInput",
@@ -376,6 +417,51 @@
    "weight": 1
   },
   {
+   "id": "Certified",
+   "decl": "ECIdentity.Search.Certified",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Search.lean",
+   "line": 311,
+   "chapter": "nets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Trace",
+   "decl": "ECIdentity.Search.Trace",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Search.lean",
+   "line": 298,
+   "chapter": "nets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "NetLaw",
+   "decl": "ECIdentity.Telescope.NetLaw",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Telescope.lean",
+   "line": 53,
+   "chapter": "nets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "homogeneous",
+   "decl": "ECIdentity.Telescope.homogeneous",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Telescope.lean",
+   "line": 127,
+   "chapter": "nets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "weighted",
+   "decl": "ECIdentity.Telescope.weighted",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Telescope.lean",
+   "line": 81,
+   "chapter": "nets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
    "id": "exact_clock",
    "decl": "SqrtTwelveRate.exact_clock",
    "file": "lean/ec-dlog-sqrt12/RateSqrtTwelve.lean",
@@ -535,7 +621,97 @@
    "line": 22,
    "chapter": "solver",
    "kind": "lemma",
-   "weight": 1422
+   "weight": 1425
+  },
+  {
+   "id": "FullIdentity",
+   "decl": "ECIdentity.Uniqueness.FullIdentity",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Uniqueness.lean",
+   "line": 297,
+   "chapter": "nets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "polarized",
+   "decl": "ECIdentity.Telescope.polarized",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Telescope.lean",
+   "line": 63,
+   "chapter": "nets",
+   "kind": "lemma",
+   "weight": 1
+  },
+  {
+   "id": "formalDegree",
+   "decl": "ECIdentity.Division.formalDegree",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Division.lean",
+   "line": 24,
+   "chapter": "nets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "form",
+   "decl": "ECIdentity.Division.form",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Division.lean",
+   "line": 58,
+   "chapter": "nets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "numerator",
+   "decl": "ECIdentity.Division.numerator",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Division.lean",
+   "line": 84,
+   "chapter": "nets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "regular",
+   "decl": "ECIdentity.Division.regular",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Division.lean",
+   "line": 87,
+   "chapter": "nets",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "regular_at_zero",
+   "decl": "ECIdentity.Division.regular_at_zero",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Division.lean",
+   "line": 95,
+   "chapter": "nets",
+   "kind": "lemma",
+   "weight": 3
+  },
+  {
+   "id": "determinant_sum",
+   "decl": "ECIdentity.Telescope.determinant_sum",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Telescope.lean",
+   "line": 27,
+   "chapter": "nets",
+   "kind": "lemma",
+   "weight": 1
+  },
+  {
+   "id": "regular_identity",
+   "decl": "ECIdentity.Telescope.regular_identity",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Telescope.lean",
+   "line": 86,
+   "chapter": "nets",
+   "kind": "lemma",
+   "weight": 3
+  },
+  {
+   "id": "specialized_identity",
+   "decl": "ECIdentity.Telescope.specialized_identity",
+   "file": "lean/ec-dlog-lean/formal/ECIdentity/Telescope.lean",
+   "line": 116,
+   "chapter": "nets",
+   "kind": "lemma",
+   "weight": 4
   },
   {
    "id": "polynomial",
@@ -547,6 +723,15 @@
    "weight": 982
   },
   {
+   "id": "computes",
+   "decl": "ECSolve.Algorithm.computes",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/Algorithm.lean",
+   "line": 18,
+   "chapter": "solver",
+   "kind": "lemma",
+   "weight": 596
+  },
+  {
    "id": "polynomialProgram",
    "decl": "ECSolve.Gauss.Program.polynomial",
    "file": "lean/ec-dlog-lean/certified/ECSolve/GaussProgram.lean",
@@ -556,22 +741,13 @@
    "weight": 541
   },
   {
-   "id": "pair_program",
-   "decl": "ECSolve.Algorithm.pair_program",
-   "file": "lean/ec-dlog-lean/certified/ECSolve/Integration.lean",
-   "line": 28,
+   "id": "driver_correct",
+   "decl": "ECSolve.Degree.driver_correct",
+   "file": "lean/ec-dlog-lean/certified/ECSolve/DegreeDriver.lean",
+   "line": 81,
    "chapter": "solver",
    "kind": "lemma",
-   "weight": 404
-  },
-  {
-   "id": "valid",
-   "decl": "ECSolve.Gauss.valid",
-   "file": "lean/ec-dlog-lean/certified/ECSolve/GaussSolve.lean",
-   "line": 86,
-   "chapter": "solver",
-   "kind": "lemma",
-   "weight": 396
+   "weight": 492
   }
  ],
  "edges": [
@@ -851,6 +1027,48 @@
   {
    "from": "left_return",
    "to": "return_home",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "search",
+   "to": "Certified",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "search",
+   "to": "Trace",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "support_iff",
+   "to": "NetLaw",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "support_iff",
+   "to": "homogeneous",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "support_iff",
+   "to": "weighted",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "support_iff",
+   "to": "specialized_identity",
    "kind": "proof",
    "from_lean": true,
    "via": []
@@ -1406,14 +1624,118 @@
   },
   {
    "from": "algorithm_program",
-   "to": "pair_program",
+   "to": "computes",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Algorithm.pair_program",
+    "ECSolve.Algorithm.run_program",
+    "ECSolve.Algorithm.odd_program",
+    "ECSolve.Algorithm.odd_eq",
+    "ECSolve.Algorithm.fastPart_eq"
+   ]
+  },
+  {
+   "from": "algorithm_program",
+   "to": "polynomial",
    "kind": "proof",
    "from_lean": true,
    "via": []
   },
   {
-   "from": "algorithm_program",
-   "to": "polynomial",
+   "from": "polarized",
+   "to": "NetLaw",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "form",
+   "to": "formalDegree",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "form",
+   "to": "homogeneous",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "regular",
+   "to": "form",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "regular",
+   "to": "numerator",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "regular_at_zero",
+   "to": "formalDegree",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "regular_at_zero",
+   "to": "regular",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "regular_identity",
+   "to": "NetLaw",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "regular_identity",
+   "to": "weighted",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "regular_identity",
+   "to": "determinant_sum",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "regular_identity",
+   "to": "polarized",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "specialized_identity",
+   "to": "NetLaw",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "specialized_identity",
+   "to": "weighted",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "specialized_identity",
+   "to": "regular_identity",
    "kind": "proof",
    "from_lean": true,
    "via": []
@@ -1426,48 +1748,40 @@
    "via": []
   },
   {
-   "from": "polynomialProgram",
-   "to": "valid",
+   "from": "computes",
+   "to": "driver_correct",
    "kind": "proof",
    "from_lean": true,
    "via": [
-    "ECSolve.Gauss.Program.solve_program",
-    "ECSolve.Gauss.Program.measured_code",
-    "ECSolve.Gauss.Program.run_program",
-    "ECSolve.Gauss.Program.plans_sum_program",
-    "ECSolve.Gauss.Program.depth_program",
-    "ECSolve.Gauss.Program.Prepared"
-   ]
-  },
-  {
-   "from": "pair_program",
-   "to": "solve",
-   "kind": "statement",
-   "from_lean": true,
-   "via": []
-  },
-  {
-   "from": "pair_program",
-   "to": "CurveInput",
-   "kind": "statement",
-   "from_lean": true,
-   "via": [
-    "ECSolve.Primary.scaledWord"
-   ]
-  },
-  {
-   "from": "pair_program",
-   "to": "valid",
-   "kind": "proof",
-   "from_lean": true,
-   "via": [
-    "ECSolve.Algorithm.run_program",
-    "ECSolve.Algorithm.odd_program",
-    "ECSolve.Algorithm.odd_eq",
-    "ECSolve.Algorithm.fastPart_eq",
-    "ECSolve.Algorithm.computes",
     "ECSolve.Degree.prefixValue_correct",
     "ECSolve.Degree.prefixWith_correct"
+   ]
+  },
+  {
+   "from": "driver_correct",
+   "to": "regular_at_zero",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Degree.boxes_correct",
+    "ECSolve.Degree.row_cut",
+    "ECSolve.Degree.branch_maps",
+    "ECSolve.Quotient.path_regular",
+    "ECSolve.Quotient.regular",
+    "ECSolve.Quotient.regular_of_lift",
+    "ECSolve.Quotient.regular_free"
+   ]
+  },
+  {
+   "from": "driver_correct",
+   "to": "FullIdentity",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "ECSolve.Degree.payload_y",
+    "ECSolve.Degree.family",
+    "ECSolve.Family.Data",
+    "ECSolve.Frame"
    ]
   }
  ],
@@ -1527,6 +1841,20 @@
     "left_return"
    ],
    "text": "The boundary cell 0 belongs to the work area. Starting and ending on\nit, one can substitute an arbitrary right half-tape. The original and the\nsubstituted right halves each survive unchanged."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "support"
+   ],
+   "text": "Pointwise support, without a generic comparison, any order factorization,\nor any hypothesis excluding zero intermediate factors in the product."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "support_iff"
+   ],
+   "text": "At an annihilated endpoint the specialized sum detects precisely the zero\nof the input group element. In the odd-multiple application `d = (M²−1)/2`\nand `c d = M`, where `M = a n`. Only nonvanishing of that leading coefficient\nafter specialization is needed. The shift is nonzero and not of order two."
   },
   {
    "source": "docstrings",
@@ -1643,6 +1971,41 @@
   {
    "source": "docstrings",
    "nodes": [
+    "Certified"
+   ],
+   "text": "The amplitudes of the nonzero weights do not enter the guarantees."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Trace"
+   ],
+   "text": "Only the two families of weights and the supplied bound are visible\nto the rules. In particular, the second search uses the output of the first."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "NetLaw"
+   ],
+   "text": "Normalization at `e` and the three-term net identity with fourth argument zero."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "homogeneous"
+   ],
+   "text": "Binary homogeneous form, allowing a non-monic leading coefficient."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "weighted"
+   ],
+   "text": "The weighted sum only uses the quotients at the step sizes."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
     "exact_clock"
    ],
    "text": "Both clauses of the clock predicate, plus domination of actual time.\nNo trace of a specific search machine is postulated by this conclusion."
@@ -1727,13 +2090,69 @@
   {
    "source": "docstrings",
    "nodes": [
+    "FullIdentity"
+   ],
+   "text": "Four-argument Ward relation, including over truncated series rings."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "polarized"
+   ],
+   "text": "Polarization, with the orientation used in `determinant_sum`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "formalDegree"
+   ],
+   "text": "The formal degree for odd indices, independent of the coefficient ring."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "form"
+   ],
+   "text": "The homogeneous form in the numerator and the squared denominator."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "numerator"
+   ],
+   "text": "Cleared x-coordinate and the resulting odd-multiple quotient."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "determinant_sum"
+   ],
+   "text": "Telescoping after clearing denominators works even at zero vertices."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "regular_identity"
+   ],
+   "text": "Identify the endpoint quotient in the generic integral domain."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "specialized_identity"
+   ],
+   "text": "Specialization needs no cancellation in `S` and no nonvanishing of `σ (W V)`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
     "polynomialProgram"
    ],
    "text": "The specialization needed for the field reconstruction."
   }
  ],
  "stats": {
-  "closure": 3821,
+  "closure": 4279,
   "cited": 0
  },
  "home": "https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1",

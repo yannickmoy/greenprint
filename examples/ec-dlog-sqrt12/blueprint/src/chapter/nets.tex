@@ -1,0 +1,191 @@
+\chapter{An elliptic net supported on the solutions}
+\label{chapter:nets}
+
+This chapter is the mathematical core of the algorithm, Section~3 of the paper, and it answers the question the previous chapters leave open: how does a machine \emph{find} the multiple it is looking for without trying them one at a time? The answer is an elliptic net, in the sense of Stange: a map $W$ from an index group to a ring satisfying the Ward relation of \ref{NetLaw}, whose defining property is that $W(v)$ vanishes exactly at the indices $v$ for which the corresponding combination of points is the identity. Finding a discrete logarithm becomes finding a zero of $W$, and zeros can be detected by evaluating, not by searching. \ref{FullIdentity} is the four-argument form of the same relation, and \ref{polarized} the rearrangement the later argument actually uses.\par The difficulty is that the natural way to exploit the net divides by $W(v)$, and the interesting indices are exactly those where $W(v) = 0$. The chapter's answer is to clear the denominators once and for all. \ref{homogeneous} and \ref{form} evaluate the division polynomial without ever forming a quotient, \ref{numerator} is the abscissa with its denominator cleared, and \ref{regular} combines them into a quantity defined at every index; \ref{regular_at_zero} gives its value where the net vanishes, which is where it is needed. Then \ref{weighted} forms a single sum along a chain of endpoints, \ref{determinant_sum} is the pure algebra that makes such a sum telescope, and \ref{regular_identity} and \ref{specialized_identity} collapse it to its endpoint, in the generic ring and after specialisation respectively.\par \ref{support_iff} is the payoff, and the one statement to read if only one is read: a single ring element, computed with no division anywhere and no test for an intermediate zero, is nonzero exactly when the index is a solution. \ref{support} is the same test over the field the algorithm computes in, and \ref{search}, \ref{Trace} and \ref{Certified} turn it into a search with a bounded, certified transcript. One caution about where this sits: the modules of this chapter are not reached from the top-level theorems by the dependency graph, so they are supporting mathematics for the algorithm rather than links in the chain that proves it correct.
+
+\begin{theorem}[The test, over the field itself]
+\label{support}
+\lean{ECSolve.Frame.support}
+\leanok
+Let $F$ be a frame over a field $K$, let the chain $a$ start at $0$, be non-decreasing, have odd differences and odd endpoint $a(n)$, with $a(n)$ nonzero in $K$, and let $a(n)$ annihilate the image of $v$ under the frame's homomorphism. Then $F.\mathrm{mass}(a,n,v) \ne 0$ if and only if that image is zero. The source stresses what is absent: no comparison with a generic model, no factorisation of the order, and no hypothesis ruling out zero factors inside the product. This is \ref{support_iff} transported to the field the algorithm computes in, and it is the test the search actually performs.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+Rewrite the annihilation and the conclusion through the frame's kernel description, then combine the two directions, each established separately for a vanishing and a non-vanishing image.
+\end{proof}
+
+\begin{theorem}[One search, certified]
+\label{search}
+\lean{ECSolve.Frame.search}
+\leanok
+\uses{Certified, Trace}
+Under the chain hypotheses of \ref{support}, with $a(n)$ annihilating both the base point and the image of $u$, there is exactly one transcript $d$ with $\mathrm{Trace}$ of the two scans at $a(n)$ (\ref{Trace}), and every such $d$ is $\mathrm{Certified}$ for the base point, the image of $u$ and $a(n)$ (\ref{Certified}). Uniqueness and correctness are proved together, so the search has no choices to make: the transcript is determined by the weights, and the weights are determined by the net.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+Apply the detection lemma to the zero index and to $u$, then combine the two with the trajectory lemma for weighted searches.
+\end{proof}
+
+\begin{theorem}[The sum detects a solution]
+\label{support_iff}
+\lean{ECIdentity.Telescope.support_iff}
+\leanok
+\uses{NetLaw, homogeneous, weighted}
+Assume $W$ satisfies \ref{NetLaw} over a domain with $W(V) \ne 0$, a chain $a$ from $0$, weights with $W(kV) = W(V)C(k)$, a specialisation $\sigma$ and a group homomorphism $\pi$ such that $\sigma(W(u)) = 0$ if and only if $\pi(u) = 0$; assume further that $a(n)$ annihilates $\pi(V)$, that $\pi(e) \ne 0$ and $\pi(e) + \pi(e) \ne 0$, and that $C(a(n))$ is given by \ref{homogeneous} of some coefficients at degree $d$ in $\mathrm{numerator}$ and $W(V)^2$ (\ref{numerator}), with the leading coefficient surviving $\sigma$. Then\[ \mathrm{weighted}(\sigma \circ W, e, V, a, \sigma \circ C, n) \ne 0 \iff \pi(V) = 0 . \]This is the second half of Proposition~3.2, and it is the point of the whole chapter: a single ring element, computed without any division and without any test for an intermediate zero, is nonzero exactly when the index $V$ maps to the identity, that is, exactly at a solution.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{specialized_identity}
+Rewrite with \ref{specialized_identity}. If $\pi(V) \ne 0$ then $\sigma(W(V)) \ne 0$, while $\sigma(W(a(n)V)) = 0$ by the annihilation hypothesis, so $\sigma(C(a(n))) = 0$ and the product vanishes. Conversely, if $\pi(V) = 0$ then $\sigma(W(V)) = 0$, the homogeneous form degenerates to its leading term by \ref{regular_at_zero}, and the remaining factors are nonzero because $\pi(e)$ and $\pi(e)+\pi(e)$ are.
+\end{proof}
+
+\begin{definition}[What a transcript guarantees]
+\label{Certified}
+\lean{ECIdentity.Search.Certified}
+\leanok
+For points $P$ and $Q$, a bound $M$ and a transcript $d$, $\mathrm{Certified}$ is a record of eleven conditions. Two are about the answer: $d.\mathrm{period}$ is the additive order of $P$, and $d.\mathrm{result}$ is a valid logarithm of $Q$ to base $P$, the target list being exactly the period when there is none. The rest bound the search: the growth stage has length $\lceil\log_2 \mathrm{period}\rceil + 1$, the refinement and target stages at most that, every queried value is bounded by $M$ or by the period as appropriate, and the three stages together use at most $3\lceil\log_2\mathrm{period}\rceil + 2$ queries, itself at most $3\lceil\log_2 M\rceil + 2$. The source notes that the amplitudes of the nonzero weights never enter these guarantees: only which weights are nonzero matters, which is exactly what \ref{support} decides.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A transcript of the queries asked]
+\label{Trace}
+\lean{ECIdentity.Search.Trace}
+\leanok
+For two families of weights $w_0$ and $w$, a bound $M$ and a transcript $d$, $\mathrm{Trace}$ asserts that $d$'s growth and refinement stages form a valid order search against $w_0$ ending at $d.\mathrm{period}$, and that its target stage is a valid search against $w$ at that period yielding $d.\mathrm{result}$. The source records the discipline this imposes: only the two families of weights and the bound are visible to the rules, and the second search consumes the output of the first.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The laws an elliptic net obeys]
+\label{NetLaw}
+\lean{ECIdentity.Telescope.NetLaw}
+\leanok
+For a map $W$ from an additive group $A$ to a commutative ring $R$ and a distinguished $e \in A$, $\mathrm{NetLaw}\,W\,e$ is the conjunction of four conditions: $W(0) = 0$; $W(-u) = -W(u)$ for every $u$; $W(e) = 1$; and, for all $u,v,w$,\[ W(u{+}v)\,W(u{-}v)\,W(w)^2 + W(v{+}w)\,W(v{-}w)\,W(u)^2 + W(w{+}u)\,W(w{-}u)\,W(v)^2 = 0. \]The last is the Ward relation, the three-term cyclic identity of the elliptic net literature [Stange, Lemma~4.2 and Proposition~4.3]; it is equation~(3.4) of the paper. Everything in this chapter is derived from these four conditions alone: no curve, no coordinates and no geometry appear in them, and $R$ is an arbitrary commutative ring. That is the point of isolating them, since the net attached to a curve is then one model among others.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Homogenising a polynomial]
+\label{homogeneous}
+\lean{ECIdentity.Telescope.homogeneous}
+\leanok
+For coefficients $c$, a degree $d$ and ring elements $X$, $Z$, $\mathrm{homogeneous}(c,d,X,Z) = \sum_{j=0}^{d} c_j X^j Z^{d-j}$. The leading coefficient need not be a unit. Evaluating a polynomial this way never divides: where the usual evaluation would need $X/Z$, this keeps $X$ and $Z$ apart, which is what lets the construction survive the case $Z = 0$.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The weighted sum along a chain]
+\label{weighted}
+\lean{ECIdentity.Telescope.weighted}
+\leanok
+For a net $W$, a distinguished $e$, an index $V$, a chain $a$ of naturals, weights $C$ and a length $n$,\[ \mathrm{weighted} = \sum_{i<n} C\big(a(i{+}1) - a(i)\big)\, W\big(a(i{+}1)V + a(i)V + 2e\big) \prod_{j \in \mathrm{rest}(n,i)} W\big(a(j)V + e\big)^2 . \]This is $\Omega(v)$ of equation~(3.9). The chain $a$ plays the role of the endpoints $0 = A_0 < A_1 < \dots < A_t = M$, and $C$ of the quotients $C_{b_j,v}$ for the differences. Each term omits two of the squared factors, which is what matches it to \ref{determinant_sum}.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The same relation in four arguments]
+\label{FullIdentity}
+\lean{ECIdentity.Uniqueness.FullIdentity}
+\leanok
+For $U : A \to R$, $\mathrm{FullIdentity}\,U$ asserts that for all $p,q,r,s$,\[ U(p{+}q{+}s)\,U(p{-}q)\,U(r{+}s)\,U(r) + U(q{+}r{+}s)\,U(q{-}r)\,U(p{+}s)\,U(p) + U(r{+}p{+}s)\,U(r{-}p)\,U(q{+}s)\,U(q) = 0. \]This is the four-argument Ward relation, of which the three-term form in \ref{NetLaw} is the case $s=0$ with $r$ specialised. The module proves it is preserved by ring homomorphisms and recoverable from its truncations, which is what allows it to be checked in a power series ring and transported to the quotient the algorithm works in.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Polarising two indices]
+\label{polarized}
+\lean{ECIdentity.Telescope.polarized}
+\leanok
+\uses{NetLaw}
+If $W$ satisfies \ref{NetLaw} with distinguished element $e$, then for all $u,v$,\[ W(u{+}2e)\,W(u)\,W(v{+}e)^2 - W(v{+}2e)\,W(v)\,W(u{+}e)^2 = W(u{-}v)\,W(u{+}v{+}2e). \]It is the Ward relation of \ref{NetLaw} applied to the triple $u+e$, $v+e$, $e$ and rearranged. Writing $p_i = W(a_i V + e)^2$ and $q_i = W(a_i V + 2e)\,W(a_i V)$, it says exactly that $q_{j+1}p_j - q_jp_{j+1}$ is a single product of two net values, which is the step that makes the sum of \ref{weighted} telescope.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Instantiate the Ward relation of \ref{NetLaw} at the triple $u+e$, $v+e$, $e$. The three differences and sums rewrite to $u+v+2e$, $u-v$, $v+2e$ and $u+2e$ by commutativity of the group, and the factor $W(e)$ is $1$, which leaves the stated difference of two products.
+\end{proof}
+
+\begin{definition}[The formal degree of an odd division polynomial]
+\label{formalDegree}
+\lean{ECIdentity.Division.formalDegree}
+\leanok
+For a natural $b$, $\mathrm{formalDegree}(b) = (b^2-1)/2$, the division being exact when $b$ is odd. It is the degree $\ell_b$ at which the odd division polynomial is homogenised below. The module uses the formal degree rather than the actual one so that the degree does not depend on whether the leading coefficient of that polynomial survives in the ring at hand.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The division polynomial, homogenised]
+\label{form}
+\lean{ECIdentity.Division.form}
+\leanok
+\uses{formalDegree, homogeneous}
+For a Weierstrass curve $E$, an odd $b$ and ring elements $X$, $Z$, $\mathrm{form}(E,b,X,Z)$ is \ref{homogeneous} applied to the coefficients of $E$'s odd division polynomial $\psi_b$ at degree \ref{formalDegree}. The module proves the two facts it is designed for: it commutes with ring homomorphisms, and at $Z = 0$ it equals $b\,X^{\ell_b}$, only the top coefficient surviving. The second is what gives the value at a zero of the net its closed form.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The cleared abscissa]
+\label{numerator}
+\lean{ECIdentity.Division.numerator}
+\leanok
+For a net $W$, a distinguished $e$, a ring element $x$ and an index $v$, $\mathrm{numerator}(W,e,x,v) = x\,W(v)^2 - W(v{+}e)\,W(v{-}e)$. This is $X_v$ of equation~(3.5) of the paper, where $x$ is the abscissa of the point indexed by $e$. Nothing is divided, and the expression is defined for every $v$, including those where $W(v) = 0$; there it reduces to $-W(v{+}e)\,W(v{-}e)$. What the paper makes of it, using the addition identity that is not part of this definition, is that away from such a $v$ it is $W(v)^2$ times the abscissa of the point indexed by $v$, so it is that abscissa with its denominator cleared.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The regular odd quotient]
+\label{regular}
+\lean{ECIdentity.Division.regular}
+\leanok
+\uses{form, numerator}
+For a curve $E$, a net $W$, a distinguished $e$, an abscissa $x$, a natural $b$ and an index $v$, $\mathrm{regular}(E,W,e,x,b,v) = \mathrm{form}\big(E, b, \mathrm{numerator}(W,e,x,v), W(v)^2\big)$ (\ref{form}, \ref{numerator}). This is $C_{b,v}$ of equation~(3.5). Because \ref{form} homogenises, the definition performs no division and is total: it has a value at every $v$, including those where $W(v) = 0$, and \ref{regular_at_zero} computes it there. The role the paper gives it, $W(bv) = W(v)\,C_{b,v}$, is established elsewhere and is not part of this definition.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Its value where the net vanishes]
+\label{regular_at_zero}
+\lean{ECIdentity.Division.regular_at_zero}
+\leanok
+\uses{formalDegree, regular}
+For an odd $b$ and an index $v$ with $W(v) = 0$,\[ \mathrm{regular}(E,W,e,x,b,v) = b \cdot \big({-}W(v{+}e)\,W(v{-}e)\big)^{\ell_b}, \]with $\ell_b$ as in \ref{formalDegree}. This is equation~(3.7) of the paper, $C_{b,v} = b\,X_v^{\ell_b}$ at a zero. It is the reason the construction is usable: at the indices the search is looking for, where the net vanishes, the quotient still has a closed value, and that value is a unit whenever $b$ is invertible and the two neighbouring net values are nonzero.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Substitute $W(v) = 0$ in \ref{numerator}, which collapses it to $-W(v{+}e)W(v{-}e)$ and makes the second argument of \ref{form} zero, then apply the value of \ref{form} at $Z = 0$.
+\end{proof}
+
+\begin{lemma}[A telescoping sum]
+\label{determinant_sum}
+\lean{ECIdentity.Telescope.determinant_sum}
+\leanok
+For sequences $p, q$ in a commutative ring, a length $n$ and the hypothesis $q(0) = 0$,\[ \sum_{i<n} \big(q(i{+}1)p(i) - q(i)p(i{+}1)\big)\prod_{j \in \mathrm{rest}(n,i)} p(j) = q(n)\prod_{j<n} p(j), \]where $\mathrm{rest}(n,i)$ is $\{0,\dots,n\}$ with $i$ and $i+1$ removed. It is pure algebra, with no net and no curve in sight: each summand is a difference of consecutive terms of $k \mapsto q(k)\prod_{j \ne k} p(j)$, so the sum collapses, and $q(0) = 0$ removes the lower end. Nothing is divided anywhere, which is why the conclusion holds whether or not any $p(j)$ vanishes.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Put $F(k) = q(k)\prod_{j \in \{0,\dots,n\}\setminus\{k\}} p(j)$. Each summand on the left is $F(i{+}1) - F(i)$, since removing $i$ and $i+1$ from the index set and restoring one of them accounts for the two products. The sum therefore telescopes to $F(n) - F(0)$, and $F(0) = 0$ because $q(0) = 0$.
+\end{proof}
+
+\begin{lemma}[The chain collapses to its endpoint]
+\label{regular_identity}
+\lean{ECIdentity.Telescope.regular_identity}
+\leanok
+\uses{NetLaw, weighted}
+Let $W$ satisfy \ref{NetLaw} over an integral domain, let $W(V) \ne 0$, let the chain $a$ start at $0$ and be non-decreasing, and let the weights satisfy $W(kV) = W(V)\,C(k)$ for every natural $k$. Then\[ \mathrm{weighted}(W,e,V,a,C,n) = C\big(a(n)\big)\, W\big(a(n)V + 2e\big) \prod_{j<n} W\big(a(j)V + e\big)^2 . \]This is the identity of Proposition~3.2. Every intermediate term of the chain disappears, leaving only the endpoint, and the conclusion holds even when some factor of the product vanishes, since nothing was divided to obtain it.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{determinant_sum, polarized}
+Put $p_i = W(a_iV + e)^2$ and $q_i = W(a_iV + 2e)\,W(a_iV)$, so $q_0 = 0$ by $W(0) = 0$. Multiply through by $W(V)$, which is legitimate as the domain has no zero divisors and $W(V) \ne 0$. Each summand then becomes $(q_{i+1}p_i - q_ip_{i+1})\prod_{\mathrm{rest}} p_j$ by \ref{polarized} and the weight hypothesis, and \ref{determinant_sum} collapses the sum to $q_n\prod_{j<n}p_j$.
+\end{proof}
+
+\begin{lemma}[The identity after specialisation]
+\label{specialized_identity}
+\lean{ECIdentity.Telescope.specialized_identity}
+\leanok
+\uses{NetLaw, weighted}
+Under the hypotheses of \ref{regular_identity} and for any ring homomorphism $\sigma$, the same identity holds with $\sigma$ applied throughout: $\mathrm{weighted}(\sigma \circ W, e, V, a, \sigma \circ C, n)$ equals $\sigma(C(a(n)))\,\sigma(W(a(n)V + 2e))\prod_{j<n}\sigma(W(a(j)V + e))^2$. The cancellation of $W(V)$ happened upstream, in the domain where it is nonzero; no condition is imposed on $\sigma(W(V))$, which may well be zero. This is what lets a statement proved over a universal ring be used over the small finite field the algorithm actually computes in.
+\provenance{the Lean code; the module docstrings of the Lean code (the authors of the proof or its formalisation); the preprint "Elliptic Curve Discrete Logarithms in L[1/2] Time" (16 December 2026), CC BY 4.0, © Kaiyi Zhang; Section 3 and its reference [22] to K. E. Stange, "Elliptic nets and elliptic curves", Algebra \& Number Theory 5 (2011), 197-229 (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{regular_identity}
+Apply $\sigma$ to both sides of \ref{regular_identity} and distribute it over the sum and the products.
+\end{proof}

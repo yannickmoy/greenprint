@@ -1,0 +1,9 @@
+{
+ "title": "What a transcript guarantees",
+ "statement": "For points $P$ and $Q$, a bound $M$ and a transcript $d$, $\\mathrm{Certified}$ is a record of eleven conditions. Two are about the answer: $d.\\mathrm{period}$ is the additive order of $P$, and $d.\\mathrm{result}$ is a valid logarithm of $Q$ to base $P$, the target list being exactly the period when there is none. The rest bound the search: the growth stage has length $\\lceil\\log_2 \\mathrm{period}\\rceil + 1$, the refinement and target stages at most that, every queried value is bounded by $M$ or by the period as appropriate, and the three stages together use at most $3\\lceil\\log_2\\mathrm{period}\\rceil + 2$ queries, itself at most $3\\lceil\\log_2 M\\rceil + 2$. The source notes that the amplitudes of the nonzero weights never enter these guarantees: only which weights are nonzero matters, which is exactly what \\ref{support} decides.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

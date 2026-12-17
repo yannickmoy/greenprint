@@ -1,0 +1,6 @@
+{
+ "t": "The chain collapses to its endpoint",
+ "lay": "That long sum is equal to a single product built from the endpoint of the chain alone — every waypoint in between cancels out. Crucially this holds even when some of the factors are zero, because getting there involved no division.",
+ "idea": null,
+ "terms": {}
+}

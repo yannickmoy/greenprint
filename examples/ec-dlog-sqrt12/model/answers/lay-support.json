@@ -1,0 +1,8 @@
+{
+ "t": "The test, over the field in use",
+ "lay": "The same test stated directly over the {{finite_field|field}} the machine computes in. The authors emphasise what it does not need: no comparison with an idealised model, no factoring of the period, and no assumption that intermediate values avoid zero.",
+ "idea": null,
+ "terms": {
+  "finite_field": "field"
+ }
+}

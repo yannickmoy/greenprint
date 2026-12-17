@@ -1,0 +1,10 @@
+{
+ "title": "The formal degree of an odd division polynomial",
+ "statement": "For a natural $b$, $\\mathrm{formalDegree}(b) = (b^2-1)/2$, the division being exact when $b$ is odd. It is the degree $\\ell_b$ at which the odd division polynomial is homogenised below. The module uses the formal degree rather than the actual one so that the degree does not depend on whether the leading coefficient of that polynomial survives in the ring at hand.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

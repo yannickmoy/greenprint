@@ -503,7 +503,7 @@
     "docstrings"
    ],
    "disagreements": [],
-   "_src": "b3b616dc72d73d8b"
+   "_src": "f2ec85584723241a"
   },
   "polynomial": {
    "title": "The instance used here",
@@ -523,7 +523,7 @@
     "docstrings"
    ],
    "disagreements": [],
-   "_src": "aecb3ec32457ddd8"
+   "_src": "64dc14b108b25964"
   },
   "pair_program": {
    "title": "From a polynomial solver to a uniform program",
@@ -544,6 +544,221 @@
    ],
    "disagreements": [],
    "_src": "cc951632136557e2"
+  },
+  "support": {
+   "title": "The test, over the field itself",
+   "statement": "Let $F$ be a frame over a field $K$, let the chain $a$ start at $0$, be non-decreasing, have odd differences and odd endpoint $a(n)$, with $a(n)$ nonzero in $K$, and let $a(n)$ annihilate the image of $v$ under the frame's homomorphism. Then $F.\\mathrm{mass}(a,n,v) \\ne 0$ if and only if that image is zero. The source stresses what is absent: no comparison with a generic model, no factorisation of the order, and no hypothesis ruling out zero factors inside the product. This is \\ref{support_iff} transported to the field the algorithm computes in, and it is the test the search actually performs.",
+   "proof": "Rewrite the annihilation and the conclusion through the frame's kernel description, then combine the two directions, each established separately for a vanishing and a non-vanishing image.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "f7476d31b176429a"
+  },
+  "search": {
+   "title": "One search, certified",
+   "statement": "Under the chain hypotheses of \\ref{support}, with $a(n)$ annihilating both the base point and the image of $u$, there is exactly one transcript $d$ with $\\mathrm{Trace}$ of the two scans at $a(n)$ (\\ref{Trace}), and every such $d$ is $\\mathrm{Certified}$ for the base point, the image of $u$ and $a(n)$ (\\ref{Certified}). Uniqueness and correctness are proved together, so the search has no choices to make: the transcript is determined by the weights, and the weights are determined by the net.",
+   "proof": "Apply the detection lemma to the zero index and to $u$, then combine the two with the trajectory lemma for weighted searches.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "e659b73a37675125"
+  },
+  "support_iff": {
+   "title": "The sum detects a solution",
+   "statement": "Assume $W$ satisfies \\ref{NetLaw} over a domain with $W(V) \\ne 0$, a chain $a$ from $0$, weights with $W(kV) = W(V)C(k)$, a specialisation $\\sigma$ and a group homomorphism $\\pi$ such that $\\sigma(W(u)) = 0$ if and only if $\\pi(u) = 0$; assume further that $a(n)$ annihilates $\\pi(V)$, that $\\pi(e) \\ne 0$ and $\\pi(e) + \\pi(e) \\ne 0$, and that $C(a(n))$ is given by \\ref{homogeneous} of some coefficients at degree $d$ in $\\mathrm{numerator}$ and $W(V)^2$ (\\ref{numerator}), with the leading coefficient surviving $\\sigma$. Then\\[ \\mathrm{weighted}(\\sigma \\circ W, e, V, a, \\sigma \\circ C, n) \\ne 0 \\iff \\pi(V) = 0 . \\]This is the second half of Proposition~3.2, and it is the point of the whole chapter: a single ring element, computed without any division and without any test for an intermediate zero, is nonzero exactly when the index $V$ maps to the identity, that is, exactly at a solution.",
+   "proof": "Rewrite with \\ref{specialized_identity}. If $\\pi(V) \\ne 0$ then $\\sigma(W(V)) \\ne 0$, while $\\sigma(W(a(n)V)) = 0$ by the annihilation hypothesis, so $\\sigma(C(a(n))) = 0$ and the product vanishes. Conversely, if $\\pi(V) = 0$ then $\\sigma(W(V)) = 0$, the homogeneous form degenerates to its leading term by \\ref{regular_at_zero}, and the remaining factors are nonzero because $\\pi(e)$ and $\\pi(e)+\\pi(e)$ are.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "fafc285b92f82cc9"
+  },
+  "Certified": {
+   "title": "What a transcript guarantees",
+   "statement": "For points $P$ and $Q$, a bound $M$ and a transcript $d$, $\\mathrm{Certified}$ is a record of eleven conditions. Two are about the answer: $d.\\mathrm{period}$ is the additive order of $P$, and $d.\\mathrm{result}$ is a valid logarithm of $Q$ to base $P$, the target list being exactly the period when there is none. The rest bound the search: the growth stage has length $\\lceil\\log_2 \\mathrm{period}\\rceil + 1$, the refinement and target stages at most that, every queried value is bounded by $M$ or by the period as appropriate, and the three stages together use at most $3\\lceil\\log_2\\mathrm{period}\\rceil + 2$ queries, itself at most $3\\lceil\\log_2 M\\rceil + 2$. The source notes that the amplitudes of the nonzero weights never enter these guarantees: only which weights are nonzero matters, which is exactly what \\ref{support} decides.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "33fcda2a2ff5e605"
+  },
+  "Trace": {
+   "title": "A transcript of the queries asked",
+   "statement": "For two families of weights $w_0$ and $w$, a bound $M$ and a transcript $d$, $\\mathrm{Trace}$ asserts that $d$'s growth and refinement stages form a valid order search against $w_0$ ending at $d.\\mathrm{period}$, and that its target stage is a valid search against $w$ at that period yielding $d.\\mathrm{result}$. The source records the discipline this imposes: only the two families of weights and the bound are visible to the rules, and the second search consumes the output of the first.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "4c3bb8247b14b8f9"
+  },
+  "NetLaw": {
+   "title": "The laws an elliptic net obeys",
+   "statement": "For a map $W$ from an additive group $A$ to a commutative ring $R$ and a distinguished $e \\in A$, $\\mathrm{NetLaw}\\,W\\,e$ is the conjunction of four conditions: $W(0) = 0$; $W(-u) = -W(u)$ for every $u$; $W(e) = 1$; and, for all $u,v,w$,\\[ W(u{+}v)\\,W(u{-}v)\\,W(w)^2 + W(v{+}w)\\,W(v{-}w)\\,W(u)^2 + W(w{+}u)\\,W(w{-}u)\\,W(v)^2 = 0. \\]The last is the Ward relation, the three-term cyclic identity of the elliptic net literature [Stange, Lemma~4.2 and Proposition~4.3]; it is equation~(3.4) of the paper. Everything in this chapter is derived from these four conditions alone: no curve, no coordinates and no geometry appear in them, and $R$ is an arbitrary commutative ring. That is the point of isolating them, since the net attached to a curve is then one model among others.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "d38757d229a01982"
+  },
+  "homogeneous": {
+   "title": "Homogenising a polynomial",
+   "statement": "For coefficients $c$, a degree $d$ and ring elements $X$, $Z$, $\\mathrm{homogeneous}(c,d,X,Z) = \\sum_{j=0}^{d} c_j X^j Z^{d-j}$. The leading coefficient need not be a unit. Evaluating a polynomial this way never divides: where the usual evaluation would need $X/Z$, this keeps $X$ and $Z$ apart, which is what lets the construction survive the case $Z = 0$.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "e98e10eb5cedf988"
+  },
+  "weighted": {
+   "title": "The weighted sum along a chain",
+   "statement": "For a net $W$, a distinguished $e$, an index $V$, a chain $a$ of naturals, weights $C$ and a length $n$,\\[ \\mathrm{weighted} = \\sum_{i<n} C\\big(a(i{+}1) - a(i)\\big)\\, W\\big(a(i{+}1)V + a(i)V + 2e\\big) \\prod_{j \\in \\mathrm{rest}(n,i)} W\\big(a(j)V + e\\big)^2 . \\]This is $\\Omega(v)$ of equation~(3.9). The chain $a$ plays the role of the endpoints $0 = A_0 < A_1 < \\dots < A_t = M$, and $C$ of the quotients $C_{b_j,v}$ for the differences. Each term omits two of the squared factors, which is what matches it to \\ref{determinant_sum}.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "47157e58ea68badd"
+  },
+  "FullIdentity": {
+   "title": "The same relation in four arguments",
+   "statement": "For $U : A \\to R$, $\\mathrm{FullIdentity}\\,U$ asserts that for all $p,q,r,s$,\\[ U(p{+}q{+}s)\\,U(p{-}q)\\,U(r{+}s)\\,U(r) + U(q{+}r{+}s)\\,U(q{-}r)\\,U(p{+}s)\\,U(p) + U(r{+}p{+}s)\\,U(r{-}p)\\,U(q{+}s)\\,U(q) = 0. \\]This is the four-argument Ward relation, of which the three-term form in \\ref{NetLaw} is the case $s=0$ with $r$ specialised. The module proves it is preserved by ring homomorphisms and recoverable from its truncations, which is what allows it to be checked in a power series ring and transported to the quotient the algorithm works in.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "6ccb4ef2b7bf4ac8"
+  },
+  "polarized": {
+   "title": "Polarising two indices",
+   "statement": "If $W$ satisfies \\ref{NetLaw} with distinguished element $e$, then for all $u,v$,\\[ W(u{+}2e)\\,W(u)\\,W(v{+}e)^2 - W(v{+}2e)\\,W(v)\\,W(u{+}e)^2 = W(u{-}v)\\,W(u{+}v{+}2e). \\]It is the Ward relation of \\ref{NetLaw} applied to the triple $u+e$, $v+e$, $e$ and rearranged. Writing $p_i = W(a_i V + e)^2$ and $q_i = W(a_i V + 2e)\\,W(a_i V)$, it says exactly that $q_{j+1}p_j - q_jp_{j+1}$ is a single product of two net values, which is the step that makes the sum of \\ref{weighted} telescope.",
+   "proof": "Instantiate the Ward relation of \\ref{NetLaw} at the triple $u+e$, $v+e$, $e$. The three differences and sums rewrite to $u+v+2e$, $u-v$, $v+2e$ and $u+2e$ by commutativity of the group, and the factor $W(e)$ is $1$, which leaves the stated difference of two products.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "8a30844c7158112e"
+  },
+  "formalDegree": {
+   "title": "The formal degree of an odd division polynomial",
+   "statement": "For a natural $b$, $\\mathrm{formalDegree}(b) = (b^2-1)/2$, the division being exact when $b$ is odd. It is the degree $\\ell_b$ at which the odd division polynomial is homogenised below. The module uses the formal degree rather than the actual one so that the degree does not depend on whether the leading coefficient of that polynomial survives in the ring at hand.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "1cd2802005661692"
+  },
+  "form": {
+   "title": "The division polynomial, homogenised",
+   "statement": "For a Weierstrass curve $E$, an odd $b$ and ring elements $X$, $Z$, $\\mathrm{form}(E,b,X,Z)$ is \\ref{homogeneous} applied to the coefficients of $E$'s odd division polynomial $\\psi_b$ at degree \\ref{formalDegree}. The module proves the two facts it is designed for: it commutes with ring homomorphisms, and at $Z = 0$ it equals $b\\,X^{\\ell_b}$, only the top coefficient surviving. The second is what gives the value at a zero of the net its closed form.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "12450e33bd79ce50"
+  },
+  "numerator": {
+   "title": "The cleared abscissa",
+   "statement": "For a net $W$, a distinguished $e$, a ring element $x$ and an index $v$, $\\mathrm{numerator}(W,e,x,v) = x\\,W(v)^2 - W(v{+}e)\\,W(v{-}e)$. This is $X_v$ of equation~(3.5) of the paper, where $x$ is the abscissa of the point indexed by $e$. Nothing is divided, and the expression is defined for every $v$, including those where $W(v) = 0$; there it reduces to $-W(v{+}e)\\,W(v{-}e)$. What the paper makes of it, using the addition identity that is not part of this definition, is that away from such a $v$ it is $W(v)^2$ times the abscissa of the point indexed by $v$, so it is that abscissa with its denominator cleared.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "d86cc3fcdda5c0a4"
+  },
+  "regular": {
+   "title": "The regular odd quotient",
+   "statement": "For a curve $E$, a net $W$, a distinguished $e$, an abscissa $x$, a natural $b$ and an index $v$, $\\mathrm{regular}(E,W,e,x,b,v) = \\mathrm{form}\\big(E, b, \\mathrm{numerator}(W,e,x,v), W(v)^2\\big)$ (\\ref{form}, \\ref{numerator}). This is $C_{b,v}$ of equation~(3.5). Because \\ref{form} homogenises, the definition performs no division and is total: it has a value at every $v$, including those where $W(v) = 0$, and \\ref{regular_at_zero} computes it there. The role the paper gives it, $W(bv) = W(v)\\,C_{b,v}$, is established elsewhere and is not part of this definition.",
+   "proof": "",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "6de01dcd75b598c8"
+  },
+  "regular_at_zero": {
+   "title": "Its value where the net vanishes",
+   "statement": "For an odd $b$ and an index $v$ with $W(v) = 0$,\\[ \\mathrm{regular}(E,W,e,x,b,v) = b \\cdot \\big({-}W(v{+}e)\\,W(v{-}e)\\big)^{\\ell_b}, \\]with $\\ell_b$ as in \\ref{formalDegree}. This is equation~(3.7) of the paper, $C_{b,v} = b\\,X_v^{\\ell_b}$ at a zero. It is the reason the construction is usable: at the indices the search is looking for, where the net vanishes, the quotient still has a closed value, and that value is a unit whenever $b$ is invertible and the two neighbouring net values are nonzero.",
+   "proof": "Substitute $W(v) = 0$ in \\ref{numerator}, which collapses it to $-W(v{+}e)W(v{-}e)$ and makes the second argument of \\ref{form} zero, then apply the value of \\ref{form} at $Z = 0$.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "fe40008412efdbc6"
+  },
+  "determinant_sum": {
+   "title": "A telescoping sum",
+   "statement": "For sequences $p, q$ in a commutative ring, a length $n$ and the hypothesis $q(0) = 0$,\\[ \\sum_{i<n} \\big(q(i{+}1)p(i) - q(i)p(i{+}1)\\big)\\prod_{j \\in \\mathrm{rest}(n,i)} p(j) = q(n)\\prod_{j<n} p(j), \\]where $\\mathrm{rest}(n,i)$ is $\\{0,\\dots,n\\}$ with $i$ and $i+1$ removed. It is pure algebra, with no net and no curve in sight: each summand is a difference of consecutive terms of $k \\mapsto q(k)\\prod_{j \\ne k} p(j)$, so the sum collapses, and $q(0) = 0$ removes the lower end. Nothing is divided anywhere, which is why the conclusion holds whether or not any $p(j)$ vanishes.",
+   "proof": "Put $F(k) = q(k)\\prod_{j \\in \\{0,\\dots,n\\}\\setminus\\{k\\}} p(j)$. Each summand on the left is $F(i{+}1) - F(i)$, since removing $i$ and $i+1$ from the index set and restoring one of them accounts for the two products. The sum therefore telescopes to $F(n) - F(0)$, and $F(0) = 0$ because $q(0) = 0$.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "a2299fe7ac3af51d"
+  },
+  "regular_identity": {
+   "title": "The chain collapses to its endpoint",
+   "statement": "Let $W$ satisfy \\ref{NetLaw} over an integral domain, let $W(V) \\ne 0$, let the chain $a$ start at $0$ and be non-decreasing, and let the weights satisfy $W(kV) = W(V)\\,C(k)$ for every natural $k$. Then\\[ \\mathrm{weighted}(W,e,V,a,C,n) = C\\big(a(n)\\big)\\, W\\big(a(n)V + 2e\\big) \\prod_{j<n} W\\big(a(j)V + e\\big)^2 . \\]This is the identity of Proposition~3.2. Every intermediate term of the chain disappears, leaving only the endpoint, and the conclusion holds even when some factor of the product vanishes, since nothing was divided to obtain it.",
+   "proof": "Put $p_i = W(a_iV + e)^2$ and $q_i = W(a_iV + 2e)\\,W(a_iV)$, so $q_0 = 0$ by $W(0) = 0$. Multiply through by $W(V)$, which is legitimate as the domain has no zero divisors and $W(V) \\ne 0$. Each summand then becomes $(q_{i+1}p_i - q_ip_{i+1})\\prod_{\\mathrm{rest}} p_j$ by \\ref{polarized} and the weight hypothesis, and \\ref{determinant_sum} collapses the sum to $q_n\\prod_{j<n}p_j$.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "9b1a27ff7506a46e"
+  },
+  "specialized_identity": {
+   "title": "The identity after specialisation",
+   "statement": "Under the hypotheses of \\ref{regular_identity} and for any ring homomorphism $\\sigma$, the same identity holds with $\\sigma$ applied throughout: $\\mathrm{weighted}(\\sigma \\circ W, e, V, a, \\sigma \\circ C, n)$ equals $\\sigma(C(a(n)))\\,\\sigma(W(a(n)V + 2e))\\prod_{j<n}\\sigma(W(a(j)V + e))^2$. The cancellation of $W(V)$ happened upstream, in the domain where it is nonzero; no condition is imposed on $\\sigma(W(V))$, which may well be zero. This is what lets a statement proved over a universal ring be used over the small finite field the algorithm actually computes in.",
+   "proof": "Apply $\\sigma$ to both sides of \\ref{regular_identity} and distribute it over the sum and the products.",
+   "used_sources": [
+    "docstrings",
+    "paper"
+   ],
+   "disagreements": [],
+   "_src": "ab675a8473e54398"
+  },
+  "computes": {
+   "title": "The decoder is correct",
+   "statement": "For a presentation $F$, a radix $B$, a digit count $d$ and a bound $m < B^d$, with the pool large enough for the field, $B$ odd and $m$ odd, the decoder built from the prefix value computes correctly on every admissible curve: its answer agrees at the initial chart and at every later index within range.",
+   "proof": "Fix a curve and its hypotheses and apply the correctness of the prefix value (\\ref{driver_correct}), taking its conclusion at the first chart and at each subsequent index.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "7eb9904e10951844"
+  },
+  "driver_correct": {
+   "title": "The digit driver matches the specification",
+   "statement": "Given an accurate initialisation, a valid scalar solver, an encoding of the field, a pool of distinct seeds long enough for the radix and digit count, an odd radix, a realisation of the parameters and a description of exactly which net values vanish, the driver's output on any word equals the prefix list the specification demands. The hypothesis $\\forall v,\\ W(v) = 0 \\iff \\pi(v) = 0$ is the link to this chapter: the driver is correct precisely because the vanishing of the net is the group relation, which is what \\ref{support} establishes.",
+   "proof": "Build the auxiliary family from the pool, which is long enough by the seed bound, and rewrite the driver's parameters into it using the realisation hypotheses. Obtain a control from the vanishing description, which gives recoverability of the coefficients for an odd radix. The result then follows from correctness of the box computation, whose two remaining obligations are the row correctness of the family and the accuracy of the initialisation on each branch.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "245799a0f854f31a"
   }
  },
  "checks": {
@@ -826,40 +1041,144 @@
    "verdict": "match",
    "note": "",
    "_src": "2e2da05d242ae5c5"
+  },
+  "support": {
+   "verdict": "match",
+   "note": "",
+   "_src": "680c21910363e636"
+  },
+  "search": {
+   "verdict": "match",
+   "note": "",
+   "_src": "25106fcb82c98318"
+  },
+  "support_iff": {
+   "verdict": "match",
+   "note": "",
+   "_src": "20fe8a2e0a2b1f75"
+  },
+  "Certified": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e71a63a9fc56edb8"
+  },
+  "Trace": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d67a4b57610094d2"
+  },
+  "NetLaw": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2db0779df9a38cb2"
+  },
+  "homogeneous": {
+   "verdict": "match",
+   "note": "",
+   "_src": "cec336d8f8df84b4"
+  },
+  "weighted": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0f2797c023cf3ef3"
+  },
+  "FullIdentity": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c044d6e3a4d0673e"
+  },
+  "polarized": {
+   "verdict": "match",
+   "note": "",
+   "_src": "67af01ab23cf88a5"
+  },
+  "formalDegree": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d33e4bb0c0da1096"
+  },
+  "form": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4ea6fd6a0af95cad"
+  },
+  "numerator": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bc554a72ff58d570"
+  },
+  "regular": {
+   "verdict": "match",
+   "note": "",
+   "_src": "cd7be317cd97e6cc"
+  },
+  "regular_at_zero": {
+   "verdict": "match",
+   "note": "",
+   "_src": "05557d2a6c1d0439"
+  },
+  "determinant_sum": {
+   "verdict": "match",
+   "note": "",
+   "_src": "85600e6db764e83f"
+  },
+  "regular_identity": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b4bb134527a19d3b"
+  },
+  "specialized_identity": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3c747e3fa7ebd66a"
+  },
+  "computes": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5c376168574c2535"
+  },
+  "driver_correct": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a9e6e856db56eeb9"
   }
  },
  "chapters": {
   "claim": {
    "intro": "This chapter fixes the vocabulary in which the claim is stated, and it is the right place to be careful about what the claim is.\n\nThe problem is the elliptic curve discrete logarithm: given points $P$ and $Q$ on a curve over an explicitly presented finite field of size $q$, find the least $x\\ge0$ with $[x]P=Q$, or report that there is none. The cost model is a single deterministic Turing machine, counted in transitions, including preprocessing and cleanup. The target is a bound of the shape $L_q[1/2,c]=\\exp\\bigl((c+o(1))\\sqrt{\\log q\\,\\log\\log q}\\bigr)$, which is subexponential: slower-growing than any $q^{\\varepsilon}$ and faster than any polynomial in $\\log q$.\n\nThree of the four items here come from the \\emph{earlier} release of the project, which proved a bound of this shape with an unspecified constant (its Theorem 1.1). They are the normalisation $\\mathrm{rate}$, the encoding of a bit string on a tape, and the predicate \"this machine halts within $t$ steps with exactly this output\". The modules explained in these pages do not construct a machine and do not prove any bound for one. They prove two implications, and they check that their own definitions agree with these.",
-   "_src": "778b2710c3b8eb4f"
+   "_src": "d1fbf8cbce014831"
   },
   "tape": {
    "intro": "The first implication is about Turing machines in general, with no reference to discrete logarithms.\n\nA one-tape machine is slow because the head has to walk. The paper's accounting splits the work into operations that sweep long arrays and work done locally at a node, and charges each separately. For that split to be legitimate, a computation that stays inside a small window must be unaffected by whatever sits outside it: otherwise one could not analyse a node in isolation, nor move a buffer around without changing what the machine does.\n\nThis chapter proves exactly that, for Lean's \\texttt{TM0} machines. The central notion is a window $W$ of addresses, measured from the head's starting cell and read off the machine's actual trace. If a run never steps outside $W$, then replacing the tape outside $W$ changes nothing that matters: not the states passed through, not the head's movements, not the number of steps, not even whether the machine halts at the end. The last point needs the window to contain the cell the head ends on, which is why the lemmas also require the head to come home.\n\nTwo special cases are what the paper uses: a run that stays weakly to the left ignores the whole right half-tape, and a run confined to a buffer of $|l|+1$ cells ignores both exterior halves. What the chapter does \\emph{not} supply is the hypothesis itself: a bound on the addresses that the algorithm's own run visits.",
-   "_src": "d555748219d5e1db"
+   "_src": "444c7bef2bd21354"
   },
   "rate": {
    "intro": "The second implication is the arithmetic that produces the number $\\sqrt{12}$.\n\nThe algorithm's digits are grouped into $d$ blocks of radix $Y$, with $d$ of order $\\alpha\\sqrt{n/\\log_2 n}$ for a tuning parameter $\\alpha$, where $n$ is the bit size. Section 10 of the paper claims a cost of the shape\n\\[T\\le D_*\\bigl(Y^{10}+Y^{6}n^{d/2}\\bigr),\\]\nwhere $D_*=2^{O(\\sqrt n)}$ absorbs factors too small to matter on the scale $\\sqrt{n\\log_2 n}$. The first term is the operations that reach the long arrays, the second the local evaluations at the nodes.\n\nNormalised, this gives an exponent of $\\max(10/\\alpha,\\ 6/\\alpha+\\alpha/2)$. Minimising over $\\alpha$ is a one-variable exercise: the second entry is at least $\\sqrt{12}$ for every $\\alpha>0$, with equality exactly at $\\alpha=\\sqrt{12}$, since their difference is $(\\alpha-\\sqrt{12})^2/(2\\alpha)$; and at that value the first entry, $10/\\sqrt{12}$, is strictly smaller. Hence the constant.\n\nThe chapter carries this through with the rounding the algorithm actually uses, and ends with a clock that dominates the step count at every size. Everything rests on \\ref{Schedule}, a hypothesis listing the five stage costs and the scan inequality. The Lean does not prove that hypothesis for any machine; the paper's prose does, and that is where the formal checks stop.",
-   "_src": "56ce34bbb2d0aa60"
+   "_src": "f46d20f3d52783a8"
   },
   "scale": {
    "intro": "A bookkeeping chapter, and a necessary one.\n\nThe algorithm is analysed in bits: the size is $n=\\mathrm{bits}(q)$, and logarithms are base two, so costs are naturally compared with $\\mathrm{scale}(n)=\\sqrt{n\\log_2 n}$. The claim, however, is stated in the field size: the scale is $\\mathrm{lScale}(q)=\\sqrt{\\log q\\,\\log\\log q}$, with natural logarithms. These two differ by the factor $\\log 2$ and by the rounding in $\\mathrm{bits}$.\n\nThe results here show that none of this changes the leading constant, and transport a limit from one normalisation to the other. The chapter closes with a general lemma about a cost of the form $B^{P}n^{Qd}+B^{R}$, which is where the $\\max$ of the previous chapter comes from: the normalised logarithm of a sum of two positive terms tends to the larger of the two limits.",
-   "_src": "e1ae06e1d1d35260"
+   "_src": "d1d9676626c7d8c8"
   },
   "interface": {
    "intro": "The last chapter is a consistency check between this supplement and the earlier release, and its value is narrow.\n\nThe earlier release (ec-dlog-lean-v1) contains a full Lean proof that some machine solves the problem within a bound of the shape $L_q[1/2,c]$, for a constant $c$ that the proof never pins down. The present modules compute the constant $\\sqrt{12}$, but for a different algorithm and only under hypotheses they do not discharge. Nothing joins the two: there is no Lean proof that the machine of the earlier release runs in $L_q[1/2,\\sqrt{12}]$, and none that the algorithm of the paper has the stage costs assumed here.\n\nWhat is checked is that the two sides speak the same language. The clock built in the previous chapter satisfies the published $\\mathrm{rate}$ predicate, not merely something resembling it; and the halting predicate of the published specification is, by unfolding, the same as the one the tape lemmas use. Both are statements about definitions. As the module's own docstring puts it, neither the correctness nor the running time of a concrete solver is assumed to follow from a definitional equality.",
-   "_src": "86b9b9237e174fdf"
+   "_src": "0cf4be215969c2ba"
   },
   "problem": {
    "intro": "Before either development proves anything, the problem itself has to be written down, and this chapter is that statement. It imports neither the search algorithm nor the complexity compiler, so it can be read on its own and compared with the papers. An instance is \\ref{CurveInput}: a presented finite field, a nonsingular curve over it and two points, with the side conditions carried in the types rather than left to the machine to check. \\ref{input} and \\ref{output} fix the exact bit strings on the tapes, built from \\ref{number} and \\ref{pair}, and the input word is worth reading closely: it contains the prime, the modulus, the five Weierstrass coefficients and the two points, and nothing else -- no group order, no factorisation of one, no oracle.\\par \\ref{correct} says what a right answer is, and does so with biconditionals in both directions, so the answer is determined rather than merely permitted: failure exactly when no logarithm exists, and otherwise the least one. \\ref{correctPair} adds the exact order of the base point. \\ref{halts} and \\ref{rate} are the cost side: what it means to halt with a given word within a budget, and what it means for a clock to have rate $c$ on the $L_q[1/2,\\cdot]$ scale. Everything in the two chapters that follow is assembled from these seven definitions.",
-   "_src": "0f47896defca7e1b"
+   "_src": "bc5ad6167ee133e9"
   },
   "solver": {
    "intro": "This chapter is the algorithm itself, as a function rather than as a machine. \\ref{solve} maps an instance to the exact order of the base point together with the least logarithm or a report that none exists. The theorems around it establish that this function can be computed by one uniform program whose running time is polynomial in the width of a padded input word: \\ref{polynomial} supplies the lattice solver's cost bound with no hypotheses left over, \\ref{valid} its accuracy, \\ref{pair_program} turns the cost bound into the program statement, and \\ref{algorithm_program} discharges the hypothesis to leave an unconditional claim.\\par That padding is where the subexponential bound is hidden, and it is worth seeing the trick: the word is padded to a budget that depends on the field size, so a bound polynomial in the padded width is a subexponential bound in the field size. \\ref{shortcut_steps} adds a refinement that matters in practice rather than in the asymptotics -- when the base point has small order, measured against \\ref{cutoff} and \\ref{limit}, the machine finishes within a polynomial number of steps and never draws on the subexponential budget \\ref{time} at all.",
-   "_src": "44144f8a7dd4326f"
+   "_src": "242959b92da6a989"
   },
   "machine": {
    "intro": "Here the program of the previous chapter becomes a Turing machine and the claims take their final form. \\ref{SearchAt} and \\ref{OrderAndSearchAt} say what it is for the problem to be solvable at rate $c$, and the order of their quantifiers is the whole point: the machine and the clock are chosen first, and only then the field and the curve, so one finite transition table serves them all with no advice depending on the field size. \\ref{elliptic_discrete_logarithm} and \\ref{order_and_logarithm} assert that some positive $c$ admits such a machine.\\par \\ref{AllFieldsAt} and \\ref{all_finite_fields} widen this from presented fields to every finite field, the coordinates being read through a chosen isomorphism; the source is careful that producing the presentation in the first place is not priced. What none of these theorems does is name $c$. It is produced by the complexity compiler and appears only existentially, and that is exactly the gap the $\\sqrt{12}$ chapters try to close -- at the cost of hypotheses of their own that are never discharged.",
-   "_src": "8359d76fae46d6e0"
+   "_src": "6e84fa6035d7ba77"
+  },
+  "nets": {
+   "intro": "This chapter is the mathematical core of the algorithm, Section~3 of the paper, and it answers the question the previous chapters leave open: how does a machine \\emph{find} the multiple it is looking for without trying them one at a time? The answer is an elliptic net, in the sense of Stange: a map $W$ from an index group to a ring satisfying the Ward relation of \\ref{NetLaw}, whose defining property is that $W(v)$ vanishes exactly at the indices $v$ for which the corresponding combination of points is the identity. Finding a discrete logarithm becomes finding a zero of $W$, and zeros can be detected by evaluating, not by searching. \\ref{FullIdentity} is the four-argument form of the same relation, and \\ref{polarized} the rearrangement the later argument actually uses.\\par The difficulty is that the natural way to exploit the net divides by $W(v)$, and the interesting indices are exactly those where $W(v) = 0$. The chapter's answer is to clear the denominators once and for all. \\ref{homogeneous} and \\ref{form} evaluate the division polynomial without ever forming a quotient, \\ref{numerator} is the abscissa with its denominator cleared, and \\ref{regular} combines them into a quantity defined at every index; \\ref{regular_at_zero} gives its value where the net vanishes, which is where it is needed. Then \\ref{weighted} forms a single sum along a chain of endpoints, \\ref{determinant_sum} is the pure algebra that makes such a sum telescope, and \\ref{regular_identity} and \\ref{specialized_identity} collapse it to its endpoint, in the generic ring and after specialisation respectively.\\par \\ref{support_iff} is the payoff, and the one statement to read if only one is read: a single ring element, computed with no division anywhere and no test for an intermediate zero, is nonzero exactly when the index is a solution. \\ref{support} is the same test over the field the algorithm computes in, and \\ref{search}, \\ref{Trace} and \\ref{Certified} turn it into a search with a bounded, certified transcript. One caution about where this sits: the modules of this chapter are not reached from the top-level theorems by the dependency graph, so they are supporting mathematics for the algorithm rather than links in the chain that proves it correct.",
+   "_src": "965743ee5ec70037"
   }
  }
 }

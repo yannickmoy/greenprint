@@ -1,0 +1,10 @@
+{
+ "title": "The cleared abscissa",
+ "statement": "For a net $W$, a distinguished $e$, a ring element $x$ and an index $v$, $\\mathrm{numerator}(W,e,x,v) = x\\,W(v)^2 - W(v{+}e)\\,W(v{-}e)$. This is $X_v$ of equation~(3.5) of the paper, where $x$ is the abscissa of the point indexed by $e$. Nothing is divided, and the expression is defined for every $v$, including those where $W(v) = 0$; there it reduces to $-W(v{+}e)\\,W(v{-}e)$. What the paper makes of it, using the addition identity that is not part of this definition, is that away from such a $v$ it is $W(v)^2$ times the abscissa of the point indexed by $v$, so it is that abscissa with its denominator cleared.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

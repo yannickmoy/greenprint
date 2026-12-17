@@ -1,0 +1,10 @@
+{
+ "title": "Homogenising a polynomial",
+ "statement": "For coefficients $c$, a degree $d$ and ring elements $X$, $Z$, $\\mathrm{homogeneous}(c,d,X,Z) = \\sum_{j=0}^{d} c_j X^j Z^{d-j}$. The leading coefficient need not be a unit. Evaluating a polynomial this way never divides: where the usual evaluation would need $X/Z$, this keeps $X$ and $Z$ apart, which is what lets the construction survive the case $Z = 0$.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

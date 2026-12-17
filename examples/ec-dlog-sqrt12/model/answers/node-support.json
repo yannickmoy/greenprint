@@ -1,0 +1,10 @@
+{
+ "title": "The test, over the field itself",
+ "statement": "Let $F$ be a frame over a field $K$, let the chain $a$ start at $0$, be non-decreasing, have odd differences and odd endpoint $a(n)$, with $a(n)$ nonzero in $K$, and let $a(n)$ annihilate the image of $v$ under the frame's homomorphism. Then $F.\\mathrm{mass}(a,n,v) \\ne 0$ if and only if that image is zero. The source stresses what is absent: no comparison with a generic model, no factorisation of the order, and no hypothesis ruling out zero factors inside the product. This is \\ref{support_iff} transported to the field the algorithm computes in, and it is the test the search actually performs.",
+ "proof": "Rewrite the annihilation and the conclusion through the frame's kernel description, then combine the two directions, each established separately for a vanishing and a non-vanishing image.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

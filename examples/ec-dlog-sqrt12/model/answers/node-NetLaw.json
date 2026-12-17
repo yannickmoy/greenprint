@@ -1,0 +1,10 @@
+{
+ "title": "The laws an elliptic net obeys",
+ "statement": "For a map $W$ from an additive group $A$ to a commutative ring $R$ and a distinguished $e \\in A$, $\\mathrm{NetLaw}\\,W\\,e$ is the conjunction of four conditions: $W(0) = 0$; $W(-u) = -W(u)$ for every $u$; $W(e) = 1$; and, for all $u,v,w$,\\[ W(u{+}v)\\,W(u{-}v)\\,W(w)^2 + W(v{+}w)\\,W(v{-}w)\\,W(u)^2 + W(w{+}u)\\,W(w{-}u)\\,W(v)^2 = 0. \\]The last is the Ward relation, the three-term cyclic identity of the elliptic net literature [Stange, Lemma~4.2 and Proposition~4.3]; it is equation~(3.4) of the paper. Everything in this chapter is derived from these four conditions alone: no curve, no coordinates and no geometry appear in them, and $R$ is an arbitrary commutative ring. That is the point of isolating them, since the net attached to a curve is then one model among others.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

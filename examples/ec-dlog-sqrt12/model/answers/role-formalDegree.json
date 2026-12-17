@@ -1,0 +1,3 @@
+{
+ "why": "It fixes the length of the homogeneous form, and choosing the nominal degree keeps the construction from breaking when the top coefficient fails to survive into the ring at hand."
+}

@@ -1,0 +1,6 @@
+{
+ "t": "The decoder is right",
+ "lay": "Granted the setup conditions, the routine that turns the machine's raw output back into digits gives the right answer at every position within range.",
+ "idea": null,
+ "terms": {}
+}

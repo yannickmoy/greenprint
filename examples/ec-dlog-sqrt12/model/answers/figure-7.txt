@@ -1,13 +1,13 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="One release proves the algorithm with an unnamed constant, the other names the constant from unproved premises.">
-<text x="12" y="22" font-size="11" fill="ink">machine-checked search</text>
-<rect x="12" y="32" width="134" height="56" fill="soft" stroke="teal"/>
-<text x="22" y="54" font-size="11" fill="ink">algorithm correct</text>
-<text x="22" y="74" font-size="11" fill="acc">but c unnamed</text>
-<text x="166" y="22" font-size="11" fill="ink">single-tape algorithm</text>
-<rect x="164" y="32" width="138" height="56" fill="soft" stroke="teal"/>
-<text x="174" y="54" font-size="11" fill="ink">c = &#8730;12</text>
-<text x="174" y="74" font-size="11" fill="acc">premises unproved</text>
-<rect x="12" y="104" width="290" height="40" fill="none" stroke="acc" stroke-dasharray="5 4"/>
-<text x="22" y="128" font-size="12" fill="acc">neither gives a checked L[1/2, &#8730;12]</text>
-<text x="12" y="166" font-size="11" fill="mute">the repository's own table says so</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="The square root of twelve follows only from two premises that the Lean never proves.">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="12" y="24" font-size="12" fill="ink">Assumed, never proved</text>
+<rect x="12" y="34" width="124" height="34" fill="none" stroke="acc" stroke-dasharray="5 4"/>
+<text x="22" y="56" font-size="11" fill="acc">the stage costs</text>
+<rect x="12" y="76" width="124" height="34" fill="none" stroke="acc" stroke-dasharray="5 4"/>
+<text x="22" y="98" font-size="11" fill="acc">locality of a run</text>
+<line x1="140" y1="72" x2="176" y2="72" stroke="acc" marker-end="url(#a)"/>
+<rect x="182" y="52" width="120" height="40" fill="soft" stroke="teal"/>
+<text x="206" y="77" font-size="13" fill="ink">&#8730;12</text>
+<text x="12" y="138" font-size="11" fill="mute">supplied by the paper's prose</text>
+<text x="12" y="162" font-size="11" fill="mute">so each result here is an if-then</text>
 </svg>

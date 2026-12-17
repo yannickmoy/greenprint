@@ -1,0 +1,10 @@
+{
+ "title": "Polarising two indices",
+ "statement": "If $W$ satisfies \\ref{NetLaw} with distinguished element $e$, then for all $u,v$,\\[ W(u{+}2e)\\,W(u)\\,W(v{+}e)^2 - W(v{+}2e)\\,W(v)\\,W(u{+}e)^2 = W(u{-}v)\\,W(u{+}v{+}2e). \\]It is the Ward relation of \\ref{NetLaw} applied to the triple $u+e$, $v+e$, $e$ and rearranged. Writing $p_i = W(a_i V + e)^2$ and $q_i = W(a_i V + 2e)\\,W(a_i V)$, it says exactly that $q_{j+1}p_j - q_jp_{j+1}$ is a single product of two net values, which is the step that makes the sum of \\ref{weighted} telescope.",
+ "proof": "Instantiate the Ward relation of \\ref{NetLaw} at the triple $u+e$, $v+e$, $e$. The three differences and sums rewrite to $u+v+2e$, $u-v$, $v+2e$ and $u+2e$ by commutativity of the group, and the factor $W(e)$ is $1$, which leaves the stated difference of two products.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,10 @@
+{
+ "title": "Its value where the net vanishes",
+ "statement": "For an odd $b$ and an index $v$ with $W(v) = 0$,\\[ \\mathrm{regular}(E,W,e,x,b,v) = b \\cdot \\big({-}W(v{+}e)\\,W(v{-}e)\\big)^{\\ell_b}, \\]with $\\ell_b$ as in \\ref{formalDegree}. This is equation~(3.7) of the paper, $C_{b,v} = b\\,X_v^{\\ell_b}$ at a zero. It is the reason the construction is usable: at the indices the search is looking for, where the net vanishes, the quotient still has a closed value, and that value is a unit whenever $b$ is invertible and the two neighbouring net values are nonzero.",
+ "proof": "Substitute $W(v) = 0$ in \\ref{numerator}, which collapses it to $-W(v{+}e)W(v{-}e)$ and makes the second argument of \\ref{form} zero, then apply the value of \\ref{form} at $Z = 0$.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

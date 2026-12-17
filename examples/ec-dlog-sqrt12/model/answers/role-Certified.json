@@ -1,0 +1,3 @@
+{
+ "why": "It states both halves of what a search must deliver: that the answer is right, and that it was reached within a logarithmic number of queries, which is where the time bound comes from."
+}

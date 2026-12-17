@@ -1,0 +1,10 @@
+{
+ "title": "The same relation in four arguments",
+ "statement": "For $U : A \\to R$, $\\mathrm{FullIdentity}\\,U$ asserts that for all $p,q,r,s$,\\[ U(p{+}q{+}s)\\,U(p{-}q)\\,U(r{+}s)\\,U(r) + U(q{+}r{+}s)\\,U(q{-}r)\\,U(p{+}s)\\,U(p) + U(r{+}p{+}s)\\,U(r{-}p)\\,U(q{+}s)\\,U(q) = 0. \\]This is the four-argument Ward relation, of which the three-term form in \\ref{NetLaw} is the case $s=0$ with $r$ specialised. The module proves it is preserved by ring homomorphisms and recoverable from its truncations, which is what allows it to be checked in a power series ring and transported to the quotient the algorithm works in.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

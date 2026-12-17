@@ -1,0 +1,9 @@
+{
+ "title": "A transcript of the queries asked",
+ "statement": "For two families of weights $w_0$ and $w$, a bound $M$ and a transcript $d$, $\\mathrm{Trace}$ asserts that $d$'s growth and refinement stages form a valid order search against $w_0$ ending at $d.\\mathrm{period}$, and that its target stage is a valid search against $w$ at that period yielding $d.\\mathrm{result}$. The source records the discipline this imposes: only the two families of weights and the bound are visible to the rules, and the second search consumes the output of the first.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

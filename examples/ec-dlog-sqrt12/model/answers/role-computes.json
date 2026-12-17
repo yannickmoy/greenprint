@@ -1,0 +1,3 @@
+{
+ "why": "It connects the raw machine output back to digits, without which the correctness of the inner machinery would not yield a usable answer."
+}

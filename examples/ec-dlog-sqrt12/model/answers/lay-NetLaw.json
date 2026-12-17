@@ -1,0 +1,9 @@
+{
+ "t": "The rules a net obeys",
+ "lay": "An {{elliptic_net|elliptic net}} assigns a value to each index, following four rules: the value at zero is zero, flipping the index flips the sign, one chosen index has value one, and any three indices satisfy a fixed three-term relation — the {{ward|Ward relation}}, due in this form to Stange. Everything in this chapter follows from those four rules alone. No curve, no coordinates, no geometry.",
+ "idea": null,
+ "terms": {
+  "elliptic_net": "elliptic net",
+  "ward": "Ward relation"
+ }
+}

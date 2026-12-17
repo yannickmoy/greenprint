@@ -1,0 +1,8 @@
+{
+ "t": "A record of the questions asked",
+ "lay": "A search is described by the list of questions it asked and the answers it got. This says what counts as a valid such record: a first stage that pins down the period, then a second that uses it to find the {{logarithm|logarithm}}.",
+ "idea": null,
+ "terms": {
+  "logarithm": "logarithm"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "t": "The same rule, four indices at a time",
+ "lay": "A version of the {{ward|Ward relation}} with four indices instead of three. It survives being mapped into another ring and can be recovered from its truncations, which is what lets it be checked in a convenient setting and then used in the one the algorithm computes in.",
+ "idea": null,
+ "terms": {
+  "ward": "Ward relation"
+ }
+}

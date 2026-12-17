@@ -1,0 +1,8 @@
+{
+ "t": "The helper polynomial, evaluated safely",
+ "lay": "The curve's {{division_polynomial|division polynomial}} evaluated in that division-free style. Two things are then true of it: it survives being mapped into another number system, and when the denominator argument is zero it collapses to a single simple term.",
+ "idea": null,
+ "terms": {
+  "division_polynomial": "division polynomial"
+ }
+}

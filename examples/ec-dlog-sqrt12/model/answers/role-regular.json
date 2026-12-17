@@ -1,0 +1,3 @@
+{
+ "why": "It replaces a ratio that would be meaningless exactly at the solutions by a quantity defined everywhere, which is what lets the search evaluate at the indices it is hunting for."
+}

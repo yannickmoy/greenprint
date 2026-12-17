@@ -1,0 +1,10 @@
+{
+ "title": "The regular odd quotient",
+ "statement": "For a curve $E$, a net $W$, a distinguished $e$, an abscissa $x$, a natural $b$ and an index $v$, $\\mathrm{regular}(E,W,e,x,b,v) = \\mathrm{form}\\big(E, b, \\mathrm{numerator}(W,e,x,v), W(v)^2\\big)$ (\\ref{form}, \\ref{numerator}). This is $C_{b,v}$ of equation~(3.5). Because \\ref{form} homogenises, the definition performs no division and is total: it has a value at every $v$, including those where $W(v) = 0$, and \\ref{regular_at_zero} computes it there. The role the paper gives it, $W(bv) = W(v)\\,C_{b,v}$, is established elsewhere and is not part of this definition.",
+ "proof": "",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

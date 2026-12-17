@@ -1,0 +1,10 @@
+{
+ "title": "The chain collapses to its endpoint",
+ "statement": "Let $W$ satisfy \\ref{NetLaw} over an integral domain, let $W(V) \\ne 0$, let the chain $a$ start at $0$ and be non-decreasing, and let the weights satisfy $W(kV) = W(V)\\,C(k)$ for every natural $k$. Then\\[ \\mathrm{weighted}(W,e,V,a,C,n) = C\\big(a(n)\\big)\\, W\\big(a(n)V + 2e\\big) \\prod_{j<n} W\\big(a(j)V + e\\big)^2 . \\]This is the identity of Proposition~3.2. Every intermediate term of the chain disappears, leaving only the endpoint, and the conclusion holds even when some factor of the product vanishes, since nothing was divided to obtain it.",
+ "proof": "Put $p_i = W(a_iV + e)^2$ and $q_i = W(a_iV + 2e)\\,W(a_iV)$, so $q_0 = 0$ by $W(0) = 0$. Multiply through by $W(V)$, which is legitimate as the domain has no zero divisors and $W(V) \\ne 0$. Each summand then becomes $(q_{i+1}p_i - q_ip_{i+1})\\prod_{\\mathrm{rest}} p_j$ by \\ref{polarized} and the weight hypothesis, and \\ref{determinant_sum} collapses the sum to $q_n\\prod_{j<n}p_j$.",
+ "used_sources": [
+  "docstrings",
+  "paper"
+ ],
+ "disagreements": []
+}

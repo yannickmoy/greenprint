@@ -559,6 +559,206 @@
    "_d": "d161ba886e62",
    "why": "It removes the presentation from the statement, so the result reads as a claim about finite fields rather than about a particular way of writing them down.",
    "_dw": "dab5d6dd55f9"
+  },
+  "support": {
+   "t": "The test, over the field in use",
+   "lay": "The same test stated directly over the {{finite_field|field}} the machine computes in. The authors emphasise what it does not need: no comparison with an idealised model, no factoring of the period, and no assumption that intermediate values avoid zero.",
+   "idea": null,
+   "src": "09812d92e624",
+   "by": "answers in model",
+   "_d": "b62afc308202",
+   "why": "It is that test stated over the field in use, without comparison to a generic model and without factoring the period, which is the form the algorithm applies.",
+   "_dw": "c7446d365bb9"
+  },
+  "Certified": {
+   "t": "What such a record guarantees",
+   "lay": "Eleven conditions. Two say the answer is right: the period really is the period, and the {{logarithm|logarithm}} really is one. The other nine bound the work — each stage's length, the size of every value queried, and a total of at most about three times the number of binary digits of the period, plus two. Only which values are non-zero ever matters, never how large they are.",
+   "idea": null,
+   "src": "b5e4d87cec44",
+   "by": "answers in model",
+   "_d": "921b5d6c2df2",
+   "why": "It states both halves of what a search must deliver: that the answer is right, and that it was reached within a logarithmic number of queries, which is where the time bound comes from.",
+   "_dw": "0201c6d97b3f"
+  },
+  "Trace": {
+   "t": "A record of the questions asked",
+   "lay": "A search is described by the list of questions it asked and the answers it got. This says what counts as a valid such record: a first stage that pins down the period, then a second that uses it to find the {{logarithm|logarithm}}.",
+   "idea": null,
+   "src": "4618fe5b3b8f",
+   "by": "answers in model",
+   "_d": "4b68c73fb2fd",
+   "why": "It defines what a search's record of questions and answers may look like, so that a claim about the search becomes a claim about a finite object.",
+   "_dw": "0b466dc95278"
+  },
+  "NetLaw": {
+   "t": "The rules a net obeys",
+   "lay": "An {{elliptic_net|elliptic net}} assigns a value to each index, following four rules: the value at zero is zero, flipping the index flips the sign, one chosen index has value one, and any three indices satisfy a fixed three-term relation — the {{ward|Ward relation}}, due in this form to Stange. Everything in this chapter follows from those four rules alone. No curve, no coordinates, no geometry.",
+   "idea": null,
+   "src": "76285a758093",
+   "by": "answers in model",
+   "_d": "c6fd5d190643",
+   "why": "It is the whole of what an elliptic net is, and every identity in the chapter is derived from these four conditions alone, so the chapter stands free of any particular curve.",
+   "_dw": "45389d62ea2d"
+  },
+  "homogeneous": {
+   "t": "Evaluating without dividing",
+   "lay": "A way of evaluating a polynomial that keeps the numerator and the denominator as two separate arguments instead of dividing one by the other. The result is defined even when the denominator is zero, which is the whole reason for doing it this way.",
+   "idea": null,
+   "src": "5db6071c4022",
+   "by": "answers in model",
+   "_d": "808789e02d5e",
+   "why": "It is the device that makes the whole chapter possible: an evaluation with no division, so the result exists even where a quotient would not.",
+   "_dw": "d64d95d839ed"
+  },
+  "weighted": {
+   "t": "The one number the machine computes",
+   "lay": "Pick a chain of waypoints from zero up to a chosen endpoint. This builds a single number out of the net values along that chain. It is the only thing the search actually evaluates.",
+   "idea": null,
+   "src": "bc4d62691bb8",
+   "by": "answers in model",
+   "_d": "56c980c35931",
+   "why": "It is the single quantity the machine evaluates, so everything the search does reduces to computing this one number.",
+   "_dw": "c9cecf048448"
+  },
+  "FullIdentity": {
+   "t": "The same rule, four indices at a time",
+   "lay": "A version of the {{ward|Ward relation}} with four indices instead of three. It survives being mapped into another ring and can be recovered from its truncations, which is what lets it be checked in a convenient setting and then used in the one the algorithm computes in.",
+   "idea": null,
+   "src": "63e7a5178616",
+   "by": "answers in model",
+   "_d": "fddc96bf8ae7",
+   "why": "It is the form of the relation that survives being mapped into another ring, which is what lets the identity be established where it is convenient and used where the algorithm computes.",
+   "_dw": "8cd5528f1530"
+  },
+  "formalDegree": {
+   "t": "How long the helper polynomial is",
+   "lay": "The degree used for the helper polynomial attached to a whole number b. Using the nominal degree rather than the actual one keeps it from depending on whether the top coefficient happens to survive in whichever number system is in play.",
+   "idea": null,
+   "src": "8220d681744f",
+   "by": "answers in model",
+   "_d": "6bc8428d62ae",
+   "why": "It fixes the length of the homogeneous form, and choosing the nominal degree keeps the construction from breaking when the top coefficient fails to survive into the ring at hand.",
+   "_dw": "0a7cab95d065"
+  },
+  "numerator": {
+   "t": "The coordinate with its denominator cleared",
+   "lay": "A combination of three neighbouring net values. Where the net does not vanish it is the point's x-coordinate multiplied up so that no division is needed; where the net does vanish it is still perfectly well defined, and equals the product of the two neighbours with a minus sign. One formula, both cases.",
+   "idea": null,
+   "src": "9c9da5a9615c",
+   "by": "answers in model",
+   "_d": "fd868496ebba",
+   "why": "It is the abscissa with its denominator cleared, defined by one formula at every index, so the argument never has to split into cases at the indices that matter.",
+   "_dw": "1a02f56b6136"
+  },
+  "determinant_sum": {
+   "t": "A long sum that folds up",
+   "lay": "Pure algebra, with no curve anywhere in it: a particular long alternating sum of products collapses to a single term, because each piece is the difference of two consecutive terms of one sequence. Nothing is ever divided, so it holds whether or not any individual factor happens to be zero.",
+   "idea": null,
+   "src": "8d420a88984b",
+   "by": "answers in model",
+   "_d": "d227ad59a3b4",
+   "why": "It is the pure algebra underneath the collapse, proved with no net and no curve, which is why the collapse holds whether or not individual factors vanish.",
+   "_dw": "073ed4c9d565"
+  },
+  "search": {
+   "t": "One search, certified",
+   "lay": "Exactly one record satisfies the rules, and every record satisfying them is guaranteed correct. Uniqueness and correctness come together, so the search has no choices to make: the record is fixed by the net values, and those are fixed by the curve.",
+   "idea": null,
+   "src": "94073e3c027e",
+   "by": "answers in model",
+   "_d": "ec453ed743e6",
+   "why": "It establishes that the record is unique and correct together, so the search is deterministic and needs no choices, which is what lets it be compiled into a fixed machine.",
+   "_dw": "8691b8502dae"
+  },
+  "polarized": {
+   "t": "Rearranging two indices",
+   "lay": "A rearrangement of the {{ward|three-term rule}}: a particular difference of two products collapses to a single product of two net values. This is the step that makes the long sum later in the chapter fold up.",
+   "idea": null,
+   "src": "8c917e4fa2f3",
+   "by": "answers in model",
+   "_d": "a06bd084ba13",
+   "why": "It is the exact rearrangement that turns consecutive terms of the long sum into a difference, which is what makes that sum collapse.",
+   "_dw": "3991190f0d35"
+  },
+  "form": {
+   "t": "The helper polynomial, evaluated safely",
+   "lay": "The curve's {{division_polynomial|division polynomial}} evaluated in that division-free style. Two things are then true of it: it survives being mapped into another number system, and when the denominator argument is zero it collapses to a single simple term.",
+   "idea": null,
+   "src": "08a884d42fff",
+   "by": "answers in model",
+   "_d": "4ca80844ff27",
+   "why": "It supplies the division polynomial in the division-free form, and its value at a zero denominator is what gives the quotient a closed value where the net vanishes.",
+   "_dw": "fe9ae6ffa337"
+  },
+  "regular": {
+   "t": "The safe version of a ratio",
+   "lay": "The quantity that says how much bigger the net value at a multiple of an index is than at the index itself. Written as a ratio it would be meaningless exactly where the net vanishes — which is exactly where the algorithm needs it. Written this way it is defined everywhere.",
+   "idea": null,
+   "src": "a737b2d3f71a",
+   "by": "answers in model",
+   "_d": "037602149840",
+   "why": "It replaces a ratio that would be meaningless exactly at the solutions by a quantity defined everywhere, which is what lets the search evaluate at the indices it is hunting for.",
+   "_dw": "cc3a49a793f4"
+  },
+  "regular_identity": {
+   "t": "The chain collapses to its endpoint",
+   "lay": "That long sum is equal to a single product built from the endpoint of the chain alone — every waypoint in between cancels out. Crucially this holds even when some of the factors are zero, because getting there involved no division.",
+   "idea": null,
+   "src": "3b52acfb67ac",
+   "by": "answers in model",
+   "_d": "75b9cb7e2168",
+   "why": "It shows the long sum equals a single endpoint product, and because no division was used to get there it remains true when intermediate factors vanish.",
+   "_dw": "1f843950113a"
+  },
+  "regular_at_zero": {
+   "t": "Its value where the net vanishes",
+   "lay": "At precisely the indices the search is hunting for, this safe ratio still has a value, and a simple one: b times a power of the product of the two neighbouring net values. That value is not zero, which is what makes the whole scheme work.",
+   "idea": null,
+   "src": "f7286ea3fef5",
+   "by": "answers in model",
+   "_d": "1389d3fbf972",
+   "why": "It is the value at a solution, and the fact that it is a unit there rather than zero is precisely what makes the detection test work.",
+   "_dw": "8c768a2867c5"
+  },
+  "specialized_identity": {
+   "t": "And it survives the move to a small field",
+   "lay": "The same identity continues to hold after everything is carried over into the small {{finite_field|finite field}} the machine really computes in. The one division-like step happened earlier, in a setting where it was safe, and nothing needs to be assumed about what survives.",
+   "idea": null,
+   "src": "39e929914454",
+   "by": "answers in model",
+   "_d": "767c6f8257a9",
+   "why": "It carries the identity into the small field the machine really computes in, with nothing assumed about what survives, which is what makes the universal argument usable.",
+   "_dw": "a27f0772f65d"
+  },
+  "support_iff": {
+   "t": "The test at the heart of the method",
+   "lay": "Here is the payoff. That single number is non-zero exactly when the index is a solution to the problem. So instead of trying candidate multiples one by one, the machine evaluates one expression and reads off the answer — with no division anywhere and no need to check whether any intermediate value vanished.",
+   "idea": null,
+   "src": "9d296f6b093f",
+   "by": "answers in model",
+   "_d": "ada24036a950",
+   "why": "It is the chapter's conclusion and the heart of the method: one evaluated expression decides whether an index is a solution, which is what replaces trying multiples one at a time.",
+   "_dw": "2734b51f6dfc"
+  },
+  "driver_correct": {
+   "t": "The digit machinery matches its specification",
+   "lay": "The component that produces digits in bulk agrees exactly with what the specification demands. One of its hypotheses is the link back to this chapter: it assumes the net vanishes precisely at the indices that are solutions, which is what the support test establishes.",
+   "idea": null,
+   "src": "0dd95678d8cf",
+   "by": "answers in model",
+   "_d": "5fcbca59038d",
+   "why": "It is where the bulk digit machinery is tied to its specification, and its hypothesis that the net vanishes exactly at solutions is the link back to the support test.",
+   "_dw": "6c8d57cf1e2a"
+  },
+  "computes": {
+   "t": "The decoder is right",
+   "lay": "Granted the setup conditions, the routine that turns the machine's raw output back into digits gives the right answer at every position within range.",
+   "idea": null,
+   "src": "a138e41b2662",
+   "by": "answers in model",
+   "_d": "77c8730dcd92",
+   "why": "It connects the raw machine output back to digits, without which the correctness of the inner machinery would not yield a usable answer.",
+   "_dw": "c121800e1f2c"
   }
  },
  "glossary": {
@@ -771,6 +971,24 @@
    "d": "L-notation is the standard shorthand $L_q[\\alpha,c]$ for quantities of the form $\\exp\\big((c+o(1))(\\log q)^{\\alpha}(\\log\\log q)^{1-\\alpha}\\big)$, where $\\alpha$ lies between $0$ and $1$ and $o(1)$ is a term that tends to $0$ as $q$ grows. It describes running times that are more than polynomial in $\\log q$ but less than fully exponential.",
    "by": "Claude Code (claude-haiku-5-5)",
    "_d": "d68ac0f46aa1"
+  },
+  "elliptic_net": {
+   "name": "elliptic net",
+   "d": "A family of numbers indexed by whole numbers (or by vectors of them), obeying a fixed relation among any three indices. Introduced for elliptic curves by Katherine Stange in 2011. Its defining virtue here: the number at an index is zero exactly when the matching combination of points is the identity.",
+   "by": "answers in model",
+   "_d": "e6b5c1c7cb3f"
+  },
+  "ward": {
+   "name": "Ward relation",
+   "d": "The three-term relation an elliptic net must satisfy, named after Morgan Ward. It is what makes the whole family determined by a few starting values, and what every identity in this chapter is derived from.",
+   "by": "answers in model",
+   "_d": "2f46beba6aa5"
+  },
+  "division_polynomial": {
+   "name": "division polynomial",
+   "d": "A classical polynomial attached to an elliptic curve whose roots are the points of a given finite order. It supplies the coefficients used to relate the net's value at a multiple of an index to its value at the index.",
+   "by": "answers in model",
+   "_d": "001674edfbbc"
   }
  },
  "terms": {
@@ -805,7 +1023,10 @@
   "lean": "Lean proof assistant",
   "logscale": "log scale",
   "field_size": "field size",
-  "growth_rate": "rate"
+  "growth_rate": "rate",
+  "elliptic_net": "elliptic net",
+  "ward": "Ward relation",
+  "division_polynomial": "division polynomial"
  },
  "chapters": [
   {
@@ -894,18 +1115,36 @@
     "algorithm_program",
     "polynomial",
     "polynomialProgram",
-    "pair_program",
-    "valid",
     "order_and_logarithm",
     "all_finite_fields",
     "OrderAndSearchAt",
     "AllFieldsAt",
-    "SearchAt"
+    "SearchAt",
+    "support",
+    "search",
+    "support_iff",
+    "Certified",
+    "Trace",
+    "NetLaw",
+    "homogeneous",
+    "weighted",
+    "FullIdentity",
+    "polarized",
+    "formalDegree",
+    "form",
+    "numerator",
+    "regular",
+    "regular_at_zero",
+    "determinant_sum",
+    "regular_identity",
+    "specialized_identity",
+    "computes",
+    "driver_correct"
    ],
    "source": "Agreement with the machine theorem of Theorem 1.1"
   }
  ],
- "_dch": "a99f9c2038a9",
+ "_dch": "613df58ea04a",
  "meta": {
   "model": "answers in model",
   "audience": "a curious reader with high-school mathematics and no university mathematics",
@@ -925,6 +1164,10 @@
    [
     "The algorithm, and what is proved about it",
     "The first release gives the method and proves it right. There is one fixed {{turing_machine|machine}} — chosen before any particular field or curve, with no table tailored to the field's size — which on every puzzle halts with the correct answer within its {{clock|clock}}, and that clock grows more slowly than any fixed power of the {{field_size|field size}}. There are no leftover hypotheses here. This part is finished work."
+   ],
+   [
+    "How it searches, instead of trying every multiple",
+    "The method rests on an idea of Katherine Stange's from 2011: an {{elliptic_net|elliptic net}}. Attach a number to each index, following a few simple rules — chiefly a fixed three-term relation among any three indices. These numbers are arranged so that the one at index n is zero <em>exactly</em> when n times the first point equals the second. Finding the {{logarithm|logarithm}} turns into finding where this family of numbers vanishes, and vanishing can be detected by calculating rather than by searching. The obstacle is that the natural way to use the relation divides by the very value that is zero at the answer. The paper's third section is devoted to clearing those denominators once and for all, so that a single expression — one sum along a chain of waypoints, with no division anywhere — is non-zero precisely at a solution."
    ],
    [
     "The constant nobody names",
@@ -948,19 +1191,20 @@
    ]
   ],
   "by": "answers in model",
-  "_d": "c980c5a61f7b",
-  "_dp": "d463367c30d2",
+  "_d": "fc7d417fbef4",
+  "_dp": "7a785c21ae0c",
   "_dn": "626cd331863a",
   "figures": [
    "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Adding a point to itself repeatedly is easy; recovering how many times it was added is the hard direction.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"26\" font-size=\"12\" fill=\"ink\">Easy direction</text>\n<circle cx=\"26\" cy=\"60\" r=\"5\" fill=\"teal\"/><text x=\"18\" y=\"82\" font-size=\"11\" fill=\"mute\">P</text>\n<circle cx=\"76\" cy=\"60\" r=\"5\" fill=\"teal\"/><text x=\"66\" y=\"82\" font-size=\"11\" fill=\"mute\">2P</text>\n<circle cx=\"126\" cy=\"60\" r=\"5\" fill=\"teal\"/><text x=\"116\" y=\"82\" font-size=\"11\" fill=\"mute\">3P</text>\n<text x=\"166\" y=\"64\" font-size=\"12\" fill=\"mute\">...</text>\n<circle cx=\"214\" cy=\"60\" r=\"5\" fill=\"acc\"/><text x=\"204\" y=\"82\" font-size=\"11\" fill=\"acc\">nP = Q</text>\n<line x1=\"34\" y1=\"60\" x2=\"66\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<line x1=\"84\" y1=\"60\" x2=\"116\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<line x1=\"134\" y1=\"60\" x2=\"160\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<line x1=\"190\" y1=\"60\" x2=\"204\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<text x=\"12\" y=\"124\" font-size=\"12\" fill=\"ink\">Hard direction</text>\n<line x1=\"214\" y1=\"140\" x2=\"40\" y2=\"140\" stroke=\"acc\" stroke-dasharray=\"5 4\" marker-end=\"url(#a)\"/>\n<text x=\"92\" y=\"134\" font-size=\"11\" fill=\"acc\">given P and Q, find n</text>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"mute\">much of today's encryption rests on this</text>\n</svg>",
    "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The input word holds the field, the curve and the two points, and nothing else.\">\n<text x=\"12\" y=\"24\" font-size=\"12\" fill=\"ink\">What is on the tape</text>\n<rect x=\"12\" y=\"34\" width=\"66\" height=\"34\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"30\" y=\"56\" font-size=\"11\" fill=\"ink\">field</text>\n<rect x=\"84\" y=\"34\" width=\"66\" height=\"34\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"100\" y=\"56\" font-size=\"11\" fill=\"ink\">curve</text>\n<rect x=\"156\" y=\"34\" width=\"54\" height=\"34\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"176\" y=\"56\" font-size=\"11\" fill=\"ink\">P</text>\n<rect x=\"216\" y=\"34\" width=\"54\" height=\"34\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"236\" y=\"56\" font-size=\"11\" fill=\"ink\">Q</text>\n<text x=\"12\" y=\"100\" font-size=\"12\" fill=\"ink\">What is not</text>\n<rect x=\"12\" y=\"110\" width=\"88\" height=\"30\" fill=\"none\" stroke=\"mute\" stroke-dasharray=\"5 4\"/>\n<text x=\"20\" y=\"130\" font-size=\"11\" fill=\"mute\">point count</text>\n<rect x=\"108\" y=\"110\" width=\"88\" height=\"30\" fill=\"none\" stroke=\"mute\" stroke-dasharray=\"5 4\"/>\n<text x=\"116\" y=\"130\" font-size=\"11\" fill=\"mute\">its factors</text>\n<rect x=\"204\" y=\"110\" width=\"66\" height=\"30\" fill=\"none\" stroke=\"mute\" stroke-dasharray=\"5 4\"/>\n<text x=\"212\" y=\"130\" font-size=\"11\" fill=\"mute\">any hint</text>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"acc\">rivals often assume these</text>\n</svg>",
    "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"One machine fixed in advance answers correctly for every field and curve, within its clock.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"24\" font-size=\"11\" fill=\"ink\">chosen first, once</text>\n<rect x=\"110\" y=\"32\" width=\"100\" height=\"40\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"128\" y=\"57\" font-size=\"12\" fill=\"ink\">one machine</text>\n<text x=\"12\" y=\"104\" font-size=\"11\" fill=\"mute\">every field</text>\n<text x=\"12\" y=\"122\" font-size=\"11\" fill=\"mute\">every curve</text>\n<text x=\"12\" y=\"140\" font-size=\"11\" fill=\"mute\">every pair</text>\n<line x1=\"86\" y1=\"112\" x2=\"126\" y2=\"80\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"196\" y=\"96\" width=\"110\" height=\"48\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"206\" y=\"118\" font-size=\"11\" fill=\"ink\">right answer,</text>\n<text x=\"206\" y=\"134\" font-size=\"11\" fill=\"ink\">in time</text>\n<line x1=\"186\" y1=\"80\" x2=\"226\" y2=\"90\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"12\" y=\"170\" font-size=\"11\" fill=\"teal\">no leftover assumptions here</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A number attached to each index is zero exactly at the answer, so the answer is found by evaluating rather than searching.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"24\" font-size=\"12\" fill=\"ink\">A number at each index</text>\n<text x=\"20\" y=\"52\" font-size=\"11\" fill=\"mute\">1</text><text x=\"58\" y=\"52\" font-size=\"11\" fill=\"mute\">2</text>\n<text x=\"96\" y=\"52\" font-size=\"11\" fill=\"mute\">3</text><text x=\"134\" y=\"52\" font-size=\"11\" fill=\"mute\">4</text>\n<text x=\"172\" y=\"52\" font-size=\"11\" fill=\"acc\">5</text><text x=\"210\" y=\"52\" font-size=\"11\" fill=\"mute\">6</text>\n<text x=\"248\" y=\"52\" font-size=\"11\" fill=\"mute\">7</text>\n<rect x=\"12\" y=\"60\" width=\"34\" height=\"30\" fill=\"soft\" stroke=\"mute\"/><text x=\"24\" y=\"80\" font-size=\"11\" fill=\"ink\">7</text>\n<rect x=\"50\" y=\"60\" width=\"34\" height=\"30\" fill=\"soft\" stroke=\"mute\"/><text x=\"62\" y=\"80\" font-size=\"11\" fill=\"ink\">3</text>\n<rect x=\"88\" y=\"60\" width=\"34\" height=\"30\" fill=\"soft\" stroke=\"mute\"/><text x=\"100\" y=\"80\" font-size=\"11\" fill=\"ink\">9</text>\n<rect x=\"126\" y=\"60\" width=\"34\" height=\"30\" fill=\"soft\" stroke=\"mute\"/><text x=\"138\" y=\"80\" font-size=\"11\" fill=\"ink\">4</text>\n<rect x=\"164\" y=\"60\" width=\"34\" height=\"30\" fill=\"soft\" stroke=\"acc\"/><text x=\"176\" y=\"80\" font-size=\"12\" fill=\"acc\">0</text>\n<rect x=\"202\" y=\"60\" width=\"34\" height=\"30\" fill=\"soft\" stroke=\"mute\"/><text x=\"214\" y=\"80\" font-size=\"11\" fill=\"ink\">6</text>\n<rect x=\"240\" y=\"60\" width=\"34\" height=\"30\" fill=\"soft\" stroke=\"mute\"/><text x=\"252\" y=\"80\" font-size=\"11\" fill=\"ink\">2</text>\n<line x1=\"181\" y1=\"100\" x2=\"181\" y2=\"118\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"92\" y=\"136\" font-size=\"11\" fill=\"acc\">zero exactly at the answer</text>\n<text x=\"12\" y=\"162\" font-size=\"11\" fill=\"mute\">so: evaluate, do not search</text>\n</svg>",
    "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The theorem gives the shape of the bound but leaves its constant unnamed.\">\n<text x=\"12\" y=\"28\" font-size=\"12\" fill=\"ink\">What is proved</text>\n<rect x=\"12\" y=\"40\" width=\"130\" height=\"44\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"26\" y=\"68\" font-size=\"13\" fill=\"ink\">L[1/2, c]</text>\n<text x=\"160\" y=\"68\" font-size=\"12\" fill=\"mute\">for some c &gt; 0</text>\n<text x=\"12\" y=\"112\" font-size=\"12\" fill=\"ink\">What c is</text>\n<line x1=\"12\" y1=\"132\" x2=\"290\" y2=\"132\" stroke=\"mute\"/>\n<text x=\"12\" y=\"150\" font-size=\"11\" fill=\"mute\">0</text>\n<text x=\"150\" y=\"150\" font-size=\"11\" fill=\"mute\">3.46</text>\n<text x=\"270\" y=\"150\" font-size=\"11\" fill=\"mute\">huge</text>\n<text x=\"104\" y=\"124\" font-size=\"14\" fill=\"acc\">? ? ? ? ?</text>\n<text x=\"12\" y=\"172\" font-size=\"11\" fill=\"acc\">its value decides if real keys are at risk</text>\n</svg>",
    "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Two competing costs balance where the exponent equals the square root of twelve.\">\n<line x1=\"34\" y1=\"146\" x2=\"300\" y2=\"146\" stroke=\"mute\"/>\n<line x1=\"34\" y1=\"18\" x2=\"34\" y2=\"146\" stroke=\"mute\"/>\n<text x=\"286\" y=\"164\" font-size=\"11\" fill=\"mute\">t</text>\n<path d=\"M44,30 C80,92 120,122 180,134 C220,141 260,144 296,145\" fill=\"none\" stroke=\"teal\"/>\n<text x=\"56\" y=\"44\" font-size=\"11\" fill=\"teal\">10/t</text>\n<path d=\"M44,140 C90,104 130,86 170,82 C210,80 250,96 296,124\" fill=\"none\" stroke=\"acc\"/>\n<text x=\"214\" y=\"78\" font-size=\"11\" fill=\"acc\">6/t + t/2</text>\n<line x1=\"170\" y1=\"82\" x2=\"170\" y2=\"146\" stroke=\"mute\" stroke-dasharray=\"4 3\"/>\n<circle cx=\"170\" cy=\"82\" r=\"3\" fill=\"ink\"/>\n<text x=\"146\" y=\"164\" font-size=\"11\" fill=\"ink\">t = &#8730;12</text>\n<text x=\"12\" y=\"16\" font-size=\"11\" fill=\"ink\">cost</text>\n</svg>",
    "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The square root of twelve follows only from two premises that the Lean never proves.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"24\" font-size=\"12\" fill=\"ink\">Assumed, never proved</text>\n<rect x=\"12\" y=\"34\" width=\"124\" height=\"34\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\"/>\n<text x=\"22\" y=\"56\" font-size=\"11\" fill=\"acc\">the stage costs</text>\n<rect x=\"12\" y=\"76\" width=\"124\" height=\"34\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\"/>\n<text x=\"22\" y=\"98\" font-size=\"11\" fill=\"acc\">locality of a run</text>\n<line x1=\"140\" y1=\"72\" x2=\"176\" y2=\"72\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"182\" y=\"52\" width=\"120\" height=\"40\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"206\" y=\"77\" font-size=\"13\" fill=\"ink\">&#8730;12</text>\n<text x=\"12\" y=\"138\" font-size=\"11\" fill=\"mute\">supplied by the paper's prose</text>\n<text x=\"12\" y=\"162\" font-size=\"11\" fill=\"mute\">so each result here is an if-then</text>\n</svg>",
    "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"One release proves the algorithm with an unnamed constant, the other names the constant from unproved premises.\">\n<text x=\"12\" y=\"22\" font-size=\"11\" fill=\"ink\">machine-checked search</text>\n<rect x=\"12\" y=\"32\" width=\"134\" height=\"56\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"22\" y=\"54\" font-size=\"11\" fill=\"ink\">algorithm correct</text>\n<text x=\"22\" y=\"74\" font-size=\"11\" fill=\"acc\">but c unnamed</text>\n<text x=\"166\" y=\"22\" font-size=\"11\" fill=\"ink\">single-tape algorithm</text>\n<rect x=\"164\" y=\"32\" width=\"138\" height=\"56\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"174\" y=\"54\" font-size=\"11\" fill=\"ink\">c = &#8730;12</text>\n<text x=\"174\" y=\"74\" font-size=\"11\" fill=\"acc\">premises unproved</text>\n<rect x=\"12\" y=\"104\" width=\"290\" height=\"40\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\"/>\n<text x=\"22\" y=\"128\" font-size=\"12\" fill=\"acc\">neither gives a checked L[1/2, &#8730;12]</text>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"mute\">the repository's own table says so</text>\n</svg>",
    "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"All statements are checked, but only some of them are unconditional.\">\n<text x=\"12\" y=\"24\" font-size=\"12\" fill=\"ink\">56 of 56 checked by Lean</text>\n<rect x=\"12\" y=\"36\" width=\"148\" height=\"56\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"22\" y=\"58\" font-size=\"11\" fill=\"ink\">unconditional:</text>\n<text x=\"22\" y=\"76\" font-size=\"11\" fill=\"ink\">algorithm, L[1/2, c]</text>\n<rect x=\"168\" y=\"36\" width=\"134\" height=\"56\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"178\" y=\"58\" font-size=\"11\" fill=\"ink\">conditional:</text>\n<text x=\"178\" y=\"76\" font-size=\"10\" fill=\"ink\">everything about &#8730;12</text>\n<text x=\"12\" y=\"118\" font-size=\"11\" fill=\"mute\">no gaps, no escape hatches anywhere</text>\n<text x=\"12\" y=\"140\" font-size=\"11\" fill=\"acc\">but a checked if-then is still an if-then</text>\n<text x=\"12\" y=\"164\" font-size=\"11\" fill=\"mute\">primarily AI-generated; not yet reviewed</text>\n</svg>"
   ],
-  "_dfig": "f0a4b8001006"
+  "_dfig": "aabf2e3de8e9"
  }
 }

@@ -1,0 +1,4 @@
+{
+ "title": "A run only sees what it reads",
+ "intro": "A machine can only be affected by the cells its head actually visits. This chapter makes that precise: if a run stays inside a chosen window of the tape, then changing the symbols outside it changes nothing, and those symbols are still there at the end. It is a toolkit, letting a stretch of a run be studied on a small piece of tape — but applying it to the real algorithm means assuming the run stays in its window, which is never proved."
+}

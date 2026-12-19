@@ -1,0 +1,4 @@
+{
+ "title": "The scale the bound is measured on",
+ "intro": "Time bounds of this kind are not stated in seconds or in steps, but on a particular scale that sits between polynomial and exponential growth. This chapter defines that scale and establishes the basic facts needed to say that a clock grows at a given rate on it, which is what gives the constant in the previous chapter its meaning."
+}

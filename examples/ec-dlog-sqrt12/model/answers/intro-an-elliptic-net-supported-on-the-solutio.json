@@ -1,0 +1,4 @@
+{
+ "title": "How the search finds the answer",
+ "intro": "This is where the method comes from, and it rests on Katherine Stange's elliptic nets. Attach a value to each index so that it vanishes exactly when the matching combination of points is the identity; then finding a logarithm becomes detecting a zero, which can be done by calculating rather than by searching. The difficulty is that the natural argument divides by the very value that is zero at the answer, so most of the chapter is spent clearing those denominators until a single division-free expression decides the question."
+}

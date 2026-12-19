@@ -1030,21 +1030,93 @@
  },
  "chapters": [
   {
-   "id": "turing-machines-bit-strings-and-running-",
-   "title": "Turing machines, bit strings and running time",
-   "intro": "This chapter fixes the basic vocabulary for talking about computation. It says what a {{bit_string|bit string}} is, how one is written on the {{tape|tape}} of a {{turing_machine|Turing machine}}, and what it means for the machine to stop within a given number of steps with a given answer. These are mainly definitions rather than deep results: their role is to give statements about how quickly a machine computes something an exact meaning. The chapter also contains an entry named “rate”, for which the text supplied here gives no description.",
+   "id": "what-each-release-actually-proves",
+   "title": "What each release actually proves",
+   "intro": "Two releases are at stake, and this chapter puts their headline results side by side. One proves that a fixed machine solves the problem within a subexponential time bound; the other derives the particular constant √12 for that bound. Reading them together is the point: the first never says what its constant is, and the second rests on premises it does not prove, so neither delivers the claimed √12 bound on its own.",
    "nodes": [
-    "rate",
-    "Bits",
-    "halts",
-    "tape"
+    "single_tape",
+    "elliptic_discrete_logarithm"
    ],
-   "source": "What is claimed, and what these modules check"
+   "source": "What is claimed, and what the two developments check"
   },
   {
-   "id": "a-run-only-depends-on-the-tape-it-visits",
-   "title": "A run only depends on the tape it visits",
-   "intro": "This chapter makes precise a simple idea: a {{turing_machine|Turing machine}} can only be influenced by the cells its {{head|head}} actually reads. If, for some number of steps, the head reads only cells inside a chosen {{window|window}} of the {{tape|tape}}, then changing the symbols outside that window changes nothing about the run, and those outside symbols are still there, untouched, at the end. The chapter first sets up the language needed to say this (where the machine is after $n$ steps, where its head is, what it means for a run to be confined to a window), then proves the general fact and draws out convenient special cases, such as a run that stays to the left of its starting cell or inside a finite {{buffer|buffer}} and returns to where it began. Its role in the larger argument is that of a toolkit: it allows a stretch of a run to be studied on a small piece of tape, and the conclusion to be carried over to any tape that agrees with it on that piece.",
+   "id": "the-problem-stated-exactly",
+   "title": "The problem, stated exactly",
+   "intro": "Nothing can be proved until the problem is written down precisely, and this chapter is that statement. It fixes what one puzzle consists of, exactly which bits the machine is handed — and, just as importantly, which it is not — and what counts as a correct answer. It also defines what halting within a budget means, and what it means for a clock to grow at a given rate.",
+   "nodes": [
+    "CurveInput",
+    "halts",
+    "input",
+    "output",
+    "number",
+    "pair",
+    "rate",
+    "Bits",
+    "tape",
+    "correct",
+    "correctPair"
+   ],
+   "source": "The problem, written on a tape"
+  },
+  {
+   "id": "how-the-search-finds-the-answer",
+   "title": "How the search finds the answer",
+   "intro": "This is where the method comes from, and it rests on Katherine Stange's elliptic nets. Attach a value to each index so that it vanishes exactly when the matching combination of points is the identity; then finding a logarithm becomes detecting a zero, which can be done by calculating rather than by searching. The difficulty is that the natural argument divides by the very value that is zero at the answer, so most of the chapter is spent clearing those denominators until a single division-free expression decides the question.",
+   "nodes": [
+    "support",
+    "search",
+    "support_iff",
+    "Certified",
+    "Trace",
+    "NetLaw",
+    "homogeneous",
+    "weighted",
+    "regular_at_zero",
+    "specialized_identity",
+    "formalDegree",
+    "form",
+    "numerator",
+    "regular",
+    "regular_identity",
+    "polarized",
+    "determinant_sum",
+    "FullIdentity"
+   ],
+   "source": "An elliptic net supported on the solutions"
+  },
+  {
+   "id": "the-method-and-that-it-is-quick",
+   "title": "The method, and that it is quick",
+   "intro": "Here the algorithm appears as a function: given a puzzle it returns the period of the base point and the least logarithm, or reports that none exists. The results around it establish that this function can be computed by one uniform program running in time polynomial in the width of a padded input. The padding is where the subexponential bound hides, since the input is first stretched to a length depending on the field size.",
+   "nodes": [
+    "shortcut_steps",
+    "solve",
+    "cutoff",
+    "algorithm_program",
+    "polynomial",
+    "computes",
+    "polynomialProgram",
+    "driver_correct"
+   ],
+   "source": "The solver and its correctness"
+  },
+  {
+   "id": "one-machine-for-every-curve",
+   "title": "One machine for every curve",
+   "intro": "The program of the previous chapter becomes a Turing machine, and the claims take their final form. The order of the quantifiers carries the content: the machine and its clock are fixed before any field or curve is chosen, so one finite table serves them all. What none of these statements does is name the constant in the time bound — which is exactly the gap the √12 chapters try to close.",
+   "nodes": [
+    "all_finite_fields",
+    "order_and_logarithm",
+    "AllFieldsAt",
+    "OrderAndSearchAt",
+    "SearchAt"
+   ],
+   "source": "One machine for every curve, in $L_q[1/2,c]$ for some $c$"
+  },
+  {
+   "id": "a-run-only-sees-what-it-reads",
+   "title": "A run only sees what it reads",
+   "intro": "A machine can only be affected by the cells its head actually visits. This chapter makes that precise: if a run stays inside a chosen window of the tape, then changing the symbols outside it changes nothing, and those symbols are still there at the end. It is a toolkit, letting a stretch of a run be studied on a small piece of tape — but applying it to the real algorithm means assuming the run stays in its window, which is never proved.",
    "nodes": [
     "buffer_return",
     "left_return",
@@ -1060,10 +1132,14 @@
    "source": "A run only depends on the tape it visits"
   },
   {
-   "id": "from-stage-costs-to-the-exponent-sqrt-12",
-   "title": "From stage costs to the exponent $\\sqrt{12}$",
-   "intro": "",
+   "id": "where-the-constant-12-comes-from",
+   "title": "Where the constant √12 comes from",
+   "intro": "Model the method as five stages, give each a cost, and the total is smallest when the exponent is √12, about 3.46: two competing terms balance exactly there. This chapter carries out that calculation and checks it. Everything in it is conditional, because the stage costs are assumed rather than derived from the algorithm.",
    "nodes": [
+    "time",
+    "limit",
+    "Machine",
+    "io",
     "A",
     "Schedule",
     "clock",
@@ -1071,18 +1147,14 @@
     "exact_clock",
     "total_limit",
     "optimum",
-    "grouped_limit",
-    "time",
-    "limit",
-    "Machine",
-    "io"
+    "grouped_limit"
    ],
    "source": "From stage costs to the exponent $\\sqrt{12}$"
   },
   {
-   "id": "the-normalisation-l-q-1-2-cdot",
-   "title": "The normalisation $L_q[1/2,\\cdot]$",
-   "intro": "",
+   "id": "the-scale-the-bound-is-measured-on",
+   "title": "The scale the bound is measured on",
+   "intro": "Time bounds of this kind are not stated in seconds or in steps, but on a particular scale that sits between polynomial and exponential growth. This chapter defines that scale and establishes the basic facts needed to say that a clock grows at a given rate on it, which is what gives the constant in the previous chapter its meaning.",
    "nodes": [
     "bits",
     "transfer",
@@ -1094,57 +1166,17 @@
    "source": "The normalisation $L_q[1/2,\\cdot]$"
   },
   {
-   "id": "matching-two-definitions-of-a-halting-ma",
-   "title": "Matching two definitions of a halting machine",
-   "intro": "The published statement of Theorem 1.1 and the modules that support its proof each have their own way of saying that a {{turing_machine|Turing machine}}, given a {{bit_string|string of bits}}, stops within a certain number of steps with a certain answer. This chapter's main result says that the two descriptions always agree: whenever one holds, so does the other. It works like a bridge, allowing facts about machines expressed in the supporting modules' terms to be read in the terms of the published statement. It only matches up definitions, and does not by itself show that any particular machine is correct or fast.",
+   "id": "checking-the-two-definitions-agree",
+   "title": "Checking the two definitions agree",
+   "intro": "The two releases each define what it means for a machine to halt in time and for a clock to have a given rate, and this chapter checks those definitions coincide. The agreements are definitional, holding by unfolding rather than by argument. As the source itself notes, neither the correctness nor the running time of any concrete solver follows from a definitional equality.",
    "nodes": [
     "rate_at_v1",
-    "halts_at_v1",
-    "single_tape",
-    "elliptic_discrete_logarithm",
-    "CurveInput",
-    "input",
-    "output",
-    "number",
-    "pair",
-    "correct",
-    "correctPair",
-    "shortcut_steps",
-    "solve",
-    "cutoff",
-    "algorithm_program",
-    "polynomial",
-    "polynomialProgram",
-    "order_and_logarithm",
-    "all_finite_fields",
-    "OrderAndSearchAt",
-    "AllFieldsAt",
-    "SearchAt",
-    "support",
-    "search",
-    "support_iff",
-    "Certified",
-    "Trace",
-    "NetLaw",
-    "homogeneous",
-    "weighted",
-    "FullIdentity",
-    "polarized",
-    "formalDegree",
-    "form",
-    "numerator",
-    "regular",
-    "regular_at_zero",
-    "determinant_sum",
-    "regular_identity",
-    "specialized_identity",
-    "computes",
-    "driver_correct"
+    "halts_at_v1"
    ],
-   "source": "Agreement with the machine theorem of Theorem 1.1"
+   "source": "Agreement with the machine theorem"
   }
  ],
- "_dch": "613df58ea04a",
+ "_dch": "5071ab098d5c",
  "meta": {
   "model": "answers in model",
   "audience": "a curious reader with high-school mathematics and no university mathematics",
@@ -1192,7 +1224,7 @@
   ],
   "by": "answers in model",
   "_d": "fc7d417fbef4",
-  "_dp": "7a785c21ae0c",
+  "_dp": "5d9317573f74",
   "_dn": "626cd331863a",
   "figures": [
    "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Adding a point to itself repeatedly is easy; recovering how many times it was added is the hard direction.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"26\" font-size=\"12\" fill=\"ink\">Easy direction</text>\n<circle cx=\"26\" cy=\"60\" r=\"5\" fill=\"teal\"/><text x=\"18\" y=\"82\" font-size=\"11\" fill=\"mute\">P</text>\n<circle cx=\"76\" cy=\"60\" r=\"5\" fill=\"teal\"/><text x=\"66\" y=\"82\" font-size=\"11\" fill=\"mute\">2P</text>\n<circle cx=\"126\" cy=\"60\" r=\"5\" fill=\"teal\"/><text x=\"116\" y=\"82\" font-size=\"11\" fill=\"mute\">3P</text>\n<text x=\"166\" y=\"64\" font-size=\"12\" fill=\"mute\">...</text>\n<circle cx=\"214\" cy=\"60\" r=\"5\" fill=\"acc\"/><text x=\"204\" y=\"82\" font-size=\"11\" fill=\"acc\">nP = Q</text>\n<line x1=\"34\" y1=\"60\" x2=\"66\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<line x1=\"84\" y1=\"60\" x2=\"116\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<line x1=\"134\" y1=\"60\" x2=\"160\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<line x1=\"190\" y1=\"60\" x2=\"204\" y2=\"60\" stroke=\"teal\" marker-end=\"url(#a)\"/>\n<text x=\"12\" y=\"124\" font-size=\"12\" fill=\"ink\">Hard direction</text>\n<line x1=\"214\" y1=\"140\" x2=\"40\" y2=\"140\" stroke=\"acc\" stroke-dasharray=\"5 4\" marker-end=\"url(#a)\"/>\n<text x=\"92\" y=\"134\" font-size=\"11\" fill=\"acc\">given P and Q, find n</text>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"mute\">much of today's encryption rests on this</text>\n</svg>",

@@ -1,0 +1,4 @@
+{
+ "title": "The method, and that it is quick",
+ "intro": "Here the algorithm appears as a function: given a puzzle it returns the period of the base point and the least logarithm, or reports that none exists. The results around it establish that this function can be computed by one uniform program running in time polynomial in the width of a padded input. The padding is where the subexponential bound hides, since the input is first stretched to a length depending on the field size."
+}

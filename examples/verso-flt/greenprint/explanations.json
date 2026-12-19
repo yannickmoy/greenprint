@@ -3073,6 +3073,18 @@
    "d": "A 2-dimensional Galois representation of the rational numbers, attached to a prime $\\ell\\geq 3$, that is about as well behaved as one could hope. Roughly, its determinant is the cyclotomic character (the action on $\\ell$-power roots of unity), it is unramified at every prime other than $2$ and $\\ell$, and it satisfies mild restrictions at $2$ and $\\ell$. The $\\ell$-torsion of a Frey curve is the key example.",
    "by": "claude-opus-5-5 (Claude Code)",
    "_d": "2cda7aec61e9"
+  },
+  "general_linear_group": {
+   "name": "General linear group",
+   "d": "The general linear group $GL_n(\\mathbb{R})$ is the collection of all invertible $n\\times n$ matrices with real entries. Two such matrices can be multiplied and the result is again invertible, so the collection forms a group. For example, $GL_2(\\mathbb{R})$ contains the matrix with rows $(1,2)$ and $(0,1)$, but not the one with rows $(1,2)$ and $(2,4)$, which is not invertible.",
+   "by": "claude-sonnet-5-5 (Claude Code)",
+   "_d": "56fa0f0ff25a"
+  },
+  "g_module": {
+   "name": "Module with both symmetry actions",
+   "d": "A space of functions (here, automorphic forms) on which two kinds of symmetry act at the same time, and where the two actions are compatible, so that applying them in either order gives a consistent result. Knowing this structure lets one ask which subspaces are preserved by all the symmetries, and so what the indivisible building blocks are: pieces that contain no smaller nonzero piece preserved by the symmetries.",
+   "by": "claude-sonnet-5-5 (Claude Code)",
+   "_d": "73157f8155f8"
   }
  },
  "terms": {
@@ -3597,7 +3609,7 @@
   "_dfig": "f4f1083f7dd9"
  },
  "meta": {
-  "model": "claude-opus-5-5 (Claude Code)",
+  "model": "claude-sonnet-5-5 (Claude Code)",
   "audience": "a curious reader with high-school mathematics and no university mathematics",
   "language": "English"
  }

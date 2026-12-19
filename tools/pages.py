@@ -25,15 +25,30 @@ import sys
 from pathlib import Path
 
 TAGS = re.compile(r"<[^>]+>|\{\{([^|}]*)\|([^}]*)\}\}")
+MATH = re.compile(r"\$[^$]*\$")
 
 
 def plain(s: str, limit: int = 320) -> str:
-    """Page text without markup or glossary braces, shortened at a word boundary."""
+    """Page text without markup or glossary braces, shortened at a word boundary.
+
+    `$...$` spans are left in place for KaTeX to render on the landing page, so the shortening
+    has to step around them: cutting inside one would leave an unclosed delimiter, which renders
+    as the raw source.
+    """
     s = TAGS.sub(lambda m: m.group(2) or "", s or "")
     s = re.sub(r"\s+", " ", s).strip()
-    if len(s) > limit:
-        s = s[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
-    return s
+    if len(s) <= limit:
+        return s
+    spans = [m.span() for m in MATH.finditer(s)]
+    inside = lambda i: any(a <= i < b for a, b in spans)
+    cut = limit
+    for a, b in spans:                         # never end in the middle of a formula
+        if a < cut < b:
+            cut = a
+            break
+    while cut > 0 and not (s[cut - 1] == " " and not inside(cut - 1)):
+        cut -= 1
+    return (s[:cut].rstrip().rstrip(",;:") or s[:limit]) + "…"
 
 
 def page_data(path: Path) -> dict | None:
@@ -66,14 +81,18 @@ def card(name: str, d: dict | None) -> str:
         proj = next((u for u in (meta.get("home"), meta.get("repo_url")) if u and re.match(r"https?://", u)), None)
         src_link = f' · <a href="{html.escape(proj)}">the project</a>' if proj else ""
     intro = plain(d.get("intro", ""))
+    macros = json.dumps(d.get("macros") or {})
+    body = (f'<p class="intro" data-macros="{html.escape(macros)}">'
+            f'{html.escape(intro)}</p>') if intro else ""
     return (f'<li class="card"><h2><a href="{href}">{html.escape(d.get("title") or name)}</a></h2>'
-            + (f'<p>{html.escape(intro)}</p>' if intro else "") + f'{bar}'
+            + body + f'{bar}'
             f'<p class="facts">{" · ".join(facts)}{src_link}</p></li>')
 
 
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <title>greenprint examples</title>
 <meta name="description" content="Plain-language, layered guides to Lean blueprints, made with greenprint.">
 <meta name="color-scheme" content="light dark">
@@ -98,6 +117,21 @@ a map of its results, and every result explained in layers, down to the original
 Made with <a href="REPO">greenprint</a>.</p></div></header>
 <main><ul>CARDS</ul>
 <footer>Pages are built from <code>examples/</code> in the <a href="REPO">greenprint repository</a>.</footer></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+// The card text keeps its `$...$` as written in the blueprint, and each example brings its own
+// macros, so every card is rendered separately rather than the page at once.
+document.querySelectorAll('p.intro').forEach(function(el){
+  if(!window.renderMathInElement) return;
+  var macros = {};
+  try { macros = JSON.parse(el.dataset.macros || '{}'); } catch (e) {}
+  renderMathInElement(el, {delimiters:[{left:'\\[',right:'\\]',display:true},
+                                       {left:'\\(',right:'\\)',display:false},
+                                       {left:'$',right:'$',display:false}],
+                           macros: macros, throwOnError: false});
+});
+</script>
 </body></html>
 """
 

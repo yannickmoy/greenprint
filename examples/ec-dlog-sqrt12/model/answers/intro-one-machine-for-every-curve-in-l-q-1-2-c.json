@@ -1,0 +1,4 @@
+{
+ "title": "One machine for every curve",
+ "intro": "The program of the previous chapter becomes a Turing machine, and the claims take their final form. The order of the quantifiers carries the content: the machine and its clock are fixed before any field or curve is chosen, so one finite table serves them all. What none of these statements does is name the constant in the time bound — which is exactly the gap the √12 chapters try to close."
+}

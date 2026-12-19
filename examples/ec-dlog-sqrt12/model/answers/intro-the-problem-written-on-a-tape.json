@@ -1,0 +1,4 @@
+{
+ "title": "The problem, stated exactly",
+ "intro": "Nothing can be proved until the problem is written down precisely, and this chapter is that statement. It fixes what one puzzle consists of, exactly which bits the machine is handed — and, just as importantly, which it is not — and what counts as a correct answer. It also defines what halting within a budget means, and what it means for a clock to grow at a given rate."
+}

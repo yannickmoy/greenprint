@@ -1,0 +1,4 @@
+{
+ "title": "Checking the two definitions agree",
+ "intro": "The two releases each define what it means for a machine to halt in time and for a clock to have a given rate, and this chapter checks those definitions coincide. The agreements are definitional, holding by unfolding rather than by argument. As the source itself notes, neither the correctness nor the running time of any concrete solver follows from a definitional equality."
+}

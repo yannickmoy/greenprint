@@ -1,0 +1,4 @@
+{
+ "title": "What each release actually proves",
+ "intro": "Two releases are at stake, and this chapter puts their headline results side by side. One proves that a fixed machine solves the problem within a subexponential time bound; the other derives the particular constant √12 for that bound. Reading them together is the point: the first never says what its constant is, and the second rests on premises it does not prove, so neither delivers the claimed √12 bound on its own."
+}

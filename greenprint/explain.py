@@ -455,6 +455,31 @@ class Explainer:
     def chapters_pass(self, mode: str):
         chs = self.store.get("chapters")
         edited = chs and (self.store.get("chapters_by") == "human" or self.store.get("_dch") != self.chapters_digest())
+        # The blueprint's own sections can change under a stored set of chapters: a new chapter in
+        # the skeleton, or one renamed or dropped. Keeping the old chapters then files the new
+        # results under headings that say nothing about them, and the page shows the old structure
+        # with the new count. Rebuild instead, unless a human wrote the chapters: those are never
+        # discarded, so say plainly what is missing from them.
+        # With --answers, the first run has no chapter texts to read and stores the chapters with
+        # empty introductions; without this the structure then looks settled and the texts written
+        # for the second run are never picked up.
+        if chs and self.store.get("chapters_by") != "human" and any(not c.get("intro") for c in chs):
+            blank = sum(1 for c in chs if not c.get("intro"))
+            self.log(f"  {blank} chapter introduction(s) are empty; asking for them again")
+            chs, edited = None, False
+        if chs and all(c.get("source") is not None for c in chs):
+            want = {n.chapter or "Results" for n in self.bp.nodes.values()}
+            have_src = {c["source"] for c in chs}
+            if want != have_src:
+                added, dropped = sorted(want - have_src), sorted(have_src - want)
+                how = "; ".join(x for x in (f"{len(added)} new" if added else "",
+                                            f"{len(dropped)} no longer in the blueprint" if dropped else "") if x)
+                if self.store.get("chapters_by") == "human":
+                    self.log(f"  the blueprint's chapters changed ({how}), but these were written by "
+                             f"hand and are kept; new results are filed under existing chapters")
+                else:
+                    self.log(f"  the blueprint's chapters changed ({how}); rebuilding them")
+                    chs, edited = None, False
         if chs and (not self.again("chapters") or edited):
             have = {k for c in self.store["chapters"] for k in c["nodes"]}
             missing = [k for k in self.bp.nodes if k not in have]

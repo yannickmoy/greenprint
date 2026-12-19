@@ -1,0 +1,4 @@
+{
+ "title": "Where the constant √12 comes from",
+ "intro": "Model the method as five stages, give each a cost, and the total is smallest when the exponent is √12, about 3.46: two competing terms balance exactly there. This chapter carries out that calculation and checks it. Everything in it is conditional, because the stage costs are assumed rather than derived from the algorithm."
+}

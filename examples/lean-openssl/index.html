@@ -150,7 +150,7 @@ nav a:hover{background:var(--card)}
 .chap h2 .dot{width:18px;height:18px}
 .cards{display:grid;gap:10px;margin-top:20px}
 details.card{overflow:clip;overflow-clip-margin:6px;background:var(--card);border-radius:12px;border-left:5px solid var(--c)}
-details.card>summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+details.card>summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:4px 14px}
 details.card>summary::-webkit-details-marker{display:none}
 summary h3{font-size:20px}
 summary .lay{grid-column:1/-1;margin:2px 0 0;max-width:80ch}
@@ -163,13 +163,15 @@ summary .lay{grid-column:1/-1;margin:2px 0 0;max-width:80ch}
 .pill.informal{border-style:dotted;border-color:var(--mute);color:var(--mute);font-weight:500}
 .fstate{grid-column:1/-1}
 .fstate p{margin:0}
-summary .tag{font-size:13px;color:var(--mute);white-space:nowrap;align-self:start;padding-top:4px}
+summary .tag{font-size:13px;color:var(--mute);align-self:start;padding-top:4px;text-align:right;overflow-wrap:anywhere}
 summary .tag::after{content:" ▸"}
 details[open]>summary .tag::after{content:" ▾"}
 .body{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 32px}
 .body h4{font:600 13.5px Inter,sans-serif;color:var(--mute);margin:12px 0 4px}
 .body p{margin:0}
 @media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){details.card>summary{grid-template-columns:minmax(0,1fr)}
+summary .tag{text-align:left;padding-top:0}}
 .links{display:flex;flex-wrap:wrap;gap:6px}
 .links a{font-size:14px;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--rule);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px;min-height:36px}
 .links a .dot{width:9px;height:9px}

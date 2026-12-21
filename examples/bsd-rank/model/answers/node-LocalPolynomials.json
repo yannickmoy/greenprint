@@ -1,0 +1,9 @@
+{
+ "title": "The local factors",
+ "statement": "Given a cohomology theory $T$ (\\ref{AllPrimes}), an abelian variety $A$ and an assignment $P$ of a rational polynomial to each place, $\\mathrm{LocalPolynomials}$ asserts that for every place $v$ and every prime $\\ell$ invertible in the base field, $P(v)$ is the local polynomial of $A$ at $v$ computed with $T_\\ell$. Requiring it for all such $\\ell$ at once is what makes $P$ independent of the prime.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

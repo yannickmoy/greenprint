@@ -1,0 +1,28 @@
+{
+ "t": "The rank conjecture, proved",
+ "lay": "For <em>every</em> {{elliptic_curve|elliptic curve}} with rational coefficients, the {{lfunction|L-function}} extends to the whole plane and vanishes at s = 1 to exactly the order given by the curve's {{rank|rank}}. This is the rank half of one of the Clay Millennium Prize problems. The other half, which predicts the precise size of the leading term, is not settled by this statement.",
+ "idea": null,
+ "terms": {
+  "elliptic_curve": "elliptic curve",
+  "rank": "rank",
+  "lfunction": "L-function",
+  "meromorphic": "meromorphic",
+  "sha": "Tate–Shafarevich group",
+  "galois": "Galois group",
+  "cohomology": "cohomology",
+  "abelian_variety": "abelian variety",
+  "function_field": "function field",
+  "finite_field": "finite field",
+  "divisor": "divisor",
+  "frobenius": "Frobenius",
+  "padic": "p-adic numbers",
+  "regulator": "regulator",
+  "torsion": "torsion",
+  "line_bundle": "line bundle",
+  "scheme": "scheme",
+  "dual": "dual variety",
+  "height": "height",
+  "euler_product": "Euler product",
+  "modularity": "modularity"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The regulator",
+ "statement": "Given $A$, $D$ and a pairing $h$, a real number $r$ is a $\\mathrm{Regulator}$ when there are families $x$ and $y$ of points forming bases modulo torsion of $A$ and $D$, each indexed by the rank, with $r = |\\det(h(x_i,y_j))|$. The absolute value makes it independent of the order and orientation of the bases, and for rank zero it is the empty determinant, namely $1$.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

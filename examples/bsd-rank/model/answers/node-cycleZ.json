@@ -1,0 +1,9 @@
+{
+ "title": "The integral cycle class map",
+ "statement": "$\\mathrm{cycleZ}$ is the $\\mathbb{Z}_\\ell$-linear map from $\\mathbb{Z}_\\ell \\otimes \\mathrm{Pic}\\,X$ to the cohomology of the base change to $\\Omega$, obtained by extending the first Chern class of \\ref{Kummer} along the base change and then pulling back. It sends a divisor class to its cohomology class, with integral coefficients.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

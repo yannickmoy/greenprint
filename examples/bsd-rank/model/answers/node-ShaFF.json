@@ -1,0 +1,9 @@
+{
+ "title": "The Tate--Shafarevich group here",
+ "statement": "For a system of restriction maps attached to $A$, $\\mathrm{Sha}$ is the intersection over all places $v$ of the kernels of the restrictions, a subgroup of the global first cohomology. It is the same idea as \\ref{Sha}: the classes that die locally everywhere.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

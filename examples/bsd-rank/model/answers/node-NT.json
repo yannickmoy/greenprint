@@ -1,0 +1,9 @@
+{
+ "title": "The canonical height pairing",
+ "statement": "A bilinear map $h$ from the points of $A$ and of $D$ to $\\mathbb{R}$ satisfies $\\mathrm{NT}$ when three things hold: a model of $A \\times D$ carrying the class exists (\\ref{Model}); for every such model, every point extends to a unique section; and for every such model, all points $x,y$ and every choice of sections extending the multiples $(nx,ny)$, the model height of the $n$-th section divided by $n^2$ tends to $h(x,y)$. The limit is required for every model, so any model may be used to compute $h$, and the quadratic normalisation is what makes the limit exist at all. This is the Néron--Tate height pairing, defined here through Weil heights with natural logarithms.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

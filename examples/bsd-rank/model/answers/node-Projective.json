@@ -1,0 +1,9 @@
+{
+ "title": "Projective over the base",
+ "statement": "A morphism $f : X \\to Y$ is $\\mathrm{Projective}$ when there is a finite index type $\\iota$ and a morphism $g$ from $X$ to the projective scheme on $\\iota$ variables such that the induced map to the product is a closed immersion. It is the usual condition, written so that it can be checked over a field base.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

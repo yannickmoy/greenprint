@@ -1,0 +1,33 @@
+# greenprint configuration. Paths are relative to this file.
+
+[blueprint]
+entry = "blueprint/src/web.tex"   # written by greenprint blueprint from skeleton.json
+
+[project]
+main = "weakBSD"   # the rank statement over Q; see the notice for what it does not include
+# repo_url: https://github.com/openai/math
+commit = "82134501e62799757b9ca899d24403885c3dd1bf"
+lean_links = "blueprint/lean-links.json"   # written by greenprint blueprint
+
+[explain]
+audience = "a curious reader who remembers school algebra and has never met an elliptic curve"
+language = "English"
+provider = "auto"
+via = "auto"
+chapters = "sections"
+figures = true
+
+[models]
+claude_api = "claude-sonnet-5-5"
+openai_api = "gpt-6.3-astra"
+claude_cli = ""
+codex_cli = ""
+
+[cli]
+claude = "claude"
+codex = "codex"
+timeout = 600
+
+[output]
+explanations = "explanations.json"
+page = "index.html"

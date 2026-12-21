@@ -1,0 +1,9 @@
+{
+ "title": "Geometric Frobenius",
+ "statement": "For a finite field $k$ with algebraic closure $\\Omega$, $\\mathrm{geometric}$ is the inverse of the $q$-power Frobenius in $\\mathrm{Gal}(\\Omega/k)$. The inverse rather than the Frobenius itself is the geometric normalisation, and it is this element whose invariants the Tate conjecture is about.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

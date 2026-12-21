@@ -1,0 +1,9 @@
+{
+ "title": "Line bundles up to isomorphism",
+ "statement": "A $\\mathrm{Picard}$ is a choice, for every scheme $X$, of an abelian group $\\mathrm{Pic}\\,X$ together with pullback maps, a class map $\\mathrm{cl}$ from line bundles to it, and four conditions: $\\mathrm{cl}$ is surjective; two bundles have the same class exactly when their ratio is a coboundary; differences of classes are again classes of bundles; and pullback of a class is the class of the inverse image. Rather than construct the Picard group, the development axiomatises exactly the properties used, so a reader can see at once what is assumed of it.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

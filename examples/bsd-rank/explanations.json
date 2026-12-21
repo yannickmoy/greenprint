@@ -1,0 +1,760 @@
+{
+ "nodes": {
+  "HasMeromorphicContinuation": {
+   "t": "Extending the L-function",
+   "lay": "The {{lfunction|L-function}} of a curve is first written as an infinite sum, which only makes sense when s is large enough. This says what it means for another function to be a sensible extension of it to the whole plane: it must be {{meromorphic|well behaved}} everywhere, and agree with the sum wherever the sum converges. Nothing here says such an extension exists.",
+   "idea": null,
+   "src": "1cc2f39cf4b6",
+   "by": "answers in model",
+   "_d": "563f2cdc180e",
+   "why": "It says what counts as extending the L-function past where its series converges, without which the conjecture could not even be stated at the one point it is about.",
+   "_dw": "f9d6a190b8dc"
+  },
+  "atlas_coeff": {
+   "t": "Local data fixes everything",
+   "lay": "If you know the behaviour of the curve modulo each prime, every coefficient of its {{lfunction|L-function}} is determined. Both sides are built from the same local pieces by the same recipe, so they cannot disagree.",
+   "idea": null,
+   "src": "9c23150b5a8d",
+   "by": "answers in model",
+   "_d": "a19df8a5f394",
+   "why": "It is what lets the whole L-function be controlled by local data at each prime, turning an analytic object into arithmetic that can be manipulated.",
+   "_dw": "b5d7e097ba28"
+  },
+  "Qbar": {
+   "t": "A fixed algebraic closure",
+   "lay": "The number system containing every root of every polynomial with rational coefficients. Fixing one copy of it lets everything that follows be stated consistently.",
+   "idea": null,
+   "src": "04b78f5f4f26",
+   "by": "answers in model",
+   "_d": "6be49a82d490",
+   "why": "Fixing one algebraic closure once lets every cohomology group below be formed consistently.",
+   "_dw": "3a23654eb634"
+  },
+  "cocycles": {
+   "t": "Twisted rules",
+   "lay": "Functions from the {{galois|Galois group}} to the points of the curve that follow a twisted addition rule rather than plain additivity. The twist is needed because the Galois group moves the points around as well.",
+   "idea": null,
+   "src": "e5285b28c045",
+   "by": "answers in model",
+   "_d": "c0b4b8fb6ec7",
+   "why": "These are the objects the Tate–Shafarevich group is built from; the twisted rule is what makes them sensitive to the Galois action rather than blind to it.",
+   "_dw": "5e38af204ed3"
+  },
+  "AbVar": {
+   "t": "A higher-dimensional curve",
+   "lay": "An {{abelian_variety|abelian variety}}: a geometric object whose points can be added like numbers, compact and well behaved. An {{elliptic_curve|elliptic curve}} is the simplest case, of dimension one.",
+   "idea": null,
+   "src": "c4af9c7fd4b8",
+   "by": "answers in model",
+   "_d": "55d2d0f35a62",
+   "why": "It fixes what an abelian variety is, so the next result can be stated in a generality that includes every elliptic curve as a special case.",
+   "_dw": "95418e2cb855"
+  },
+  "AllPrimes": {
+   "t": "One theory per prime",
+   "lay": "A choice, for every prime number, of a cohomology theory at that prime. One such choice is fixed before any curve is considered.",
+   "idea": null,
+   "src": "e8cfc2b16f3f",
+   "by": "answers in model",
+   "_d": "71a9858446fb",
+   "why": "Fixing one cohomology theory per prime in advance is what makes the local factors well defined independently of any choice made later.",
+   "_dw": "3e8be978e7dd"
+  },
+  "Projective": {
+   "t": "Sitting inside projective space",
+   "lay": "The standard condition that a geometric object can be embedded, as a closed piece, inside projective space. It is what makes it compact in the relevant sense.",
+   "idea": null,
+   "src": "36461d7ad66e",
+   "by": "answers in model",
+   "_d": "ba3361d8108c",
+   "why": "It supplies the compactness that makes the counting arguments finite.",
+   "_dw": "b6fdaca6d5df"
+  },
+  "AV": {
+   "t": "An abelian variety here",
+   "lay": "The same notion as before, in this chapter's vocabulary.",
+   "idea": null,
+   "src": "11dc1dcaf91b",
+   "by": "answers in model",
+   "_d": "48500f2dd09d",
+   "why": "It is the object whose conjecture this chapter proves.",
+   "_dw": "46d921682e20"
+  },
+  "atShift": {
+   "t": "Substituting a power",
+   "lay": "Evaluates a polynomial at q raised to the power 1−s, turning a polynomial into a function of a complex variable.",
+   "idea": null,
+   "src": "6c5b613def59",
+   "by": "answers in model",
+   "_d": "4fcf36ce060c",
+   "why": "It converts a polynomial into a function of a complex variable, which is what lets an algebraic object be treated analytically.",
+   "_dw": "5997606e08ea"
+  },
+  "LieBundle": {
+   "t": "The tangent directions",
+   "lay": "The infinitesimal directions along which one can move away from the identity. Described by saying what its sections are rather than by building it.",
+   "idea": null,
+   "src": "27f244d89243",
+   "by": "answers in model",
+   "_d": "2ed52594b951",
+   "why": "It supplies the infinitesimal data from which the local volumes in the formula are computed.",
+   "_dw": "89d735137641"
+  },
+  "galMap": {
+   "t": "Acting on the coefficients only",
+   "lay": "Applies a symmetry to the field of coefficients while leaving the geometric object alone.",
+   "idea": null,
+   "src": "5255c0c0ee6a",
+   "by": "answers in model",
+   "_d": "a9c4eec931f5",
+   "why": "It is how the Galois group acts after base change, and so how Frobenius acts on the classes.",
+   "_dw": "b998967c8fe6"
+  },
+  "geometric": {
+   "t": "The Frobenius element",
+   "lay": "Over a {{finite_field|finite field}} there is a distinguished symmetry, raising to the q-th power; {{frobenius|geometric Frobenius}} is its inverse. The Tate conjecture is about what this symmetry leaves fixed.",
+   "idea": null,
+   "src": "111396b3d7af",
+   "by": "answers in model",
+   "_d": "58abadff72e3",
+   "why": "It is the specific symmetry whose fixed classes the theorem characterises.",
+   "_dw": "6d0db75d3989"
+  },
+  "Gm": {
+   "t": "The invertible functions",
+   "lay": "The sheaf whose sections over any piece are the functions that are invertible there. Everything about {{line_bundle|line bundles}} is built from it.",
+   "idea": null,
+   "src": "bf69e3854cf4",
+   "by": "answers in model",
+   "_d": "9c3a5800026b",
+   "why": "Line bundles and the cycle class are both built from the invertible functions, so this sheaf is where the chapter starts.",
+   "_dw": "43f5b1be60a5"
+  },
+  "tateCore": {
+   "t": "The result as the project states it",
+   "lay": "The same theorem as the next one, written in the project's own vocabulary and quoted by the challenge file unchanged.",
+   "idea": null,
+   "src": "79cd1ceceb95",
+   "by": "answers in model",
+   "_d": "51ff715fe919",
+   "why": "It is the proved form the comparator quotes, keeping the challenge's wording separate from the development's.",
+   "_dw": "574a42843564"
+  },
+  "WeakBSD": {
+   "t": "The rank statement",
+   "lay": "Two claims in one. First, the {{lfunction|L-function}} really does extend to the whole plane. Second, the number of times it vanishes at the point s = 1 is exactly the {{rank|rank}} of the curve — roughly, how many independent rational solutions it has. Notably absent: anything about <em>how big</em> the function is at that point, which is the other half of the conjecture.",
+   "idea": null,
+   "src": "b5eda728e7f5",
+   "by": "answers in model",
+   "_d": "9acc1ff2d0c1",
+   "why": "It is the precise form of the claim the main theorem establishes, and reading it is the quickest way to see that the leading coefficient is not part of it.",
+   "_dw": "0956d547fdd7"
+  },
+  "lSeries_eq": {
+   "t": "The extension matches the sum",
+   "lay": "Confirms that the function the proof constructs really is an extension of the original infinite sum, wherever that sum makes sense. The argument needs {{modularity|modularity}} — a deep theorem the project cites rather than proves here.",
+   "idea": null,
+   "src": "fd3afdce0015",
+   "by": "answers in model",
+   "_d": "5e3773bf48e6",
+   "why": "It ties the function the proof builds to the series the conjecture is about; it is also where modularity enters, which is worth knowing when judging what the proof rests on.",
+   "_dw": "cb89008226bc"
+  },
+  "coboundary": {
+   "t": "The trivial ones",
+   "lay": "Starting from any single point, one such twisted function always arises for free: send each symmetry to the difference between where it moves the point and where the point started. These carry no information.",
+   "idea": null,
+   "src": "8392f544c8af",
+   "by": "answers in model",
+   "_d": "78c7a85a7cf2",
+   "why": "It isolates the twisted functions that arise for free from a single point, so that quotienting by them leaves only what is genuinely new.",
+   "_dw": "468f944a3b0a"
+  },
+  "Curve": {
+   "t": "The base curve",
+   "lay": "Instead of the rational numbers, this chapter works over the functions on a curve defined over a {{finite_field|finite field}} — a {{function_field|function field}}. The analogy with the rationals is close enough that the same conjecture can be posed, and close enough to geometry that it can be proved.",
+   "idea": null,
+   "src": "909177a2b973",
+   "by": "answers in model",
+   "_d": "dc0c22892a84",
+   "why": "It sets up the analogue of the rational numbers in which the whole conjecture, not just its rank half, turns out to be provable.",
+   "_dw": "b2978f415349"
+  },
+  "Regulator": {
+   "t": "The volume of the solutions",
+   "lay": "Take independent generators of the group of points, form the table of their pairwise {{height|heights}}, and take the absolute determinant. The result, the {{regulator|regulator}}, measures how spread out the solutions are. For a curve with no independent points it is 1.",
+   "idea": null,
+   "src": "fc6d6c8901b0",
+   "by": "answers in model",
+   "_d": "d1e8daa3d4c5",
+   "why": "It is the ingredient of the predicted leading term that encodes how spread out the solutions are.",
+   "_dw": "f6ebb51f4b07"
+  },
+  "VolumeData": {
+   "t": "The local measurements",
+   "lay": "The bookkeeping the predicted constant needs: the sizes of certain cohomology groups, and a count at each place of the curve that differs from 1 only finitely often.",
+   "idea": null,
+   "src": "f418ec60b50d",
+   "by": "answers in model",
+   "_d": "4c64ed7ae2cf",
+   "why": "It collects precisely the local quantities the predicted constant needs, including the component counts that differ from one at only finitely many places.",
+   "_dw": "c76f6fce23df"
+  },
+  "LocalPolynomials": {
+   "t": "The local factors",
+   "lay": "At each place of the base curve the variety has a characteristic polynomial. Requiring it to come out the same whichever prime is used to compute it is what makes it canonical.",
+   "idea": null,
+   "src": "0217994fe481",
+   "by": "answers in model",
+   "_d": "ec2c1eef0a0c",
+   "why": "They are the local inputs the L-function is built from, and requiring agreement across all primes is what makes them canonical.",
+   "_dw": "79a13cb6b210"
+  },
+  "weakBSD": {
+   "t": "The rank conjecture, proved",
+   "lay": "For <em>every</em> {{elliptic_curve|elliptic curve}} with rational coefficients, the {{lfunction|L-function}} extends to the whole plane and vanishes at s = 1 to exactly the order given by the curve's {{rank|rank}}. This is the rank half of one of the Clay Millennium Prize problems. The other half, which predicts the precise size of the leading term, is not settled by this statement.",
+   "idea": null,
+   "src": "01b0c0f24e5d",
+   "by": "answers in model",
+   "_d": "9b2eb038597f",
+   "why": "It is the headline: the rank half of a Millennium Prize problem, for every elliptic curve over the rationals, with no hypotheses left over.",
+   "_dw": "1a719b955ab2"
+  },
+  "H1": {
+   "t": "Everything interesting, nothing trivial",
+   "lay": "All the twisted functions, with the trivial ones treated as zero. What remains is a group measuring something genuine about the curve.",
+   "idea": null,
+   "src": "2a6b18f094c3",
+   "by": "answers in model",
+   "_d": "03383d105c72",
+   "why": "It is the group in which every local-global failure lives, and so the home of the Tate–Shafarevich group.",
+   "_dw": "7107d5d2193f"
+  },
+  "L": {
+   "t": "A ratio of two polynomials",
+   "lay": "Here the {{lfunction|L-function}} is literally one polynomial divided by another (…in q to the minus s). This is the great advantage of the {{function_field|function field}} setting: questions about vanishing become questions about polynomial roots.",
+   "idea": null,
+   "src": "37435c3229ba",
+   "by": "answers in model",
+   "_d": "aad6ec7d9a55",
+   "why": "Writing the L-function as a ratio of polynomials is the structural advantage of this setting, and the reason the order of vanishing can be computed at all.",
+   "_dw": "c6a359b2c802"
+  },
+  "res": {
+   "t": "Viewing a class over a bigger field",
+   "lay": "Takes something defined using rational numbers and asks what it looks like in a larger number system. This is well defined: trivial things stay trivial.",
+   "idea": null,
+   "src": "08a4b30b02a4",
+   "by": "answers in model",
+   "_d": "498d9de51f37",
+   "why": "It is how a global class is viewed over one completion, and so the single step out of which the whole localisation map is assembled.",
+   "_dw": "d7af0a55a2ea"
+  },
+  "Picard": {
+   "t": "Line bundles, up to sameness",
+   "lay": "The group of {{line_bundle|line bundles}} on a space, with isomorphic ones counted as equal. Rather than construct it, the project lists exactly the properties it uses, so a reader can see what is assumed.",
+   "idea": null,
+   "src": "5345c7d2f376",
+   "by": "answers in model",
+   "_d": "88e026c30893",
+   "why": "It is the group of line bundles everything else is phrased in, and axiomatising it rather than constructing it makes plain exactly what is being assumed.",
+   "_dw": "2a5c5df99407"
+  },
+  "Dual": {
+   "t": "The mirror variety",
+   "lay": "Every {{abelian_variety|abelian variety}} has a {{dual|partner}} that classifies families of {{line_bundle|line bundles}} on it. The defining property is that every such family comes from the partner in exactly one way, which pins both down completely.",
+   "idea": null,
+   "src": "63f0cf9e921c",
+   "by": "answers in model",
+   "_d": "0080cf595c9e",
+   "why": "The predicted constant is a determinant of a pairing between the variety and its dual, so the dual has to exist and be unique before the formula means anything.",
+   "_dw": "921a71957621"
+  },
+  "Model": {
+   "t": "Spreading out over the whole curve",
+   "lay": "The object of interest lives over one point of the base curve. A model extends it over the whole curve, so that quantities can be measured by how they behave across all of it.",
+   "idea": null,
+   "src": "c1f21635413d",
+   "by": "answers in model",
+   "_d": "57ab00087745",
+   "why": "Heights are measured by spreading a situation over the whole base curve; this is the device for doing that.",
+   "_dw": "eecf3c0e6d4b"
+  },
+  "Continuation": {
+   "t": "Agreeing with the product",
+   "lay": "Says that this ratio of polynomials agrees with the {{euler_product|product over all places}} in the region where that product converges, and that nothing is zero where it should not be.",
+   "idea": null,
+   "src": "f8aaea6d64a2",
+   "by": "answers in model",
+   "_d": "1c129135a1e1",
+   "why": "It certifies that the ratio of polynomials really represents the Euler product, which is what makes it the L-function rather than an unrelated function.",
+   "_dw": "6e9ed366a56e"
+  },
+  "ShaFF": {
+   "t": "The same group, here",
+   "lay": "The {{sha|Tate–Shafarevich group}} in this setting: classes that die at every place at once.",
+   "idea": null,
+   "src": "b8664e31fd09",
+   "by": "answers in model",
+   "_d": "9cacfd3700b7",
+   "why": "It is the finiteness ingredient of the predicted constant in this setting.",
+   "_dw": "9267884aa91d"
+  },
+  "Extension": {
+   "t": "A line bundle, rebuilt",
+   "lay": "Presents a {{line_bundle|line bundle}} as a sheaf sitting between the invertible functions and the whole numbers, with chosen lifts whose differences are exactly the bundle's gluing data.",
+   "idea": null,
+   "src": "e3631ba4a457",
+   "by": "answers in model",
+   "_d": "3b1473d7062b",
+   "why": "It realises a line bundle concretely as an extension, which is how its class in cohomology is produced.",
+   "_dw": "20f064d83ced"
+  },
+  "localization": {
+   "t": "Looking everywhere at once",
+   "lay": "Takes one class and records what it becomes in <em>every</em> completion of the rationals at once — the real numbers and the {{padic|p-adic numbers}} for each prime.",
+   "idea": null,
+   "src": "fd39125aec90",
+   "by": "answers in model",
+   "_d": "fe970e03cd8a",
+   "why": "It compares the global picture with all the local ones at once, which is exactly the comparison whose failure the next result measures.",
+   "_dw": "921886229bc4"
+  },
+  "NT": {
+   "t": "Measuring how complicated a point is",
+   "lay": "A {{height|height}} assigns to each point a number saying how complicated it is to write down. This one, obtained by watching multiples of a point and dividing by n², is canonical: the limit exists and the same answer comes out whichever model is used.",
+   "idea": null,
+   "src": "20d6635537e0",
+   "by": "answers in model",
+   "_d": "36f1997518cb",
+   "why": "It gives the canonical measure of a point's complexity, and the regulator — one of the ingredients of the predicted constant — is built from it.",
+   "_dw": "69e337c2a630"
+  },
+  "formula": {
+   "t": "The predicted number",
+   "lay": "The exact value the conjecture predicts for the leading term: the size of the {{sha|Tate–Shafarevich group}} times the {{regulator|regulator}}, divided by the {{torsion|torsion}} on both sides, times a power of q, times a product of local counts. Every ingredient has appeared above.",
+   "idea": null,
+   "src": "add7297340fb",
+   "by": "answers in model",
+   "_d": "71cc458338a2",
+   "why": "It is the exact number the conjecture predicts, and the thing that is proved correct here and left open over the rationals.",
+   "_dw": "d90f0cd39b6f"
+  },
+  "Kummer": {
+   "t": "Cohomology with a cycle class",
+   "lay": "The cohomology theory used here, together with the map that sends a {{divisor|divisor}} to its class in that cohomology. It is the bridge from geometry to algebra.",
+   "idea": null,
+   "src": "8cd5b7812976",
+   "by": "answers in model",
+   "_d": "82006bbb5b9f",
+   "why": "It carries the map from divisors to cohomology classes, which is the map the Tate conjecture is about.",
+   "_dw": "f8903da42887"
+  },
+  "Sha": {
+   "t": "The group of local-global failures",
+   "lay": "The {{sha|Tate–Shafarevich group}}: those classes that look trivial in every single completion yet are not trivial overall. They are exactly the curves that have a solution everywhere locally and none globally — the way local information can lie about the global picture.",
+   "idea": null,
+   "src": "c8e42b67f1dc",
+   "by": "answers in model",
+   "_d": "d818e95fddb9",
+   "why": "It names the obstruction: the classes that are invisible locally everywhere and yet nonzero. Without it, the full conjecture could not be stated, since its order appears in the predicted constant.",
+   "_dw": "9286cb938cc1"
+  },
+  "birch_swinnerton_dyer": {
+   "t": "The whole conjecture, over a function field",
+   "lay": "Everything at once: the points form a finitely generated group, the {{sha|Tate–Shafarevich group}} is finite, the {{dual|dual}}, the {{height|height}} and the {{regulator|regulator}} all exist and are unique, the {{lfunction|L-function}} extends — and it vanishes at s = 1 to exactly the {{rank|rank}}, with leading term exactly the predicted number. This is the complete conjecture, proved. It is the only place in the release where the leading term is settled, and it is over a {{function_field|function field}}, not over the rational numbers.",
+   "idea": null,
+   "src": "a8b382fa4439",
+   "by": "answers in model",
+   "_d": "6fce9920b25e",
+   "why": "It is the only place in the release where the whole conjecture, leading coefficient included, is established.",
+   "_dw": "fada1a32ddc4"
+  },
+  "cycleQ": {
+   "t": "The same, allowing fractions",
+   "lay": "The same map with fractions allowed, which makes the statement about it slightly weaker.",
+   "idea": null,
+   "src": "9bb664e40cc6",
+   "by": "answers in model",
+   "_d": "e36b569ace13",
+   "why": "It is the map whose image the rational form of the theorem identifies.",
+   "_dw": "a55a86352336"
+  },
+  "cycleZ": {
+   "t": "From divisors to classes, whole numbers",
+   "lay": "Sends a {{divisor|divisor}} to its class in cohomology, keeping integer coefficients.",
+   "idea": null,
+   "src": "2894738591ac",
+   "by": "answers in model",
+   "_d": "f0f78e33d25b",
+   "why": "It is the map whose image the integral form of the theorem identifies.",
+   "_dw": "f96a45e2a9c3"
+  },
+  "toSha": {
+   "t": "Two descriptions, one group",
+   "lay": "The challenge defines this group one way and the proof another. This shows the first sits inside the second, so a result about one transfers to the other.",
+   "idea": null,
+   "src": "a1b6e53159f7",
+   "by": "answers in model",
+   "_d": "00b24f351db0",
+   "why": "It reconciles the challenge's definition with the one the proof uses, so that the finiteness proved for one applies to the other.",
+   "_dw": "d08cec584ed4"
+  },
+  "tateQl": {
+   "t": "Frobenius-invariant means geometric",
+   "lay": "On a surface over a {{finite_field|finite field}}, a cohomology class is left fixed by {{frobenius|Frobenius}} exactly when it comes from a {{divisor|divisor}} — from actual geometry. One direction is easy; the content is that there is nothing else fixed.",
+   "idea": null,
+   "src": "a2c75e7bf359",
+   "by": "answers in model",
+   "_d": "a3735fcc168e",
+   "why": "It says that in this range of dimensions nothing is Frobenius-invariant except for geometric reasons, which is the content of the Tate conjecture.",
+   "_dw": "f8034b8362a4"
+  },
+  "tateZl": {
+   "t": "The stronger, integral version",
+   "lay": "The same, but without allowing fractions. This is genuinely stronger: every fixed whole-number class must itself come from a divisor, not merely a multiple of it.",
+   "idea": null,
+   "src": "21b265b1a3d0",
+   "by": "answers in model",
+   "_d": "7afe732ef51e",
+   "why": "The integral statement rules out classes that are only rationally geometric, which the rational form cannot.",
+   "_dw": "328f46fe62c9"
+  },
+  "finiteShaQ": {
+   "t": "Only finitely many failures",
+   "lay": "For every rational {{elliptic_curve|elliptic curve}}, there are only finitely many such local-global failures. This has been conjectured for decades and is not implied by the rank statement; it is also what lets the full conjecture be stated at all, since the size of this group appears in it.",
+   "idea": null,
+   "src": "b62205d7ef4f",
+   "by": "answers in model",
+   "_d": "0275109be73c",
+   "why": "It settles a conjecture that stood on its own for decades, and supplies a finite quantity the full formula needs.",
+   "_dw": "45545f4a9541"
+  },
+  "finiteShaAV": {
+   "t": "The same, far more generally",
+   "lay": "The finiteness holds not just for {{elliptic_curve|elliptic curves}} over the rationals but for every {{abelian_variety|abelian variety}} of any dimension, over any number field.",
+   "idea": null,
+   "src": "76568cd0863c",
+   "by": "answers in model",
+   "_d": "08baa54d3889",
+   "why": "It is the general form of the finiteness, over any number field and in any dimension, and so much more than a restatement of the rational case.",
+   "_dw": "521c8fe0efe4"
+  }
+ },
+ "glossary": {
+  "lfunction": {
+   "name": "L-function",
+   "d": "A function built by counting the curve's solutions modulo each prime and multiplying the results together. It packages infinitely much arithmetic into one analytic object.",
+   "by": "answers in model",
+   "_d": "2ac596493fc1"
+  },
+  "meromorphic": {
+   "name": "meromorphic",
+   "d": "Well behaved everywhere except at isolated points where it blows up in a controlled way. It is the strongest regularity one can ask of a function like an L-function.",
+   "by": "answers in model",
+   "_d": "ea4855dd9033"
+  },
+  "galois": {
+   "name": "Galois group",
+   "d": "The symmetries of a number system that leave the rational numbers alone. Studying how they move a curve's points around is how arithmetic questions become questions about group actions.",
+   "by": "answers in model",
+   "_d": "209b66a3cfcd"
+  },
+  "abelian_variety": {
+   "name": "abelian variety",
+   "d": "A higher-dimensional relative of an elliptic curve: a compact geometric object whose points can be added. Elliptic curves are exactly the one-dimensional ones.",
+   "by": "answers in model",
+   "_d": "e3a7daaf04bd"
+  },
+  "elliptic_curve": {
+   "name": "elliptic curve",
+   "d": "The solutions of an equation like y² = x³ + ax + b. Its points can be added together by a geometric rule, turning the solution set into a group. Much of modern cryptography rests on how hard that addition is to undo.",
+   "by": "answers in model",
+   "_d": "e34f32263279"
+  },
+  "finite_field": {
+   "name": "finite field",
+   "d": "A number system with finitely many elements, such as the integers modulo a prime. Arithmetic over one is a complete, finite world.",
+   "by": "answers in model",
+   "_d": "0ba0267b092a"
+  },
+  "frobenius": {
+   "name": "Frobenius",
+   "d": "Over a finite field with q elements, raising to the q-th power is a symmetry of everything in sight. What it leaves fixed carries a great deal of arithmetic information.",
+   "by": "answers in model",
+   "_d": "5f0c426f82c4"
+  },
+  "line_bundle": {
+   "name": "line bundle",
+   "d": "A family of one-dimensional spaces attached to each point of a geometric object, glued consistently. Line bundles up to isomorphism form a group that encodes much of the geometry.",
+   "by": "answers in model",
+   "_d": "adb3eee81471"
+  },
+  "rank": {
+   "name": "rank",
+   "d": "How many independent points of infinite order a curve's solution group needs to generate it. Rank 0 means only finitely many rational solutions; higher rank means infinitely many, in that many independent directions.",
+   "by": "answers in model",
+   "_d": "9ca88c0b6bdb"
+  },
+  "modularity": {
+   "name": "modularity",
+   "d": "The theorem that every rational elliptic curve is connected to a highly symmetric object called a modular form. Famous as the ingredient behind Fermat's Last Theorem; here it is cited rather than reproved.",
+   "by": "answers in model",
+   "_d": "d8891ec58c17"
+  },
+  "function_field": {
+   "name": "function field",
+   "d": "The field of functions on a curve over a finite field. It behaves enough like the rational numbers that the same conjectures can be posed, and enough like geometry that they are sometimes provable.",
+   "by": "answers in model",
+   "_d": "1faafc3675a6"
+  },
+  "height": {
+   "name": "height",
+   "d": "A number saying how complicated a point is to write down. The canonical version is obtained by watching how the complexity of multiples grows and dividing out the expected rate.",
+   "by": "answers in model",
+   "_d": "e52c6fa4fdc8"
+  },
+  "regulator": {
+   "name": "regulator",
+   "d": "A determinant built from the pairwise heights of a basis of solutions, measuring how spread out they are. It is one of the ingredients of the leading term the conjecture predicts.",
+   "by": "answers in model",
+   "_d": "174ec3ae6572"
+  },
+  "dual": {
+   "name": "dual variety",
+   "d": "The partner of an abelian variety that classifies families of line bundles on it. The predicted leading term pairs a variety against its dual.",
+   "by": "answers in model",
+   "_d": "5759d3ff1221"
+  },
+  "euler_product": {
+   "name": "Euler product",
+   "d": "Writing a function as an infinite product with one factor per prime. It is the bridge between a single analytic function and arithmetic at every prime at once.",
+   "by": "answers in model",
+   "_d": "f4b10a9b7e11"
+  },
+  "sha": {
+   "name": "Tate–Shafarevich group",
+   "d": "Counts curves that appear to have a solution when checked modulo every prime and over the real numbers, but have none at all. It measures the extent to which local information can mislead about the global picture.",
+   "by": "answers in model",
+   "_d": "7520cc530eef"
+  },
+  "padic": {
+   "name": "p-adic numbers",
+   "d": "For each prime p, a number system in which closeness means divisibility by a high power of p. Checking a question in each of these, plus the real numbers, is checking it 'locally everywhere'.",
+   "by": "answers in model",
+   "_d": "2ab029736c10"
+  },
+  "torsion": {
+   "name": "torsion",
+   "d": "Points that return to the starting point after being added to themselves finitely many times. There are always only finitely many.",
+   "by": "answers in model",
+   "_d": "d15280498654"
+  },
+  "divisor": {
+   "name": "divisor",
+   "d": "A formal combination of curves sitting inside a surface. Asking which cohomology classes come from divisors is asking which algebraic invariants come from actual geometry.",
+   "by": "answers in model",
+   "_d": "ec9dac20d9b0"
+  },
+  "kernel": {
+   "name": "proof kernel",
+   "d": "The small trusted core of a proof checker that verifies every step from scratch. Running several independent kernels guards against a bug in any one of them.",
+   "by": "answers in model",
+   "_d": "95677b9dcb66"
+  },
+  "lean": {
+   "name": "Lean",
+   "d": "A language in which mathematics is written so precisely that a computer checks every step. A proof it accepts has no gaps — though it may still be a proof of something other than what you meant.",
+   "by": "answers in model",
+   "_d": "4f7dd8abb322"
+  },
+  "sorry": {
+   "name": "gaps",
+   "d": "Lean's placeholder for an unfinished proof. A formalisation containing one proves nothing; these contain none.",
+   "by": "answers in model",
+   "_d": "8988daa13512"
+  },
+  "rh": {
+   "name": "Riemann hypothesis for elliptic curves",
+   "d": "The statement that the zeros of a curve's completed L-function all lie on one vertical line. It is used inside the argument here, though it is not one of the stated challenges. It is not the classical Riemann hypothesis about the zeta function.",
+   "by": "answers in model",
+   "_d": "ec7f1573ec06"
+  }
+ },
+ "terms": {
+  "elliptic_curve": "elliptic curve",
+  "rank": "rank",
+  "lfunction": "L-function",
+  "meromorphic": "meromorphic",
+  "sha": "Tate–Shafarevich group",
+  "galois": "Galois group",
+  "cohomology": "cohomology",
+  "abelian_variety": "abelian variety",
+  "function_field": "function field",
+  "finite_field": "finite field",
+  "divisor": "divisor",
+  "frobenius": "Frobenius",
+  "padic": "p-adic numbers",
+  "regulator": "regulator",
+  "torsion": "torsion",
+  "line_bundle": "line bundle",
+  "scheme": "scheme",
+  "dual": "dual variety",
+  "height": "height",
+  "euler_product": "Euler product",
+  "modularity": "modularity",
+  "lean": "Lean",
+  "kernel": "proof kernel",
+  "sorry": "gaps",
+  "rh": "Riemann hypothesis for elliptic curves"
+ },
+ "chapters": [
+  {
+   "id": "what-was-proved-and-what-was-not",
+   "title": "What was proved, and what was not",
+   "intro": "The headline result: for every elliptic curve with rational coefficients, the L-function extends to the whole plane and vanishes at s = 1 to exactly the order given by the curve's rank. This is the rank half of the Birch and Swinnerton-Dyer conjecture. The other half, predicting the precise size of the leading term, is not settled here — a distinction worth holding on to through the rest of these pages.",
+   "nodes": [
+    "weakBSD",
+    "WeakBSD",
+    "lSeries_eq",
+    "HasMeromorphicContinuation",
+    "atlas_coeff"
+   ],
+   "source": "What is proved for an elliptic curve over $\\mathbb{Q}$"
+  },
+  {
+   "id": "when-local-information-lies",
+   "title": "When local information lies",
+   "intro": "Some curves look as though they have a rational solution when you examine them one prime at a time, and over the real numbers, yet have none at all. This chapter builds the group that counts exactly those failures, from Galois symmetries upward, and proves there are only finitely many of them. That finiteness is a conjecture of long standing in its own right.",
+   "nodes": [
+    "finiteShaQ",
+    "Sha",
+    "toSha",
+    "Qbar",
+    "H1",
+    "localization",
+    "coboundary",
+    "res",
+    "cocycles"
+   ],
+   "source": "The Tate--Shafarevich group of a rational elliptic curve"
+  },
+  {
+   "id": "the-same-in-any-dimension",
+   "title": "The same, in any dimension",
+   "intro": "An elliptic curve is the one-dimensional case of an abelian variety. This short chapter states the same finiteness for abelian varieties of any dimension over any number field — a substantially stronger result than the rational elliptic case.",
+   "nodes": [
+    "finiteShaAV",
+    "AbVar"
+   ],
+   "source": "The same for abelian varieties over number fields"
+  },
+  {
+   "id": "where-the-complete-formula-is-proved",
+   "title": "Where the complete formula is proved",
+   "intro": "Replace the rational numbers by the functions on a curve over a finite field and the problem becomes geometric, with the L-function literally a ratio of two polynomials. In that setting the whole conjecture is proved: not just how often the L-function vanishes, but exactly how big its leading term is. Most of the chapter sets up the ingredients that predicted number needs.",
+   "nodes": [
+    "birch_swinnerton_dyer",
+    "AllPrimes",
+    "Curve",
+    "Picard",
+    "Projective",
+    "Dual",
+    "NT",
+    "Regulator",
+    "LocalPolynomials",
+    "Continuation",
+    "formula",
+    "AV",
+    "Model",
+    "VolumeData",
+    "L",
+    "ShaFF",
+    "atShift",
+    "LieBundle"
+   ],
+   "source": "Over a function field, the whole formula"
+  },
+  {
+   "id": "which-classes-come-from-geometry",
+   "title": "Which classes come from geometry",
+   "intro": "A different conjecture, due to Tate: on a surface over a finite field, which cohomology classes arise from actual geometric objects? The answer proved here is that they are exactly the ones left fixed by the Frobenius symmetry. It is established in two forms, with and without fractions allowed, and only up to dimension two.",
+   "nodes": [
+    "tateQl",
+    "tateZl",
+    "Kummer",
+    "cycleQ",
+    "galMap",
+    "geometric",
+    "cycleZ",
+    "tateCore",
+    "Gm",
+    "Extension"
+   ],
+   "source": "Divisors and the Tate conjecture on a surface"
+  }
+ ],
+ "_dch": "e467b3dff75c",
+ "meta": {
+  "model": "answers in model",
+  "audience": "a curious reader who remembers school algebra and has never met an elliptic curve",
+  "language": "English"
+ },
+ "story": {
+  "intro": "The Birch and Swinnerton-Dyer conjecture, one of the seven Clay Millennium Prize problems, links two things with no obvious connection: how many rational solutions an {{elliptic_curve|elliptic curve}} has, and how a certain analytic function behaves at a single point. This release formalises, in {{lean|Lean}}, the <em>rank</em> half of that link over the rational numbers, together with several major results around it. The half that predicts the precise leading term is proved here only in a different setting, over function fields.",
+  "steps": [
+   [
+    "The question",
+    "An {{elliptic_curve|elliptic curve}} is the set of solutions to an equation like y² = x³ + ax + b. Its rational solutions can be added together, like numbers, and they form a group generated by finitely many points. The {{rank|rank}} counts how many independent generators of infinite order there are: roughly, how much genuinely infinite structure the solutions have. There is no known procedure guaranteed to compute it."
+   ],
+   [
+    "An unlikely bridge",
+    "Attached to the same curve is an {{lfunction|L-function}}, built by counting solutions modulo each prime and multiplying the results together. Birch and Swinnerton-Dyer, working from computer experiments in the 1960s, conjectured that this analytic object knows the rank: the number of times the L-function vanishes at the point s = 1 should equal the rank exactly. Counting solutions modulo primes should somehow reveal how many rational solutions there are."
+   ],
+   [
+    "The first obstacle",
+    "The L-function is defined by an infinite product that only converges when s is large. The point s = 1 lies outside that region, so before the conjecture can even be stated, the function must be extended to a {{meromorphic|well-behaved}} function on the whole plane. Doing that for every elliptic curve over the rationals already requires {{modularity|modularity}}, itself a famous theorem — one the project cites rather than reproves."
+   ],
+   [
+    "The rank statement, proved",
+    "The main theorem here is that this extension exists and that its order of vanishing at s = 1 is exactly the {{rank|rank}}. That is the rank half of the conjecture, for every elliptic curve over the rational numbers, with nothing assumed. It is a complete answer to a question that had been open since the 1960s."
+   ],
+   [
+    "What it does not say",
+    "The conjecture predicts more than <em>how often</em> the L-function vanishes: it predicts <em>how big</em> the leading term is, through a precise formula involving the {{regulator|regulator}}, the {{sha|Tate–Shafarevich group}} and local data. Over the rational numbers that formula is not proved here. The release's own scope note says so: the rank equality leaves the leading coefficient undetermined."
+   ],
+   [
+    "Local information that lies",
+    "A separate result concerns curves that appear to have a rational solution when examined one prime at a time, and over the real numbers, yet have none at all. These failures are counted by the {{sha|Tate–Shafarevich group}}, and the release proves that group is always finite — for elliptic curves over the rationals, and for {{abelian_variety|abelian varieties}} of any dimension over any number field. That is a long-standing conjecture in its own right."
+   ],
+   [
+    "Where the whole formula is proved",
+    "Replace the rational numbers by the functions on a curve over a {{finite_field|finite field}}, and the problem becomes geometric: the L-function is then literally one polynomial divided by another. In that setting the release proves the <em>complete</em> conjecture — the order of vanishing <em>and</em> the exact leading term. It is a genuine theorem, and it is not the same statement as the one over the rationals."
+   ],
+   [
+    "Checked, and checked again",
+    "A machine-checked proof is only as good as the checking. Andrew Sutherland of MIT rebuilt each of these results independently: separate machines with their networks cut off, Mathlib compiled from source with no cache, and four different {{kernel|proof-checking kernels}}. Everything passed. He is careful to add that a kernel confirms a proof is valid but says nothing about what the theorem <em>states</em> — which is exactly why statements like these are worth reading."
+   ],
+   [
+    "Where the formalisation stands",
+    "All 44 statements on these pages are formalised in {{lean|Lean}} and machine-checked, with no {{sorry|gaps}}, and using only Lean's three standard axioms. But what is checked is each statement as written, and the count cannot see what the statements leave out. Over the rational numbers only the rank is settled, not the leading coefficient; the full formula is proved over function fields instead. The {{rh|Riemann hypothesis for elliptic curves}} is used inside the argument but is not among the stated challenges, and rests on {{modularity|modularity}}, which is cited rather than formalised. The paper's extension to symmetric powers is not formalised at all, and the Tate conjecture is proved only up to dimension two. None of this touches the classical Riemann hypothesis, which is not at stake anywhere here."
+   ]
+  ],
+  "by": "answers in model",
+  "_d": "3f7fc35e9e3b",
+  "_dp": "abd2b6f391ba",
+  "_dn": "fa0a1687b12e",
+  "figures": [
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"An elliptic curve with rational points that can be added together.\">\n<line x1=\"20\" y1=\"120\" x2=\"300\" y2=\"120\" stroke=\"mute\"/><line x1=\"90\" y1=\"18\" x2=\"90\" y2=\"162\" stroke=\"mute\"/>\n<path d=\"M118,20 C96,52 92,96 108,120 C124,144 150,156 186,160\" fill=\"none\" stroke=\"teal\"/>\n<path d=\"M118,160 C96,128 92,84 108,60 C124,36 150,24 186,20\" fill=\"none\" stroke=\"teal\" opacity=\"0\"/>\n<path d=\"M118,20 C150,34 180,56 206,86 C232,116 258,142 292,154\" fill=\"none\" stroke=\"teal\"/>\n<circle cx=\"112\" cy=\"104\" r=\"4\" fill=\"acc\"/><text x=\"94\" y=\"98\" font-size=\"11\" fill=\"acc\">P</text>\n<circle cx=\"150\" cy=\"140\" r=\"4\" fill=\"acc\"/><text x=\"140\" y=\"158\" font-size=\"11\" fill=\"acc\">2P</text>\n<circle cx=\"214\" cy=\"94\" r=\"4\" fill=\"acc\"/><text x=\"222\" y=\"90\" font-size=\"11\" fill=\"acc\">3P</text>\n<text x=\"20\" y=\"34\" font-size=\"12\" fill=\"ink\">y&#178; = x&#179; + ax + b</text>\n<text x=\"20\" y=\"176\" font-size=\"11\" fill=\"mute\">rational points add to give rational points</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Counting solutions modulo each prime builds the L-function, whose vanishing should equal the rank.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"12\" y=\"24\" font-size=\"11\" fill=\"ink\">count solutions mod each prime</text>\n<rect x=\"12\" y=\"34\" width=\"40\" height=\"30\" fill=\"soft\" stroke=\"mute\"/><text x=\"26\" y=\"54\" font-size=\"11\" fill=\"ink\">2</text>\n<rect x=\"58\" y=\"34\" width=\"40\" height=\"30\" fill=\"soft\" stroke=\"mute\"/><text x=\"72\" y=\"54\" font-size=\"11\" fill=\"ink\">3</text>\n<rect x=\"104\" y=\"34\" width=\"40\" height=\"30\" fill=\"soft\" stroke=\"mute\"/><text x=\"118\" y=\"54\" font-size=\"11\" fill=\"ink\">5</text>\n<text x=\"150\" y=\"54\" font-size=\"12\" fill=\"mute\">...</text>\n<line x1=\"90\" y1=\"70\" x2=\"90\" y2=\"94\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"12\" y=\"100\" width=\"150\" height=\"34\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"26\" y=\"122\" font-size=\"12\" fill=\"ink\">the L-function</text>\n<line x1=\"168\" y1=\"117\" x2=\"200\" y2=\"117\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"206\" y=\"100\" width=\"100\" height=\"34\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"224\" y=\"122\" font-size=\"12\" fill=\"ink\">the rank</text>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"acc\">the conjecture: these two agree</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The series converges only in a half plane, while the point of interest lies outside it.\">\n<rect x=\"150\" y=\"24\" width=\"156\" height=\"128\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"162\" y=\"44\" font-size=\"11\" fill=\"ink\">series converges here</text>\n<line x1=\"150\" y1=\"18\" x2=\"150\" y2=\"160\" stroke=\"teal\" stroke-dasharray=\"4 3\"/>\n<text x=\"130\" y=\"172\" font-size=\"11\" fill=\"teal\">3/2</text>\n<line x1=\"14\" y1=\"96\" x2=\"306\" y2=\"96\" stroke=\"mute\"/>\n<circle cx=\"104\" cy=\"96\" r=\"4\" fill=\"acc\"/>\n<text x=\"92\" y=\"86\" font-size=\"12\" fill=\"acc\">s = 1</text>\n<text x=\"20\" y=\"130\" font-size=\"11\" fill=\"acc\">the point we care about</text>\n<text x=\"20\" y=\"146\" font-size=\"11\" fill=\"acc\">is outside</text>\n<text x=\"14\" y=\"34\" font-size=\"11\" fill=\"mute\">must extend the function to reach it</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The order of vanishing of the extended function at one equals the rank.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<rect x=\"14\" y=\"52\" width=\"124\" height=\"46\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"24\" y=\"72\" font-size=\"11\" fill=\"ink\">times L vanishes</text>\n<text x=\"48\" y=\"90\" font-size=\"11\" fill=\"ink\">at s = 1</text>\n<text x=\"150\" y=\"80\" font-size=\"16\" fill=\"acc\">=</text>\n<rect x=\"178\" y=\"52\" width=\"124\" height=\"46\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"196\" y=\"72\" font-size=\"11\" fill=\"ink\">independent</text>\n<text x=\"190\" y=\"90\" font-size=\"11\" fill=\"ink\">rational points</text>\n<text x=\"14\" y=\"30\" font-size=\"12\" fill=\"ink\">Proved, for every rational curve</text>\n<text x=\"14\" y=\"134\" font-size=\"11\" fill=\"mute\">analysis on the left, arithmetic on the right</text>\n<text x=\"14\" y=\"158\" font-size=\"11\" fill=\"teal\">no hypotheses left over</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The order of vanishing is proved but the size of the leading term is not.\">\n<rect x=\"14\" y=\"40\" width=\"132\" height=\"54\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"30\" y=\"62\" font-size=\"11\" fill=\"ink\">how often it</text>\n<text x=\"38\" y=\"80\" font-size=\"11\" fill=\"ink\">vanishes</text>\n<text x=\"40\" y=\"112\" font-size=\"12\" fill=\"teal\">proved</text>\n<rect x=\"166\" y=\"40\" width=\"140\" height=\"54\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\"/>\n<text x=\"184\" y=\"62\" font-size=\"11\" fill=\"acc\">how big the</text>\n<text x=\"184\" y=\"80\" font-size=\"11\" fill=\"acc\">leading term is</text>\n<text x=\"178\" y=\"112\" font-size=\"11\" fill=\"acc\">not over Q</text>\n<text x=\"14\" y=\"26\" font-size=\"12\" fill=\"ink\">Two halves of one conjecture</text>\n<text x=\"14\" y=\"148\" font-size=\"11\" fill=\"mute\">the second needs the regulator, Sha,</text>\n<text x=\"14\" y=\"166\" font-size=\"11\" fill=\"mute\">torsion and local factors</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A curve can look solvable modulo every prime and over the reals yet have no rational solution.\">\n<text x=\"14\" y=\"26\" font-size=\"12\" fill=\"ink\">Looks solvable everywhere locally</text>\n<rect x=\"14\" y=\"38\" width=\"52\" height=\"30\" fill=\"soft\" stroke=\"teal\"/><text x=\"30\" y=\"58\" font-size=\"11\" fill=\"teal\">mod 2</text>\n<rect x=\"72\" y=\"38\" width=\"52\" height=\"30\" fill=\"soft\" stroke=\"teal\"/><text x=\"88\" y=\"58\" font-size=\"11\" fill=\"teal\">mod 3</text>\n<rect x=\"130\" y=\"38\" width=\"52\" height=\"30\" fill=\"soft\" stroke=\"teal\"/><text x=\"146\" y=\"58\" font-size=\"11\" fill=\"teal\">mod 5</text>\n<rect x=\"188\" y=\"38\" width=\"52\" height=\"30\" fill=\"soft\" stroke=\"teal\"/><text x=\"212\" y=\"58\" font-size=\"11\" fill=\"teal\">...</text>\n<rect x=\"246\" y=\"38\" width=\"60\" height=\"30\" fill=\"soft\" stroke=\"teal\"/><text x=\"262\" y=\"58\" font-size=\"11\" fill=\"teal\">reals</text>\n<rect x=\"14\" y=\"94\" width=\"292\" height=\"40\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\"/>\n<text x=\"26\" y=\"119\" font-size=\"12\" fill=\"acc\">yet no rational solution at all</text>\n<text x=\"14\" y=\"160\" font-size=\"11\" fill=\"mute\">only finitely many such failures exist</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Over a function field the L-function is a ratio of polynomials and the whole formula is proved.\">\n<text x=\"14\" y=\"26\" font-size=\"11\" fill=\"mute\">over the rationals</text>\n<rect x=\"14\" y=\"36\" width=\"130\" height=\"44\" fill=\"none\" stroke=\"mute\"/>\n<text x=\"26\" y=\"62\" font-size=\"11\" fill=\"mute\">rank only</text>\n<text x=\"166\" y=\"26\" font-size=\"11\" fill=\"ink\">over a function field</text>\n<rect x=\"166\" y=\"36\" width=\"140\" height=\"44\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"178\" y=\"56\" font-size=\"11\" fill=\"ink\">rank AND</text>\n<text x=\"178\" y=\"72\" font-size=\"11\" fill=\"ink\">leading term</text>\n<text x=\"14\" y=\"108\" font-size=\"11\" fill=\"ink\">because here the L-function is</text>\n<rect x=\"14\" y=\"118\" width=\"190\" height=\"34\" fill=\"soft\" stroke=\"acc\"/>\n<text x=\"30\" y=\"140\" font-size=\"12\" fill=\"ink\">one polynomial / another</text>\n<text x=\"14\" y=\"170\" font-size=\"11\" fill=\"mute\">a different setting, not the same theorem</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Independent machines and four kernels rechecked every result.\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<rect x=\"14\" y=\"40\" width=\"88\" height=\"46\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"26\" y=\"62\" font-size=\"11\" fill=\"ink\">the claimed</text>\n<text x=\"36\" y=\"78\" font-size=\"11\" fill=\"ink\">proofs</text>\n<line x1=\"106\" y1=\"63\" x2=\"132\" y2=\"63\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"134\" y=\"26\" width=\"172\" height=\"74\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"144\" y=\"46\" font-size=\"11\" fill=\"ink\">networks cut off</text>\n<text x=\"144\" y=\"64\" font-size=\"10\" fill=\"ink\">Mathlib built from source</text>\n<text x=\"144\" y=\"82\" font-size=\"11\" fill=\"ink\">four separate kernels</text>\n<text x=\"14\" y=\"124\" font-size=\"12\" fill=\"teal\">every check passed</text>\n<text x=\"14\" y=\"150\" font-size=\"11\" fill=\"mute\">a kernel says a proof is valid,</text>\n<text x=\"14\" y=\"166\" font-size=\"11\" fill=\"mute\">not what the theorem says</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"All statements are checked, but several related claims lie outside what was formalised.\">\n<text x=\"12\" y=\"24\" font-size=\"12\" fill=\"ink\">44 of 44 checked by Lean</text>\n<rect x=\"12\" y=\"34\" width=\"148\" height=\"62\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"22\" y=\"54\" font-size=\"11\" fill=\"ink\">rank over Q</text>\n<text x=\"22\" y=\"72\" font-size=\"11\" fill=\"ink\">Sha finite</text>\n<text x=\"22\" y=\"90\" font-size=\"10\" fill=\"ink\">function-field formula</text>\n<rect x=\"168\" y=\"34\" width=\"138\" height=\"62\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"5 4\"/>\n<text x=\"176\" y=\"54\" font-size=\"11\" fill=\"acc\">leading term over Q</text>\n<text x=\"176\" y=\"72\" font-size=\"11\" fill=\"acc\">symmetric powers</text>\n<text x=\"176\" y=\"90\" font-size=\"11\" fill=\"acc\">modularity: cited</text>\n<text x=\"12\" y=\"120\" font-size=\"11\" fill=\"mute\">no gaps, three standard axioms</text>\n<text x=\"12\" y=\"142\" font-size=\"11\" fill=\"acc\">but a count cannot see what a statement omits</text>\n<text x=\"12\" y=\"166\" font-size=\"11\" fill=\"mute\">the classical Riemann hypothesis is untouched</text>\n</svg>"
+  ],
+  "_dfig": "90c8b9baff36"
+ }
+}

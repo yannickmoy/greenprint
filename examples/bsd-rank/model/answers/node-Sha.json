@@ -1,0 +1,9 @@
+{
+ "title": "The Tate--Shafarevich group",
+ "statement": "For a curve $E$ over $\\mathbb{Q}$, $\\mathrm{Sha}\\,E$ is the kernel of \\ref{localization}: the subgroup of classes in $\\mathrm{H1}\\,E\\,\\mathbb{Q}\\,\\mathrm{Qbar}$ that become trivial over $\\mathbb{R}$ and over $\\mathbb{Q}_p$ for every prime $p$. These are the classes that are locally trivial everywhere without being globally trivial, and the conjecture that there are only finitely many of them is the one proved in \\ref{finiteShaQ}.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

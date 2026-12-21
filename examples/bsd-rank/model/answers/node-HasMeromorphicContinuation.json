@@ -1,0 +1,9 @@
+{
+ "title": "Continuing the $L$-series",
+ "statement": "For a Weierstrass curve $E$ over a number field $K$ and a function $L : \\mathbb{C} \\to \\mathbb{C}$, $\\mathrm{HasMeromorphicContinuation}\\,E\\,L$ is the conjunction of two conditions: $L$ is meromorphic on the whole plane, and $L(s) = E.\\mathrm{LSeries}(s)$ for every $s$ with $\\operatorname{Re} s > 3/2$. The bound $3/2$ is where the defining Dirichlet series converges absolutely, so the second condition says that $L$ agrees with that series wherever the series means anything. Nothing here asserts that such an $L$ exists; the definition only says what it would be.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

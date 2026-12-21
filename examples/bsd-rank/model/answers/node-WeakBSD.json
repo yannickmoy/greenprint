@@ -1,0 +1,9 @@
+{
+ "title": "The rank statement",
+ "statement": "For an affine curve $E$ over a number field, $\\mathrm{WeakBSD}\\,E$ asserts that there exists $L : \\mathbb{C}\\to\\mathbb{C}$ with $\\mathrm{HasMeromorphicContinuation}\\,E\\,L$ (\\ref{HasMeromorphicContinuation}) and $\\mathrm{meromorphicOrderAt}\\,L\\,1 = \\operatorname{finrank}_{\\mathbb{Z}} E.\\mathrm{Point}$. Two separate things are therefore claimed at once: that the $L$-series continues at all, and that the order to which the continuation vanishes at $s=1$ is exactly the rank of the finitely generated group of rational points. What is \\emph{not} claimed is anything about the leading coefficient of $L$ at $s=1$, which is the other half of the Birch and Swinnerton-Dyer conjecture.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

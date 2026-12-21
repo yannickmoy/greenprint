@@ -1,0 +1,28 @@
+{
+ "t": "The base curve",
+ "lay": "Instead of the rational numbers, this chapter works over the functions on a curve defined over a {{finite_field|finite field}} — a {{function_field|function field}}. The analogy with the rationals is close enough that the same conjecture can be posed, and close enough to geometry that it can be proved.",
+ "idea": null,
+ "terms": {
+  "elliptic_curve": "elliptic curve",
+  "rank": "rank",
+  "lfunction": "L-function",
+  "meromorphic": "meromorphic",
+  "sha": "Tate–Shafarevich group",
+  "galois": "Galois group",
+  "cohomology": "cohomology",
+  "abelian_variety": "abelian variety",
+  "function_field": "function field",
+  "finite_field": "finite field",
+  "divisor": "divisor",
+  "frobenius": "Frobenius",
+  "padic": "p-adic numbers",
+  "regulator": "regulator",
+  "torsion": "torsion",
+  "line_bundle": "line bundle",
+  "scheme": "scheme",
+  "dual": "dual variety",
+  "height": "height",
+  "euler_product": "Euler product",
+  "modularity": "modularity"
+ }
+}

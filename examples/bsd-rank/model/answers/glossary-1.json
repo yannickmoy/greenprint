@@ -1,0 +1,102 @@
+{
+ "elliptic_curve": {
+  "name": "elliptic curve",
+  "d": "The solutions of an equation like y² = x³ + ax + b. Its points can be added together by a geometric rule, turning the solution set into a group. Much of modern cryptography rests on how hard that addition is to undo."
+ },
+ "rank": {
+  "name": "rank",
+  "d": "How many independent points of infinite order a curve's solution group needs to generate it. Rank 0 means only finitely many rational solutions; higher rank means infinitely many, in that many independent directions."
+ },
+ "lfunction": {
+  "name": "L-function",
+  "d": "A function built by counting the curve's solutions modulo each prime and multiplying the results together. It packages infinitely much arithmetic into one analytic object."
+ },
+ "meromorphic": {
+  "name": "meromorphic",
+  "d": "Well behaved everywhere except at isolated points where it blows up in a controlled way. It is the strongest regularity one can ask of a function like an L-function."
+ },
+ "sha": {
+  "name": "Tate–Shafarevich group",
+  "d": "Counts curves that appear to have a solution when checked modulo every prime and over the real numbers, but have none at all. It measures the extent to which local information can mislead about the global picture."
+ },
+ "galois": {
+  "name": "Galois group",
+  "d": "The symmetries of a number system that leave the rational numbers alone. Studying how they move a curve's points around is how arithmetic questions become questions about group actions."
+ },
+ "abelian_variety": {
+  "name": "abelian variety",
+  "d": "A higher-dimensional relative of an elliptic curve: a compact geometric object whose points can be added. Elliptic curves are exactly the one-dimensional ones."
+ },
+ "function_field": {
+  "name": "function field",
+  "d": "The field of functions on a curve over a finite field. It behaves enough like the rational numbers that the same conjectures can be posed, and enough like geometry that they are sometimes provable."
+ },
+ "finite_field": {
+  "name": "finite field",
+  "d": "A number system with finitely many elements, such as the integers modulo a prime. Arithmetic over one is a complete, finite world."
+ },
+ "divisor": {
+  "name": "divisor",
+  "d": "A formal combination of curves sitting inside a surface. Asking which cohomology classes come from divisors is asking which algebraic invariants come from actual geometry."
+ },
+ "frobenius": {
+  "name": "Frobenius",
+  "d": "Over a finite field with q elements, raising to the q-th power is a symmetry of everything in sight. What it leaves fixed carries a great deal of arithmetic information."
+ },
+ "padic": {
+  "name": "p-adic numbers",
+  "d": "For each prime p, a number system in which closeness means divisibility by a high power of p. Checking a question in each of these, plus the real numbers, is checking it 'locally everywhere'."
+ },
+ "regulator": {
+  "name": "regulator",
+  "d": "A determinant built from the pairwise heights of a basis of solutions, measuring how spread out they are. It is one of the ingredients of the leading term the conjecture predicts."
+ },
+ "torsion": {
+  "name": "torsion",
+  "d": "Points that return to the starting point after being added to themselves finitely many times. There are always only finitely many."
+ },
+ "line_bundle": {
+  "name": "line bundle",
+  "d": "A family of one-dimensional spaces attached to each point of a geometric object, glued consistently. Line bundles up to isomorphism form a group that encodes much of the geometry."
+ },
+ "dual": {
+  "name": "dual variety",
+  "d": "The partner of an abelian variety that classifies families of line bundles on it. The predicted leading term pairs a variety against its dual."
+ },
+ "height": {
+  "name": "height",
+  "d": "A number saying how complicated a point is to write down. The canonical version is obtained by watching how the complexity of multiples grows and dividing out the expected rate."
+ },
+ "euler_product": {
+  "name": "Euler product",
+  "d": "Writing a function as an infinite product with one factor per prime. It is the bridge between a single analytic function and arithmetic at every prime at once."
+ },
+ "modularity": {
+  "name": "modularity",
+  "d": "The theorem that every rational elliptic curve is connected to a highly symmetric object called a modular form. Famous as the ingredient behind Fermat's Last Theorem; here it is cited rather than reproved."
+ },
+ "scheme": {
+  "name": "scheme",
+  "d": "The general notion of a geometric space in modern algebraic geometry, flexible enough to treat equations over any ring at all."
+ },
+ "cohomology": {
+  "name": "cohomology",
+  "d": "A way of attaching algebraic invariants to a geometric object, turning questions about shape into questions about groups."
+ },
+ "lean": {
+  "name": "Lean",
+  "d": "A language in which mathematics is written so precisely that a computer checks every step. A proof it accepts has no gaps — though it may still be a proof of something other than what you meant."
+ },
+ "kernel": {
+  "name": "proof kernel",
+  "d": "The small trusted core of a proof checker that verifies every step from scratch. Running several independent kernels guards against a bug in any one of them."
+ },
+ "sorry": {
+  "name": "gaps",
+  "d": "Lean's placeholder for an unfinished proof. A formalisation containing one proves nothing; these contain none."
+ },
+ "rh": {
+  "name": "Riemann hypothesis for elliptic curves",
+  "d": "The statement that the zeros of a curve's completed L-function all lie on one vertical line. It is used inside the argument here, though it is not one of the stated challenges. It is not the classical Riemann hypothesis about the zeta function."
+ }
+}

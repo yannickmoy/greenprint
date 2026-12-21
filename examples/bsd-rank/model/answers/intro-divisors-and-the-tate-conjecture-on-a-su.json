@@ -1,0 +1,4 @@
+{
+ "title": "Which classes come from geometry",
+ "intro": "A different conjecture, due to Tate: on a surface over a finite field, which cohomology classes arise from actual geometric objects? The answer proved here is that they are exactly the ones left fixed by the Frobenius symmetry. It is established in two forms, with and without fractions allowed, and only up to dimension two."
+}

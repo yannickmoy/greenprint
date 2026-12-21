@@ -1,0 +1,9 @@
+{
+ "title": "Local data determines the coefficients",
+ "statement": "Let $E$ be an elliptic curve over $\\mathbb{Q}$ and $A$ an atlas whose polynomials match those of $E$, that is, $(E_{\\mathbb{Q}_q}).\\mathrm{localPolynomial}\\,\\mathbb{Z}_q = A.\\mathrm{poly}\\,q$ for every prime $q$. Then $E.\\mathrm{LFunction}\\,n = A.\\mathrm{coeff}\\,n$ for every natural $n$. In words: once the local polynomial at each prime is known, every coefficient of the Dirichlet series is determined, because both sides are the Euler product of the same local data.",
+ "proof": "Read the trace and determinant of $E$ at each prime off the first and second coefficients of the matching polynomials, which gives $\\mathrm{EC.pair}\\,E\\,q = (A.\\mathrm{trace}\\,q, A.\\mathrm{det}\\,q)$. Then identify $A.\\mathrm{coeff}$ with the Euler product of those two families by the recursion the atlas carries, and rewrite the $L$-function through the same identification.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

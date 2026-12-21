@@ -1,0 +1,688 @@
+{
+ "nodes": {
+  "weakBSD": {
+   "title": "The rank conjecture over $\\mathbb{Q}$",
+   "statement": "For every elliptic curve $E$ over $\\mathbb{Q}$, $\\mathrm{WeakBSD}\\,E$ holds (\\ref{WeakBSD}): its $L$-series has a meromorphic continuation, and the order of vanishing of that continuation at $s=1$ equals the rank of $E(\\mathbb{Q})$. This is the theorem the release puts forward as its answer to the rank half of a Clay Millennium Prize problem. The leading coefficient at $s=1$ is not determined by this statement.",
+   "proof": "The analytic work is imported from the development's main result, which supplies a function $L$, its status as an $L$-function of $E$, and a natural number $a$ that is both the order of vanishing of $L$ at $1$ and the rank. It remains to package this: meromorphy follows from analyticity, agreement with the Dirichlet series is \\ref{lSeries_eq}, and the two readings of $a$ are matched by rewriting the order through analyticity at $1$ and converting the rank from a cardinal to a natural number.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8c0b5d1dc4b73065"
+  },
+  "finiteShaQ": {
+   "title": "Finiteness over $\\mathbb{Q}$",
+   "statement": "For every elliptic curve $E$ over $\\mathbb{Q}$, the Tate--Shafarevich group $E.\\mathrm{tateShafarevich}$ is finite. Finiteness of this group is a long-standing conjecture in its own right, and it is what makes the full Birch and Swinnerton-Dyer formula even possible to state, since the order of the group appears in the predicted leading coefficient.",
+   "proof": "The development's main result gives finiteness for the group of \\ref{Sha}. Transfer it along \\ref{toSha}, which it suffices to show injective: two elements with the same image differ by a coboundary, and a crossed homomorphism that is a coboundary in one description is one in the other.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "210e57bc2b713ec8"
+  },
+  "finiteShaAV": {
+   "title": "Finiteness over any number field",
+   "statement": "For every number field $k$ and every abelian variety $A$ over $k$ (\\ref{AbVar}), the Tate--Shafarevich group of $A$ is finite. This is strictly more general than \\ref{finiteShaQ} in two directions at once: the base field is any number field rather than $\\mathbb{Q}$, and the object is an abelian variety of any dimension rather than an elliptic curve.",
+   "proof": "As in \\ref{finiteShaQ}: the development's main result gives finiteness in its own description of the group, and the comparison map into it is injective because two classes with the same image differ by a coboundary.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "3531632b0fcf2c56"
+  },
+  "birch_swinnerton_dyer": {
+   "title": "The full formula over a function field",
+   "statement": "There are a Picard theory $P$ (\\ref{Picard}) and a cohomology theory $T$ (\\ref{AllPrimes}) such that for every base curve $B$ (\\ref{Curve}) in good position and every abelian variety $A$ over its function field (\\ref{AV}), all of the following hold: the Tate--Shafarevich group is finite (\\ref{ShaFF}); the group of points is finitely generated with finite torsion; a dual with its Poincaré class exists (\\ref{Dual}) and has the same rank; the canonical height pairing exists and is unique (\\ref{NT}), and so is the regulator it determines (\\ref{Regulator}); a Néron model exists; the local polynomials exist and are unique (\\ref{LocalPolynomials}); they admit a continuation as a ratio of polynomials (\\ref{Continuation}); and finally, writing $f$ for that ratio (\\ref{L}) and $c$ for the predicted constant (\\ref{formula}),\\[ f \\text{ is meromorphic}, \\qquad \\operatorname{ord}_{s=1} f = \\operatorname{rank} A, \\qquad c \\ne 0, \\qquad \\frac{f(s)}{(s-1)^{\\operatorname{rank} A}} \\to c \\ \\text{ as } s \\to 1 . \\]The last line is the whole conjecture, not only its rank half: the order of vanishing \\emph{and} the leading coefficient are both pinned down. This is the one place in the release where that happens, and it is over a function field, not over $\\mathbb{Q}$.",
+   "proof": "Unpack the development's own statement of the result and repackage its components in the order the challenge asks for; each conjunct is one field of the record it returns.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "2bd33bf31c808f4c"
+  },
+  "tateQl": {
+   "title": "The Tate conjecture for divisors",
+   "statement": "There is a Picard theory $P$ (\\ref{Picard}) such that for every prime $\\ell$ there is a Kummer theory $T$ (\\ref{Kummer}) with the following property. For every finite field $k$, every smooth projective scheme $X$ over $k$ (\\ref{Projective}) of dimension at most two, every algebraic closure $\\Omega$ of $k$ and every $\\ell$ invertible in $k$,\\[ \\operatorname{range}(\\mathrm{cycleQ}) = \\{\\,x : T.\\mathrm{pullQ}(\\mathrm{galMap}(\\mathrm{geometric}))\\,x = x\\,\\} \\](\\ref{cycleQ}, \\ref{galMap}, \\ref{geometric}). In words: a class in degree-two cohomology with $\\mathbb{Q}_\\ell$ coefficients and Tate twist one is fixed by geometric Frobenius exactly when it comes from a divisor. One inclusion is routine, since cycle classes are Frobenius-invariant; the content is that there are no other invariant classes.",
+   "proof": "It is \\ref{tateCore}, the result proved in the development, quoted here unchanged: the comparator file states the theorem in its own vocabulary and supplies that term as the proof.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "bacef34116787b1c"
+  },
+  "tateZl": {
+   "title": "The same with integral coefficients",
+   "statement": "The statement of \\ref{tateQl} with \\ref{cycleZ} in place of \\ref{cycleQ} and $\\mathbb{Z}_\\ell$ in place of $\\mathbb{Q}_\\ell$ throughout. The integral form is genuinely stronger: over $\\mathbb{Q}_\\ell$ a class need only be hit after clearing denominators, whereas here every invariant integral class must itself be the class of a divisor.",
+   "proof": "Apply the development's integral result to the given data, after turning the projectivity hypothesis into the form it expects.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "5b0bcbd978a9fb0a"
+  },
+  "WeakBSD": {
+   "title": "The rank statement",
+   "statement": "For an affine curve $E$ over a number field, $\\mathrm{WeakBSD}\\,E$ asserts that there exists $L : \\mathbb{C}\\to\\mathbb{C}$ with $\\mathrm{HasMeromorphicContinuation}\\,E\\,L$ (\\ref{HasMeromorphicContinuation}) and $\\mathrm{meromorphicOrderAt}\\,L\\,1 = \\operatorname{finrank}_{\\mathbb{Z}} E.\\mathrm{Point}$. Two separate things are therefore claimed at once: that the $L$-series continues at all, and that the order to which the continuation vanishes at $s=1$ is exactly the rank of the finitely generated group of rational points. What is \\emph{not} claimed is anything about the leading coefficient of $L$ at $s=1$, which is the other half of the Birch and Swinnerton-Dyer conjecture.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "1a4c55776c6c6a41"
+  },
+  "AbVar": {
+   "title": "An abelian variety",
+   "statement": "For a field $k$, an $\\mathrm{AbVar}\\,k$ is a scheme over $\\operatorname{Spec} k$ that is proper, geometrically integral and carries a group structure. The three conditions are instance fields of the record, so an abelian variety here is the scheme together with the proofs that it has these properties. An elliptic curve is the one-dimensional case.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "27332a048975a529"
+  },
+  "AllPrimes": {
+   "title": "A cohomology theory at every prime",
+   "statement": "$\\mathrm{AllPrimes}$ is the type of assignments giving, for each prime $\\ell$, an adic $H^1$ at that prime. A single such assignment is fixed once and for all in the main theorem, before any curve or abelian variety is chosen.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "a5da0b7f5995ef24"
+  },
+  "Curve": {
+   "title": "The base curve",
+   "statement": "A $\\mathrm{Curve}$ is a finite field $k$ together with a scheme $X$ and a morphism $\\pi : X \\to \\operatorname{Spec} k$ that is smooth, projective (\\ref{Projective}) and geometrically connected, with $\\dim X = 1$. Its function field plays the role that $\\mathbb{Q}$ plays over a number field, and the finiteness of $k$ is what makes the setting of this chapter different in kind from the earlier ones.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "e0818e3ac73a8bc6"
+  },
+  "Picard": {
+   "title": "Line bundles up to isomorphism",
+   "statement": "A $\\mathrm{Picard}$ is a choice, for every scheme $X$, of an abelian group $\\mathrm{Pic}\\,X$ together with pullback maps, a class map $\\mathrm{cl}$ from line bundles to it, and four conditions: $\\mathrm{cl}$ is surjective; two bundles have the same class exactly when their ratio is a coboundary; differences of classes are again classes of bundles; and pullback of a class is the class of the inverse image. Rather than construct the Picard group, the development axiomatises exactly the properties used, so a reader can see at once what is assumed of it.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "20f5ebee53f26f55"
+  },
+  "Kummer": {
+   "title": "Cohomology with a cycle class",
+   "statement": "For a Picard theory $P$ and a prime $\\ell$, a $\\mathrm{Kummer}$ is an adic $H^2$ with Tate twist one, together with the data of a unit sheaf for every scheme and inclusions of the $\\ell^n$-torsion sheaves into it that are monomorphisms killed by $\\ell^n$. From these short exact sequences the divisor cycle class, the first Chern class, is defined. It is the bridge from line bundles to cohomology classes.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8f9efa2025c2a270"
+  },
+  "Projective": {
+   "title": "Projective over the base",
+   "statement": "A morphism $f : X \\to Y$ is $\\mathrm{Projective}$ when there is a finite index type $\\iota$ and a morphism $g$ from $X$ to the projective scheme on $\\iota$ variables such that the induced map to the product is a closed immersion. It is the usual condition, written so that it can be checked over a field base.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "b6f591cb5ab87927"
+  },
+  "cycleQ": {
+   "title": "The rational cycle class map",
+   "statement": "$\\mathrm{cycleQ}$ is the same construction with $\\mathbb{Q}_\\ell$ coefficients: the $\\mathbb{Q}_\\ell$-linear map from $\\mathbb{Q}_\\ell \\otimes \\mathrm{Pic}\\,X$ to the cohomology of the base change, built from the rationalised first Chern class. It differs from \\ref{cycleZ} only in the coefficients, and the two give the two forms of the theorem below.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "be0f544176dd3ee8"
+  },
+  "galMap": {
+   "title": "The Galois action on the base change",
+   "statement": "For a morphism $f$ and a Galois element $\\sigma$, $\\mathrm{galMap}$ is the morphism obtained by acting only on the base, as the identity on $X$ times $\\operatorname{Spec} \\sigma$. It is how the Galois group acts on everything defined over the algebraic closure.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "aae8478c858ff173"
+  },
+  "geometric": {
+   "title": "Geometric Frobenius",
+   "statement": "For a finite field $k$ with algebraic closure $\\Omega$, $\\mathrm{geometric}$ is the inverse of the $q$-power Frobenius in $\\mathrm{Gal}(\\Omega/k)$. The inverse rather than the Frobenius itself is the geometric normalisation, and it is this element whose invariants the Tate conjecture is about.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "12110f96191b579f"
+  },
+  "cycleZ": {
+   "title": "The integral cycle class map",
+   "statement": "$\\mathrm{cycleZ}$ is the $\\mathbb{Z}_\\ell$-linear map from $\\mathbb{Z}_\\ell \\otimes \\mathrm{Pic}\\,X$ to the cohomology of the base change to $\\Omega$, obtained by extending the first Chern class of \\ref{Kummer} along the base change and then pulling back. It sends a divisor class to its cohomology class, with integral coefficients.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d01b6ec0e3ff74ab"
+  },
+  "HasMeromorphicContinuation": {
+   "title": "Continuing the $L$-series",
+   "statement": "For a Weierstrass curve $E$ over a number field $K$ and a function $L : \\mathbb{C} \\to \\mathbb{C}$, $\\mathrm{HasMeromorphicContinuation}\\,E\\,L$ is the conjunction of two conditions: $L$ is meromorphic on the whole plane, and $L(s) = E.\\mathrm{LSeries}(s)$ for every $s$ with $\\operatorname{Re} s > 3/2$. The bound $3/2$ is where the defining Dirichlet series converges absolutely, so the second condition says that $L$ agrees with that series wherever the series means anything. Nothing here asserts that such an $L$ exists; the definition only says what it would be.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "08b84db56334de2f"
+  },
+  "lSeries_eq": {
+   "title": "The continuation agrees with the series",
+   "statement": "Let $E$ be an elliptic curve over $\\mathbb{Q}$ and let $L$ be an $L$-function of $E$ in the sense of the rank development. Then $L(s) = E.\\mathrm{LSeries}(s)$ whenever $\\operatorname{Re} s > 3/2$. This is the second half of \\ref{HasMeromorphicContinuation}, and it is what connects the object the proof constructs analytically to the Dirichlet series attached to the curve.",
+   "proof": "Obtain an atlas $A$ for $E$ from the modularity input, which supplies local polynomials matching those of $E$ at every prime. Both sides are then products of the same local factors: rewrite the local factor through \\ref{atlas_coeff} and conclude by uniqueness of the value of a convergent product. The appeal to modularity is worth noting, since it is cited by the development rather than proved inside this blueprint's reach.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "550457138daae407"
+  },
+  "atlas_coeff": {
+   "title": "Local data determines the coefficients",
+   "statement": "Let $E$ be an elliptic curve over $\\mathbb{Q}$ and $A$ an atlas whose polynomials match those of $E$, that is, $(E_{\\mathbb{Q}_q}).\\mathrm{localPolynomial}\\,\\mathbb{Z}_q = A.\\mathrm{poly}\\,q$ for every prime $q$. Then $E.\\mathrm{LFunction}\\,n = A.\\mathrm{coeff}\\,n$ for every natural $n$. In words: once the local polynomial at each prime is known, every coefficient of the Dirichlet series is determined, because both sides are the Euler product of the same local data.",
+   "proof": "Read the trace and determinant of $E$ at each prime off the first and second coefficients of the matching polynomials, which gives $\\mathrm{EC.pair}\\,E\\,q = (A.\\mathrm{trace}\\,q, A.\\mathrm{det}\\,q)$. Then identify $A.\\mathrm{coeff}$ with the Euler product of those two families by the recursion the atlas carries, and rewrite the $L$-function through the same identification.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "45217374ee46905c"
+  },
+  "Qbar": {
+   "title": "A chosen algebraic closure",
+   "statement": "$\\mathrm{Qbar}$ is the algebraic closure of $\\mathbb{Q}$, wrapped in a type of its own. The wrapper carries no mathematics; it exists so that instances can be attached to this particular copy. Every cohomology group below is taken with coefficients in the points over it.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "e0980d096c072453"
+  },
+  "cocycles": {
+   "title": "Crossed homomorphisms",
+   "statement": "For a curve $E$, a base field $K$ and an extension $\\Omega$, $\\mathrm{cocycles}$ is the subgroup of functions $a$ from the Galois group $\\mathrm{Gal}(\\Omega/K)$ to the points of $E$ over $\\Omega$ that are locally constant and satisfy $a(\\sigma\\tau) = a(\\sigma) + \\sigma \\cdot a(\\tau)$. The twisted rule, rather than plain additivity, is what makes these the right objects when the Galois group acts on the coefficients. That they form a subgroup is checked directly for zero, sums and negatives.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "537036927f46ba04"
+  },
+  "coboundary": {
+   "title": "The trivial crossed homomorphisms",
+   "statement": "$\\mathrm{coboundary}$ is the additive map sending a point $P$ of $E$ over $\\Omega$ to the crossed homomorphism $\\sigma \\mapsto \\sigma\\cdot P - P$. Each such function is locally constant and satisfies the twisted rule, so it lands in \\ref{cocycles}, and the assignment respects zero and sums. These are the crossed homomorphisms that arise for no reason beyond the action itself.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "577e7c8d87160051"
+  },
+  "H1": {
+   "title": "First cohomology",
+   "statement": "$\\mathrm{H1}$ is the quotient of \\ref{cocycles} by the image of \\ref{coboundary}: crossed homomorphisms modulo the trivial ones. It is the group in which every class below lives.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d16288079646390e"
+  },
+  "res": {
+   "title": "Restriction to a larger field",
+   "statement": "Given an embedding $i$, $\\mathrm{res}$ is the additive map from $\\mathrm{H1}\\,E\\,\\mathbb{Q}\\,\\mathrm{Qbar}$ to $\\mathrm{H1}\\,E\\,K\\,\\Omega$ (\\ref{H1}, \\ref{Qbar}) induced by restricting a crossed homomorphism along the map of Galois groups and pushing its values forward. It is well defined on classes because a coboundary restricts to a coboundary.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "0498751f92f4a8eb"
+  },
+  "localization": {
+   "title": "Looking at every place at once",
+   "statement": "For a curve $E$ over $\\mathbb{Q}$, $\\mathrm{localization}$ is the additive map from $\\mathrm{H1}\\,E\\,\\mathbb{Q}\\,\\mathrm{Qbar}$ (\\ref{H1}, \\ref{Qbar}) to the product of the local group over $\\mathbb{R}$ with the local groups over $\\mathbb{Q}_p$ for all primes $p$, given by \\ref{res} at a chosen embedding into each. A class is thus mapped to the whole family of its local restrictions at once.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8da9ee42d2657698"
+  },
+  "Sha": {
+   "title": "The Tate--Shafarevich group",
+   "statement": "For a curve $E$ over $\\mathbb{Q}$, $\\mathrm{Sha}\\,E$ is the kernel of \\ref{localization}: the subgroup of classes in $\\mathrm{H1}\\,E\\,\\mathbb{Q}\\,\\mathrm{Qbar}$ that become trivial over $\\mathbb{R}$ and over $\\mathbb{Q}_p$ for every prime $p$. These are the classes that are locally trivial everywhere without being globally trivial, and the conjecture that there are only finitely many of them is the one proved in \\ref{finiteShaQ}.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8f7340daae8f263d"
+  },
+  "toSha": {
+   "title": "The two definitions agree",
+   "statement": "$\\mathrm{toSha}$ sends an element of the challenge's $\\mathrm{tateShafarevich}$, defined through continuous Galois cohomology, to an element of \\ref{Sha}, defined through locally constant crossed homomorphisms. It is well defined because a class vanishing at every infinite and every finite place restricts to zero in each of the two components of the localisation.",
+   "proof": "Represent the class by a crossed homomorphism and check the two components of the kernel condition separately: at the single infinite place through the real completion, and at each finite place through the identification of the adic completion with $\\mathbb{Q}_p$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "b81027b829b5ae78"
+  },
+  "AV": {
+   "title": "An abelian variety over the function field",
+   "statement": "For a field $K$, an $\\mathrm{AV}\\,K$ is an object over $\\operatorname{Spec} K$ carrying a group structure and proper and geometrically integral over the base. It is the same notion as \\ref{AbVar}, stated in the vocabulary of this chapter.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "2b3008b21db8ec63"
+  },
+  "Dual": {
+   "title": "The dual abelian variety",
+   "statement": "For $A$ and a candidate dual $D$, a class $L$ on $A \\times D$ satisfies $\\mathrm{Dual}$ when three things hold: $L$ is a family of line classes on $A$ trivial along the zero section; every such family on $A \\times T$ is obtained from $L$ by a unique morphism $T \\to D$; and $L$ is additive, in the sense that its reindexing along the group law is the sum of its reindexings along the two projections. The second condition is a universal property: it says $D$ with $L$ \\emph{represents} families, which pins both down up to unique isomorphism.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "3cf470a001895ad6"
+  },
+  "NT": {
+   "title": "The canonical height pairing",
+   "statement": "A bilinear map $h$ from the points of $A$ and of $D$ to $\\mathbb{R}$ satisfies $\\mathrm{NT}$ when three things hold: a model of $A \\times D$ carrying the class exists (\\ref{Model}); for every such model, every point extends to a unique section; and for every such model, all points $x,y$ and every choice of sections extending the multiples $(nx,ny)$, the model height of the $n$-th section divided by $n^2$ tends to $h(x,y)$. The limit is required for every model, so any model may be used to compute $h$, and the quadratic normalisation is what makes the limit exist at all. This is the Néron--Tate height pairing, defined here through Weil heights with natural logarithms.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "c5e3e5ae0c4297b5"
+  },
+  "Regulator": {
+   "title": "The regulator",
+   "statement": "Given $A$, $D$ and a pairing $h$, a real number $r$ is a $\\mathrm{Regulator}$ when there are families $x$ and $y$ of points forming bases modulo torsion of $A$ and $D$, each indexed by the rank, with $r = |\\det(h(x_i,y_j))|$. The absolute value makes it independent of the order and orientation of the bases, and for rank zero it is the empty determinant, namely $1$.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "de89b571b4aee98a"
+  },
+  "Model": {
+   "title": "A proper model over the base curve",
+   "statement": "For an object $Y$ over the generic point and a class $L$ on it, a $\\mathrm{Model}$ is a proper object over the base curve $X$ whose generic fibre is $Y$, together with a class on it restricting to $L$. Non-flat models are allowed. Spreading the generic situation out over the whole curve is what lets heights be measured.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8d4679a0bf99ddcd"
+  },
+  "VolumeData": {
+   "title": "The local volume data",
+   "statement": "For a Néron model $M$ of $A$, $\\mathrm{VolumeData}$ records the Lie algebra sheaf (\\ref{LieBundle}), the cohomology dimensions $\\dim i$ given through $\\#H^i = q^{\\dim i}$, the vanishing of those dimensions above degree one, the fact that every component count $c_v$ is nonzero, and that only finitely many places have $c_v \\ne 1$. These are precisely the ingredients the predicted leading coefficient needs.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d2f0f70f24ba8384"
+  },
+  "LocalPolynomials": {
+   "title": "The local factors",
+   "statement": "Given a cohomology theory $T$ (\\ref{AllPrimes}), an abelian variety $A$ and an assignment $P$ of a rational polynomial to each place, $\\mathrm{LocalPolynomials}$ asserts that for every place $v$ and every prime $\\ell$ invertible in the base field, $P(v)$ is the local polynomial of $A$ at $v$ computed with $T_\\ell$. Requiring it for all such $\\ell$ at once is what makes $P$ independent of the prime.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d8fd705b66f991b1"
+  },
+  "atShift": {
+   "title": "Evaluating at $q^{1-s}$",
+   "statement": "For a natural number $q$, a rational polynomial $P$ and $s \\in \\mathbb{C}$, $\\mathrm{atShift}$ is $P(q^{1-s})$, computed as the evaluation of $P$ over $\\mathbb{C}$ at $\\exp((1-s)\\log q)$. It is the substitution that turns a polynomial in a formal variable into a function of a complex variable.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "50dc0a4da0cc18c8"
+  },
+  "L": {
+   "title": "The $L$-function as a quotient",
+   "statement": "For a base curve $B$ and rational polynomials $\\mathrm{num}$ and $\\mathrm{den}$, $L(s)$ is $\\mathrm{atShift}(B.q, \\mathrm{num}, s) / \\mathrm{atShift}(B.q, \\mathrm{den}, s)$ (\\ref{atShift}). Writing the $L$-function as a ratio of two polynomials in $q^{-s}$ is possible here and not over $\\mathbb{Q}$: it is why the function-field case is tractable. Only the meromorphic germ matters, so values at zeros of the denominator are immaterial.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "4db7dcec271650a6"
+  },
+  "Continuation": {
+   "title": "Agreement with the Euler product",
+   "statement": "Given local polynomials $P$ and a pair $(\\mathrm{num},\\mathrm{den})$, $\\mathrm{Continuation}$ asserts that $\\mathrm{den} \\ne 0$ and that there is a real $c$ such that for every $s$ with $\\operatorname{Re} s > c$: each local factor is nonzero at $s$, the denominator is nonzero, $L(s)$ is nonzero, and the product of the inverted local factors converges to $L(s)$ (\\ref{L}, \\ref{atShift}). It is the function-field counterpart of \\ref{HasMeromorphicContinuation}: the rational function agrees with the Euler product in the half-plane where the product converges.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "a42944007a11fc17"
+  },
+  "ShaFF": {
+   "title": "The Tate--Shafarevich group here",
+   "statement": "For a system of restriction maps attached to $A$, $\\mathrm{Sha}$ is the intersection over all places $v$ of the kernels of the restrictions, a subgroup of the global first cohomology. It is the same idea as \\ref{Sha}: the classes that die locally everywhere.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "ed78d6fbe26b8148"
+  },
+  "formula": {
+   "title": "The predicted leading coefficient",
+   "statement": "Given restrictions, a dual $D$, a regulator $\\mathrm{reg}$, a Néron model $M$ and its volume data $V$, $\\mathrm{formula}$ is\\[ \\frac{\\#\\mathrm{Sha}(A) \\cdot \\mathrm{reg}}{\\#A_{\\mathrm{tor}} \\cdot \\#D_{\\mathrm{tor}}} \\cdot q^{\\chi} \\cdot \\prod_{v} c_v , \\]with $\\mathrm{Sha}$ as in \\ref{ShaFF}, $\\mathrm{reg}$ as in \\ref{Regulator} and $\\chi$ and the $c_v$ from \\ref{VolumeData}. This is the quantity the Birch and Swinnerton-Dyer conjecture predicts for the leading coefficient, and the one that is proved correct in \\ref{birch_swinnerton_dyer} but left open over $\\mathbb{Q}$.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "044d16b9026b24ec"
+  },
+  "Gm": {
+   "title": "The sheaf of units",
+   "statement": "For a scheme $X$, a $\\mathrm{Gm}$ is an étale sheaf on $X$ together with, for every étale open $U$, an isomorphism of additive groups between its sections over $U$ and the units of $\\Gamma(U,\\top)$ written additively, compatible with restriction along any map $U \\to V$. In other words it presents the multiplicative group sheaf by saying what its sections are: the invertible functions. It is the coefficient sheaf out of which line bundles and the Kummer sequence are built.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "80d1a53632696907"
+  },
+  "Extension": {
+   "title": "A line bundle as an extension",
+   "statement": "For a unit sheaf $g$ (\\ref{Gm}) and a line bundle $L$, an $\\mathrm{Extension}$ is an étale sheaf $E$ sitting in a short exact sequence between $g$ and the constant sheaf $\\mathbb{Z}$, together with a lift of $1$ over each chart of $L$, such that two lifts differ exactly by the transition function of $L$ between those charts. It realises the class of $L$ in the first cohomology of the units concretely, as an extension rather than as a cocycle.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "7f96b463e5bd7bb8"
+  },
+  "tateCore": {
+   "title": "The result the comparator cites",
+   "statement": "The property $\\mathrm{Surface}$ holds: this is the statement of \\ref{tateQl}, packaged under one name in the development's own vocabulary. Keeping it apart from the comparator lets the challenge be stated in the challenge's language while the mathematics lives with the rest of the geometry.",
+   "proof": "It is obtained by feeding the development's main function-field result, through its \\emph{theorem B} component, to the translation that turns that result into the surface statement. No further argument is made here: the file is one line, and everything behind it lies in the generated layer this blueprint does not reach.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "0842b3391317c4d1"
+  },
+  "LieBundle": {
+   "title": "The Lie algebra sheaf",
+   "statement": "For a commutative group object $G$ over $X$, a $\\mathrm{LieBundle}$ is an abelian sheaf on $X$ together with, for each affine open, an injective additive map from its sections to the dual-number points of $G$, whose image is exactly those points reducing to the identity, compatibly with restriction. It is the tangent space along the zero section, described by what its sections are rather than constructed.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "7196990a5a222a88"
+  }
+ },
+ "checks": {
+  "weakBSD": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1198f07ff4925fbc"
+  },
+  "finiteShaQ": {
+   "verdict": "match",
+   "note": "",
+   "_src": "010f672a79e14b0f"
+  },
+  "finiteShaAV": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5ab79328eef25639"
+  },
+  "birch_swinnerton_dyer": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a72d2e7a84e4b146"
+  },
+  "tateQl": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bbb3a497732d0485"
+  },
+  "tateZl": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b169353bb03cbbb8"
+  },
+  "WeakBSD": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0542a70a267c5c9c"
+  },
+  "AbVar": {
+   "verdict": "match",
+   "note": "",
+   "_src": "aec7ca84cc80b4b6"
+  },
+  "AllPrimes": {
+   "verdict": "match",
+   "note": "",
+   "_src": "459430423057ea61"
+  },
+  "Curve": {
+   "verdict": "match",
+   "note": "",
+   "_src": "fa1d27b970a8ecda"
+  },
+  "Picard": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4f9db3902f9b7881"
+  },
+  "Kummer": {
+   "verdict": "match",
+   "note": "",
+   "_src": "55df4c2b1a696937"
+  },
+  "Projective": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6ce410f9be487956"
+  },
+  "cycleQ": {
+   "verdict": "match",
+   "note": "",
+   "_src": "05188f27eea8092c"
+  },
+  "galMap": {
+   "verdict": "match",
+   "note": "",
+   "_src": "eb560ed5f227fff5"
+  },
+  "geometric": {
+   "verdict": "match",
+   "note": "",
+   "_src": "09751a1acae79704"
+  },
+  "cycleZ": {
+   "verdict": "match",
+   "note": "",
+   "_src": "bbe97a5cfb026881"
+  },
+  "HasMeromorphicContinuation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "44d00c794f772c63"
+  },
+  "lSeries_eq": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9f08f6c78f87677a"
+  },
+  "atlas_coeff": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d709352adfdac286"
+  },
+  "Qbar": {
+   "verdict": "match",
+   "note": "",
+   "_src": "37045bd606e97ba9"
+  },
+  "cocycles": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b4eadd0d81f90f46"
+  },
+  "coboundary": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e6b19c714606d4d9"
+  },
+  "H1": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f2f352c97bacfa0d"
+  },
+  "res": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c034ae56d9cf0242"
+  },
+  "localization": {
+   "verdict": "match",
+   "note": "",
+   "_src": "db734e13b6ecce20"
+  },
+  "Sha": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4ce06b8be663a5c2"
+  },
+  "toSha": {
+   "verdict": "match",
+   "note": "",
+   "_src": "008f69b4981d6ba1"
+  },
+  "AV": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4f9dbc24345a2abb"
+  },
+  "Dual": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1a806a1bf46a936b"
+  },
+  "NT": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1b56a37d57fd4e75"
+  },
+  "Regulator": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5efe4f1b060ce854"
+  },
+  "Model": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3d0453b3f8fcf4a2"
+  },
+  "VolumeData": {
+   "verdict": "match",
+   "note": "",
+   "_src": "270443f2d75fc944"
+  },
+  "LocalPolynomials": {
+   "verdict": "match",
+   "note": "",
+   "_src": "93f25783f8f5891f"
+  },
+  "atShift": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a09c1a717936b4a4"
+  },
+  "L": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e24b9b31a6923657"
+  },
+  "Continuation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "39eaafbeacdd376e"
+  },
+  "ShaFF": {
+   "verdict": "match",
+   "note": "",
+   "_src": "14014795149a8d2e"
+  },
+  "formula": {
+   "verdict": "match",
+   "note": "",
+   "_src": "86a47977f410ce33"
+  },
+  "Gm": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2e982396132ca339"
+  },
+  "Extension": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3887fec7aa3cfc7b"
+  },
+  "tateCore": {
+   "verdict": "match",
+   "note": "",
+   "_src": "360f56dfa2f65a4e"
+  },
+  "LieBundle": {
+   "verdict": "match",
+   "note": "",
+   "_src": "39ce941a53862dc7"
+  }
+ },
+ "chapters": {
+  "claim": {
+   "intro": "This chapter is the headline, and the whole point of reading it carefully is to see where it stops. \\ref{HasMeromorphicContinuation} says what it would mean for a function to continue the $L$-series of an elliptic curve past the half-plane where its defining series converges. \\ref{WeakBSD} assembles that with the rank: it asserts that such a continuation exists \\emph{and} that its order of vanishing at $s=1$ is exactly the rank of the group of rational points. \\ref{weakBSD} is the theorem that this holds for every elliptic curve over $\\mathbb{Q}$.\\par What is absent is the other half of the Birch and Swinnerton-Dyer conjecture. The full conjecture also predicts the leading coefficient of the $L$-function at $s=1$, built from the regulator, the order of the Tate--Shafarevich group, the torsion and local factors; none of that appears in \\ref{WeakBSD}, and the release's own guide says the rank equality leaves the leading coefficient undetermined. The fourth chapter proves the complete formula, but over a function field rather than over $\\mathbb{Q}$. \\ref{lSeries_eq} and \\ref{atlas_coeff} are the two supporting results visible from here, and the first is worth noting for a second reason: its proof draws on modularity, which the development cites rather than proves, and which is not among the statements put forward as challenges.",
+   "_src": "15152cdd64d2814c"
+  },
+  "sha": {
+   "intro": "The Tate--Shafarevich group measures a specific failure: curves that look as though they have a rational point everywhere locally, over the reals and over the $p$-adic numbers for every prime, and yet have none globally. This chapter builds the group from the ground up rather than importing it. \\ref{Qbar} fixes an algebraic closure, \\ref{cocycles} and \\ref{coboundary} are the crossed homomorphisms and the trivial ones, and \\ref{H1} is their quotient. \\ref{res} and \\ref{localization} restrict a class to every completion at once, and \\ref{Sha} is the kernel of that: the classes that vanish everywhere locally without vanishing globally.\\par \\ref{finiteShaQ} is the theorem, that this group is finite for every elliptic curve over $\\mathbb{Q}$. It is a conjecture of long standing in its own right, and it is also what makes the full Birch and Swinnerton-Dyer formula possible to state, since the order of this group appears in the predicted leading coefficient. \\ref{toSha} is the bridge from the formulation used in the challenge, through continuous cohomology, to the one built here.",
+   "_src": "892ac3ea9dd7b90f"
+  },
+  "shaav": {
+   "intro": "The same finiteness, in much greater generality. \\ref{AbVar} is an abelian variety over an arbitrary field: a proper, geometrically integral group scheme, of which an elliptic curve is the one-dimensional case. \\ref{finiteShaAV} states that over any number field, the Tate--Shafarevich group of any such variety is finite. This generalises the previous chapter in two directions at once, the base field and the dimension, and the proof follows the same shape: the development's own result, transported along an injection.",
+   "_src": "6c6a9069303a93da"
+  },
+  "funcfield": {
+   "intro": "This chapter is where the complete Birch and Swinnerton-Dyer formula is proved -- not over $\\mathbb{Q}$, but over the function field of a curve over a finite field (\\ref{Curve}). The setting is geometric, and that is what makes it tractable: the $L$-function is literally a ratio of two polynomials in $q^{-s}$ (\\ref{L}, \\ref{atShift}), so questions about its order of vanishing become questions about polynomials.\\par Most of the chapter is the vocabulary the predicted constant needs, and each piece is axiomatised by what is used of it rather than constructed: \\ref{Picard} for line bundles up to isomorphism, \\ref{AV} and \\ref{Dual} for an abelian variety and its dual, \\ref{Model} and \\ref{NT} for the canonical height, \\ref{Regulator} for its determinant, \\ref{LieBundle} and \\ref{VolumeData} for the local volumes, and \\ref{AllPrimes}, \\ref{LocalPolynomials} and \\ref{Continuation} for the $L$-function itself. \\ref{formula} assembles them into the quantity the conjecture predicts, and \\ref{ShaFF} is the Tate--Shafarevich group in this setting.\\par \\ref{birch_swinnerton_dyer} then proves all of it at once: the group of points is finitely generated, the Tate--Shafarevich group is finite, the dual and the height and the regulator all exist and are unique, the $L$-function continues -- and its order of vanishing at $s=1$ is the rank \\emph{and} its leading coefficient is exactly \\ref{formula}. That last clause is the one that has no counterpart over $\\mathbb{Q}$ anywhere in this release.",
+   "_src": "e2195e3646b4cc5e"
+  },
+  "tate": {
+   "intro": "The last chapter is a different conjecture, by Tate, which asks which cohomology classes come from geometry. \\ref{Gm} is the sheaf of invertible functions, \\ref{Extension} realises a line bundle as an extension of sheaves, and \\ref{Kummer} packages degree-two cohomology together with the cycle class that sends a divisor to its cohomology class. \\ref{cycleZ} and \\ref{cycleQ} are that map with integral and rational coefficients, and \\ref{galMap} and \\ref{geometric} are how the Galois group, and the Frobenius element in particular, act.\\par \\ref{tateQl} is the theorem: on a smooth projective scheme of dimension at most two over a finite field, the classes fixed by geometric Frobenius are exactly those coming from divisors. One inclusion is easy, since a class coming from geometry is automatically invariant; the content is that nothing else is. \\ref{tateZl} proves the same with integral coefficients, which is stronger, and \\ref{tateCore} is the form the development states it in. Dimension at most two is the limit of this scope: the paper's extension to arbitrary dimension over finitely generated fields is not formalised.",
+   "_src": "a71298e1a2fbeaf5"
+  }
+ }
+}

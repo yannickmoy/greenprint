@@ -1,0 +1,9 @@
+{
+ "title": "The rational cycle class map",
+ "statement": "$\\mathrm{cycleQ}$ is the same construction with $\\mathbb{Q}_\\ell$ coefficients: the $\\mathbb{Q}_\\ell$-linear map from $\\mathbb{Q}_\\ell \\otimes \\mathrm{Pic}\\,X$ to the cohomology of the base change, built from the rationalised first Chern class. It differs from \\ref{cycleZ} only in the coefficients, and the two give the two forms of the theorem below.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The dual abelian variety",
+ "statement": "For $A$ and a candidate dual $D$, a class $L$ on $A \\times D$ satisfies $\\mathrm{Dual}$ when three things hold: $L$ is a family of line classes on $A$ trivial along the zero section; every such family on $A \\times T$ is obtained from $L$ by a unique morphism $T \\to D$; and $L$ is additive, in the sense that its reindexing along the group law is the sum of its reindexings along the two projections. The second condition is a universal property: it says $D$ with $L$ \\emph{represents} families, which pins both down up to unique isomorphism.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

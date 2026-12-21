@@ -1,0 +1,1166 @@
+{
+ "schema": "greenprint-skeleton/1",
+ "title": "Birch and Swinnerton-Dyer: what OpenAI's Lean proof establishes",
+ "lean": {
+  "root": "../../../omath/lean",
+  "repo_url": "https://github.com/openai/math",
+  "commit": "82134501e62799757b9ca899d24403885c3dd1bf"
+ },
+ "sources": [
+  {
+   "id": "docstrings",
+   "title": "the docstrings of the Lean sources",
+   "author": "OpenAI",
+   "url": "https://github.com/openai/math",
+   "licence": "Apache-2.0",
+   "authority": "author",
+   "reuse": "quote"
+  },
+  {
+   "id": "guide",
+   "title": "the release's own scope note, lean/docs/386.md",
+   "author": "OpenAI",
+   "url": "https://github.com/openai/math/blob/82134501e62799757b9ca899d24403885c3dd1bf/lean/docs/386.md",
+   "licence": "Apache-2.0",
+   "authority": "author",
+   "reuse": "quote"
+  },
+  {
+   "id": "sutherland",
+   "title": "Andrew Sutherland's independent verification and commentary",
+   "author": "Andrew V. Sutherland (MIT)",
+   "url": "https://math.mit.edu/~drew/openai-bsd/",
+   "licence": "unknown",
+   "authority": "third-party",
+   "reuse": "paraphrase"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "claim",
+   "title": "What is proved for an elliptic curve over $\\mathbb{Q}$",
+   "part": "OAI/NumberTheory/BSD/WeakBSD.lean"
+  },
+  {
+   "id": "sha",
+   "title": "The Tate--Shafarevich group of a rational elliptic curve",
+   "part": "OAI/NumberTheory/ShaFiniteness/Statement.lean"
+  },
+  {
+   "id": "shaav",
+   "title": "The same for abelian varieties over number fields",
+   "part": "ComparatorChallenges/ShaAV.lean"
+  },
+  {
+   "id": "funcfield",
+   "title": "Over a function field, the whole formula",
+   "part": "ComparatorChallenges/FunctionFieldBSD.lean"
+  },
+  {
+   "id": "tate",
+   "title": "Divisors and the Tate conjecture on a surface",
+   "part": "ComparatorChallenges/TateDivisorsSurface.lean"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "weakBSD",
+   "decl": "WeierstrassCurve.Affine.Rat.weakBSD",
+   "file": "OAI/NumberTheory/BSD/WeakBSD.lean",
+   "line": 96,
+   "chapter": "claim",
+   "kind": "theorem",
+   "weight": 5
+  },
+  {
+   "id": "finiteShaQ",
+   "decl": "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+   "file": "OAI/NumberTheory/ShaFiniteness/Comparator.lean",
+   "line": 113,
+   "chapter": "sha",
+   "kind": "theorem",
+   "weight": 25
+  },
+  {
+   "id": "finiteShaAV",
+   "decl": "SAV.AbVar.finite_tateShafarevich",
+   "file": "OAI/NumberTheory/ShaAV/Comparator.lean",
+   "line": 107,
+   "chapter": "shaav",
+   "kind": "theorem",
+   "weight": 2
+  },
+  {
+   "id": "birch_swinnerton_dyer",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+   "file": "OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean",
+   "line": 18,
+   "chapter": "funcfield",
+   "kind": "theorem",
+   "weight": 26
+  },
+  {
+   "id": "tateQl",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface",
+   "file": "OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean",
+   "line": 57,
+   "chapter": "tate",
+   "kind": "theorem",
+   "weight": 3
+  },
+  {
+   "id": "tateZl",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+   "file": "OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean",
+   "line": 70,
+   "chapter": "tate",
+   "kind": "theorem",
+   "weight": 2
+  },
+  {
+   "id": "WeakBSD",
+   "decl": "WeierstrassCurve.Affine.NumberField.WeakBSD",
+   "file": "OAI/NumberTheory/BSD/WeakBSD.lean",
+   "line": 86,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 2
+  },
+  {
+   "id": "AbVar",
+   "decl": "SAV.AbVar",
+   "file": "ComparatorChallenges/ShaAV.lean",
+   "line": 53,
+   "chapter": "shaav",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "AllPrimes",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.AllPrimes",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 532,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 3
+  },
+  {
+   "id": "Curve",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Curve",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 99,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Picard",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Picard",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 79,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 4
+  },
+  {
+   "id": "Kummer",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Kummer",
+   "file": "ComparatorChallenges/TateDivisorsSurface.lean",
+   "line": 250,
+   "chapter": "tate",
+   "kind": "definition",
+   "weight": 7
+  },
+  {
+   "id": "Projective",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Projective",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 34,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "cycleQ",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.cycleQ",
+   "file": "ComparatorChallenges/TateDivisorsSurface.lean",
+   "line": 321,
+   "chapter": "tate",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "galMap",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.galMap",
+   "file": "ComparatorChallenges/TateDivisorsSurface.lean",
+   "line": 287,
+   "chapter": "tate",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "geometric",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.geometric",
+   "file": "ComparatorChallenges/TateDivisorsSurface.lean",
+   "line": 296,
+   "chapter": "tate",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "cycleZ",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.cycleZ",
+   "file": "ComparatorChallenges/TateDivisorsSurface.lean",
+   "line": 316,
+   "chapter": "tate",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "HasMeromorphicContinuation",
+   "decl": "HasseWeil.HasMeromorphicContinuation",
+   "file": "OAI/NumberTheory/BSD/WeakBSD.lean",
+   "line": 71,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "lSeries_eq",
+   "decl": "OAI.NumberTheory.BSD.lSeries_eq",
+   "file": "OAI/NumberTheory/BSD/WeakBSD.lean",
+   "line": 50,
+   "chapter": "claim",
+   "kind": "lemma",
+   "weight": 2
+  },
+  {
+   "id": "atlas_coeff",
+   "decl": "OAI.NumberTheory.BSD.atlas_coeff",
+   "file": "OAI/NumberTheory/BSD/WeakBSD.lean",
+   "line": 31,
+   "chapter": "claim",
+   "kind": "lemma",
+   "weight": 1
+  },
+  {
+   "id": "Qbar",
+   "decl": "OAI.NumberTheory.ShaFiniteness.Qbar",
+   "file": "OAI/NumberTheory/ShaFiniteness/Statement.lean",
+   "line": 16,
+   "chapter": "sha",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "cocycles",
+   "decl": "OAI.NumberTheory.ShaFiniteness.Galois.cocycles",
+   "file": "OAI/NumberTheory/ShaFiniteness/Statement.lean",
+   "line": 70,
+   "chapter": "sha",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "coboundary",
+   "decl": "OAI.NumberTheory.ShaFiniteness.Galois.coboundary",
+   "file": "OAI/NumberTheory/ShaFiniteness/Statement.lean",
+   "line": 78,
+   "chapter": "sha",
+   "kind": "definition",
+   "weight": 3
+  },
+  {
+   "id": "H1",
+   "decl": "OAI.NumberTheory.ShaFiniteness.Galois.H1",
+   "file": "OAI/NumberTheory/ShaFiniteness/Statement.lean",
+   "line": 90,
+   "chapter": "sha",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "res",
+   "decl": "OAI.NumberTheory.ShaFiniteness.Galois.res",
+   "file": "OAI/NumberTheory/ShaFiniteness/Statement.lean",
+   "line": 152,
+   "chapter": "sha",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "localization",
+   "decl": "OAI.NumberTheory.ShaFiniteness.Galois.localization",
+   "file": "OAI/NumberTheory/ShaFiniteness/Statement.lean",
+   "line": 170,
+   "chapter": "sha",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Sha",
+   "decl": "OAI.NumberTheory.ShaFiniteness.Sha",
+   "file": "OAI/NumberTheory/ShaFiniteness/Statement.lean",
+   "line": 180,
+   "chapter": "sha",
+   "kind": "definition",
+   "weight": 2
+  },
+  {
+   "id": "toSha",
+   "decl": "WeierstrassCurve.Affine.Rat.toSha",
+   "file": "OAI/NumberTheory/ShaFiniteness/Comparator.lean",
+   "line": 100,
+   "chapter": "sha",
+   "kind": "definition",
+   "weight": 14
+  },
+  {
+   "id": "AV",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.AV",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 220,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Dual",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Dual",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 261,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 4
+  },
+  {
+   "id": "NT",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.NT",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 299,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 2
+  },
+  {
+   "id": "Regulator",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Regulator",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 320,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 2
+  },
+  {
+   "id": "Model",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Model",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 278,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "VolumeData",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.VolumeData",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 655,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 6
+  },
+  {
+   "id": "LocalPolynomials",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.LocalPolynomials",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 534,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "atShift",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.atShift",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 539,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "L",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.L",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 544,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Continuation",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Continuation",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 547,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "ShaFF",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Sha",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 708,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "formula",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.formula",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 712,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Gm",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Gm",
+   "file": "ComparatorChallenges/TateDivisorsSurface.lean",
+   "line": 226,
+   "chapter": "tate",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Extension",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.Extension",
+   "file": "ComparatorChallenges/TateDivisorsSurface.lean",
+   "line": 235,
+   "chapter": "tate",
+   "kind": "definition",
+   "weight": 4
+  },
+  {
+   "id": "tateCore",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.tate_divisors_surface",
+   "file": "OAI/ArithmeticGeometry/FunctionField/TateSurface.lean",
+   "line": 13,
+   "chapter": "tate",
+   "kind": "lemma",
+   "weight": 1
+  },
+  {
+   "id": "LieBundle",
+   "decl": "OAI.ArithmeticGeometry.FunctionField.LieBundle",
+   "file": "ComparatorChallenges/FunctionFieldBSD.lean",
+   "line": 608,
+   "chapter": "funcfield",
+   "kind": "definition",
+   "weight": 3
+  }
+ ],
+ "edges": [
+  {
+   "from": "weakBSD",
+   "to": "WeakBSD",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "weakBSD",
+   "to": "lSeries_eq",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "finiteShaQ",
+   "to": "toSha",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "finiteShaAV",
+   "to": "AbVar",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "birch_swinnerton_dyer",
+   "to": "AllPrimes",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "birch_swinnerton_dyer",
+   "to": "Curve",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "birch_swinnerton_dyer",
+   "to": "Picard",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "birch_swinnerton_dyer",
+   "to": "Continuation",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "birch_swinnerton_dyer",
+   "to": "Dual",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "birch_swinnerton_dyer",
+   "to": "LocalPolynomials",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "birch_swinnerton_dyer",
+   "to": "NT",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "birch_swinnerton_dyer",
+   "to": "Regulator",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "birch_swinnerton_dyer",
+   "to": "formula",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateQl",
+   "to": "Kummer",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateQl",
+   "to": "Picard",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateQl",
+   "to": "Projective",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateQl",
+   "to": "cycleQ",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateQl",
+   "to": "galMap",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateQl",
+   "to": "geometric",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateQl",
+   "to": "tateCore",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateZl",
+   "to": "Kummer",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateZl",
+   "to": "Picard",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateZl",
+   "to": "Projective",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateZl",
+   "to": "cycleZ",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateZl",
+   "to": "galMap",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "tateZl",
+   "to": "geometric",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "WeakBSD",
+   "to": "HasMeromorphicContinuation",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Curve",
+   "to": "Projective",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Picard",
+   "to": "L",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.ArithmeticGeometry.FunctionField.ratio"
+   ]
+  },
+  {
+   "from": "Kummer",
+   "to": "Extension",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Kummer",
+   "to": "Gm",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Kummer",
+   "to": "L",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Kummer",
+   "to": "Picard",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "cycleQ",
+   "to": "Kummer",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "cycleZ",
+   "to": "Kummer",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "lSeries_eq",
+   "to": "atlas_coeff",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "coboundary",
+   "to": "cocycles",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "H1",
+   "to": "coboundary",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "res",
+   "to": "H1",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "res",
+   "to": "Qbar",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "localization",
+   "to": "H1",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ShaFiniteness.Galois.LocalH1"
+   ]
+  },
+  {
+   "from": "localization",
+   "to": "Qbar",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "localization",
+   "to": "res",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Sha",
+   "to": "H1",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Sha",
+   "to": "Qbar",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Sha",
+   "to": "localization",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "toSha",
+   "to": "Sha",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Dual",
+   "to": "L",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "NT",
+   "to": "L",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "NT",
+   "to": "Model",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Regulator",
+   "to": "AV",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Model",
+   "to": "L",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "VolumeData",
+   "to": "AV",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.ArithmeticGeometry.FunctionField.Neron"
+   ]
+  },
+  {
+   "from": "VolumeData",
+   "to": "LieBundle",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "LocalPolynomials",
+   "to": "AV",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "LocalPolynomials",
+   "to": "AllPrimes",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "L",
+   "to": "Curve",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "L",
+   "to": "atShift",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Continuation",
+   "to": "L",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "ShaFF",
+   "to": "L",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.ArithmeticGeometry.FunctionField.Restrictions",
+    "OAI.ArithmeticGeometry.FunctionField.inverseImage"
+   ]
+  },
+  {
+   "from": "formula",
+   "to": "AV",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.ArithmeticGeometry.FunctionField.Neron"
+   ]
+  },
+  {
+   "from": "formula",
+   "to": "L",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.ArithmeticGeometry.FunctionField.Restrictions",
+    "OAI.ArithmeticGeometry.FunctionField.inverseImage"
+   ]
+  },
+  {
+   "from": "formula",
+   "to": "VolumeData",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "formula",
+   "to": "ShaFF",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Extension",
+   "to": "Gm",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Extension",
+   "to": "L",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  }
+ ],
+ "fragments": [
+  {
+   "source": "docstrings",
+   "nodes": [
+    "weakBSD"
+   ],
+   "text": "The **weak Birch and Swinnerton-Dyer conjecture** over `ℚ`, a Clay Millennium Prize Problem."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "finiteShaQ"
+   ],
+   "text": "Finiteness of Sha for rational elliptic curves in continuous cohomology."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "finiteShaAV"
+   ],
+   "text": "Finiteness of the Tate–Shafarevich group of an abelian variety over a number field."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "WeakBSD"
+   ],
+   "text": "Weak BSD asserts that the L-series admits a meromorphic continuation\nwhose order at one equals the Mordell–Weil rank."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "AbVar"
+   ],
+   "text": "Abelian variety over a field."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Picard"
+   ],
+   "text": "Picard group: specify the quotient by isomorphism, group law and pullback."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Kummer"
+   ],
+   "text": "Adic H² with Tate twist 1, and divisor cycle class (first Chern\nclass) defined using Kummer short exact sequences."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Projective"
+   ],
+   "text": "Closed immersion in projective space (used with field base)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "cycleQ"
+   ],
+   "text": "Rational cycle class map to geometric cohomology."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "galMap"
+   ],
+   "text": "id × Spec σ"
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "geometric"
+   ],
+   "text": "Geometric Frobenius: inverse q-power."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "cycleZ"
+   ],
+   "text": "Integral cycle class map to geometric cohomology."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "HasMeromorphicContinuation"
+   ],
+   "text": "The $L$-series of `E` has the meromorphic continuation `L` if `L` is meromorphic on\n$\\mathbb{C}$ and agrees with `E.LSeries` on $\\operatorname{Re} s > 3/2$, where the series\nconverges absolutely."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "atlas_coeff"
+   ],
+   "text": "The matching local polynomials determine all coefficients of Mathlib's L-series."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Qbar"
+   ],
+   "text": "One choice of algebraic closure (with a type wrapper for instance convenience)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "cocycles"
+   ],
+   "text": "Continuous (`IsLocallyConstant`) crossed homomorphisms."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "H1"
+   ],
+   "text": "H¹ = crossed homomorphisms / principal crossed homomorphisms."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "res"
+   ],
+   "text": "Localization: pull back crossed homomorphisms and apply the map on points."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "localization"
+   ],
+   "text": "Localization at all places of ℚ."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Sha"
+   ],
+   "text": "The Tate–Shafarevich group as a subgroup of H¹."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "AV"
+   ],
+   "text": "Abelian varieties: proper geometrically integral group varieties."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Dual"
+   ],
+   "text": "D is the dual abelian variety, with Poincaré bundle L:\nit represents the families above (addition corresponds to tensoring)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "NT"
+   ],
+   "text": "Canonical height pairing for the Poincaré bundle, via Weil heights\n(model definition, natural logs). We use the sign for the bundle itself,\nnot its inverse; sign is immaterial for the absolute regulator."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Regulator"
+   ],
+   "text": "Absolute determinant (also for rank zero: empty determinant)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Model"
+   ],
+   "text": "Proper model equipped with an extension of the line bundle. We allow\nnon-flat models."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "atShift"
+   ],
+   "text": "Evaluate at q^{1-s}."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "L"
+   ],
+   "text": "L-function represented as a quotient. We only care about meromorphic\ngerms (values at zeros of the denominator are immaterial)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "ShaFF"
+   ],
+   "text": "Kernel of global to local."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "formula"
+   ],
+   "text": "The predicted leading coefficient."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Extension"
+   ],
+   "text": "An extension representing the line in H¹(G_m).\nLifts of 1 differ by the transition functions."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "LieBundle"
+   ],
+   "text": "Lie algebra sheaf, as abelian sheaf.\nSpecify its sections over affine opens as dual-number points reducing to zero."
+  }
+ ],
+ "stats": {
+  "closure": 94,
+  "cited": 0
+ },
+ "home": "https://github.com/openai/math",
+ "notice": "These pages explain what OpenAI's December 2026 release actually proves about the Birch and Swinnerton-Dyer conjecture, and the gap between that and the headline is the first thing to take in. Over $\\mathbb{Q}$, what is formalised is the \\emph{rank} statement, called weak BSD here: the $L$-series of an elliptic curve has a meromorphic continuation whose order of vanishing at $s=1$ equals the rank of the group of rational points. The full conjecture also predicts the \\emph{leading coefficient} of that $L$-series, in terms of the regulator, the Tate--Shafarevich group and local data, and over $\\mathbb{Q}$ that part is not proved here; the release's own guide says the rank equality leaves the leading coefficient undetermined in general. The full formula is proved only in the fifth chapter, over global function fields, where the setting is geometric and quite different. Alongside these, the release proves that the Tate--Shafarevich group is finite for elliptic curves over $\\mathbb{Q}$ and for abelian varieties over number fields, and the Tate conjecture for divisors on surfaces over finite fields. Two further points of scope come from Andrew Sutherland's independent examination: the Riemann hypothesis for elliptic curves is used inside the BSD argument but is not among the stated challenges, and rests on modularity, which is cited rather than formalised; and the paper's extension to symmetric powers is not formalised at all. The classical Riemann hypothesis is not at stake anywhere in this release. On what the formalisation rests: the solutions use only Lean's three standard axioms ($\\mathtt{propext}$, $\\mathtt{Classical.choice}$, $\\mathtt{Quot.sound}$), and contain no $\\mathtt{sorry}$. Sutherland rechecked every challenge on separate machines with their networks cut, building Mathlib from source without a cache, through four independent kernels; all his checks passed. He is careful that a kernel does not say what a theorem \\emph{states}, so the value of that check still rests on reading the statement, which is what these pages are for. Finally, the reach of this blueprint. It covers the six statements and the definitions they are built from, not the proofs underneath them: those run to some 28{,}700 declarations of machine-generated code whose names are arbitrary labels and which carries almost no documentation, so no faithful plain-language account of it can be given from the sources. The statements below were written by a language model from the Lean and checked against it by separate model calls; nobody has independently reviewed this blueprint."
+}

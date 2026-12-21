@@ -1,0 +1,9 @@
+{
+ "title": "The Lie algebra sheaf",
+ "statement": "For a commutative group object $G$ over $X$, a $\\mathrm{LieBundle}$ is an abelian sheaf on $X$ together with, for each affine open, an injective additive map from its sections to the dual-number points of $G$, whose image is exactly those points reducing to the identity, compatibly with restriction. It is the tangent space along the zero section, described by what its sections are rather than constructed.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

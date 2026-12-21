@@ -1,0 +1,9 @@
+{
+ "title": "Looking at every place at once",
+ "statement": "For a curve $E$ over $\\mathbb{Q}$, $\\mathrm{localization}$ is the additive map from $\\mathrm{H1}\\,E\\,\\mathbb{Q}\\,\\mathrm{Qbar}$ (\\ref{H1}, \\ref{Qbar}) to the product of the local group over $\\mathbb{R}$ with the local groups over $\\mathbb{Q}_p$ for all primes $p$, given by \\ref{res} at a chosen embedding into each. A class is thus mapped to the whole family of its local restrictions at once.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

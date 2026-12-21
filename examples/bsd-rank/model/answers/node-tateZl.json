@@ -1,0 +1,9 @@
+{
+ "title": "The same with integral coefficients",
+ "statement": "The statement of \\ref{tateQl} with \\ref{cycleZ} in place of \\ref{cycleQ} and $\\mathbb{Z}_\\ell$ in place of $\\mathbb{Q}_\\ell$ throughout. The integral form is genuinely stronger: over $\\mathbb{Q}_\\ell$ a class need only be hit after clearing denominators, whereas here every invariant integral class must itself be the class of a divisor.",
+ "proof": "Apply the development's integral result to the given data, after turning the projectivity hypothesis into the form it expects.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

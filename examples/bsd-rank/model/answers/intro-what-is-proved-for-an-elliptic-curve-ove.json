@@ -1,0 +1,4 @@
+{
+ "title": "What was proved, and what was not",
+ "intro": "The headline result: for every elliptic curve with rational coefficients, the L-function extends to the whole plane and vanishes at s = 1 to exactly the order given by the curve's rank. This is the rank half of the Birch and Swinnerton-Dyer conjecture. The other half, predicting the precise size of the leading term, is not settled here — a distinction worth holding on to through the rest of these pages."
+}

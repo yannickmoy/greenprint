@@ -1,0 +1,9 @@
+{
+ "title": "Restriction to a larger field",
+ "statement": "Given an embedding $i$, $\\mathrm{res}$ is the additive map from $\\mathrm{H1}\\,E\\,\\mathbb{Q}\\,\\mathrm{Qbar}$ to $\\mathrm{H1}\\,E\\,K\\,\\Omega$ (\\ref{H1}, \\ref{Qbar}) induced by restricting a crossed homomorphism along the map of Galois groups and pushing its values forward. It is well defined on classes because a coboundary restricts to a coboundary.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

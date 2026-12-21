@@ -1,0 +1,9 @@
+{
+ "title": "The continuation agrees with the series",
+ "statement": "Let $E$ be an elliptic curve over $\\mathbb{Q}$ and let $L$ be an $L$-function of $E$ in the sense of the rank development. Then $L(s) = E.\\mathrm{LSeries}(s)$ whenever $\\operatorname{Re} s > 3/2$. This is the second half of \\ref{HasMeromorphicContinuation}, and it is what connects the object the proof constructs analytically to the Dirichlet series attached to the curve.",
+ "proof": "Obtain an atlas $A$ for $E$ from the modularity input, which supplies local polynomials matching those of $E$ at every prime. Both sides are then products of the same local factors: rewrite the local factor through \\ref{atlas_coeff} and conclude by uniqueness of the value of a convergent product. The appeal to modularity is worth noting, since it is cited by the development rather than proved inside this blueprint's reach.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

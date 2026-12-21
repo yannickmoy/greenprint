@@ -1,0 +1,9 @@
+{
+ "title": "The sheaf of units",
+ "statement": "For a scheme $X$, a $\\mathrm{Gm}$ is an étale sheaf on $X$ together with, for every étale open $U$, an isomorphism of additive groups between its sections over $U$ and the units of $\\Gamma(U,\\top)$ written additively, compatible with restriction along any map $U \\to V$. In other words it presents the multiplicative group sheaf by saying what its sections are: the invertible functions. It is the coefficient sheaf out of which line bundles and the Kummer sequence are built.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

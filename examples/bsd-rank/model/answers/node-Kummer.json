@@ -1,0 +1,9 @@
+{
+ "title": "Cohomology with a cycle class",
+ "statement": "For a Picard theory $P$ and a prime $\\ell$, a $\\mathrm{Kummer}$ is an adic $H^2$ with Tate twist one, together with the data of a unit sheaf for every scheme and inclusions of the $\\ell^n$-torsion sheaves into it that are monomorphisms killed by $\\ell^n$. From these short exact sequences the divisor cycle class, the first Chern class, is defined. It is the bridge from line bundles to cohomology classes.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

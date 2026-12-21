@@ -1,0 +1,9 @@
+{
+ "title": "Finiteness over any number field",
+ "statement": "For every number field $k$ and every abelian variety $A$ over $k$ (\\ref{AbVar}), the Tate--Shafarevich group of $A$ is finite. This is strictly more general than \\ref{finiteShaQ} in two directions at once: the base field is any number field rather than $\\mathbb{Q}$, and the object is an abelian variety of any dimension rather than an elliptic curve.",
+ "proof": "As in \\ref{finiteShaQ}: the development's main result gives finiteness in its own description of the group, and the comparison map into it is injective because two classes with the same image differ by a coboundary.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

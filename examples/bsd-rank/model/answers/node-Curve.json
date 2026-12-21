@@ -1,0 +1,9 @@
+{
+ "title": "The base curve",
+ "statement": "A $\\mathrm{Curve}$ is a finite field $k$ together with a scheme $X$ and a morphism $\\pi : X \\to \\operatorname{Spec} k$ that is smooth, projective (\\ref{Projective}) and geometrically connected, with $\\dim X = 1$. Its function field plays the role that $\\mathbb{Q}$ plays over a number field, and the finiteness of $k$ is what makes the setting of this chapter different in kind from the earlier ones.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

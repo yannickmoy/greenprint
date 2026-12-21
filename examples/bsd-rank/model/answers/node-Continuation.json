@@ -1,0 +1,9 @@
+{
+ "title": "Agreement with the Euler product",
+ "statement": "Given local polynomials $P$ and a pair $(\\mathrm{num},\\mathrm{den})$, $\\mathrm{Continuation}$ asserts that $\\mathrm{den} \\ne 0$ and that there is a real $c$ such that for every $s$ with $\\operatorname{Re} s > c$: each local factor is nonzero at $s$, the denominator is nonzero, $L(s)$ is nonzero, and the product of the inverted local factors converges to $L(s)$ (\\ref{L}, \\ref{atShift}). It is the function-field counterpart of \\ref{HasMeromorphicContinuation}: the rational function agrees with the Euler product in the half-plane where the product converges.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The trivial crossed homomorphisms",
+ "statement": "$\\mathrm{coboundary}$ is the additive map sending a point $P$ of $E$ over $\\Omega$ to the crossed homomorphism $\\sigma \\mapsto \\sigma\\cdot P - P$. Each such function is locally constant and satisfies the twisted rule, so it lands in \\ref{cocycles}, and the assignment respects zero and sums. These are the crossed homomorphisms that arise for no reason beyond the action itself.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -131,7 +131,11 @@ class Project:
         self.decls: dict[str, Decl] = {}
         files = []
         for f in (folders or ["."]):
-            files += sorted((self.root / f).rglob("*.lean"))
+            q = self.root / f
+            # An entry may name a single .lean file, not only a directory: in a large repository
+            # the statements worth a blueprint are often a handful of files. Earlier entries win,
+            # so a file listed before a directory fixes which copy of a name is used.
+            files += [q] if q.suffix == ".lean" and q.is_file() else sorted(q.rglob("*.lean"))
         for p in files:
             if ".lake" in p.parts:
                 continue

@@ -1,0 +1,9 @@
+{
+ "title": "Finiteness over $\\mathbb{Q}$",
+ "statement": "For every elliptic curve $E$ over $\\mathbb{Q}$, the Tate--Shafarevich group $E.\\mathrm{tateShafarevich}$ is finite. Finiteness of this group is a long-standing conjecture in its own right, and it is what makes the full Birch and Swinnerton-Dyer formula even possible to state, since the order of the group appears in the predicted leading coefficient.",
+ "proof": "The development's main result gives finiteness for the group of \\ref{Sha}. Transfer it along \\ref{toSha}, which it suffices to show injective: two elements with the same image differ by a coboundary, and a crossed homomorphism that is a coboundary in one description is one in the other.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

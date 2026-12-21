@@ -1,0 +1,25 @@
+\chapter{The same for abelian varieties over number fields}
+\label{chapter:shaav}
+
+The same finiteness, in much greater generality. \ref{AbVar} is an abelian variety over an arbitrary field: a proper, geometrically integral group scheme, of which an elliptic curve is the one-dimensional case. \ref{finiteShaAV} states that over any number field, the Tate--Shafarevich group of any such variety is finite. This generalises the previous chapter in two directions at once, the base field and the dimension, and the proof follows the same shape: the development's own result, transported along an injection.
+
+\begin{theorem}[Finiteness over any number field]
+\label{finiteShaAV}
+\lean{SAV.AbVar.finite_tateShafarevich}
+\leanok
+\uses{AbVar}
+For every number field $k$ and every abelian variety $A$ over $k$ (\ref{AbVar}), the Tate--Shafarevich group of $A$ is finite. This is strictly more general than \ref{finiteShaQ} in two directions at once: the base field is any number field rather than $\mathbb{Q}$, and the object is an abelian variety of any dimension rather than an elliptic curve.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+As in \ref{finiteShaQ}: the development's main result gives finiteness in its own description of the group, and the comparison map into it is injective because two classes with the same image differ by a coboundary.
+\end{proof}
+
+\begin{definition}[An abelian variety]
+\label{AbVar}
+\lean{SAV.AbVar}
+\leanok
+For a field $k$, an $\mathrm{AbVar}\,k$ is a scheme over $\operatorname{Spec} k$ that is proper, geometrically integral and carries a group structure. The three conditions are instance fields of the record, so an abelian variety here is the scheme together with the proofs that it has these properties. An elliptic curve is the one-dimensional case.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

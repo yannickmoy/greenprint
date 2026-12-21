@@ -1,0 +1,9 @@
+{
+ "title": "The Galois action on the base change",
+ "statement": "For a morphism $f$ and a Galois element $\\sigma$, $\\mathrm{galMap}$ is the morphism obtained by acting only on the base, as the identity on $X$ times $\\operatorname{Spec} \\sigma$. It is how the Galois group acts on everything defined over the algebraic closure.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

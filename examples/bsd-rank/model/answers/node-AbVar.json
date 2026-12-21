@@ -1,0 +1,9 @@
+{
+ "title": "An abelian variety",
+ "statement": "For a field $k$, an $\\mathrm{AbVar}\\,k$ is a scheme over $\\operatorname{Spec} k$ that is proper, geometrically integral and carries a group structure. The three conditions are instance fields of the record, so an abelian variety here is the scheme together with the proofs that it has these properties. An elliptic curve is the one-dimensional case.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

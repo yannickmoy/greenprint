@@ -24,6 +24,10 @@ This one is greenprint used to pin down scope, and it needs both halves to do it
 
 Not mathematics, so it sets its own `[explain] purpose`. Its job is the gap between an announcement and an artifact: the repository defines what a correct client is, and the proof that OpenSSL's WebAssembly meets that definition is not in it. The one program carrying the correctness stamp is the model compared with itself, its obligation discharged by the identity function. What the model does give a reader is 260 marked departures from the RFCs — the places where reading the standard predicts the wrong behaviour.
 
+**[bsd-rank](https://yannickmoy.github.io/greenprint/examples/bsd-rank/)** — OpenAI's December 2026 Birch and Swinnerton-Dyer formalisation ([openai/math](https://github.com/openai/math)), independently rechecked by [Andrew Sutherland](https://math.mit.edu/~drew/openai-bsd/). 44 results in 5 chapters.
+
+The page exists for one distinction: over $\mathbb{Q}$ only the *rank* half is proved, while the full formula, leading coefficient included, is proved over function fields instead. It is also the example where following the dependency graph fails — the 28,700 declarations under the main theorem are machine-generated, almost undocumented and named `Join.C04.Company`, so the blueprint is rooted at the statements instead, out of eleven named files rather than a directory.
+
 ## From a blueprint in a format greenprint can't read
 
 **[prime-gaps](https://yannickmoy.github.io/greenprint/examples/prime-gaps/)** — Axiom Math's blueprint of their proof that prime gaps of at most 246 occur infinitely often, conditional on Bombieri–Vinogradov. Their page is their own design, with every formula already typeset by KaTeX and no TeX left in it, so `greenprint/katex2tex.py` reconstructs the LaTeX from the HTML.

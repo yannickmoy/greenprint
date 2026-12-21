@@ -1,0 +1,14 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="Independent machines and four kernels rechecked every result.">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<rect x="14" y="40" width="88" height="46" fill="soft" stroke="mute"/>
+<text x="26" y="62" font-size="11" fill="ink">the claimed</text>
+<text x="36" y="78" font-size="11" fill="ink">proofs</text>
+<line x1="106" y1="63" x2="132" y2="63" stroke="acc" marker-end="url(#a)"/>
+<rect x="134" y="26" width="172" height="74" fill="soft" stroke="teal"/>
+<text x="144" y="46" font-size="11" fill="ink">networks cut off</text>
+<text x="144" y="64" font-size="10" fill="ink">Mathlib built from source</text>
+<text x="144" y="82" font-size="11" fill="ink">four separate kernels</text>
+<text x="14" y="124" font-size="12" fill="teal">every check passed</text>
+<text x="14" y="150" font-size="11" fill="mute">a kernel says a proof is valid,</text>
+<text x="14" y="166" font-size="11" fill="mute">not what the theorem says</text>
+</svg>

@@ -1,0 +1,28 @@
+{
+ "t": "Extending the L-function",
+ "lay": "The {{lfunction|L-function}} of a curve is first written as an infinite sum, which only makes sense when s is large enough. This says what it means for another function to be a sensible extension of it to the whole plane: it must be {{meromorphic|well behaved}} everywhere, and agree with the sum wherever the sum converges. Nothing here says such an extension exists.",
+ "idea": null,
+ "terms": {
+  "elliptic_curve": "elliptic curve",
+  "rank": "rank",
+  "lfunction": "L-function",
+  "meromorphic": "meromorphic",
+  "sha": "Tate–Shafarevich group",
+  "galois": "Galois group",
+  "cohomology": "cohomology",
+  "abelian_variety": "abelian variety",
+  "function_field": "function field",
+  "finite_field": "finite field",
+  "divisor": "divisor",
+  "frobenius": "Frobenius",
+  "padic": "p-adic numbers",
+  "regulator": "regulator",
+  "torsion": "torsion",
+  "line_bundle": "line bundle",
+  "scheme": "scheme",
+  "dual": "dual variety",
+  "height": "height",
+  "euler_product": "Euler product",
+  "modularity": "modularity"
+ }
+}

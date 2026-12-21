@@ -1,0 +1,9 @@
+{
+ "title": "The two definitions agree",
+ "statement": "$\\mathrm{toSha}$ sends an element of the challenge's $\\mathrm{tateShafarevich}$, defined through continuous Galois cohomology, to an element of \\ref{Sha}, defined through locally constant crossed homomorphisms. It is well defined because a class vanishing at every infinite and every finite place restricts to zero in each of the two components of the localisation.",
+ "proof": "Represent the class by a crossed homomorphism and check the two components of the kernel condition separately: at the single infinite place through the real completion, and at each finite place through the identification of the adic completion with $\\mathbb{Q}_p$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

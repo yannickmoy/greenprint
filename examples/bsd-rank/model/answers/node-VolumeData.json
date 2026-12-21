@@ -1,0 +1,9 @@
+{
+ "title": "The local volume data",
+ "statement": "For a Néron model $M$ of $A$, $\\mathrm{VolumeData}$ records the Lie algebra sheaf (\\ref{LieBundle}), the cohomology dimensions $\\dim i$ given through $\\#H^i = q^{\\dim i}$, the vanishing of those dimensions above degree one, the fact that every component count $c_v$ is nonzero, and that only finitely many places have $c_v \\ne 1$. These are precisely the ingredients the predicted leading coefficient needs.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

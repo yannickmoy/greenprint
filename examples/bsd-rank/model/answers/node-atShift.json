@@ -1,0 +1,9 @@
+{
+ "title": "Evaluating at $q^{1-s}$",
+ "statement": "For a natural number $q$, a rational polynomial $P$ and $s \\in \\mathbb{C}$, $\\mathrm{atShift}$ is $P(q^{1-s})$, computed as the evaluation of $P$ over $\\mathbb{C}$ at $\\exp((1-s)\\log q)$. It is the substitution that turns a polynomial in a formal variable into a function of a complex variable.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

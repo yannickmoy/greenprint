@@ -1,0 +1,28 @@
+{
+ "t": "The same, far more generally",
+ "lay": "The finiteness holds not just for {{elliptic_curve|elliptic curves}} over the rationals but for every {{abelian_variety|abelian variety}} of any dimension, over any number field.",
+ "idea": null,
+ "terms": {
+  "elliptic_curve": "elliptic curve",
+  "rank": "rank",
+  "lfunction": "L-function",
+  "meromorphic": "meromorphic",
+  "sha": "Tate–Shafarevich group",
+  "galois": "Galois group",
+  "cohomology": "cohomology",
+  "abelian_variety": "abelian variety",
+  "function_field": "function field",
+  "finite_field": "finite field",
+  "divisor": "divisor",
+  "frobenius": "Frobenius",
+  "padic": "p-adic numbers",
+  "regulator": "regulator",
+  "torsion": "torsion",
+  "line_bundle": "line bundle",
+  "scheme": "scheme",
+  "dual": "dual variety",
+  "height": "height",
+  "euler_product": "Euler product",
+  "modularity": "modularity"
+ }
+}

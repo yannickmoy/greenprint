@@ -1,0 +1,3 @@
+{
+ "intro": "The same finiteness, in much greater generality. \\ref{AbVar} is an abelian variety over an arbitrary field: a proper, geometrically integral group scheme, of which an elliptic curve is the one-dimensional case. \\ref{finiteShaAV} states that over any number field, the Tate--Shafarevich group of any such variety is finite. This generalises the previous chapter in two directions at once, the base field and the dimension, and the proof follows the same shape: the development's own result, transported along an injection."
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The rank conjecture over $\\mathbb{Q}$",
+ "statement": "For every elliptic curve $E$ over $\\mathbb{Q}$, $\\mathrm{WeakBSD}\\,E$ holds (\\ref{WeakBSD}): its $L$-series has a meromorphic continuation, and the order of vanishing of that continuation at $s=1$ equals the rank of $E(\\mathbb{Q})$. This is the theorem the release puts forward as its answer to the rank half of a Clay Millennium Prize problem. The leading coefficient at $s=1$ is not determined by this statement.",
+ "proof": "The analytic work is imported from the development's main result, which supplies a function $L$, its status as an $L$-function of $E$, and a natural number $a$ that is both the order of vanishing of $L$ at $1$ and the rank. It remains to package this: meromorphy follows from analyticity, agreement with the Dirichlet series is \\ref{lSeries_eq}, and the two readings of $a$ are matched by rewriting the order through analyticity at $1$ and converting the rank from a cardinal to a natural number.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

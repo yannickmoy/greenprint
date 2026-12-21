@@ -1,0 +1,9 @@
+{
+ "title": "The $L$-function as a quotient",
+ "statement": "For a base curve $B$ and rational polynomials $\\mathrm{num}$ and $\\mathrm{den}$, $L(s)$ is $\\mathrm{atShift}(B.q, \\mathrm{num}, s) / \\mathrm{atShift}(B.q, \\mathrm{den}, s)$ (\\ref{atShift}). Writing the $L$-function as a ratio of two polynomials in $q^{-s}$ is possible here and not over $\\mathbb{Q}$: it is why the function-field case is tractable. Only the meromorphic germ matters, so values at zeros of the denominator are immaterial.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

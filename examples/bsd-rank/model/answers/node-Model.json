@@ -1,0 +1,9 @@
+{
+ "title": "A proper model over the base curve",
+ "statement": "For an object $Y$ over the generic point and a class $L$ on it, a $\\mathrm{Model}$ is a proper object over the base curve $X$ whose generic fibre is $Y$, together with a class on it restricting to $L$. Non-flat models are allowed. Spreading the generic situation out over the whole curve is what lets heights be measured.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

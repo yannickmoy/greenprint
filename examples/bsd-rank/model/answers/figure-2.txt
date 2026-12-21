@@ -1,0 +1,15 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="Counting solutions modulo each prime builds the L-function, whose vanishing should equal the rank.">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="12" y="24" font-size="11" fill="ink">count solutions mod each prime</text>
+<rect x="12" y="34" width="40" height="30" fill="soft" stroke="mute"/><text x="26" y="54" font-size="11" fill="ink">2</text>
+<rect x="58" y="34" width="40" height="30" fill="soft" stroke="mute"/><text x="72" y="54" font-size="11" fill="ink">3</text>
+<rect x="104" y="34" width="40" height="30" fill="soft" stroke="mute"/><text x="118" y="54" font-size="11" fill="ink">5</text>
+<text x="150" y="54" font-size="12" fill="mute">...</text>
+<line x1="90" y1="70" x2="90" y2="94" stroke="acc" marker-end="url(#a)"/>
+<rect x="12" y="100" width="150" height="34" fill="soft" stroke="teal"/>
+<text x="26" y="122" font-size="12" fill="ink">the L-function</text>
+<line x1="168" y1="117" x2="200" y2="117" stroke="acc" marker-end="url(#a)"/>
+<rect x="206" y="100" width="100" height="34" fill="soft" stroke="acc"/>
+<text x="224" y="122" font-size="12" fill="ink">the rank</text>
+<text x="12" y="166" font-size="11" fill="acc">the conjecture: these two agree</text>
+</svg>

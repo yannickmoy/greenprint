@@ -1,0 +1,60 @@
+\chapter{What is proved for an elliptic curve over $\mathbb{Q}$}
+\label{chapter:claim}
+
+This chapter is the headline, and the whole point of reading it carefully is to see where it stops. \ref{HasMeromorphicContinuation} says what it would mean for a function to continue the $L$-series of an elliptic curve past the half-plane where its defining series converges. \ref{WeakBSD} assembles that with the rank: it asserts that such a continuation exists \emph{and} that its order of vanishing at $s=1$ is exactly the rank of the group of rational points. \ref{weakBSD} is the theorem that this holds for every elliptic curve over $\mathbb{Q}$.\par What is absent is the other half of the Birch and Swinnerton-Dyer conjecture. The full conjecture also predicts the leading coefficient of the $L$-function at $s=1$, built from the regulator, the order of the Tate--Shafarevich group, the torsion and local factors; none of that appears in \ref{WeakBSD}, and the release's own guide says the rank equality leaves the leading coefficient undetermined. The fourth chapter proves the complete formula, but over a function field rather than over $\mathbb{Q}$. \ref{lSeries_eq} and \ref{atlas_coeff} are the two supporting results visible from here, and the first is worth noting for a second reason: its proof draws on modularity, which the development cites rather than proves, and which is not among the statements put forward as challenges.
+
+\begin{theorem}[The rank conjecture over $\mathbb\{Q\}$]
+\label{weakBSD}
+\lean{WeierstrassCurve.Affine.Rat.weakBSD}
+\leanok
+\uses{WeakBSD}
+For every elliptic curve $E$ over $\mathbb{Q}$, $\mathrm{WeakBSD}\,E$ holds (\ref{WeakBSD}): its $L$-series has a meromorphic continuation, and the order of vanishing of that continuation at $s=1$ equals the rank of $E(\mathbb{Q})$. This is the theorem the release puts forward as its answer to the rank half of a Clay Millennium Prize problem. The leading coefficient at $s=1$ is not determined by this statement.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{lSeries_eq}
+The analytic work is imported from the development's main result, which supplies a function $L$, its status as an $L$-function of $E$, and a natural number $a$ that is both the order of vanishing of $L$ at $1$ and the rank. It remains to package this: meromorphy follows from analyticity, agreement with the Dirichlet series is \ref{lSeries_eq}, and the two readings of $a$ are matched by rewriting the order through analyticity at $1$ and converting the rank from a cardinal to a natural number.
+\end{proof}
+
+\begin{definition}[The rank statement]
+\label{WeakBSD}
+\lean{WeierstrassCurve.Affine.NumberField.WeakBSD}
+\leanok
+\uses{HasMeromorphicContinuation}
+For an affine curve $E$ over a number field, $\mathrm{WeakBSD}\,E$ asserts that there exists $L : \mathbb{C}\to\mathbb{C}$ with $\mathrm{HasMeromorphicContinuation}\,E\,L$ (\ref{HasMeromorphicContinuation}) and $\mathrm{meromorphicOrderAt}\,L\,1 = \operatorname{finrank}_{\mathbb{Z}} E.\mathrm{Point}$. Two separate things are therefore claimed at once: that the $L$-series continues at all, and that the order to which the continuation vanishes at $s=1$ is exactly the rank of the finitely generated group of rational points. What is \emph{not} claimed is anything about the leading coefficient of $L$ at $s=1$, which is the other half of the Birch and Swinnerton-Dyer conjecture.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Continuing the $L$-series]
+\label{HasMeromorphicContinuation}
+\lean{HasseWeil.HasMeromorphicContinuation}
+\leanok
+For a Weierstrass curve $E$ over a number field $K$ and a function $L : \mathbb{C} \to \mathbb{C}$, $\mathrm{HasMeromorphicContinuation}\,E\,L$ is the conjunction of two conditions: $L$ is meromorphic on the whole plane, and $L(s) = E.\mathrm{LSeries}(s)$ for every $s$ with $\operatorname{Re} s > 3/2$. The bound $3/2$ is where the defining Dirichlet series converges absolutely, so the second condition says that $L$ agrees with that series wherever the series means anything. Nothing here asserts that such an $L$ exists; the definition only says what it would be.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[The continuation agrees with the series]
+\label{lSeries_eq}
+\lean{OAI.NumberTheory.BSD.lSeries_eq}
+\leanok
+Let $E$ be an elliptic curve over $\mathbb{Q}$ and let $L$ be an $L$-function of $E$ in the sense of the rank development. Then $L(s) = E.\mathrm{LSeries}(s)$ whenever $\operatorname{Re} s > 3/2$. This is the second half of \ref{HasMeromorphicContinuation}, and it is what connects the object the proof constructs analytically to the Dirichlet series attached to the curve.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{atlas_coeff}
+Obtain an atlas $A$ for $E$ from the modularity input, which supplies local polynomials matching those of $E$ at every prime. Both sides are then products of the same local factors: rewrite the local factor through \ref{atlas_coeff} and conclude by uniqueness of the value of a convergent product. The appeal to modularity is worth noting, since it is cited by the development rather than proved inside this blueprint's reach.
+\end{proof}
+
+\begin{lemma}[Local data determines the coefficients]
+\label{atlas_coeff}
+\lean{OAI.NumberTheory.BSD.atlas_coeff}
+\leanok
+Let $E$ be an elliptic curve over $\mathbb{Q}$ and $A$ an atlas whose polynomials match those of $E$, that is, $(E_{\mathbb{Q}_q}).\mathrm{localPolynomial}\,\mathbb{Z}_q = A.\mathrm{poly}\,q$ for every prime $q$. Then $E.\mathrm{LFunction}\,n = A.\mathrm{coeff}\,n$ for every natural $n$. In words: once the local polynomial at each prime is known, every coefficient of the Dirichlet series is determined, because both sides are the Euler product of the same local data.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Read the trace and determinant of $E$ at each prime off the first and second coefficients of the matching polynomials, which gives $\mathrm{EC.pair}\,E\,q = (A.\mathrm{trace}\,q, A.\mathrm{det}\,q)$. Then identify $A.\mathrm{coeff}$ with the Euler product of those two families by the recursion the atlas carries, and rewrite the $L$-function through the same identification.
+\end{proof}

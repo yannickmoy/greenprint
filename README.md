@@ -23,6 +23,7 @@ A language model drafts the plain-language layers, working **bottom-up through t
 | [Riemann Hypothesis](https://yannickmoy.github.io/greenprint/examples/riemann-hypothesis/) | 107 results, from Lean code that had no blueprint at all |
 | [ec-dlog-sqrt12](https://yannickmoy.github.io/greenprint/examples/ec-dlog-sqrt12/) | two releases on one claimed cryptographic bound, the elliptic nets under it, and the gap between them |
 | [lean-openssl](https://yannickmoy.github.io/greenprint/examples/lean-openssl/) | Axiom Math's TLS 1.3 model, and the gap between the announcement and the released artifact |
+| [bsd-rank](https://yannickmoy.github.io/greenprint/examples/bsd-rank/) | OpenAI's Birch and Swinnerton-Dyer proof: the rank half over $\mathbb{Q}$, the whole formula only over function fields |
 
 [All the example pages](https://yannickmoy.github.io/greenprint/), built from [`examples/`](examples/) — described in [The example pages](docs/examples.md).
 

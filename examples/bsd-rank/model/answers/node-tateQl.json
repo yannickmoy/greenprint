@@ -1,0 +1,9 @@
+{
+ "title": "The Tate conjecture for divisors",
+ "statement": "There is a Picard theory $P$ (\\ref{Picard}) such that for every prime $\\ell$ there is a Kummer theory $T$ (\\ref{Kummer}) with the following property. For every finite field $k$, every smooth projective scheme $X$ over $k$ (\\ref{Projective}) of dimension at most two, every algebraic closure $\\Omega$ of $k$ and every $\\ell$ invertible in $k$,\\[ \\operatorname{range}(\\mathrm{cycleQ}) = \\{\\,x : T.\\mathrm{pullQ}(\\mathrm{galMap}(\\mathrm{geometric}))\\,x = x\\,\\} \\](\\ref{cycleQ}, \\ref{galMap}, \\ref{geometric}). In words: a class in degree-two cohomology with $\\mathbb{Q}_\\ell$ coefficients and Tate twist one is fixed by geometric Frobenius exactly when it comes from a divisor. One inclusion is routine, since cycle classes are Frobenius-invariant; the content is that there are no other invariant classes.",
+ "proof": "It is \\ref{tateCore}, the result proved in the development, quoted here unchanged: the comparator file states the theorem in its own vocabulary and supplies that term as the proof.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

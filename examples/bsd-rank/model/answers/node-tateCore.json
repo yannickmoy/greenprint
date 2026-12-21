@@ -1,0 +1,9 @@
+{
+ "title": "The result the comparator cites",
+ "statement": "The property $\\mathrm{Surface}$ holds: this is the statement of \\ref{tateQl}, packaged under one name in the development's own vocabulary. Keeping it apart from the comparator lets the challenge be stated in the challenge's language while the mathematics lives with the rest of the geometry.",
+ "proof": "It is obtained by feeding the development's main function-field result, through its \\emph{theorem B} component, to the translation that turns that result into the surface statement. No further argument is made here: the file is one line, and everything behind it lies in the generated layer this blueprint does not reach.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

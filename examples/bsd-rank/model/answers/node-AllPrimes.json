@@ -1,0 +1,9 @@
+{
+ "title": "A cohomology theory at every prime",
+ "statement": "$\\mathrm{AllPrimes}$ is the type of assignments giving, for each prime $\\ell$, an adic $H^1$ at that prime. A single such assignment is fixed once and for all in the main theorem, before any curve or abelian variety is chosen.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

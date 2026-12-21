@@ -1,0 +1,9 @@
+{
+ "title": "A line bundle as an extension",
+ "statement": "For a unit sheaf $g$ (\\ref{Gm}) and a line bundle $L$, an $\\mathrm{Extension}$ is an étale sheaf $E$ sitting in a short exact sequence between $g$ and the constant sheaf $\\mathbb{Z}$, together with a lift of $1$ over each chart of $L$, such that two lifts differ exactly by the transition function of $L$ between those charts. It realises the class of $L$ in the first cohomology of the units concretely, as an extension rather than as a cocycle.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

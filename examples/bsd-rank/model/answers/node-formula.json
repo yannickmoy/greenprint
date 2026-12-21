@@ -1,0 +1,9 @@
+{
+ "title": "The predicted leading coefficient",
+ "statement": "Given restrictions, a dual $D$, a regulator $\\mathrm{reg}$, a Néron model $M$ and its volume data $V$, $\\mathrm{formula}$ is\\[ \\frac{\\#\\mathrm{Sha}(A) \\cdot \\mathrm{reg}}{\\#A_{\\mathrm{tor}} \\cdot \\#D_{\\mathrm{tor}}} \\cdot q^{\\chi} \\cdot \\prod_{v} c_v , \\]with $\\mathrm{Sha}$ as in \\ref{ShaFF}, $\\mathrm{reg}$ as in \\ref{Regulator} and $\\chi$ and the $c_v$ from \\ref{VolumeData}. This is the quantity the Birch and Swinnerton-Dyer conjecture predicts for the leading coefficient, and the one that is proved correct in \\ref{birch_swinnerton_dyer} but left open over $\\mathbb{Q}$.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "A chosen algebraic closure",
+ "statement": "$\\mathrm{Qbar}$ is the algebraic closure of $\\mathbb{Q}$, wrapped in a type of its own. The wrapper carries no mathematics; it exists so that instances can be attached to this particular copy. Every cohomology group below is taken with coefficients in the points over it.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

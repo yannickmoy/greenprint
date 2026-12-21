@@ -1,0 +1,28 @@
+{
+ "t": "The rank statement",
+ "lay": "Two claims in one. First, the {{lfunction|L-function}} really does extend to the whole plane. Second, the number of times it vanishes at the point s = 1 is exactly the {{rank|rank}} of the curve — roughly, how many independent rational solutions it has. Notably absent: anything about <em>how big</em> the function is at that point, which is the other half of the conjecture.",
+ "idea": null,
+ "terms": {
+  "elliptic_curve": "elliptic curve",
+  "rank": "rank",
+  "lfunction": "L-function",
+  "meromorphic": "meromorphic",
+  "sha": "Tate–Shafarevich group",
+  "galois": "Galois group",
+  "cohomology": "cohomology",
+  "abelian_variety": "abelian variety",
+  "function_field": "function field",
+  "finite_field": "finite field",
+  "divisor": "divisor",
+  "frobenius": "Frobenius",
+  "padic": "p-adic numbers",
+  "regulator": "regulator",
+  "torsion": "torsion",
+  "line_bundle": "line bundle",
+  "scheme": "scheme",
+  "dual": "dual variety",
+  "height": "height",
+  "euler_product": "Euler product",
+  "modularity": "modularity"
+ }
+}

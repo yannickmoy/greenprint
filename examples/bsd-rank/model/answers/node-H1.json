@@ -1,0 +1,9 @@
+{
+ "title": "First cohomology",
+ "statement": "$\\mathrm{H1}$ is the quotient of \\ref{cocycles} by the image of \\ref{coboundary}: crossed homomorphisms modulo the trivial ones. It is the group in which every class below lives.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

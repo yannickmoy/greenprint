@@ -1,0 +1,9 @@
+{
+ "title": "Crossed homomorphisms",
+ "statement": "For a curve $E$, a base field $K$ and an extension $\\Omega$, $\\mathrm{cocycles}$ is the subgroup of functions $a$ from the Galois group $\\mathrm{Gal}(\\Omega/K)$ to the points of $E$ over $\\Omega$ that are locally constant and satisfy $a(\\sigma\\tau) = a(\\sigma) + \\sigma \\cdot a(\\tau)$. The twisted rule, rather than plain additivity, is what makes these the right objects when the Galois group acts on the coefficients. That they form a subgroup is checked directly for zero, sums and negatives.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

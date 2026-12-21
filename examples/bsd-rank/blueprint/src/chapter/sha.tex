@@ -1,0 +1,87 @@
+\chapter{The Tate--Shafarevich group of a rational elliptic curve}
+\label{chapter:sha}
+
+The Tate--Shafarevich group measures a specific failure: curves that look as though they have a rational point everywhere locally, over the reals and over the $p$-adic numbers for every prime, and yet have none globally. This chapter builds the group from the ground up rather than importing it. \ref{Qbar} fixes an algebraic closure, \ref{cocycles} and \ref{coboundary} are the crossed homomorphisms and the trivial ones, and \ref{H1} is their quotient. \ref{res} and \ref{localization} restrict a class to every completion at once, and \ref{Sha} is the kernel of that: the classes that vanish everywhere locally without vanishing globally.\par \ref{finiteShaQ} is the theorem, that this group is finite for every elliptic curve over $\mathbb{Q}$. It is a conjecture of long standing in its own right, and it is also what makes the full Birch and Swinnerton-Dyer formula possible to state, since the order of this group appears in the predicted leading coefficient. \ref{toSha} is the bridge from the formulation used in the challenge, through continuous cohomology, to the one built here.
+
+\begin{theorem}[Finiteness over $\mathbb\{Q\}$]
+\label{finiteShaQ}
+\lean{WeierstrassCurve.Affine.Rat.finite_tateShafarevich}
+\leanok
+For every elliptic curve $E$ over $\mathbb{Q}$, the Tate--Shafarevich group $E.\mathrm{tateShafarevich}$ is finite. Finiteness of this group is a long-standing conjecture in its own right, and it is what makes the full Birch and Swinnerton-Dyer formula even possible to state, since the order of the group appears in the predicted leading coefficient.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{toSha}
+The development's main result gives finiteness for the group of \ref{Sha}. Transfer it along \ref{toSha}, which it suffices to show injective: two elements with the same image differ by a coboundary, and a crossed homomorphism that is a coboundary in one description is one in the other.
+\end{proof}
+
+\begin{definition}[A chosen algebraic closure]
+\label{Qbar}
+\lean{OAI.NumberTheory.ShaFiniteness.Qbar}
+\leanok
+$\mathrm{Qbar}$ is the algebraic closure of $\mathbb{Q}$, wrapped in a type of its own. The wrapper carries no mathematics; it exists so that instances can be attached to this particular copy. Every cohomology group below is taken with coefficients in the points over it.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Crossed homomorphisms]
+\label{cocycles}
+\lean{OAI.NumberTheory.ShaFiniteness.Galois.cocycles}
+\leanok
+For a curve $E$, a base field $K$ and an extension $\Omega$, $\mathrm{cocycles}$ is the subgroup of functions $a$ from the Galois group $\mathrm{Gal}(\Omega/K)$ to the points of $E$ over $\Omega$ that are locally constant and satisfy $a(\sigma\tau) = a(\sigma) + \sigma \cdot a(\tau)$. The twisted rule, rather than plain additivity, is what makes these the right objects when the Galois group acts on the coefficients. That they form a subgroup is checked directly for zero, sums and negatives.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The trivial crossed homomorphisms]
+\label{coboundary}
+\lean{OAI.NumberTheory.ShaFiniteness.Galois.coboundary}
+\leanok
+\uses{cocycles}
+$\mathrm{coboundary}$ is the additive map sending a point $P$ of $E$ over $\Omega$ to the crossed homomorphism $\sigma \mapsto \sigma\cdot P - P$. Each such function is locally constant and satisfies the twisted rule, so it lands in \ref{cocycles}, and the assignment respects zero and sums. These are the crossed homomorphisms that arise for no reason beyond the action itself.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[First cohomology]
+\label{H1}
+\lean{OAI.NumberTheory.ShaFiniteness.Galois.H1}
+\leanok
+\uses{coboundary}
+$\mathrm{H1}$ is the quotient of \ref{cocycles} by the image of \ref{coboundary}: crossed homomorphisms modulo the trivial ones. It is the group in which every class below lives.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Restriction to a larger field]
+\label{res}
+\lean{OAI.NumberTheory.ShaFiniteness.Galois.res}
+\leanok
+\uses{H1, Qbar}
+Given an embedding $i$, $\mathrm{res}$ is the additive map from $\mathrm{H1}\,E\,\mathbb{Q}\,\mathrm{Qbar}$ to $\mathrm{H1}\,E\,K\,\Omega$ (\ref{H1}, \ref{Qbar}) induced by restricting a crossed homomorphism along the map of Galois groups and pushing its values forward. It is well defined on classes because a coboundary restricts to a coboundary.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Looking at every place at once]
+\label{localization}
+\lean{OAI.NumberTheory.ShaFiniteness.Galois.localization}
+\leanok
+\uses{H1, Qbar, res}
+For a curve $E$ over $\mathbb{Q}$, $\mathrm{localization}$ is the additive map from $\mathrm{H1}\,E\,\mathbb{Q}\,\mathrm{Qbar}$ (\ref{H1}, \ref{Qbar}) to the product of the local group over $\mathbb{R}$ with the local groups over $\mathbb{Q}_p$ for all primes $p$, given by \ref{res} at a chosen embedding into each. A class is thus mapped to the whole family of its local restrictions at once.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The Tate--Shafarevich group]
+\label{Sha}
+\lean{OAI.NumberTheory.ShaFiniteness.Sha}
+\leanok
+\uses{H1, Qbar, localization}
+For a curve $E$ over $\mathbb{Q}$, $\mathrm{Sha}\,E$ is the kernel of \ref{localization}: the subgroup of classes in $\mathrm{H1}\,E\,\mathbb{Q}\,\mathrm{Qbar}$ that become trivial over $\mathbb{R}$ and over $\mathbb{Q}_p$ for every prime $p$. These are the classes that are locally trivial everywhere without being globally trivial, and the conjecture that there are only finitely many of them is the one proved in \ref{finiteShaQ}.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The two definitions agree]
+\label{toSha}
+\lean{WeierstrassCurve.Affine.Rat.toSha}
+\leanok
+\uses{Sha}
+$\mathrm{toSha}$ sends an element of the challenge's $\mathrm{tateShafarevich}$, defined through continuous Galois cohomology, to an element of \ref{Sha}, defined through locally constant crossed homomorphisms. It is well defined because a class vanishing at every infinite and every finite place restricts to zero in each of the two components of the localisation.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

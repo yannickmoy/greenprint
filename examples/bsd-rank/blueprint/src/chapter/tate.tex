@@ -1,0 +1,103 @@
+\chapter{Divisors and the Tate conjecture on a surface}
+\label{chapter:tate}
+
+The last chapter is a different conjecture, by Tate, which asks which cohomology classes come from geometry. \ref{Gm} is the sheaf of invertible functions, \ref{Extension} realises a line bundle as an extension of sheaves, and \ref{Kummer} packages degree-two cohomology together with the cycle class that sends a divisor to its cohomology class. \ref{cycleZ} and \ref{cycleQ} are that map with integral and rational coefficients, and \ref{galMap} and \ref{geometric} are how the Galois group, and the Frobenius element in particular, act.\par \ref{tateQl} is the theorem: on a smooth projective scheme of dimension at most two over a finite field, the classes fixed by geometric Frobenius are exactly those coming from divisors. One inclusion is easy, since a class coming from geometry is automatically invariant; the content is that nothing else is. \ref{tateZl} proves the same with integral coefficients, which is stronger, and \ref{tateCore} is the form the development states it in. Dimension at most two is the limit of this scope: the paper's extension to arbitrary dimension over finitely generated fields is not formalised.
+
+\begin{theorem}[The Tate conjecture for divisors]
+\label{tateQl}
+\lean{OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface}
+\leanok
+\uses{Kummer, Picard, Projective, cycleQ, galMap, geometric}
+There is a Picard theory $P$ (\ref{Picard}) such that for every prime $\ell$ there is a Kummer theory $T$ (\ref{Kummer}) with the following property. For every finite field $k$, every smooth projective scheme $X$ over $k$ (\ref{Projective}) of dimension at most two, every algebraic closure $\Omega$ of $k$ and every $\ell$ invertible in $k$,\[ \operatorname{range}(\mathrm{cycleQ}) = \{\,x : T.\mathrm{pullQ}(\mathrm{galMap}(\mathrm{geometric}))\,x = x\,\} \](\ref{cycleQ}, \ref{galMap}, \ref{geometric}). In words: a class in degree-two cohomology with $\mathbb{Q}_\ell$ coefficients and Tate twist one is fixed by geometric Frobenius exactly when it comes from a divisor. One inclusion is routine, since cycle classes are Frobenius-invariant; the content is that there are no other invariant classes.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{tateCore}
+It is \ref{tateCore}, the result proved in the development, quoted here unchanged: the comparator file states the theorem in its own vocabulary and supplies that term as the proof.
+\end{proof}
+
+\begin{theorem}[The same with integral coefficients]
+\label{tateZl}
+\lean{OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral}
+\leanok
+\uses{Kummer, Picard, Projective, cycleZ, galMap, geometric}
+The statement of \ref{tateQl} with \ref{cycleZ} in place of \ref{cycleQ} and $\mathbb{Z}_\ell$ in place of $\mathbb{Q}_\ell$ throughout. The integral form is genuinely stronger: over $\mathbb{Q}_\ell$ a class need only be hit after clearing denominators, whereas here every invariant integral class must itself be the class of a divisor.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+Apply the development's integral result to the given data, after turning the projectivity hypothesis into the form it expects.
+\end{proof}
+
+\begin{definition}[Cohomology with a cycle class]
+\label{Kummer}
+\lean{OAI.ArithmeticGeometry.FunctionField.Kummer}
+\leanok
+\uses{Extension, Gm, L, Picard}
+For a Picard theory $P$ and a prime $\ell$, a $\mathrm{Kummer}$ is an adic $H^2$ with Tate twist one, together with the data of a unit sheaf for every scheme and inclusions of the $\ell^n$-torsion sheaves into it that are monomorphisms killed by $\ell^n$. From these short exact sequences the divisor cycle class, the first Chern class, is defined. It is the bridge from line bundles to cohomology classes.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The rational cycle class map]
+\label{cycleQ}
+\lean{OAI.ArithmeticGeometry.FunctionField.cycleQ}
+\leanok
+\uses{Kummer}
+$\mathrm{cycleQ}$ is the same construction with $\mathbb{Q}_\ell$ coefficients: the $\mathbb{Q}_\ell$-linear map from $\mathbb{Q}_\ell \otimes \mathrm{Pic}\,X$ to the cohomology of the base change, built from the rationalised first Chern class. It differs from \ref{cycleZ} only in the coefficients, and the two give the two forms of the theorem below.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The Galois action on the base change]
+\label{galMap}
+\lean{OAI.ArithmeticGeometry.FunctionField.galMap}
+\leanok
+For a morphism $f$ and a Galois element $\sigma$, $\mathrm{galMap}$ is the morphism obtained by acting only on the base, as the identity on $X$ times $\operatorname{Spec} \sigma$. It is how the Galois group acts on everything defined over the algebraic closure.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Geometric Frobenius]
+\label{geometric}
+\lean{OAI.ArithmeticGeometry.FunctionField.geometric}
+\leanok
+For a finite field $k$ with algebraic closure $\Omega$, $\mathrm{geometric}$ is the inverse of the $q$-power Frobenius in $\mathrm{Gal}(\Omega/k)$. The inverse rather than the Frobenius itself is the geometric normalisation, and it is this element whose invariants the Tate conjecture is about.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The integral cycle class map]
+\label{cycleZ}
+\lean{OAI.ArithmeticGeometry.FunctionField.cycleZ}
+\leanok
+\uses{Kummer}
+$\mathrm{cycleZ}$ is the $\mathbb{Z}_\ell$-linear map from $\mathbb{Z}_\ell \otimes \mathrm{Pic}\,X$ to the cohomology of the base change to $\Omega$, obtained by extending the first Chern class of \ref{Kummer} along the base change and then pulling back. It sends a divisor class to its cohomology class, with integral coefficients.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The sheaf of units]
+\label{Gm}
+\lean{OAI.ArithmeticGeometry.FunctionField.Gm}
+\leanok
+For a scheme $X$, a $\mathrm{Gm}$ is an étale sheaf on $X$ together with, for every étale open $U$, an isomorphism of additive groups between its sections over $U$ and the units of $\Gamma(U,\top)$ written additively, compatible with restriction along any map $U \to V$. In other words it presents the multiplicative group sheaf by saying what its sections are: the invertible functions. It is the coefficient sheaf out of which line bundles and the Kummer sequence are built.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A line bundle as an extension]
+\label{Extension}
+\lean{OAI.ArithmeticGeometry.FunctionField.Extension}
+\leanok
+\uses{Gm, L}
+For a unit sheaf $g$ (\ref{Gm}) and a line bundle $L$, an $\mathrm{Extension}$ is an étale sheaf $E$ sitting in a short exact sequence between $g$ and the constant sheaf $\mathbb{Z}$, together with a lift of $1$ over each chart of $L$, such that two lifts differ exactly by the transition function of $L$ between those charts. It realises the class of $L$ in the first cohomology of the units concretely, as an extension rather than as a cocycle.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[The result the comparator cites]
+\label{tateCore}
+\lean{OAI.ArithmeticGeometry.FunctionField.tate_divisors_surface}
+\leanok
+The property $\mathrm{Surface}$ holds: this is the statement of \ref{tateQl}, packaged under one name in the development's own vocabulary. Keeping it apart from the comparator lets the challenge be stated in the challenge's language while the mathematics lives with the rest of the geometry.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+It is obtained by feeding the development's main function-field result, through its \emph{theorem B} component, to the translation that turns that result into the surface statement. No further argument is made here: the file is one line, and everything behind it lies in the generated layer this blueprint does not reach.
+\end{proof}

@@ -1,0 +1,4 @@
+{
+ "title": "When local information lies",
+ "intro": "Some curves look as though they have a rational solution when you examine them one prime at a time, and over the real numbers, yet have none at all. This chapter builds the group that counts exactly those failures, from Galois symmetries upward, and proves there are only finitely many of them. That finiteness is a conjecture of long standing in its own right."
+}

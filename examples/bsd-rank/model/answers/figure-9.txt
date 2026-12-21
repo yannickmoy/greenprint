@@ -1,0 +1,14 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="All statements are checked, but several related claims lie outside what was formalised.">
+<text x="12" y="24" font-size="12" fill="ink">44 of 44 checked by Lean</text>
+<rect x="12" y="34" width="148" height="62" fill="soft" stroke="teal"/>
+<text x="22" y="54" font-size="11" fill="ink">rank over Q</text>
+<text x="22" y="72" font-size="11" fill="ink">Sha finite</text>
+<text x="22" y="90" font-size="10" fill="ink">function-field formula</text>
+<rect x="168" y="34" width="138" height="62" fill="none" stroke="acc" stroke-dasharray="5 4"/>
+<text x="176" y="54" font-size="11" fill="acc">leading term over Q</text>
+<text x="176" y="72" font-size="11" fill="acc">symmetric powers</text>
+<text x="176" y="90" font-size="11" fill="acc">modularity: cited</text>
+<text x="12" y="120" font-size="11" fill="mute">no gaps, three standard axioms</text>
+<text x="12" y="142" font-size="11" fill="acc">but a count cannot see what a statement omits</text>
+<text x="12" y="166" font-size="11" fill="mute">the classical Riemann hypothesis is untouched</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+ "title": "An abelian variety over the function field",
+ "statement": "For a field $K$, an $\\mathrm{AV}\\,K$ is an object over $\\operatorname{Spec} K$ carrying a group structure and proper and geometrically integral over the base. It is the same notion as \\ref{AbVar}, stated in the vocabulary of this chapter.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,166 @@
+\chapter{Over a function field, the whole formula}
+\label{chapter:funcfield}
+
+This chapter is where the complete Birch and Swinnerton-Dyer formula is proved -- not over $\mathbb{Q}$, but over the function field of a curve over a finite field (\ref{Curve}). The setting is geometric, and that is what makes it tractable: the $L$-function is literally a ratio of two polynomials in $q^{-s}$ (\ref{L}, \ref{atShift}), so questions about its order of vanishing become questions about polynomials.\par Most of the chapter is the vocabulary the predicted constant needs, and each piece is axiomatised by what is used of it rather than constructed: \ref{Picard} for line bundles up to isomorphism, \ref{AV} and \ref{Dual} for an abelian variety and its dual, \ref{Model} and \ref{NT} for the canonical height, \ref{Regulator} for its determinant, \ref{LieBundle} and \ref{VolumeData} for the local volumes, and \ref{AllPrimes}, \ref{LocalPolynomials} and \ref{Continuation} for the $L$-function itself. \ref{formula} assembles them into the quantity the conjecture predicts, and \ref{ShaFF} is the Tate--Shafarevich group in this setting.\par \ref{birch_swinnerton_dyer} then proves all of it at once: the group of points is finitely generated, the Tate--Shafarevich group is finite, the dual and the height and the regulator all exist and are unique, the $L$-function continues -- and its order of vanishing at $s=1$ is the rank \emph{and} its leading coefficient is exactly \ref{formula}. That last clause is the one that has no counterpart over $\mathbb{Q}$ anywhere in this release.
+
+\begin{theorem}[The full formula over a function field]
+\label{birch_swinnerton_dyer}
+\lean{OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer}
+\leanok
+\uses{AllPrimes, Curve, Picard}
+There are a Picard theory $P$ (\ref{Picard}) and a cohomology theory $T$ (\ref{AllPrimes}) such that for every base curve $B$ (\ref{Curve}) in good position and every abelian variety $A$ over its function field (\ref{AV}), all of the following hold: the Tate--Shafarevich group is finite (\ref{ShaFF}); the group of points is finitely generated with finite torsion; a dual with its Poincaré class exists (\ref{Dual}) and has the same rank; the canonical height pairing exists and is unique (\ref{NT}), and so is the regulator it determines (\ref{Regulator}); a Néron model exists; the local polynomials exist and are unique (\ref{LocalPolynomials}); they admit a continuation as a ratio of polynomials (\ref{Continuation}); and finally, writing $f$ for that ratio (\ref{L}) and $c$ for the predicted constant (\ref{formula}),\[ f \text{ is meromorphic}, \qquad \operatorname{ord}_{s=1} f = \operatorname{rank} A, \qquad c \ne 0, \qquad \frac{f(s)}{(s-1)^{\operatorname{rank} A}} \to c \ \text{ as } s \to 1 . \]The last line is the whole conjecture, not only its rank half: the order of vanishing \emph{and} the leading coefficient are both pinned down. This is the one place in the release where that happens, and it is over a function field, not over $\mathbb{Q}$.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{Continuation, Dual, LocalPolynomials, NT, Regulator, formula}
+Unpack the development's own statement of the result and repackage its components in the order the challenge asks for; each conjunct is one field of the record it returns.
+\end{proof}
+
+\begin{definition}[A cohomology theory at every prime]
+\label{AllPrimes}
+\lean{OAI.ArithmeticGeometry.FunctionField.AllPrimes}
+\leanok
+$\mathrm{AllPrimes}$ is the type of assignments giving, for each prime $\ell$, an adic $H^1$ at that prime. A single such assignment is fixed once and for all in the main theorem, before any curve or abelian variety is chosen.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The base curve]
+\label{Curve}
+\lean{OAI.ArithmeticGeometry.FunctionField.Curve}
+\leanok
+\uses{Projective}
+A $\mathrm{Curve}$ is a finite field $k$ together with a scheme $X$ and a morphism $\pi : X \to \operatorname{Spec} k$ that is smooth, projective (\ref{Projective}) and geometrically connected, with $\dim X = 1$. Its function field plays the role that $\mathbb{Q}$ plays over a number field, and the finiteness of $k$ is what makes the setting of this chapter different in kind from the earlier ones.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Line bundles up to isomorphism]
+\label{Picard}
+\lean{OAI.ArithmeticGeometry.FunctionField.Picard}
+\leanok
+\uses{L}
+A $\mathrm{Picard}$ is a choice, for every scheme $X$, of an abelian group $\mathrm{Pic}\,X$ together with pullback maps, a class map $\mathrm{cl}$ from line bundles to it, and four conditions: $\mathrm{cl}$ is surjective; two bundles have the same class exactly when their ratio is a coboundary; differences of classes are again classes of bundles; and pullback of a class is the class of the inverse image. Rather than construct the Picard group, the development axiomatises exactly the properties used, so a reader can see at once what is assumed of it.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Projective over the base]
+\label{Projective}
+\lean{OAI.ArithmeticGeometry.FunctionField.Projective}
+\leanok
+A morphism $f : X \to Y$ is $\mathrm{Projective}$ when there is a finite index type $\iota$ and a morphism $g$ from $X$ to the projective scheme on $\iota$ variables such that the induced map to the product is a closed immersion. It is the usual condition, written so that it can be checked over a field base.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[An abelian variety over the function field]
+\label{AV}
+\lean{OAI.ArithmeticGeometry.FunctionField.AV}
+\leanok
+For a field $K$, an $\mathrm{AV}\,K$ is an object over $\operatorname{Spec} K$ carrying a group structure and proper and geometrically integral over the base. It is the same notion as \ref{AbVar}, stated in the vocabulary of this chapter.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The dual abelian variety]
+\label{Dual}
+\lean{OAI.ArithmeticGeometry.FunctionField.Dual}
+\leanok
+\uses{L}
+For $A$ and a candidate dual $D$, a class $L$ on $A \times D$ satisfies $\mathrm{Dual}$ when three things hold: $L$ is a family of line classes on $A$ trivial along the zero section; every such family on $A \times T$ is obtained from $L$ by a unique morphism $T \to D$; and $L$ is additive, in the sense that its reindexing along the group law is the sum of its reindexings along the two projections. The second condition is a universal property: it says $D$ with $L$ \emph{represents} families, which pins both down up to unique isomorphism.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The canonical height pairing]
+\label{NT}
+\lean{OAI.ArithmeticGeometry.FunctionField.NT}
+\leanok
+\uses{L, Model}
+A bilinear map $h$ from the points of $A$ and of $D$ to $\mathbb{R}$ satisfies $\mathrm{NT}$ when three things hold: a model of $A \times D$ carrying the class exists (\ref{Model}); for every such model, every point extends to a unique section; and for every such model, all points $x,y$ and every choice of sections extending the multiples $(nx,ny)$, the model height of the $n$-th section divided by $n^2$ tends to $h(x,y)$. The limit is required for every model, so any model may be used to compute $h$, and the quadratic normalisation is what makes the limit exist at all. This is the Néron--Tate height pairing, defined here through Weil heights with natural logarithms.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The regulator]
+\label{Regulator}
+\lean{OAI.ArithmeticGeometry.FunctionField.Regulator}
+\leanok
+\uses{AV}
+Given $A$, $D$ and a pairing $h$, a real number $r$ is a $\mathrm{Regulator}$ when there are families $x$ and $y$ of points forming bases modulo torsion of $A$ and $D$, each indexed by the rank, with $r = |\det(h(x_i,y_j))|$. The absolute value makes it independent of the order and orientation of the bases, and for rank zero it is the empty determinant, namely $1$.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A proper model over the base curve]
+\label{Model}
+\lean{OAI.ArithmeticGeometry.FunctionField.Model}
+\leanok
+\uses{L}
+For an object $Y$ over the generic point and a class $L$ on it, a $\mathrm{Model}$ is a proper object over the base curve $X$ whose generic fibre is $Y$, together with a class on it restricting to $L$. Non-flat models are allowed. Spreading the generic situation out over the whole curve is what lets heights be measured.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The local volume data]
+\label{VolumeData}
+\lean{OAI.ArithmeticGeometry.FunctionField.VolumeData}
+\leanok
+\uses{AV, LieBundle}
+For a Néron model $M$ of $A$, $\mathrm{VolumeData}$ records the Lie algebra sheaf (\ref{LieBundle}), the cohomology dimensions $\dim i$ given through $\#H^i = q^{\dim i}$, the vanishing of those dimensions above degree one, the fact that every component count $c_v$ is nonzero, and that only finitely many places have $c_v \ne 1$. These are precisely the ingredients the predicted leading coefficient needs.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The local factors]
+\label{LocalPolynomials}
+\lean{OAI.ArithmeticGeometry.FunctionField.LocalPolynomials}
+\leanok
+\uses{AV, AllPrimes}
+Given a cohomology theory $T$ (\ref{AllPrimes}), an abelian variety $A$ and an assignment $P$ of a rational polynomial to each place, $\mathrm{LocalPolynomials}$ asserts that for every place $v$ and every prime $\ell$ invertible in the base field, $P(v)$ is the local polynomial of $A$ at $v$ computed with $T_\ell$. Requiring it for all such $\ell$ at once is what makes $P$ independent of the prime.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Evaluating at $q^\{1-s\}$]
+\label{atShift}
+\lean{OAI.ArithmeticGeometry.FunctionField.atShift}
+\leanok
+For a natural number $q$, a rational polynomial $P$ and $s \in \mathbb{C}$, $\mathrm{atShift}$ is $P(q^{1-s})$, computed as the evaluation of $P$ over $\mathbb{C}$ at $\exp((1-s)\log q)$. It is the substitution that turns a polynomial in a formal variable into a function of a complex variable.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The $L$-function as a quotient]
+\label{L}
+\lean{OAI.ArithmeticGeometry.FunctionField.L}
+\leanok
+\uses{Curve, atShift}
+For a base curve $B$ and rational polynomials $\mathrm{num}$ and $\mathrm{den}$, $L(s)$ is $\mathrm{atShift}(B.q, \mathrm{num}, s) / \mathrm{atShift}(B.q, \mathrm{den}, s)$ (\ref{atShift}). Writing the $L$-function as a ratio of two polynomials in $q^{-s}$ is possible here and not over $\mathbb{Q}$: it is why the function-field case is tractable. Only the meromorphic germ matters, so values at zeros of the denominator are immaterial.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Agreement with the Euler product]
+\label{Continuation}
+\lean{OAI.ArithmeticGeometry.FunctionField.Continuation}
+\leanok
+\uses{L}
+Given local polynomials $P$ and a pair $(\mathrm{num},\mathrm{den})$, $\mathrm{Continuation}$ asserts that $\mathrm{den} \ne 0$ and that there is a real $c$ such that for every $s$ with $\operatorname{Re} s > c$: each local factor is nonzero at $s$, the denominator is nonzero, $L(s)$ is nonzero, and the product of the inverted local factors converges to $L(s)$ (\ref{L}, \ref{atShift}). It is the function-field counterpart of \ref{HasMeromorphicContinuation}: the rational function agrees with the Euler product in the half-plane where the product converges.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The Tate--Shafarevich group here]
+\label{ShaFF}
+\lean{OAI.ArithmeticGeometry.FunctionField.Sha}
+\leanok
+\uses{L}
+For a system of restriction maps attached to $A$, $\mathrm{Sha}$ is the intersection over all places $v$ of the kernels of the restrictions, a subgroup of the global first cohomology. It is the same idea as \ref{Sha}: the classes that die locally everywhere.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The predicted leading coefficient]
+\label{formula}
+\lean{OAI.ArithmeticGeometry.FunctionField.formula}
+\leanok
+\uses{AV, L, ShaFF, VolumeData}
+Given restrictions, a dual $D$, a regulator $\mathrm{reg}$, a Néron model $M$ and its volume data $V$, $\mathrm{formula}$ is\[ \frac{\#\mathrm{Sha}(A) \cdot \mathrm{reg}}{\#A_{\mathrm{tor}} \cdot \#D_{\mathrm{tor}}} \cdot q^{\chi} \cdot \prod_{v} c_v , \]with $\mathrm{Sha}$ as in \ref{ShaFF}, $\mathrm{reg}$ as in \ref{Regulator} and $\chi$ and the $c_v$ from \ref{VolumeData}. This is the quantity the Birch and Swinnerton-Dyer conjecture predicts for the leading coefficient, and the one that is proved correct in \ref{birch_swinnerton_dyer} but left open over $\mathbb{Q}$.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The Lie algebra sheaf]
+\label{LieBundle}
+\lean{OAI.ArithmeticGeometry.FunctionField.LieBundle}
+\leanok
+For a commutative group object $G$ over $X$, a $\mathrm{LieBundle}$ is an abelian sheaf on $X$ together with, for each affine open, an injective additive map from its sections to the dual-number points of $G$, whose image is exactly those points reducing to the identity, compatibly with restriction. It is the tangent space along the zero section, described by what its sections are rather than constructed.
+\provenance{the Lean code; the docstrings of the Lean sources (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

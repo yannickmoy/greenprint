@@ -1,0 +1,9 @@
+{
+ "title": "The cost of a base field",
+ "statement": "For a real $u$ and a number field $F$, $B_u(F) = [F:\\mathbb{Q}]^u\\,(1 + \\mathrm{d}(F))$, where $\\mathrm{d}$ is \\ref{normDisc}. The exponent $u$ is a free parameter: the height inequality below holds for every $u > 0$, with a constant depending on it. This term is what the inequality pays for being allowed to change the field.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

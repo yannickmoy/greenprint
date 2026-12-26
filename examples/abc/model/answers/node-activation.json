@@ -1,0 +1,9 @@
+{
+ "title": "The activation bound",
+ "statement": "The proposition $\\mathrm{Activation}$ holds. In a layout over a number field $K$ with a cold price $P$, an upper price over the residue field and a reduction map, given at least two stages, three distinguished planes forming a bonus configuration, a layout supported in the chosen set and factoring through an atom at the target plane, a known price $u$ for the old tensor and a lower bound $c$ for the distinguished one, a fixed overhead and an error bound on each of two errors, the activation inequality holds. It is the quantitative step that converts a marked tensor into a price increase, with the hypotheses recorded in the specification rather than in the theorem's own signature.",
+ "proof": "Induct on the number of stages. At each stage reduce both marked tensors and price the ideal over the residue field, collecting the per-stage gains; the support of the focused scene stays inside the chosen set by the shape hypothesis, which is what allows the prices to be compared stage by stage.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

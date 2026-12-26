@@ -1,0 +1,6 @@
+{
+ "t": "Where the estimate switches on",
+ "lay": "2 raised to the power (previous quantity)^3. This is the point past which the main estimate below is valid: it applies once log c exceeds this threshold, which is to say once c is unimaginably large.",
+ "idea": null,
+ "terms": {}
+}

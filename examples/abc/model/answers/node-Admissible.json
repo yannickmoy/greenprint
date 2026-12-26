@@ -1,0 +1,9 @@
+{
+ "title": "Admissible triples",
+ "statement": "A triple $t = (a,b,c)$ is admissible when $a > 0$, $b > 0$, $a + b = c$ and $\\gcd(a,b) = 1$. No order is imposed between the two summands, so $(a,b,c)$ and $(b,a,c)$ are both admissible; $c > 0$ follows and is not required separately.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

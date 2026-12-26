@@ -1,0 +1,8 @@
+{
+ "t": "Everything, in one package",
+ "lay": "A single bundle holding nine statements: the inequality with its explicit constant, the fact that nothing beyond the cutoff competes, that the best constant exists and is attained, and that for a fractional margin everything in sight can be computed. Five of the headline theorems are just this bundle, unpacked one field at a time.",
+ "idea": "The whole bundle is derived from the single estimate about the {{radical|radical}} above. Once you know the radical can't be too small past a threshold, you get the inequality; and once you have the inequality you can confine the search for the best constant to a finite region.",
+ "terms": {
+  "radical": "radical"
+ }
+}

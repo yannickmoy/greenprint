@@ -1,0 +1,9 @@
+{
+ "title": "The radical saving parameter",
+ "statement": "For a real exponent increment $\\delta$, $\\eta(\\delta) = \\dfrac{\\delta}{1 + 2\\delta}$. For $\\delta > 0$ this lies in $(0, \\tfrac12)$, which is the range the radical bound \\ref{logRadical} requires, and it is the saving the argument extracts from an increment $\\delta$ in the exponent.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "Linear retraction modulo large primes",
+ "statement": "The proposition $\\mathrm{LineRetractionStatement}$ holds. For an integer matrix $A$ whose rows satisfy the moment conditions and for $q \\ge 2$, for all sufficiently large primes $p$ two things hold at once: the columns of $A$ are independent modulo $p$, witnessed by an explicit left inverse $b$ with $\\sum_i b_{j i} A_{i \\ell} = \\delta_{j\\ell}$ in $\\mathbb{Z}/p$; and there is a simultaneous retraction for the linear forms of $A$ modulo $p$ with degree budget $|I| q/10000$ and per-channel bound $q$.",
+ "proof": "Work with the index type $T = \\mathrm{Fin}(q-1)$, so that $q = |T| + 1$, and set $D = |I|q/10000$. The moment conditions give $100 D \\le |T \\times I|$, which is the room the construction of the retraction needs; the left inverse modulo $p$ comes from the second moment condition, which makes $A^{\\mathsf T}A$ a non-zero multiple of the identity and hence invertible once $p$ is large.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

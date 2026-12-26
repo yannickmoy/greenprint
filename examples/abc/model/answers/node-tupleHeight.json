@@ -1,0 +1,9 @@
+{
+ "title": "Height of a tuple",
+ "statement": "For a family $a : \\iota \\to E$ over a number field $E$, the absolute logarithmic projective height: Mathlib's logarithmic height of the family divided by $[E:\\mathbb{Q}]$. Dividing by the degree makes it absolute, so it does not change when the family is viewed over a larger field.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

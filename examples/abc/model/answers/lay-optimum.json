@@ -1,0 +1,8 @@
+{
+ "t": "The best constant",
+ "lay": "The largest ratio achieved by any triple below the cutoff. This is written as a least upper bound, and in {{lean|Lean}} such a bound returns a meaningless 0 if the set is empty or runs away to infinity — so the claim that this really is the best constant has to be proved, not assumed.",
+ "idea": null,
+ "terms": {
+  "lean": "Lean"
+ }
+}

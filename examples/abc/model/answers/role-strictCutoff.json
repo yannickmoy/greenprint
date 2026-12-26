@@ -1,0 +1,3 @@
+{
+ "why": "It confines the search: without it, the best constant might in principle be approached by triples arbitrarily far out, and no finite search would find it."
+}

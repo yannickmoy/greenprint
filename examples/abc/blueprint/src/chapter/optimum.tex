@@ -1,0 +1,114 @@
+\chapter{The least multiplier, and computing it}
+\label{chapter:optimum}
+
+Having a valid multiplier is weaker than knowing the best one, and this chapter closes that gap. The ratio \ref{ratio} of a triple is what a multiplier must dominate, so the least valid multiplier is the supremum of the ratios over all admissible triples \ref{Admissible}. \ref{strictCutoff} confines that supremum to the finite region \ref{cut} below the explicit cutoff, by showing every triple beyond it is beaten by $(1,1,2)$; \ref{leastMultiplier} then gets finiteness, positivity, leastness and attainment in one statement. The definition \ref{optimum} is a bare supremum, which Lean would give a junk value on a bad set, so that theorem is what makes the name honest.
+
+The last two results are of a different kind. For a rational increment $p/q$, \ref{primrecMaximizers} produces the cutoff and the complete list of maximising triples by primitive recursive functions, and \ref{primrecOptimum} computes the optimum exactly, as a $q$-th root of an explicitly computed rational, together with every binary digit. So the optimal constant in the abc inequality is not merely well defined but effectively known --- even though the search region it is found in is astronomically large.
+
+\begin{theorem}[Nothing beyond the cutoff competes]
+\label{strictCutoff}
+\lean{OAI.NumberTheory.ABC.Effective.strict_cutoff}
+\leanok
+\uses{Admissible, RawTriple, cutoff, ratio}
+For every real $\delta > 0$ and every admissible triple $t$ whose third component is at least the cutoff $K_\delta$, \[\rho_\delta(t) < \rho_\delta(1,1,2).\] Since $(1,1,2)$ is itself admissible and lies below the cutoff, no triple at or beyond the cutoff can attain the supremum: the search for the least multiplier may be confined to the finite region $\mathrm{cut}(\delta)$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{effectiveAbc}
+The $\mathrm{strict}$ field of \ref{effectiveAbc}, applied to the three components of $t$.
+\end{proof}
+
+\begin{theorem}[The least multiplier is attained]
+\label{leastMultiplier}
+\lean{OAI.NumberTheory.ABC.Effective.optimal_multiplier}
+\leanok
+\uses{cut, multipliers, optimum, ratio}
+For every real $\delta > 0$, four things hold at once: $\mathrm{cut}(\delta)$ is finite; $\mathrm{opt}(\delta) > 0$; $\mathrm{opt}(\delta)$ is the least element of the set of valid multipliers; and it is the greatest element of the image of $\mathrm{cut}(\delta)$ under $\rho_\delta$ --- that is, the supremum is attained by an actual triple below the cutoff. This is what upgrades the existential constant of \ref{uniform} to a well-defined optimal one.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{effectiveAbc}
+The $\mathrm{optimal}$ field of \ref{effectiveAbc}, applied at $\delta$. Finiteness of $\mathrm{cut}(\delta)$ comes from the bound $c < K_\delta$ with $a+b=c$ and $a,b>0$; that no triple outside contributes is \ref{strictCutoff}; that the resulting maximum bounds every admissible triple is \ref{explicitBound}.
+\end{proof}
+
+\begin{theorem}[Computing the maximisers]
+\label{primrecMaximizers}
+\lean{OAI.NumberTheory.ABC.Effective.primrec_maximizers}
+\leanok
+\uses{RawTriple}
+There exist functions $\mathrm{limit} : \mathbb{N}^2 \to \mathbb{N}$ and $\mathrm{best} : \mathbb{N}^2 \to \mathrm{List}\,\mathrm{RawTriple}$, both primitive recursive in two arguments, such that for all $p, q > 0$, writing $\delta = p/q$: $\mathrm{limit}(p,q)$ is the cutoff $K_\delta$; $\mathrm{best}(p,q)$ is non-empty; and a triple belongs to $\mathrm{best}(p,q)$ exactly when it is admissible and its ratio equals $\mathrm{opt}(\delta)$. So for rational exponent increments the list of maximising triples is not merely finite but effectively computable --- including the astronomically large cutoff itself.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{effectiveAbc}
+The $\mathrm{effective}$ and $\mathrm{enumeration}$ fields of \ref{effectiveAbc} supply the two functions and their primitive recursiveness; $\mathrm{threshold\_eq}$ identifies the first with the cutoff.
+\end{proof}
+
+\begin{theorem}[Computing the optimum itself]
+\label{primrecOptimum}
+\lean{OAI.NumberTheory.ABC.Effective.primrec_optimum}
+\leanok
+There exist a primitive recursive $\mathrm{power} : \mathbb{N}^2 \to \mathbb{N}\times\mathbb{N}$ and a primitive recursive $\mathrm{digits} : (\mathbb{N}\times\mathbb{N}) \to \mathbb{N} \to \mathbb{N}$ such that for all $p, q > 0$ with $\delta = p/q$ and $v = \mathrm{power}(p,q)$: $v_2 > 0$; $\mathrm{opt}(\delta)^q = v_1/v_2$ exactly; $\mathrm{opt}(\delta) = (v_1/v_2)^{1/q}$; and $\mathrm{digits}((p,q), n) = \lfloor \mathrm{opt}(\delta)\cdot 2^n \rfloor$ for every $n$. The optimal constant is thus an exact $q$-th root of an explicitly computed rational, with every binary digit computable.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{effectiveAbc}
+$\mathrm{power}$ is the maximum-power field of \ref{effectiveAbc} and $\mathrm{digits}$ is its dyadic field composed with it; the $\mathrm{value}$ field gives the three identities, and primitive recursiveness of the composite follows from that of its parts.
+\end{proof}
+
+\begin{definition}[Admissible triples]
+\label{Admissible}
+\lean{OAI.NumberTheory.ABC.Effective.Admissible}
+\leanok
+\uses{RawTriple}
+A triple $t = (a,b,c)$ is admissible when $a > 0$, $b > 0$, $a + b = c$ and $\gcd(a,b) = 1$. No order is imposed between the two summands, so $(a,b,c)$ and $(b,a,c)$ are both admissible; $c > 0$ follows and is not required separately.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Triples of naturals]
+\label{RawTriple}
+\lean{OAI.NumberTheory.ABC.Effective.RawTriple}
+\leanok
+The type $\mathbb{N} \times \mathbb{N} \times \mathbb{N}$ of ordered triples, abbreviated $\mathrm{RawTriple}$. A triple $t$ is written with its components $t.1$, $t.2.1$, $t.2.2$ playing the roles of $a$, $b$, $c$. No condition is imposed by the type itself.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The ratio of a triple]
+\label{ratio}
+\lean{OAI.NumberTheory.ABC.Effective.ratio}
+\leanok
+\uses{RawTriple, radical}
+For a real $\delta$ and a triple $t = (a,b,c)$, \[\rho_\delta(t) = \frac{c}{\mathrm{rad}(abc)^{1+\delta}}.\] A multiplier $C$ is valid for $t$ exactly when $\rho_\delta(t) \le C$, so the least valid multiplier is the supremum of these ratios.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The finite search space]
+\label{cut}
+\lean{OAI.NumberTheory.ABC.Effective.cut}
+\leanok
+\uses{Admissible, RawTriple, cutoff}
+For a real $\delta$, $\mathrm{cut}(\delta)$ is the set of admissible triples $t$ with $c < K_\delta$, the cutoff of \ref{cutoff}. This is the region in which the optimum is attained; \ref{leastMultiplier} shows it is finite.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Valid multipliers]
+\label{multipliers}
+\lean{OAI.NumberTheory.ABC.Effective.multipliers}
+\leanok
+\uses{Admissible, radical}
+For a real $\delta$, the set of reals $C$ such that every admissible triple $(a,b,c)$ satisfies $c \le C \cdot \mathrm{rad}(abc)^{1+\delta}$. The explicit inequality \ref{explicitBound} says this set is non-empty, since $K_\delta$ belongs to it; the content of \ref{leastMultiplier} is that it has a least element.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The optimum]
+\label{optimum}
+\lean{OAI.NumberTheory.ABC.Effective.optimum}
+\leanok
+\uses{cut, ratio}
+For a real $\delta$, $\mathrm{opt}(\delta) = \sup\{\rho_\delta(t) : t \in \mathrm{cut}(\delta)\}$, the supremum of the ratios of the triples below the cutoff, taken as a real supremum. Lean's $\mathrm{sSup}$ returns $0$ for a set that is empty or unbounded above, so the statement that this is the least valid multiplier is a theorem (\ref{leastMultiplier}) and not a definition.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

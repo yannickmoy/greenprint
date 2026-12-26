@@ -1,0 +1,9 @@
+{
+ "title": "Nothing beyond the cutoff competes",
+ "statement": "For every real $\\delta > 0$ and every admissible triple $t$ whose third component is at least the cutoff $K_\\delta$, \\[\\rho_\\delta(t) < \\rho_\\delta(1,1,2).\\] Since $(1,1,2)$ is itself admissible and lies below the cutoff, no triple at or beyond the cutoff can attain the supremum: the search for the least multiplier may be confined to the finite region $\\mathrm{cut}(\\delta)$.",
+ "proof": "The $\\mathrm{strict}$ field of \\ref{effectiveAbc}, applied to the three components of $t$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

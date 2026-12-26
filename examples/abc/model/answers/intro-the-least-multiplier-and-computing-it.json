@@ -1,0 +1,4 @@
+{
+ "title": "The best constant, exactly",
+ "intro": "Knowing some constant works is weaker than knowing the best one. This chapter closes that gap, and the answer is sharper than the previous chapter's size suggests. The best constant exists, it is reached by an actual triple, and it is found inside a region you can describe. Better: for a fractional margin it is computable — a program lists every winning triple, and another returns any binary digit of the constant you ask for. The search region is astronomically large, and the answer is still effective."
+}

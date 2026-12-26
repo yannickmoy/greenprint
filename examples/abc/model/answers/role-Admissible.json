@@ -1,0 +1,3 @@
+{
+ "why": "It fixes exactly which triples the optimisation ranges over. Getting this wrong — by ordering the summands, say — would change what the best constant is."
+}

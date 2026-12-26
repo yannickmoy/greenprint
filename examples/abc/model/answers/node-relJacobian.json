@@ -1,0 +1,9 @@
+{
+ "title": "Jacobian inequality implies Theorem B",
+ "statement": "If the relative Jacobian bound holds, then sharp higher abc holds. The relative Jacobian bound is a statement about a field $K$ of essentially finite type over $\\mathbb{Q}$ presented as an ultraproduct of number fields $E_i$ over base fields $F_i$ of uniformly bounded relative degree, with heights controlled by a scale $H_i$ tending to infinity and negligible field cost: it bounds a determinant of logarithmic derivatives taken in a basis of the differentials of $K$.",
+ "proof": "Specialise the generic statement, extract the inequality at the relevant tuple, and reduce the zero-sum tuple of $n+1$ coordinates to the $n$ ratios on which the Jacobian is formed. The exceptional polynomial of Theorem B is the one recording where the Jacobian vanishes, which is why it is trivial when $n = 2$: a single ratio has no degeneracy to exclude.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

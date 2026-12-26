@@ -1,0 +1,9 @@
+{
+ "title": "Equivariant polarisation",
+ "statement": "The proposition $\\mathrm{PolarStatement}$ holds. Let $A$ be an integer matrix on finite index types whose rows satisfy the second and fourth moment conditions, let $s > 0$ and $q \\ge 2$. Then for all sufficiently large primes $p$ there exists a polarisation along $A$ at $(p,s)$ through weight $|I| q p^{s-1}/10000$ with per-channel degree bound $s q p^{s-1}$: a linear map on Witt polynomials fixing $1$, respecting the per-channel degree, and compatible with jets. 'Sufficiently large' is the eventually filter at infinity, so no explicit bound on $p$ is claimed here. The docstring points to \\S 5 of the paper.",
+ "proof": "Apply the linear retraction \\ref{lineRetraction} to $A$ at $q$, valid for all large $p$, and intersect with the primes exceeding $|I|q$. From the resulting left inverse of $A$ modulo $p$ and the retraction it provides, the triangular retraction theorem upgrades the linear retraction to one through weight $D$, using that the image of $A$ is weighted homogeneous and the divisibility of $D$ by $p^{s-1}$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The height inequality on a set",
+ "statement": "For a real $c$ and a set $S$ of points of the plane, the estimate at $c$ on $S$ says: for every $u > 0$ there is a constant $C$ such that for every number field $E$ inside $K$ and every point $x \\in S \\cap U$ whose four coordinates lie in $E$, \\[h(x) \\le c\\,\\mathrm{rad}_E(x) + C\\,B_u(E).\\] The coefficient $c$ of the radical is the parameter the whole chapter is indexed by, and the field $E$ is allowed to vary with the point.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

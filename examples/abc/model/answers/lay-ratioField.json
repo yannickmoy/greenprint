@@ -1,0 +1,6 @@
+{
+ "t": "The field of ratios",
+ "lay": "Take all the ratios of pairs of entries of the tuple and adjoin them to the base field. How big that extension is measures how far the tuple is from already living over the base field up to rescaling. Bounding it is the key hypothesis of the main theorem below.",
+ "idea": null,
+ "terms": {}
+}

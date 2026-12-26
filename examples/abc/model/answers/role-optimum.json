@@ -1,0 +1,3 @@
+{
+ "why": "It is the candidate for the best constant. Because it is written as a bare least upper bound, which {{lean|Lean}} gives a junk value on a bad set, the theorems that follow are what make the name honest."
+}

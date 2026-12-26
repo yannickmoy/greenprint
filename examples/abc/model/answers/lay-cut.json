@@ -1,0 +1,6 @@
+{
+ "t": "The region worth searching",
+ "lay": "The triples that count whose c is below the explicit cutoff. The next results show the best constant is already achieved inside this region, so the search never has to go further.",
+ "idea": null,
+ "terms": {}
+}

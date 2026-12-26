@@ -1,0 +1,8 @@
+{
+ "t": "Turning residues into certificates",
+ "lay": "A technical conversion step: given residue data about the probes, it produces explicit polynomial certificates for their reductions modulo a {{prime|prime}}, with controlled size and a stated amount of slack.",
+ "idea": "Pull out the low-degree factors from the residue data. That gives an auxiliary polynomial that does not vanish at the distinguished probe, plus a controlled companion in each of three directions. Pairing them against the shifted data gives the certificate conditions.",
+ "terms": {
+  "prime": "prime"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "title": "Finitely many triples of high quality",
+ "statement": "For every real $\\varepsilon > 0$, there are only finitely many triples $(a,b,c)$ of positive, pairwise coprime integers with $a+b=c$ and $q(a,b,c) > 1 + \\varepsilon$.",
+ "proof": "The set is shown to be a subset of the one in \\ref{abc}, at the same $\\varepsilon$. Fix a triple in it. Since $a, b > 0$ and $a + b = c$ we have $c > 1$, so $\\log c > 0$; as the quotient $q(a,b,c)$ exceeds $1+\\varepsilon > 0$, its denominator $\\log \\mathrm{rad}(abc)$ is positive too. Clearing that positive denominator turns $q(a,b,c) > 1+\\varepsilon$ into $(1+\\varepsilon)\\log \\mathrm{rad}(abc) < \\log c$, and since $\\log$ is strictly monotone on the positive reals this is $\\mathrm{rad}(abc)^{1+\\varepsilon} < c$. A subset of a finite set is finite.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

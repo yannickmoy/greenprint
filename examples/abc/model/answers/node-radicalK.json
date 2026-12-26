@@ -1,0 +1,9 @@
+{
+ "title": "The logarithmic radical of a tuple",
+ "statement": "For a family $a : \\iota \\to E$ over a number field $E$, \\[\\mathrm{rad}(a) = \\frac{1}{[E:\\mathbb{Q}]}\\sum_{v}\\log \\mathrm{N}(v),\\] the finite sum over those height-one primes $v$ at which the coordinates do not all have the same valuation. A prime where every coordinate has equal valuation contributes nothing, so this counts each prime of genuine contact once, without multiplicity --- the direct generalisation of counting the distinct primes dividing $abc$.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

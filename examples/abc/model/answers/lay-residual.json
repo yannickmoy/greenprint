@@ -1,0 +1,6 @@
+{
+ "t": "Producing the residues",
+ "lay": "The step before: starting from an auxiliary polynomial that does not vanish at the target, it produces the residue data in three directions. What it needs from the three polynomials involved is only that they add up correctly at the sample points, not everywhere.",
+ "idea": "Take the shared part of the data, which is non-zero by hypothesis. In each of the three directions, pull the polynomial back along the matching change of coordinates — that keeps its degree under control — and the required bounds on degree, energy and derivatives follow.",
+ "terms": {}
+}

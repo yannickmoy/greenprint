@@ -1,0 +1,8 @@
+{
+ "t": "What a constant has to beat",
+ "lay": "For a triple, this is c divided by rad(abc) raised to the power 1+δ. A constant K works for that triple exactly when K is at least this ratio — so finding the best constant means finding the largest ratio.",
+ "idea": null,
+ "terms": {
+  "radical": "radical"
+ }
+}

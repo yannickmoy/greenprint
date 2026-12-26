@@ -1,0 +1,9 @@
+{
+ "title": "The price rises at every winning step",
+ "statement": "The proposition $\\mathrm{PriceJump}$ holds: for a cost datum over a number field $K$ at a scale $\\sigma$, with a cold price admitting a menu and a recovery, at an index $i \\ge 1$ at which the datum wins, is tall above the scale's threshold and is decodable, the real price at step $i+1$ exceeds the price at step $i$ by more than $1/\\sigma.m^\\star$. The cheapness required is only the separation condition in the winning hypothesis, relative to the target's height. Because the gain is a fixed positive amount at every step, a tall datum would drive the price past any bound --- which is how \\ref{obstruction} becomes a contradiction.",
+ "proof": "Combine the bound specification, the marked bound and the test and tail specifications with the activation inequality \\ref{activation}, which supplies the per-step gain.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

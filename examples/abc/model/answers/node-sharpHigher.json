@@ -1,0 +1,9 @@
+{
+ "title": "Sharp higher abc (Theorem B)",
+ "statement": "For every $n \\ge 2$, every real $\\varepsilon > 0$ and every natural $b \\ge 1$, there is a non-zero homogeneous polynomial $P \\in \\mathbb{Q}[x_1,\\dots,x_n]$ --- equal to $1$ when $n = 2$ --- such that for every $u > 0$ there is a constant $C$ with the following property. For all number fields $F \\subseteq E$ and every $a : \\{0,\\dots,n\\} \\to E$ with $\\sum_i a_i = 0$, all $a_i \\neq 0$, $P$ non-vanishing on the first $n$ coordinates, and $[F(a_i/a_j) : F] \\le b$: \\[h(a) \\le (1+\\varepsilon)\\bigl(\\mathrm{rad}(a) + T(E/F)\\bigr) + C\\,B_u(F).\\] Two things make it sharp. The coefficient of the radical is $1 + \\varepsilon$, not a larger constant. And for $n = 2$ --- the three-term case, which contains classical abc --- the exceptional polynomial is trivial, so there is no exceptional locus at all. The base field is allowed to vary, at the price of the cost term $B_u(F)$ and the ramification term $T(E/F)$.",
+ "proof": "The relative Jacobian inequality implies the theorem (\\ref{relJacobian}), and that inequality is established over rational targets in \\ref{jacobianBound} from the joint radical bound, which in turn is the uniform bound on linear forms \\ref{formsBound}.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

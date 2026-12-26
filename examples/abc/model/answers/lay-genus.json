@@ -1,0 +1,8 @@
+{
+ "t": "Genus",
+ "lay": "The {{genus|genus}} counts how many handles a curve has when you draw it as a surface: 0 for a sphere, 1 for a doughnut, more for more complicated shapes. Here it is defined from scratch, by measuring how far the curve falls short of a counting identity, rather than imported ready-made.",
+ "idea": null,
+ "terms": {
+  "genus": "genus"
+ }
+}

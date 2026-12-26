@@ -1,0 +1,8 @@
+{
+ "t": "The low-degree factors",
+ "lay": "The private workhorse the certificate step uses. It extracts, from the residue data, one auxiliary polynomial that survives at the distinguished probe together with a companion in each of three directions, with explicit bounds on how big each is allowed to be.",
+ "idea": "Reduce the probes modulo the {{prime|prime}} into Witt vectors, split the representatives by degree, and take the low part as the auxiliary polynomial. It survives at the distinguished probe precisely because the residue data was non-degenerate there. The size bounds are bookkeeping on the three contributions and the shift.",
+ "terms": {
+  "prime": "prime"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "t": "The radical can't be too small",
+ "lay": "The real content of this chapter. If a and b are {{coprime|coprime}} and add to c, and c is past the threshold, then log of the {{radical|radical}} of abc is bigger than (1−η) times log c. In words: a sum of coprime numbers cannot be built almost entirely out of repeated primes.",
+ "idea": "This is the output of the long machinery described in the chapter on the integer proof. A triple that violated it would be turned into a configuration of probes and certificates, and that configuration is shown to be impossible.",
+ "terms": {
+  "radical": "radical",
+  "coprime": "coprime"
+ }
+}

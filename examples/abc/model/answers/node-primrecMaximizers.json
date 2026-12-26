@@ -1,0 +1,9 @@
+{
+ "title": "Computing the maximisers",
+ "statement": "There exist functions $\\mathrm{limit} : \\mathbb{N}^2 \\to \\mathbb{N}$ and $\\mathrm{best} : \\mathbb{N}^2 \\to \\mathrm{List}\\,\\mathrm{RawTriple}$, both primitive recursive in two arguments, such that for all $p, q > 0$, writing $\\delta = p/q$: $\\mathrm{limit}(p,q)$ is the cutoff $K_\\delta$; $\\mathrm{best}(p,q)$ is non-empty; and a triple belongs to $\\mathrm{best}(p,q)$ exactly when it is admissible and its ratio equals $\\mathrm{opt}(\\delta)$. So for rational exponent increments the list of maximising triples is not merely finite but effectively computable --- including the astronomically large cutoff itself.",
+ "proof": "The $\\mathrm{effective}$ and $\\mathrm{enumeration}$ fields of \\ref{effectiveAbc} supply the two functions and their primitive recursiveness; $\\mathrm{threshold\\_eq}$ identifies the first with the cutoff.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

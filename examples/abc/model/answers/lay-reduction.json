@@ -1,0 +1,6 @@
+{
+ "t": "From impossibility to abc",
+ "lay": "This is the bridge that makes abc a consequence rather than a target: if the configuration above is impossible, then the abc inequality holds. The argument runs the other way round — a plentiful supply of counterexamples to abc would let you build exactly the forbidden configuration.",
+ "idea": "Counterexamples are converted into probes, the probes are given polynomial certificates, and the counting shows those certificates are small enough to qualify. That is the forbidden configuration, so the counterexamples cannot exist.",
+ "terms": {}
+}

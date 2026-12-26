@@ -1,0 +1,9 @@
+{
+ "title": "The height threshold",
+ "statement": "For a real $\\eta$, the height threshold is $2^{k(\\eta)^3}$, where $k$ is \\ref{digitCount}. Above this threshold on $\\log c$, the radical bound \\ref{logRadical} applies.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

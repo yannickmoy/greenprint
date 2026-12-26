@@ -1,0 +1,9 @@
+{
+ "title": "The exceptional equations",
+ "statement": "For a real $c$, the set of normalised polynomials $p$ that are the equation of some curve passing the test \\ref{Box} at $c$. Normalisation makes a curve's equation unique, so this is a set of polynomials rather than of curves.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

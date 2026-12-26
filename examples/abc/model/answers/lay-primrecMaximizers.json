@@ -1,0 +1,8 @@
+{
+ "t": "The winners can be listed",
+ "lay": "For a fractional margin p/q, simple step-by-step programs compute the cutoff and output the complete list of triples achieving the best constant. Nothing is left as 'exists somewhere': the list is finite and a program produces it.",
+ "idea": "The bundle already contains the programs and the proof that they are {{primrec|primitive recursive}}; this result just names them.",
+ "terms": {
+  "primrec": "primitive recursive"
+ }
+}

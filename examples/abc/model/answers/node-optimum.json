@@ -1,0 +1,9 @@
+{
+ "title": "The optimum",
+ "statement": "For a real $\\delta$, $\\mathrm{opt}(\\delta) = \\sup\\{\\rho_\\delta(t) : t \\in \\mathrm{cut}(\\delta)\\}$, the supremum of the ratios of the triples below the cutoff, taken as a real supremum. Lean's $\\mathrm{sSup}$ returns $0$ for a set that is empty or unbounded above, so the statement that this is the least valid multiplier is a theorem (\\ref{leastMultiplier}) and not a definition.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

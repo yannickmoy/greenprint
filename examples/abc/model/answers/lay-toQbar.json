@@ -1,0 +1,8 @@
+{
+ "t": "The numbers this chapter works in",
+ "lay": "This chapter works inside the {{algebraic|algebraic numbers}} — every number that is a root of some polynomial with whole-number coefficients. This entry is just the identification between the abstract field the statements use and that concrete collection, which matters because the computability claim needs an actual encoding of the numbers to talk about.",
+ "idea": null,
+ "terms": {
+  "algebraic": "algebraic number"
+ }
+}

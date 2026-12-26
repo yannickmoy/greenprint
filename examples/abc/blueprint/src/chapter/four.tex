@@ -1,0 +1,127 @@
+\chapter{The smallest exceptional locus}
+\label{chapter:four}
+
+In four terms the question changes character. A solution of $a_0 + a_1 + a_2 + a_3 = 0$ with no term zero is a point of a surface, and the height inequality can genuinely fail along curves inside it, so some exceptional set is unavoidable. The chapter identifies it exactly. The test \ref{Box} is a comparison of a curve's plane degree with its genus and its number of boundary points, and only genus $0$ and genus $1$ curves can pass it. The curves that pass have equations \ref{bad}, their union is the locus \ref{exceptional}, and their product \ref{equation} is a single polynomial cutting it out.
+
+\ref{Smallest} then says ten things at once, of which two are the substance: the height inequality \ref{Estimate} holds off the locus, and the locus is contained in every closed set off which that inequality holds --- so it is not one exceptional set among many but the smallest possible one. The test is therefore sharp in both directions, and the harder direction is the converse: a curve passing the test really does force unbounded excess \ref{Forced}, with the genus $1$ case resting on \ref{elliptic}, which produces points of unbounded height on a Weierstrass model inside one fixed number field. Finally \ref{CanCompute} makes the whole thing effective: from a rational $c > 1$ the equations can be written down. The theorem assembling all of this is \ref{fourTerm}, and it is deduced from the uniform forms bound of the next chapter.
+
+\begin{theorem}[The smallest four-term exception]
+\label{fourTerm}
+\lean{OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception}
+\leanok
+\uses{CanCompute, Smallest, bad, toQbar}
+Two statements at once: for every real $c > 1$ the structure \ref{Smallest} holds at $c$; and \ref{CanCompute} holds for the family of exceptional sets, relative to the identification \ref{toQbar}. So in the four-term case the exceptional locus is not merely some closed set that the method happens to leave out --- it is the smallest closed set that can be left out, it is defined over $\mathbb{Q}$, and its defining equations can be computed from $c$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{elliptic, formsBound, genus, tupleHeight}
+The first component of the minimal-exception result deduced from the uniform forms bound \ref{formsBound}. That bound gives the estimate off the locus; the test \ref{Box} is shown to be exactly the criterion by proving both directions --- curves failing it satisfy the estimate, and curves passing it force unbounded excess, the genus-one case resting on \ref{elliptic}. Finiteness and rationality of the product equation come from the degree bound the forms bound supplies, and computability from the explicit encoding of the finitely many equations.
+\end{proof}
+
+\begin{definition}[Computability of the exceptional equations]
+\label{CanCompute}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.CanCompute}
+\leanok
+For a family of exceptional sets indexed by a real parameter, together with an identification of the ambient field with the algebraic numbers, this says there is a computable function sending a rational code for $c$ to a pair: a polynomial over $\mathbb{Q}$ and a list of polynomials over the algebraic numbers. For every $c > 1$, the rational polynomial equals the product of the list; the list is exactly the set of exceptional equations at $c$, without repetition; and the complex algebraic coefficients are given by codes whose isolating intervals are valid, so that each code determines its number uniquely. The computability is honest: the output is a finite encoding from which the equations can actually be written down.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The smallest closed exception]
+\label{Smallest}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.Smallest}
+\leanok
+\uses{Box, Curve, Estimate, Forced, bad, equation, exceptional}
+For a real $c$, the structure asserts ten things about the exceptional locus at $c$ at once: the set of exceptional equations is finite; their product is non-zero and its locus is exactly the exceptional locus; that product is defined over $\mathbb{Q}$, not merely over the algebraic numbers; the locus is Zariski closed in $U$ and proper, so some point of $U$ escapes it; no part of it is isolated, in the sense that any non-empty basic open piece is infinite; the estimate \ref{Estimate} holds on the complement; it is contained in every closed set whose complement satisfies the estimate --- so it is the smallest such; the estimate holds on each individual curve failing the test \ref{Box}; and each curve passing the test genuinely forces unbounded excess, in the sense of \ref{Forced}. The last two make the test sharp in both directions: the test is exactly the criterion for being exceptional.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The exceptional equations]
+\label{bad}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.bad}
+\leanok
+\uses{Box}
+For a real $c$, the set of normalised polynomials $p$ that are the equation of some curve passing the test \ref{Box} at $c$. Normalisation makes a curve's equation unique, so this is a set of polynomials rather than of curves.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The field of algebraic numbers]
+\label{toQbar}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.toQbar}
+\leanok
+The ambient field $K$ of this chapter is the algebraic closure of $\mathbb{Q}$ inside $\mathbb{C}$, and $\mathrm{toQbar}$ is the identity identification of $K$ with it as a $\mathbb{Q}$-algebra. It appears in the statement of \ref{fourTerm} because computability is asserted relative to a concrete encoding of algebraic numbers, and the identification is what ties the abstract field to that encoding.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[A plane curve in the open set]
+\label{Curve}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.Curve}
+\leanok
+A curve is a polynomial $p$ in two variables over $K$ together with a proof that it is a plane curve: $p$ is irreducible, its leading coefficient in the lexicographic order is $1$ (a normalisation that makes the equation unique), and its zero locus meets the open set $U$ where the four coordinates $1, x_0, x_1, -1-x_0-x_1$ are all non-zero. The four-term setting is exactly this: a point of $U$ is a solution of $\sum_{i} a_i = 0$ in four non-zero terms, normalised so that the first is $1$. The plane degree $m$ of a curve is the total degree of its polynomial.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Genus by maximum deficiency]
+\label{genus}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.genus}
+\leanok
+For a field $F$ over $K$, the genus is $\sup_D (\deg D + 1 - \ell(D))$, over divisors $D$ supported on the places of $F$, where $\ell(D)$ is the $K$-dimension of the Riemann space of $D$ and the supremum is taken in $\mathbb{N}$ after truncating negatives. This is the Riemann--Roch deficiency definition of the genus, developed here from an abstract notion of place rather than imported; for a curve $s$, $g(s)$ is the genus of the function field of its normalisation, and $r(s)$ the number of distinct geometric points over the boundary.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The exceptionality test]
+\label{Box}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.Box}
+\leanok
+\uses{Curve}
+For a real $c$ and a curve $s$, the test holds when either $g(s) = 0$ and $m(s) \ge c\,(r(s)-2)$, or $g(s) = 1$ and $m(s) \ge c\,r(s)$. Both comparisons include equality. Only genus $0$ and genus $1$ curves can pass: in higher genus the test is simply false, so such curves are never exceptional.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The exceptional locus]
+\label{exceptional}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.exceptional}
+\leanok
+\uses{bad}
+For a real $c$, the union, over the exceptional equations of \ref{bad}, of their zero loci inside the open set $U$. This is the set of four-term solutions the height inequality is allowed to miss.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The product equation]
+\label{equation}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.equation}
+\leanok
+\uses{bad}
+For a real $c$, the finite product of the exceptional equations of \ref{bad}, taken as a finproduct over that set. When the set is finite and its product non-zero --- both asserted in \ref{Smallest} --- this single polynomial cuts out the whole exceptional locus.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The height inequality on a set]
+\label{Estimate}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.Estimate}
+\leanok
+\uses{cost, radicalK}
+For a real $c$ and a set $S$ of points of the plane, the estimate at $c$ on $S$ says: for every $u > 0$ there is a constant $C$ such that for every number field $E$ inside $K$ and every point $x \in S \cap U$ whose four coordinates lie in $E$, \[h(x) \le c\,\mathrm{rad}_E(x) + C\,B_u(E).\] The coefficient $c$ of the radical is the parameter the whole chapter is indexed by, and the field $E$ is allowed to vary with the point.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Unbounded excess on a curve]
+\label{Forced}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.Forced}
+\leanok
+\uses{Curve, radicalK}
+For a real $c$ and a curve $s$, this says the estimate genuinely fails on $s$, and fails over a single fixed number field: there is a number field $E$ such that for every bound $M$ and every polynomial $p$, if the locus of $s$ minus the locus of $p$ is non-empty then it contains a point with coordinates in $E$ and $c\,\mathrm{rad}_E(x) + M < h(x)$. Removing an arbitrary $p$ first is what makes the failure robust: it cannot be repaired by deleting a smaller subvariety.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Points of unbounded height on an elliptic curve]
+\label{elliptic}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Four.Necessity.elliptic}
+\leanok
+Let $k$ be an algebraically closed field of characteristic zero, algebraic over $\mathbb{Q}$, and let $a, b \in k$. Then there are sequences $x_n, y_n$ in $k$ with $y_n^2 = x_n^3 + a x_n + b$ for every $n$, with $x$ growing fast, and all of them lying in one fixed finite extension $E$ of $\mathbb{Q}$. The point is the simultaneity: $x_n$ can be made arbitrarily large at every place above $2$ at once, without ever leaving a single number field. This is what makes genus $1$ curves genuinely exceptional rather than merely untreated --- it supplies the failure in \ref{Forced}.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Start from a point whose $x$-coordinate is $(2^m)^{-1}$ for $m$ large enough that its absolute value at every place above $2$ exceeds those of $a$ and $b$; such an $m$ exists because $2^m$ is unbounded. Choose $y$ with $y^2 = x^3 + ax + b$, possible since $k$ is algebraically closed. Then iterate duplication on the curve. An induction shows that at every place above $2$ the absolute value of the $x$-coordinate stays above those of $a$ and $b$ and grows, because duplication squares the leading behaviour there; and all the iterates lie in the field generated by the starting point, which is finite over $\mathbb{Q}$.
+\end{proof}

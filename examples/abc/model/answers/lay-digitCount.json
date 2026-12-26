@@ -1,0 +1,6 @@
+{
+ "t": "The second tower",
+ "lay": "2 raised to the power (previous quantity)^50. Each step in this chain raises 2 to a power of the step before, so the numbers grow past any ordinary description very quickly.",
+ "idea": null,
+ "terms": {}
+}

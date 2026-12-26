@@ -1,0 +1,8 @@
+{
+ "t": "The four-term result",
+ "lay": "Both halves together: for every c > 1 the exceptional set is the smallest possible one, and its equations can be computed from c. This is the sharpest form of 'the inequality holds away from an exceptional set' — because here the exceptional set is pinned down exactly, rather than being whatever the method happened to leave out.",
+ "idea": "Deduced from the uniform bound on linear forms, which gives the inequality away from the locus. The test is then shown to be exactly right in both directions: curves failing it satisfy the inequality, and curves passing it force unbounded excess — the {{genus|genus}}-1 case using the points constructed on an elliptic curve.",
+ "terms": {
+  "genus": "genus"
+ }
+}

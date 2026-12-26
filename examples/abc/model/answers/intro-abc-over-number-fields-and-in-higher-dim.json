@@ -1,0 +1,4 @@
+{
+ "title": "abc in higher dimension",
+ "intro": "This chapter is what the method really proves; the integer statement in the first chapter is its shadow. The setting is any number of terms adding to zero, over any {{numberfield|number field}}, with the field allowed to vary — and the inequality holds with coefficient 1+ε on the {{radical|radical}}, which is as sharp as it can be. For three terms there is no exceptional set at all. The machinery underneath turns out to be the same machinery as the integer proof: the two results are not two proofs but two readings of one obstruction."
+}

@@ -32,6 +32,14 @@ greenprint skeleton path/to/lean-project --main My.Main.theorem --size 60 \
 
 It reads every `.lean` file — no build needed, and `--folder` narrows the scan — resolves the names each declaration mentions, and keeps what lies below the main theorems.
 
+The project can also be a GitHub URL, including one that points inside the repository:
+
+```sh
+greenprint skeleton https://github.com/openai/math/tree/main/lean --main OAI.NumberTheory.ABC.abc
+```
+
+The clone is blobless and sparse, so a corner of a huge monorepo costs what the corner costs, and the repository URL and commit are filled in from it. When the URL names a subfolder, declarations used from elsewhere in the repository will not be found; `--folder` reaches them. `--cache` says where to clone.
+
 Then it computes the **dominator tree** of that graph. A declaration dominates another when every path from the main theorems to the second passes through the first, so declarations that dominate many others are the proof's milestones. It picks roughly `--size` of them.
 
 It also:

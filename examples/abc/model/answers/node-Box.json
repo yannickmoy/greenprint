@@ -1,0 +1,9 @@
+{
+ "title": "The exceptionality test",
+ "statement": "For a real $c$ and a curve $s$, the test holds when either $g(s) = 0$ and $m(s) \\ge c\\,(r(s)-2)$, or $g(s) = 1$ and $m(s) \\ge c\\,r(s)$. Both comparisons include equality. Only genus $0$ and genus $1$ curves can pass: in higher genus the test is simply false, so such curves are never exceptional.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

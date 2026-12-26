@@ -1,0 +1,6 @@
+{
+ "t": "Reading the information back",
+ "lay": "The argument builds an elaborate structure and then needs to extract information from it again. This supplies the means: packet systems that can be decoded robustly exist whenever the parameter is large enough.",
+ "idea": "Two existing pieces are combined: an orbit construction provides the packet system, and a frame result turns the orbit into something usable.",
+ "terms": {}
+}

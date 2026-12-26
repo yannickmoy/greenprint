@@ -1,0 +1,9 @@
+{
+ "title": "Valid multipliers",
+ "statement": "For a real $\\delta$, the set of reals $C$ such that every admissible triple $(a,b,c)$ satisfies $c \\le C \\cdot \\mathrm{rad}(abc)^{1+\\delta}$. The explicit inequality \\ref{explicitBound} says this set is non-empty, since $K_\\delta$ belongs to it; the content of \\ref{leastMultiplier} is that it has a least element.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

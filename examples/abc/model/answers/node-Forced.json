@@ -1,0 +1,9 @@
+{
+ "title": "Unbounded excess on a curve",
+ "statement": "For a real $c$ and a curve $s$, this says the estimate genuinely fails on $s$, and fails over a single fixed number field: there is a number field $E$ such that for every bound $M$ and every polynomial $p$, if the locus of $s$ minus the locus of $p$ is non-empty then it contains a point with coordinates in $E$ and $c\\,\\mathrm{rad}_E(x) + M < h(x)$. Removing an arbitrary $p$ first is what makes the failure robust: it cannot be repaired by deleting a smaller subvariety.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "t": "The thing that cannot exist",
+ "lay": "The pivot of the whole integer proof, and it is a negative statement: a certain elaborate configuration — a 'seed' of small vectors at separated sizes, together with 'probes' carrying short certificates modulo infinitely many {{prime|primes}} — can never be assembled, over any {{numberfield|number field}}. Everything else in this chapter exists either to build such a configuration or to rule it out.",
+ "idea": "Two halves meet. One half shows that probes with certificates would yield a cost record that wins at every step and stays tall. The other half shows no such record exists, because the price jumps by a fixed amount at every winning step, so a tall record would have unbounded price.",
+ "terms": {
+  "prime": "prime",
+  "numberfield": "number field"
+ }
+}

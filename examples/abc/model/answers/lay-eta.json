@@ -1,0 +1,8 @@
+{
+ "t": "The saving parameter",
+ "lay": "A small bookkeeping quantity: given the margin δ in the exponent, η is δ/(1+2δ). For positive δ it always lands between 0 and a half, which is the range the main estimate needs. It measures how much the argument can save on the {{radical|radical}}.",
+ "idea": null,
+ "terms": {
+  "radical": "radical"
+ }
+}

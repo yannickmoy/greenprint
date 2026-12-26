@@ -1,0 +1,6 @@
+{
+ "t": "A curve among the solutions",
+ "lay": "Four-term solutions of a + b + c + d = 0, scaled so the first is 1, form a two-dimensional picture. A curve in it is given by one irreducible polynomial equation in two variables, normalised so the equation is unique, whose solutions actually meet the region where none of the four terms vanishes. Its degree is the degree of that polynomial.",
+ "idea": null,
+ "terms": {}
+}

@@ -1,0 +1,8 @@
+{
+ "t": "Discriminant, per degree",
+ "lay": "A measure of how complicated a {{numberfield|number field}} is: the log of its discriminant divided by its degree. Dividing by the degree is what keeps the quantity stable when you pass to a larger field — which is what lets the field vary later on.",
+ "idea": null,
+ "terms": {
+  "numberfield": "number field"
+ }
+}

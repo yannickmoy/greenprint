@@ -197,13 +197,17 @@ class FolderBackend:
     def complete(self, system: str, user: str, max_tokens: int | None = None, key: str | None = None) -> str:
         import hashlib
         key = key or hashlib.sha256((system + "\0" + user).encode()).hexdigest()[:16]
+        # The prompt is written whether or not an answer exists, so that what is on disk is always
+        # what is being asked now. Earlier runs change what later passes ask for -- a term used in
+        # the story joins the glossary batch, say -- and a stale prompt makes an answer that no
+        # longer fits look inexplicable.
+        p = self.folder / "prompts" / (key + ".md")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(f"<!-- system -->\n{system}\n\n<!-- prompt -->\n{user}\n", encoding="utf-8")
         for ext in (".json", ".txt"):
             ans = self.folder / "answers" / (key + ext)
             if ans.exists():
                 return ans.read_text(encoding="utf-8")
-        p = self.folder / "prompts" / (key + ".md")
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(f"<!-- system -->\n{system}\n\n<!-- prompt -->\n{user}\n", encoding="utf-8")
         self.waiting.append(key)
         raise Pending(key)
 

@@ -1,0 +1,8 @@
+{
+ "t": "The triples that count",
+ "lay": "A triple (a, b, c) counts when a and b are positive and {{coprime|coprime}} and a + b = c. The two summands are not required to be in any particular order, so (3, 5, 8) and (5, 3, 8) both count.",
+ "idea": null,
+ "terms": {
+  "coprime": "coprime"
+ }
+}

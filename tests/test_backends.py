@@ -233,3 +233,16 @@ def test_claude_api_request(monkeypatch):
     assert sent["url"].endswith("/v1/messages")
     assert sent["body"]["system"] == "SYS" and sent["body"]["max_tokens"] == 900
     assert sent["body"]["messages"] == [{"role": "user", "content": "USER"}]
+
+
+def test_folder_backend_refreshes_the_prompt_even_when_answered(tmp_path):
+    """A stale prompt makes a no-longer-fitting answer look inexplicable, so always rewrite it."""
+    from greenprint.llm import FolderBackend
+    b = FolderBackend(tmp_path)
+    (tmp_path / "answers").mkdir()
+    (tmp_path / "answers" / "k.json").write_text('{"a": 1}')
+    assert b.complete("sys", "FIRST QUESTION", key="k") == '{"a": 1}'
+    assert "FIRST QUESTION" in (tmp_path / "prompts" / "k.md").read_text()
+    assert b.complete("sys", "SECOND QUESTION", key="k") == '{"a": 1}'
+    p = (tmp_path / "prompts" / "k.md").read_text()
+    assert "SECOND QUESTION" in p and "FIRST QUESTION" not in p

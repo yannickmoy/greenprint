@@ -1,0 +1,9 @@
+{
+ "title": "The radical of an integer",
+ "statement": "For $n \\in \\mathbb{N}$, $\\mathrm{rad}(n)$ is the product of the distinct primes dividing $n$, taken over the finset of prime factors of $n$. Thus $\\mathrm{rad}(0) = \\mathrm{rad}(1) = 1$, the empty product, and $\\mathrm{rad}$ is squarefree on positive arguments. Only positive arguments occur in the statements below.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

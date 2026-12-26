@@ -1,0 +1,9 @@
+{
+ "title": "The uniform abc inequality",
+ "statement": "For every real $\\varepsilon > 0$ there is a constant $K$ such that every triple $(a,b,c)$ of positive, pairwise coprime integers with $a + b = c$ satisfies $c < K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$. The constant is existential here; \\ref{explicitBound} gives one in closed form.",
+ "proof": "The effective statement \\ref{reduction} derives from the finite obstruction \\ref{obstruction} a constant $K$ valid for all coprime $a, b$ with $a+b=c$. The hypothesis here is pairwise coprimality of $\\{a,b,c\\}$, which gives $\\gcd(a,c) = 1$ and hence $\\gcd(a,b) = 1$ since $b = c - a$; passing from $\\le K$ to $< K+1$ absorbs the strictness.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

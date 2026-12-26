@@ -1,0 +1,9 @@
+{
+ "title": "Low-degree factors after separation",
+ "statement": "Fix a prime $p$, a Witt length $s$, a finite coordinate type $\\sigma$, a form $F$ and a residual datum at $i^\\star$ with $\\rho \\le 1$ and at most $T$ coordinates. Write $J = \\lfloor \\rho T\\rfloor$ and $D = T p^{s-1}$. Then there is a Witt polynomial $\\Phi$ not vanishing at the distinguished probe such that for each of the three directions there is a mixed polynomial $B$ of Witt degree at most $(s+2)D$, with total degree plus $J$ within the length budget of the form, and such that at every probe the shifted product of the ordinary part of the form with $B$ satisfies the rectangle condition relative to $\\Phi$, with slack $\\rho D$ and width $J$. This is a private lemma: it is the technical core \\ref{splitLemma} consumes.",
+ "proof": "Set $J = \\lfloor \\rho T\\rfloor$ and $D = T p^{s-1}$, and reduce the integer probes modulo $p$ into Witt vectors of length $s$. The residual datum supplies, in each of the three coordinate directions, a representative with controlled degree, energy and jets at every probe. Separating these by degree, the low-order part yields the auxiliary polynomial $\\Phi$, which is non-zero at the distinguished probe precisely because the residual datum is non-degenerate there, and the remaining factors give, direction by direction, the mixed polynomial $B$. Its Witt degree is bounded by $(s+2)D$ because each of the three contributions costs at most $D$ and the shift costs $2D$, and the rectangle condition at each probe follows from the jet bounds, with slack $\\rho D$ and width $J$ coming from the hypotheses $\\rho \\le 1$ and $|\\sigma| \\le T$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "title": "The finite obstruction",
+ "statement": "The proposition $\\mathrm{FiniteObstruction}$ holds: for every scale $\\sigma$, every seed over $\\sigma$, and every number field $K$, the seed does not give probes over $K$. A scale fixes a master constant $S \\ge 10^{10}$ and a positive number of channels; a seed over it fixes small integer vectors at separated heights together with the numerical parameters the construction needs. Giving probes means that, for infinitely many sizes $T$ and infinitely many primes $p$, there is probe data of polynomial size in $T$ carrying a certificate modulo $p$. The theorem says this configuration is impossible --- it is the one place where the argument becomes a contradiction, and everything in this chapter exists to produce it. The docstring points to \\S 2 of the paper.",
+ "proof": "The assembly reduction turns probes with polynomial certificates into transport data (a cost datum that wins at every index, is tall, and is decodable), and the no-transport result rules such data out. The first half rests on the decoding of \\ref{decoder} and the polarisation of \\ref{polar}; the second on the price jump \\ref{priceJump}, which forces the price to grow at every step and so cannot hold along a tall datum.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

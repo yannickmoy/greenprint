@@ -1,0 +1,904 @@
+{
+ "nodes": {
+  "abc": {
+   "title": "The abc conjecture",
+   "statement": "For every real $\\varepsilon > 0$, the set of triples $(a,b,c)$ of positive integers that are pairwise coprime, satisfy $a + b = c$, and satisfy $\\mathrm{rad}(abc)^{1+\\varepsilon} < c$, is finite. Coprimality is stated for the set $\\{a,b,c\\}$ pairwise, which is the usual hypothesis: for $a+b=c$ any one coprimality implies the others.",
+   "proof": "Apply \\ref{uniform} at the smaller exponent $\\varepsilon/2$ to get a constant $K$ with $c < K\\,\\mathrm{rad}(abc)^{1+\\varepsilon/2}$ for every such triple. For a triple in the exceptional set, $\\mathrm{rad}(abc)^{1+\\varepsilon} < c < K\\,\\mathrm{rad}(abc)^{1+\\varepsilon/2}$, so $\\mathrm{rad}(abc)^{\\varepsilon/2} < K$ and the radical is bounded by $K^{2/\\varepsilon}$. Feeding that back into the uniform bound bounds $c$, hence $a$ and $b$, by one constant $N$; the set embeds in the finite set $\\{(a,b,c) : a,b,c \\le N\\}$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8f21e1fa29ccf0fe"
+  },
+  "uniform": {
+   "title": "The uniform abc inequality",
+   "statement": "For every real $\\varepsilon > 0$ there is a constant $K$ such that every triple $(a,b,c)$ of positive, pairwise coprime integers with $a + b = c$ satisfies $c < K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$. The constant is existential here; \\ref{explicitBound} gives one in closed form.",
+   "proof": "The effective statement \\ref{reduction} derives from the finite obstruction \\ref{obstruction} a constant $K$ valid for all coprime $a, b$ with $a+b=c$. The hypothesis here is pairwise coprimality of $\\{a,b,c\\}$, which gives $\\gcd(a,c) = 1$ and hence $\\gcd(a,b) = 1$ since $b = c - a$; passing from $\\le K$ to $< K+1$ absorbs the strictness.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "6330f4282eba866e"
+  },
+  "qualityThm": {
+   "title": "Finitely many triples of high quality",
+   "statement": "For every real $\\varepsilon > 0$, there are only finitely many triples $(a,b,c)$ of positive, pairwise coprime integers with $a+b=c$ and $q(a,b,c) > 1 + \\varepsilon$.",
+   "proof": "The set is shown to be a subset of the one in \\ref{abc}, at the same $\\varepsilon$. Fix a triple in it. Since $a, b > 0$ and $a + b = c$ we have $c > 1$, so $\\log c > 0$; as the quotient $q(a,b,c)$ exceeds $1+\\varepsilon > 0$, its denominator $\\log \\mathrm{rad}(abc)$ is positive too. Clearing that positive denominator turns $q(a,b,c) > 1+\\varepsilon$ into $(1+\\varepsilon)\\log \\mathrm{rad}(abc) < \\log c$, and since $\\log$ is strictly monotone on the positive reals this is $\\mathrm{rad}(abc)^{1+\\varepsilon} < c$. A subset of a finite set is finite.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "546d9b7fb9e8fb41"
+  },
+  "logRadical": {
+   "title": "Radical bound above the threshold",
+   "statement": "For every real $\\eta$ with $0 < \\eta < \\tfrac12$ and all naturals $a, b, c$ with $a, b > 0$, $a + b = c$ and $\\gcd(a,b) = 1$: if $\\log c$ is at least the height threshold $H(\\eta)$ of \\ref{heightThreshold}, then \\[(1 - \\eta)\\log c < \\log \\mathrm{rad}(abc).\\] This is the analytic heart of the effective chapter: it says the radical of a coprime sum cannot be much smaller than $c$ itself, once $c$ is large enough, with an explicit meaning for 'large enough'. Note the hypothesis is $\\gcd(a,b)=1$ only, not pairwise coprimality.",
+   "proof": "The bound follows from the non-vanishing statement for the specialised line together with the single-target estimate: the construction of \\ref{obstruction} produces, for a hypothetical triple violating the bound, an auxiliary object whose non-vanishing at the target is incompatible with the counting in \\ref{recipe}. The chain runs through the probe machinery of the chapter 'How the integer proof runs'.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "4ccf2247ec31a813"
+  },
+  "explicitBound": {
+   "title": "The explicit abc inequality",
+   "statement": "For every real $\\delta > 0$ and all naturals $a, b, c$ with $a, b > 0$, $a+b=c$ and $\\gcd(a,b)=1$: \\[c \\le K_\\delta \\cdot \\mathrm{rad}(abc)^{1+\\delta},\\] where $K_\\delta$ is the explicit cutoff of \\ref{cutoff}. The inequality is non-strict, the hypothesis is coprimality of $a$ and $b$ alone, and $c$ is not required to be positive separately (it follows from $a+b=c$ with $a,b>0$).",
+   "proof": "The $\\mathrm{bound}$ field of \\ref{effectiveAbc}, applied at $\\delta$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "bfcf17602624e84e"
+  },
+  "strictCutoff": {
+   "title": "Nothing beyond the cutoff competes",
+   "statement": "For every real $\\delta > 0$ and every admissible triple $t$ whose third component is at least the cutoff $K_\\delta$, \\[\\rho_\\delta(t) < \\rho_\\delta(1,1,2).\\] Since $(1,1,2)$ is itself admissible and lies below the cutoff, no triple at or beyond the cutoff can attain the supremum: the search for the least multiplier may be confined to the finite region $\\mathrm{cut}(\\delta)$.",
+   "proof": "The $\\mathrm{strict}$ field of \\ref{effectiveAbc}, applied to the three components of $t$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "47f7399467c95ba6"
+  },
+  "leastMultiplier": {
+   "title": "The least multiplier is attained",
+   "statement": "For every real $\\delta > 0$, four things hold at once: $\\mathrm{cut}(\\delta)$ is finite; $\\mathrm{opt}(\\delta) > 0$; $\\mathrm{opt}(\\delta)$ is the least element of the set of valid multipliers; and it is the greatest element of the image of $\\mathrm{cut}(\\delta)$ under $\\rho_\\delta$ --- that is, the supremum is attained by an actual triple below the cutoff. This is what upgrades the existential constant of \\ref{uniform} to a well-defined optimal one.",
+   "proof": "The $\\mathrm{optimal}$ field of \\ref{effectiveAbc}, applied at $\\delta$. Finiteness of $\\mathrm{cut}(\\delta)$ comes from the bound $c < K_\\delta$ with $a+b=c$ and $a,b>0$; that no triple outside contributes is \\ref{strictCutoff}; that the resulting maximum bounds every admissible triple is \\ref{explicitBound}.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "cc776348e76f2cf1"
+  },
+  "primrecMaximizers": {
+   "title": "Computing the maximisers",
+   "statement": "There exist functions $\\mathrm{limit} : \\mathbb{N}^2 \\to \\mathbb{N}$ and $\\mathrm{best} : \\mathbb{N}^2 \\to \\mathrm{List}\\,\\mathrm{RawTriple}$, both primitive recursive in two arguments, such that for all $p, q > 0$, writing $\\delta = p/q$: $\\mathrm{limit}(p,q)$ is the cutoff $K_\\delta$; $\\mathrm{best}(p,q)$ is non-empty; and a triple belongs to $\\mathrm{best}(p,q)$ exactly when it is admissible and its ratio equals $\\mathrm{opt}(\\delta)$. So for rational exponent increments the list of maximising triples is not merely finite but effectively computable --- including the astronomically large cutoff itself.",
+   "proof": "The $\\mathrm{effective}$ and $\\mathrm{enumeration}$ fields of \\ref{effectiveAbc} supply the two functions and their primitive recursiveness; $\\mathrm{threshold\\_eq}$ identifies the first with the cutoff.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "ec1de4035c650799"
+  },
+  "primrecOptimum": {
+   "title": "Computing the optimum itself",
+   "statement": "There exist a primitive recursive $\\mathrm{power} : \\mathbb{N}^2 \\to \\mathbb{N}\\times\\mathbb{N}$ and a primitive recursive $\\mathrm{digits} : (\\mathbb{N}\\times\\mathbb{N}) \\to \\mathbb{N} \\to \\mathbb{N}$ such that for all $p, q > 0$ with $\\delta = p/q$ and $v = \\mathrm{power}(p,q)$: $v_2 > 0$; $\\mathrm{opt}(\\delta)^q = v_1/v_2$ exactly; $\\mathrm{opt}(\\delta) = (v_1/v_2)^{1/q}$; and $\\mathrm{digits}((p,q), n) = \\lfloor \\mathrm{opt}(\\delta)\\cdot 2^n \\rfloor$ for every $n$. The optimal constant is thus an exact $q$-th root of an explicitly computed rational, with every binary digit computable.",
+   "proof": "$\\mathrm{power}$ is the maximum-power field of \\ref{effectiveAbc} and $\\mathrm{digits}$ is its dyadic field composed with it; the $\\mathrm{value}$ field gives the three identities, and primitive recursiveness of the composite follows from that of its parts.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "70e5a017b7bbc820"
+  },
+  "sharpHigher": {
+   "title": "Sharp higher abc (Theorem B)",
+   "statement": "For every $n \\ge 2$, every real $\\varepsilon > 0$ and every natural $b \\ge 1$, there is a non-zero homogeneous polynomial $P \\in \\mathbb{Q}[x_1,\\dots,x_n]$ --- equal to $1$ when $n = 2$ --- such that for every $u > 0$ there is a constant $C$ with the following property. For all number fields $F \\subseteq E$ and every $a : \\{0,\\dots,n\\} \\to E$ with $\\sum_i a_i = 0$, all $a_i \\neq 0$, $P$ non-vanishing on the first $n$ coordinates, and $[F(a_i/a_j) : F] \\le b$: \\[h(a) \\le (1+\\varepsilon)\\bigl(\\mathrm{rad}(a) + T(E/F)\\bigr) + C\\,B_u(F).\\] Two things make it sharp. The coefficient of the radical is $1 + \\varepsilon$, not a larger constant. And for $n = 2$ --- the three-term case, which contains classical abc --- the exceptional polynomial is trivial, so there is no exceptional locus at all. The base field is allowed to vary, at the price of the cost term $B_u(F)$ and the ramification term $T(E/F)$.",
+   "proof": "The relative Jacobian inequality implies the theorem (\\ref{relJacobian}), and that inequality is established over rational targets in \\ref{jacobianBound} from the joint radical bound, which in turn is the uniform bound on linear forms \\ref{formsBound}.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "fc69c34b92a551ff"
+  },
+  "fourTerm": {
+   "title": "The smallest four-term exception",
+   "statement": "Two statements at once: for every real $c > 1$ the structure \\ref{Smallest} holds at $c$; and \\ref{CanCompute} holds for the family of exceptional sets, relative to the identification \\ref{toQbar}. So in the four-term case the exceptional locus is not merely some closed set that the method happens to leave out --- it is the smallest closed set that can be left out, it is defined over $\\mathbb{Q}$, and its defining equations can be computed from $c$.",
+   "proof": "The first component of the minimal-exception result deduced from the uniform forms bound \\ref{formsBound}. That bound gives the estimate off the locus; the test \\ref{Box} is shown to be exactly the criterion by proving both directions --- curves failing it satisfy the estimate, and curves passing it force unbounded excess, the genus-one case resting on \\ref{elliptic}. Finiteness and rationality of the product equation come from the degree bound the forms bound supplies, and computability from the explicit encoding of the finitely many equations.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "adfae5578fac4243"
+  },
+  "radical": {
+   "title": "The radical of an integer",
+   "statement": "For $n \\in \\mathbb{N}$, $\\mathrm{rad}(n)$ is the product of the distinct primes dividing $n$, taken over the finset of prime factors of $n$. Thus $\\mathrm{rad}(0) = \\mathrm{rad}(1) = 1$, the empty product, and $\\mathrm{rad}$ is squarefree on positive arguments. Only positive arguments occur in the statements below.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "0963738c6599f5d3"
+  },
+  "quality": {
+   "title": "Quality of a triple",
+   "statement": "For $a, b, c \\in \\mathbb{N}$, the quality is $q(a,b,c) = \\dfrac{\\log c}{\\log \\mathrm{rad}(abc)}$, a real number. Both logarithms are Lean's real logarithm, which returns $0$ outside the positive reals, so the quotient is a junk value unless $c > 0$ and $\\mathrm{rad}(abc) \\neq 1$; in the statement where it is used the triple is coprime with $a+b=c$, which puts it in that range.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "91e47055385b8fdd"
+  },
+  "heightThreshold": {
+   "title": "The height threshold",
+   "statement": "For a real $\\eta$, the height threshold is $2^{k(\\eta)^3}$, where $k$ is \\ref{digitCount}. Above this threshold on $\\log c$, the radical bound \\ref{logRadical} applies.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "59cdfe8959adb28f"
+  },
+  "cutoff": {
+   "title": "The explicit multiplier",
+   "statement": "For a real exponent increment $\\delta$, the cutoff is $3^{\\,H(\\eta(\\delta))}$, where $H$ is \\ref{heightThreshold} and $\\eta$ is \\ref{eta}. It serves twice: as the valid multiplier $K_\\delta$ in the explicit inequality \\ref{explicitBound}, and as the bound below which the search for the least multiplier may be confined (\\ref{strictCutoff}). Unfolded, it is $3$ raised to $2^{(2^{(2^{\\lceil 64000/\\eta\\rceil})^{50}})^{3}}$ --- explicit, and astronomically large.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "bb6114a8971c975e"
+  },
+  "Admissible": {
+   "title": "Admissible triples",
+   "statement": "A triple $t = (a,b,c)$ is admissible when $a > 0$, $b > 0$, $a + b = c$ and $\\gcd(a,b) = 1$. No order is imposed between the two summands, so $(a,b,c)$ and $(b,a,c)$ are both admissible; $c > 0$ follows and is not required separately.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "2c1390e2a38cb277"
+  },
+  "RawTriple": {
+   "title": "Triples of naturals",
+   "statement": "The type $\\mathbb{N} \\times \\mathbb{N} \\times \\mathbb{N}$ of ordered triples, abbreviated $\\mathrm{RawTriple}$. A triple $t$ is written with its components $t.1$, $t.2.1$, $t.2.2$ playing the roles of $a$, $b$, $c$. No condition is imposed by the type itself.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "10925e7b0472ad00"
+  },
+  "ratio": {
+   "title": "The ratio of a triple",
+   "statement": "For a real $\\delta$ and a triple $t = (a,b,c)$, \\[\\rho_\\delta(t) = \\frac{c}{\\mathrm{rad}(abc)^{1+\\delta}}.\\] A multiplier $C$ is valid for $t$ exactly when $\\rho_\\delta(t) \\le C$, so the least valid multiplier is the supremum of these ratios.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "eab118411d1c4434"
+  },
+  "cut": {
+   "title": "The finite search space",
+   "statement": "For a real $\\delta$, $\\mathrm{cut}(\\delta)$ is the set of admissible triples $t$ with $c < K_\\delta$, the cutoff of \\ref{cutoff}. This is the region in which the optimum is attained; \\ref{leastMultiplier} shows it is finite.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "97be79703389212e"
+  },
+  "multipliers": {
+   "title": "Valid multipliers",
+   "statement": "For a real $\\delta$, the set of reals $C$ such that every admissible triple $(a,b,c)$ satisfies $c \\le C \\cdot \\mathrm{rad}(abc)^{1+\\delta}$. The explicit inequality \\ref{explicitBound} says this set is non-empty, since $K_\\delta$ belongs to it; the content of \\ref{leastMultiplier} is that it has a least element.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "036bbf48bf194c3d"
+  },
+  "optimum": {
+   "title": "The optimum",
+   "statement": "For a real $\\delta$, $\\mathrm{opt}(\\delta) = \\sup\\{\\rho_\\delta(t) : t \\in \\mathrm{cut}(\\delta)\\}$, the supremum of the ratios of the triples below the cutoff, taken as a real supremum. Lean's $\\mathrm{sSup}$ returns $0$ for a set that is empty or unbounded above, so the statement that this is the least valid multiplier is a theorem (\\ref{leastMultiplier}) and not a definition.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "79bed1e97f91e6c6"
+  },
+  "charge": {
+   "title": "Relative ramification",
+   "statement": "For number fields $F \\subseteq E$, \\[T(E/F) = \\frac{1}{[E:\\mathbb{Q}]}\\sum_{w}\\bigl(e_w(\\mathcal{O}_F) - 1\\bigr)\\log \\mathrm{N}(w),\\] the finite sum over the height-one primes $w$ of $\\mathcal{O}_E$ of the excess ramification index times the log norm, normalised by the absolute degree. It measures how much ramification $E$ adds over $F$, and it appears on the same side of the inequality as the radical.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "92936fa99fd76ba8"
+  },
+  "cost": {
+   "title": "The cost of a base field",
+   "statement": "For a real $u$ and a number field $F$, $B_u(F) = [F:\\mathbb{Q}]^u\\,(1 + \\mathrm{d}(F))$, where $\\mathrm{d}$ is \\ref{normDisc}. The exponent $u$ is a free parameter: the height inequality below holds for every $u > 0$, with a constant depending on it. This term is what the inequality pays for being allowed to change the field.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d97ed1263dac226e"
+  },
+  "radicalK": {
+   "title": "The logarithmic radical of a tuple",
+   "statement": "For a family $a : \\iota \\to E$ over a number field $E$, \\[\\mathrm{rad}(a) = \\frac{1}{[E:\\mathbb{Q}]}\\sum_{v}\\log \\mathrm{N}(v),\\] the finite sum over those height-one primes $v$ at which the coordinates do not all have the same valuation. A prime where every coordinate has equal valuation contributes nothing, so this counts each prime of genuine contact once, without multiplicity --- the direct generalisation of counting the distinct primes dividing $abc$.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "3473c28b41b472eb"
+  },
+  "ratioField": {
+   "title": "The field of coordinate ratios",
+   "statement": "For $F \\subseteq E$ and a family $a : \\iota \\to E$, the intermediate field obtained by adjoining to $F$ all ratios $a_i/a_j$. Its degree over $F$ measures how far the tuple is from being defined over $F$ up to scaling; bounding that degree by $b$ is the 'bounded relative degree' hypothesis of \\ref{sharpHigher}.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "537f4ac5f22ba436"
+  },
+  "tupleHeight": {
+   "title": "Height of a tuple",
+   "statement": "For a family $a : \\iota \\to E$ over a number field $E$, the absolute logarithmic projective height: Mathlib's logarithmic height of the family divided by $[E:\\mathbb{Q}]$. Dividing by the degree makes it absolute, so it does not change when the family is viewed over a larger field.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "29af8f5aa47bb014"
+  },
+  "CanCompute": {
+   "title": "Computability of the exceptional equations",
+   "statement": "For a family of exceptional sets indexed by a real parameter, together with an identification of the ambient field with the algebraic numbers, this says there is a computable function sending a rational code for $c$ to a pair: a polynomial over $\\mathbb{Q}$ and a list of polynomials over the algebraic numbers. For every $c > 1$, the rational polynomial equals the product of the list; the list is exactly the set of exceptional equations at $c$, without repetition; and the complex algebraic coefficients are given by codes whose isolating intervals are valid, so that each code determines its number uniquely. The computability is honest: the output is a finite encoding from which the equations can actually be written down.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "151f76d51921a38d"
+  },
+  "Smallest": {
+   "title": "The smallest closed exception",
+   "statement": "For a real $c$, the structure asserts ten things about the exceptional locus at $c$ at once: the set of exceptional equations is finite; their product is non-zero and its locus is exactly the exceptional locus; that product is defined over $\\mathbb{Q}$, not merely over the algebraic numbers; the locus is Zariski closed in $U$ and proper, so some point of $U$ escapes it; no part of it is isolated, in the sense that any non-empty basic open piece is infinite; the estimate \\ref{Estimate} holds on the complement; it is contained in every closed set whose complement satisfies the estimate --- so it is the smallest such; the estimate holds on each individual curve failing the test \\ref{Box}; and each curve passing the test genuinely forces unbounded excess, in the sense of \\ref{Forced}. The last two make the test sharp in both directions: the test is exactly the criterion for being exceptional.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "60386d46ffbf1d68"
+  },
+  "bad": {
+   "title": "The exceptional equations",
+   "statement": "For a real $c$, the set of normalised polynomials $p$ that are the equation of some curve passing the test \\ref{Box} at $c$. Normalisation makes a curve's equation unique, so this is a set of polynomials rather than of curves.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "b6ba899020009d85"
+  },
+  "toQbar": {
+   "title": "The field of algebraic numbers",
+   "statement": "The ambient field $K$ of this chapter is the algebraic closure of $\\mathbb{Q}$ inside $\\mathbb{C}$, and $\\mathrm{toQbar}$ is the identity identification of $K$ with it as a $\\mathbb{Q}$-algebra. It appears in the statement of \\ref{fourTerm} because computability is asserted relative to a concrete encoding of algebraic numbers, and the identification is what ties the abstract field to that encoding.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d6dba1b9e374fd7b"
+  },
+  "obstruction": {
+   "title": "The finite obstruction",
+   "statement": "The proposition $\\mathrm{FiniteObstruction}$ holds: for every scale $\\sigma$, every seed over $\\sigma$, and every number field $K$, the seed does not give probes over $K$. A scale fixes a master constant $S \\ge 10^{10}$ and a positive number of channels; a seed over it fixes small integer vectors at separated heights together with the numerical parameters the construction needs. Giving probes means that, for infinitely many sizes $T$ and infinitely many primes $p$, there is probe data of polynomial size in $T$ carrying a certificate modulo $p$. The theorem says this configuration is impossible --- it is the one place where the argument becomes a contradiction, and everything in this chapter exists to produce it. The docstring points to \\S 2 of the paper.",
+   "proof": "The assembly reduction turns probes with polynomial certificates into transport data (a cost datum that wins at every index, is tall, and is decodable), and the no-transport result rules such data out. The first half rests on the decoding of \\ref{decoder} and the polarisation of \\ref{polar}; the second on the price jump \\ref{priceJump}, which forces the price to grow at every step and so cannot hold along a tall datum.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "040e1baa5d2facbb"
+  },
+  "eta": {
+   "title": "The radical saving parameter",
+   "statement": "For a real exponent increment $\\delta$, $\\eta(\\delta) = \\dfrac{\\delta}{1 + 2\\delta}$. For $\\delta > 0$ this lies in $(0, \\tfrac12)$, which is the range the radical bound \\ref{logRadical} requires, and it is the saving the argument extracts from an increment $\\delta$ in the exponent.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "06cc7f7035c6a619"
+  },
+  "wittLength": {
+   "title": "The Witt length parameter",
+   "statement": "For a real $\\eta$, $s(\\eta) = 2^{\\lceil 64000/\\eta \\rceil}$, a natural number: the ceiling of $64000/\\eta$ as a natural number, used as an exponent of $2$. This is the parameter $s$ of Theorem A, the length of the Witt vectors the argument works with.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "4a64a2cd2e77de9b"
+  },
+  "digitCount": {
+   "title": "The digit parameter",
+   "statement": "For a real $\\eta$, $k(\\eta) = 2^{s(\\eta)^{50}}$, where $s$ is \\ref{wittLength}. This is the parameter $k$ of Theorem A, the number of digits the construction needs.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "ded2c0f063506171"
+  },
+  "effectiveAbc": {
+   "title": "Theorem A, bundled",
+   "statement": "The structure $\\mathrm{EffectiveBound}$ holds. Its nine fields package the whole effective chapter. $\\mathrm{bound}$: the inequality $c \\le K_\\delta\\,\\mathrm{rad}(abc)^{1+\\delta}$ with the explicit $K_\\delta$ of \\ref{cutoff}. $\\mathrm{strict}$: every admissible triple at or beyond the cutoff has ratio strictly below that of $(1,1,2)$. $\\mathrm{optimal}$: $\\mathrm{cut}(\\delta)$ is finite, $\\mathrm{opt}(\\delta) > 0$, it is the least valid multiplier and it is attained as the greatest ratio below the cutoff --- this is the headline of the chapter. $\\mathrm{inputs}$: a positive rational has positive numerator and denominator and equals their real quotient. $\\mathrm{threshold\\_eq}$: the algorithm's threshold at $(p,q)$ is exactly $K_{p/q}$. $\\mathrm{comparison}$: the decidable comparison of two admissible triples agrees with the order of their ratios. $\\mathrm{enumeration}$: the computed list of winners is non-empty and contains exactly the admissible triples attaining the optimum. $\\mathrm{value}$: the optimum's $q$-th power is an explicit rational, the optimum is its $q$-th root, and the dyadic function returns $\\lfloor \\mathrm{opt}(\\delta)2^n\\rfloor$ at every $n$. $\\mathrm{effective}$: the threshold, the winners, the maximum power and the digit function are all primitive recursive. Five of the challenge theorems are projections out of this one structure: \\ref{explicitBound}, \\ref{strictCutoff}, \\ref{leastMultiplier}, \\ref{primrecMaximizers} and \\ref{primrecOptimum}. \\ref{logRadical} is not --- it is the input this structure is built from.",
+   "proof": "Everything is derived from \\ref{logRadical} by the construction that turns the radical bound at a fixed $\\eta$ into the inequality at $\\delta$ with $\\eta = \\eta(\\delta)$, and then confines the search for the least multiplier to the finite set below the cutoff.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "2056104cd8d282c7"
+  },
+  "reduction": {
+   "title": "From the obstruction to abc",
+   "statement": "If $\\mathrm{FiniteObstruction}$ holds, then $\\mathrm{Conjecture}$ holds: for every real $\\varepsilon > 0$ there is a real $K > 0$ with $c \\le K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$ for all naturals $a, b, c$ positive with $a + b = c$ and $\\gcd(a,b)=1$. This is the implication that makes abc a corollary: the arithmetic statement is deduced from the impossibility of the probe configuration.",
+   "proof": "Contrapositive in shape: a triple violating the bound at $\\varepsilon$, for an unbounded supply of counterexamples, is turned into a forbidden configuration and then into a seed giving probes. Building the certificates is \\ref{splitLemma}, feeding it the residuals is \\ref{residual}, and the counting that makes the certificate system small enough is \\ref{recipe}.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d8ee2333aaf77622"
+  },
+  "splitLemma": {
+   "title": "Certificates from residuals",
+   "statement": "The proposition $\\mathrm{SplitLemma}$ holds. Given a prime $p$, a Witt length $s \\ge 3$, finite index types, a form $F$, reals $\\varepsilon$ and $\\rho \\in [0,1]$, integer probe vectors $z$ and a distinguished index $i^\\star$, suppose the residual condition $\\mathrm{HasResidual}$ holds and the number of coordinates is at most $T$. Then, with $J = \\lfloor \\rho T \\rfloor$ and $D = T p^{s-1}$, the reductions of the integer probes modulo $p$ carry a certificate at $i^\\star$ with weight bound $s^2 D$ and slack $\\rho D$. In words: the residual data is converted into explicit polynomial certificates for the reduced probes.",
+   "proof": "Extract the low-degree factors after separation (\\ref{factors}): an auxiliary Witt polynomial $\\Phi$ non-vanishing at the distinguished probe, together with, for each of the three directions, a mixed polynomial of controlled Witt degree witnessing the rectangle condition at every probe. Invert the jet of $\\Phi$, pair the resulting data against the shifted ordinary parts of the form, and the certificate conditions follow from the degree and rectangle bounds.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "e1780e894fc16176"
+  },
+  "residual": {
+   "title": "Residuals from an auxiliary polynomial",
+   "statement": "If the stability lemma holds, then $\\mathrm{ResidualLemma}$ holds. Given $s\\rho \\le \\varepsilon/2$, a form $F$ of exponent $E < p$, probe vectors $z$ whose three evaluations satisfy the addition relation $F_0 + F_1 = F_2$ at every label point, and a Witt polynomial $f$ that is good at the target and does not vanish at the pair of values at the distinguished index, one obtains $\\mathrm{HasResidual}$ for $F$ at $i^\\star$. The three polynomials need only satisfy the addition relation at the label points, not identically. The docstring points to the passage from \\S 3 to \\S 4.5 of the paper.",
+   "proof": "Take the common part of $F$ and $f$, which is non-zero by the non-vanishing hypothesis. For each of the three coordinate directions, pull $f$ back along the corresponding change of coordinates, which controls its degree, and form the representative of $F$ in that direction. Its degree, its energy and its jets at every probe are bounded by the stability lemma together with the inclusion of low-order terms.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "bb625e41a2843c3d"
+  },
+  "factors": {
+   "title": "Low-degree factors after separation",
+   "statement": "Fix a prime $p$, a Witt length $s$, a finite coordinate type $\\sigma$, a form $F$ and a residual datum at $i^\\star$ with $\\rho \\le 1$ and at most $T$ coordinates. Write $J = \\lfloor \\rho T\\rfloor$ and $D = T p^{s-1}$. Then there is a Witt polynomial $\\Phi$ not vanishing at the distinguished probe such that for each of the three directions there is a mixed polynomial $B$ of Witt degree at most $(s+2)D$, with total degree plus $J$ within the length budget of the form, and such that at every probe the shifted product of the ordinary part of the form with $B$ satisfies the rectangle condition relative to $\\Phi$, with slack $\\rho D$ and width $J$. This is a private lemma: it is the technical core \\ref{splitLemma} consumes.",
+   "proof": "Set $J = \\lfloor \\rho T\\rfloor$ and $D = T p^{s-1}$, and reduce the integer probes modulo $p$ into Witt vectors of length $s$. The residual datum supplies, in each of the three coordinate directions, a representative with controlled degree, energy and jets at every probe. Separating these by degree, the low-order part yields the auxiliary polynomial $\\Phi$, which is non-zero at the distinguished probe precisely because the residual datum is non-degenerate there, and the remaining factors give, direction by direction, the mixed polynomial $B$. Its Witt degree is bounded by $(s+2)D$ because each of the three contributions costs at most $D$ and the shift costs $2D$, and the rectangle condition at each probe follows from the jet bounds, with slack $\\rho D$ and width $J$ coming from the hypotheses $\\rho \\le 1$ and $|\\sigma| \\le T$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "affef6190bd2dabc"
+  },
+  "polar": {
+   "title": "Equivariant polarisation",
+   "statement": "The proposition $\\mathrm{PolarStatement}$ holds. Let $A$ be an integer matrix on finite index types whose rows satisfy the second and fourth moment conditions, let $s > 0$ and $q \\ge 2$. Then for all sufficiently large primes $p$ there exists a polarisation along $A$ at $(p,s)$ through weight $|I| q p^{s-1}/10000$ with per-channel degree bound $s q p^{s-1}$: a linear map on Witt polynomials fixing $1$, respecting the per-channel degree, and compatible with jets. 'Sufficiently large' is the eventually filter at infinity, so no explicit bound on $p$ is claimed here. The docstring points to \\S 5 of the paper.",
+   "proof": "Apply the linear retraction \\ref{lineRetraction} to $A$ at $q$, valid for all large $p$, and intersect with the primes exceeding $|I|q$. From the resulting left inverse of $A$ modulo $p$ and the retraction it provides, the triangular retraction theorem upgrades the linear retraction to one through weight $D$, using that the image of $A$ is weighted homogeneous and the divisibility of $D$ by $p^{s-1}$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "e76c64ce62c65e9f"
+  },
+  "lineRetraction": {
+   "title": "Linear retraction modulo large primes",
+   "statement": "The proposition $\\mathrm{LineRetractionStatement}$ holds. For an integer matrix $A$ whose rows satisfy the moment conditions and for $q \\ge 2$, for all sufficiently large primes $p$ two things hold at once: the columns of $A$ are independent modulo $p$, witnessed by an explicit left inverse $b$ with $\\sum_i b_{j i} A_{i \\ell} = \\delta_{j\\ell}$ in $\\mathbb{Z}/p$; and there is a simultaneous retraction for the linear forms of $A$ modulo $p$ with degree budget $|I| q/10000$ and per-channel bound $q$.",
+   "proof": "Work with the index type $T = \\mathrm{Fin}(q-1)$, so that $q = |T| + 1$, and set $D = |I|q/10000$. The moment conditions give $100 D \\le |T \\times I|$, which is the room the construction of the retraction needs; the left inverse modulo $p$ comes from the second moment condition, which makes $A^{\\mathsf T}A$ a non-zero multiple of the identity and hence invertible once $p$ is large.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "064c4b6b9d18b27e"
+  },
+  "decoder": {
+   "title": "Robust decoding packets exist",
+   "statement": "The decoder specification holds: strong packet systems with robust decoding exist for all sufficiently large $q$. This is what lets the argument read information back out of the configuration it has built, and it is one of the two halves the assembly reduction needs (\\ref{obstruction} is the other consumer).",
+   "proof": "The orbit statement provides the packet system as an orbit under the relevant group action, and the frame realisation turns an orbit into a realised frame; combining them gives the specification.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "f4d296e3870dcbba"
+  },
+  "recipe": {
+   "title": "Few tests suffice, uniformly",
+   "statement": "Let $K \\ge 1$ and $T$ be given with $D = T p^{s-1}$, $2 \\le s$, $s^6 \\le T$, $0 < \\varepsilon \\le 1/100$ and $120K \\le (\\varepsilon \\log s)^2$. Then there are a finite set $U$ of monomials and a finite set $B$ of tests with $K\\,|B| < |U|$, every monomial in $U$ of weight exactly $D$, and the following uniformity: for every commutative ring $R$ of characteristic $p$ and every Witt polynomial $f$ supported in $U$, and every $2\\times 2$ change of coordinates $c$, if all the tests in $B$ vanish on the pulled-back $f$ then the pullback is strong at $(\\varepsilon, D)$. The ratio of tests to unknowns is below $1/K$, and the same $U$ and $B$ work for every coordinate system and every such ring --- that uniformity is the point.",
+   "proof": "The packing construction supplies $U$ and $B$ with the counting bound from the hypotheses on $s$, $T$, $\\varepsilon$ and $K$. Strength is then established from the vanishing of the tests: pulling back preserves homogeneity and energy, so the low-degree conditions defining strength follow from the test equations.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "937f28c9e8f185bc"
+  },
+  "activation": {
+   "title": "The activation bound",
+   "statement": "The proposition $\\mathrm{Activation}$ holds. In a layout over a number field $K$ with a cold price $P$, an upper price over the residue field and a reduction map, given at least two stages, three distinguished planes forming a bonus configuration, a layout supported in the chosen set and factoring through an atom at the target plane, a known price $u$ for the old tensor and a lower bound $c$ for the distinguished one, a fixed overhead and an error bound on each of two errors, the activation inequality holds. It is the quantitative step that converts a marked tensor into a price increase, with the hypotheses recorded in the specification rather than in the theorem's own signature.",
+   "proof": "Induct on the number of stages. At each stage reduce both marked tensors and price the ideal over the residue field, collecting the per-stage gains; the support of the focused scene stays inside the chosen set by the shape hypothesis, which is what allows the prices to be compared stage by stage.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "1b69185c560e3f68"
+  },
+  "priceJump": {
+   "title": "The price rises at every winning step",
+   "statement": "The proposition $\\mathrm{PriceJump}$ holds: for a cost datum over a number field $K$ at a scale $\\sigma$, with a cold price admitting a menu and a recovery, at an index $i \\ge 1$ at which the datum wins, is tall above the scale's threshold and is decodable, the real price at step $i+1$ exceeds the price at step $i$ by more than $1/\\sigma.m^\\star$. The cheapness required is only the separation condition in the winning hypothesis, relative to the target's height. Because the gain is a fixed positive amount at every step, a tall datum would drive the price past any bound --- which is how \\ref{obstruction} becomes a contradiction.",
+   "proof": "Combine the bound specification, the marked bound and the test and tail specifications with the activation inequality \\ref{activation}, which supplies the per-step gain.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "8dc2dc119b23675a"
+  },
+  "normDisc": {
+   "title": "Normalised log discriminant",
+   "statement": "For a number field $F$, $\\log|\\mathrm{disc}(F)|$ divided by $[F:\\mathbb{Q}]$. Normalising by the degree makes the quantity stable under enlarging the field, which is what allows the base field to vary in \\ref{sharpHigher}.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "ac2f68d3797a1c4c"
+  },
+  "relJacobian": {
+   "title": "Jacobian inequality implies Theorem B",
+   "statement": "If the relative Jacobian bound holds, then sharp higher abc holds. The relative Jacobian bound is a statement about a field $K$ of essentially finite type over $\\mathbb{Q}$ presented as an ultraproduct of number fields $E_i$ over base fields $F_i$ of uniformly bounded relative degree, with heights controlled by a scale $H_i$ tending to infinity and negligible field cost: it bounds a determinant of logarithmic derivatives taken in a basis of the differentials of $K$.",
+   "proof": "Specialise the generic statement, extract the inequality at the relevant tuple, and reduce the zero-sum tuple of $n+1$ coordinates to the $n$ ratios on which the Jacobian is formed. The exceptional polynomial of Theorem B is the one recording where the Jacobian vanishes, which is why it is trivial when $n = 2$: a single ratio has no degeneracy to exclude.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "38607e3e9b8649a1"
+  },
+  "jacobianBound": {
+   "title": "Jacobian bound from the joint radical estimate",
+   "statement": "If the joint radical bound holds, then the rational Jacobian bound holds. The joint radical bound says: for a finite index set and $\\eta > 0$ there is a non-zero $P$ such that for every $u > 0$ there is $C$ with $(1-\\eta)\\sum_i h(z_i) \\le \\overline{\\mathrm{rad}}(z) + C\\,B_u(K)$ for every number field $K$ and every tuple $z$ with no coordinate $0$ or $1$ and $P(z) \\neq 0$ --- the heights of the coordinates are almost entirely accounted for by the primes where the marked lines meet.",
+   "proof": "Reduce to generated targets, using valuative domination to pass from an arbitrary rational target to one generated by the chart, and at each stage combine the separated-chart estimate \\ref{sepJacobian} with the ability to switch charts and the interpolation available at that stage.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "dc2e27a3ef44854c"
+  },
+  "formsBound": {
+   "title": "The uniform bound on linear forms",
+   "statement": "The uniform forms bound holds at the exceptional degree supplied by the jet count. Let $\\alpha, \\beta$ be finite, decidable, non-trivial index types and let $d$ be the degree function at $(|\\alpha|, |\\beta|)$. Then $d$ is computable, and for every finite non-empty $\\gamma$, every indexing $\\mathrm{idx} : \\beta \\to \\alpha \\to \\gamma$, every base index, every family $M$ of unimodular integer matrices and every $E \\ge 10|\\alpha|$, there is a non-zero $P \\in \\mathbb{Q}[\\alpha]$, homogeneous of degree $d(E)$, such that for every $u > 0$ there is a constant $C$ with the following property. For every number field $K$ and every $a : \\gamma \\to K$ with $P$ non-vanishing on $a \\circ \\mathrm{idx}(\\mathrm{base})$, no coordinate zero, and each $M_b$ carrying $a \\circ \\mathrm{idx}(b)$ to $a \\circ \\mathrm{idx}(\\mathrm{base})$, and for \\emph{every} choice $\\mathrm{sel}$ of an index of $\\beta$ at each place of $K$: \\[\\mathrm{mean}_v \\sum_i \\lambda_a\\bigl(v, \\mathrm{idx}(\\mathrm{sel}(v))(i)\\bigr) \\le \\mathrm{fac}(\\alpha,\\gamma,E)\\,h(a) + \\mathrm{rad}(a) + C\\,B_u(K),\\] where $\\mathrm{fac}(\\alpha,\\gamma,E) = |\\alpha| + 100|\\alpha|^2|\\gamma|/E$. Three features matter: the compatibility hypothesis on the matrices, which says all the bases describe one tuple; the uniformity in $\\mathrm{sel}$, so a different index may be chosen at every place; and the coefficient $\\mathrm{fac}$ of the height, whose second term shrinks as $E$ grows --- $E \\ge 10|\\alpha|$ is only the floor, and $E$ is taken large in the application. This is the engine of the higher-dimensional chapter.",
+   "proof": "The list form of the finite obstruction, together with the Witt polynomial bound from the jet count and the savings bound from the probe plan, gives the forms bound. Notably, the construction runs on the same machinery as the integer proof: it uses the polarisation \\ref{polar} and the activation inequality \\ref{activation} of the chapter on the integer argument. The integer and higher-dimensional results are not two proofs but two readings of one obstruction.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [
+    "This declaration carries no docstring; the statement is read from the specification it proves, UniformFormsBound."
+   ],
+   "_src": "5764dc7d0821df02"
+  },
+  "sepJacobian": {
+   "title": "The separated-chart estimate",
+   "statement": "Assume the joint radical bound. Then at any stage with cheap fields --- negligible field cost for the stage's parameters --- the separated Jacobian bound for that stage holds: for an algebraically independent tuple with separated indices, the Jacobian determinant obeys the bound along the stage's filter, up to any $\\varepsilon > 0$.",
+   "proof": "Choose a linkage for the independent tuple with the given separation, which yields a chart bound with constants $C_b$. Along the stage's filter take the conjunction of: the chart bound, the bound outside the selected set, eventual lightness of the linkage, the joint radical bound at $\\varepsilon/2$, and the eventual largeness of the stage's scale past $(\\sum_b C_b)/(\\varepsilon/2)$. Collecting the local contributions and dividing by the scale gives the bound with room $\\varepsilon/2 + \\varepsilon/2$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "bfb9bf55c6d03cbf"
+  },
+  "Curve": {
+   "title": "A plane curve in the open set",
+   "statement": "A curve is a polynomial $p$ in two variables over $K$ together with a proof that it is a plane curve: $p$ is irreducible, its leading coefficient in the lexicographic order is $1$ (a normalisation that makes the equation unique), and its zero locus meets the open set $U$ where the four coordinates $1, x_0, x_1, -1-x_0-x_1$ are all non-zero. The four-term setting is exactly this: a point of $U$ is a solution of $\\sum_{i} a_i = 0$ in four non-zero terms, normalised so that the first is $1$. The plane degree $m$ of a curve is the total degree of its polynomial.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "3db446a37d851502"
+  },
+  "genus": {
+   "title": "Genus by maximum deficiency",
+   "statement": "For a field $F$ over $K$, the genus is $\\sup_D (\\deg D + 1 - \\ell(D))$, over divisors $D$ supported on the places of $F$, where $\\ell(D)$ is the $K$-dimension of the Riemann space of $D$ and the supremum is taken in $\\mathbb{N}$ after truncating negatives. This is the Riemann--Roch deficiency definition of the genus, developed here from an abstract notion of place rather than imported; for a curve $s$, $g(s)$ is the genus of the function field of its normalisation, and $r(s)$ the number of distinct geometric points over the boundary.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "a02eb49ad3777c0a"
+  },
+  "Box": {
+   "title": "The exceptionality test",
+   "statement": "For a real $c$ and a curve $s$, the test holds when either $g(s) = 0$ and $m(s) \\ge c\\,(r(s)-2)$, or $g(s) = 1$ and $m(s) \\ge c\\,r(s)$. Both comparisons include equality. Only genus $0$ and genus $1$ curves can pass: in higher genus the test is simply false, so such curves are never exceptional.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "c1586d43821d4695"
+  },
+  "exceptional": {
+   "title": "The exceptional locus",
+   "statement": "For a real $c$, the union, over the exceptional equations of \\ref{bad}, of their zero loci inside the open set $U$. This is the set of four-term solutions the height inequality is allowed to miss.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "d6e93daf963f23de"
+  },
+  "equation": {
+   "title": "The product equation",
+   "statement": "For a real $c$, the finite product of the exceptional equations of \\ref{bad}, taken as a finproduct over that set. When the set is finite and its product non-zero --- both asserted in \\ref{Smallest} --- this single polynomial cuts out the whole exceptional locus.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "26984c8b3f169e77"
+  },
+  "Estimate": {
+   "title": "The height inequality on a set",
+   "statement": "For a real $c$ and a set $S$ of points of the plane, the estimate at $c$ on $S$ says: for every $u > 0$ there is a constant $C$ such that for every number field $E$ inside $K$ and every point $x \\in S \\cap U$ whose four coordinates lie in $E$, \\[h(x) \\le c\\,\\mathrm{rad}_E(x) + C\\,B_u(E).\\] The coefficient $c$ of the radical is the parameter the whole chapter is indexed by, and the field $E$ is allowed to vary with the point.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "600d0e6a8f7f7977"
+  },
+  "Forced": {
+   "title": "Unbounded excess on a curve",
+   "statement": "For a real $c$ and a curve $s$, this says the estimate genuinely fails on $s$, and fails over a single fixed number field: there is a number field $E$ such that for every bound $M$ and every polynomial $p$, if the locus of $s$ minus the locus of $p$ is non-empty then it contains a point with coordinates in $E$ and $c\\,\\mathrm{rad}_E(x) + M < h(x)$. Removing an arbitrary $p$ first is what makes the failure robust: it cannot be repaired by deleting a smaller subvariety.",
+   "proof": "",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "758ef7483a8a1a1c"
+  },
+  "elliptic": {
+   "title": "Points of unbounded height on an elliptic curve",
+   "statement": "Let $k$ be an algebraically closed field of characteristic zero, algebraic over $\\mathbb{Q}$, and let $a, b \\in k$. Then there are sequences $x_n, y_n$ in $k$ with $y_n^2 = x_n^3 + a x_n + b$ for every $n$, with $x$ growing fast, and all of them lying in one fixed finite extension $E$ of $\\mathbb{Q}$. The point is the simultaneity: $x_n$ can be made arbitrarily large at every place above $2$ at once, without ever leaving a single number field. This is what makes genus $1$ curves genuinely exceptional rather than merely untreated --- it supplies the failure in \\ref{Forced}.",
+   "proof": "Start from a point whose $x$-coordinate is $(2^m)^{-1}$ for $m$ large enough that its absolute value at every place above $2$ exceeds those of $a$ and $b$; such an $m$ exists because $2^m$ is unbounded. Choose $y$ with $y^2 = x^3 + ax + b$, possible since $k$ is algebraically closed. Then iterate duplication on the curve. An induction shows that at every place above $2$ the absolute value of the $x$-coordinate stays above those of $a$ and $b$ and grows, because duplication squares the leading behaviour there; and all the iterates lie in the field generated by the starting point, which is finite over $\\mathbb{Q}$.",
+   "used_sources": [
+    "docstrings"
+   ],
+   "disagreements": [],
+   "_src": "583374647378488d"
+  }
+ },
+ "checks": {
+  "abc": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d7a785b517461103"
+  },
+  "uniform": {
+   "verdict": "match",
+   "note": "",
+   "_src": "fab8db25396a181b"
+  },
+  "qualityThm": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a82b9d111d3a4af0"
+  },
+  "logRadical": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e1d5280c52b0293f"
+  },
+  "explicitBound": {
+   "verdict": "match",
+   "note": "",
+   "_src": "33045ee54c2bd1e9"
+  },
+  "strictCutoff": {
+   "verdict": "match",
+   "note": "",
+   "_src": "c273fefbed3c58e9"
+  },
+  "leastMultiplier": {
+   "verdict": "match",
+   "note": "",
+   "_src": "209fd250662c7d7d"
+  },
+  "primrecMaximizers": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4322e5e12e4b41da"
+  },
+  "primrecOptimum": {
+   "verdict": "match",
+   "note": "",
+   "_src": "690535f365a43f3f"
+  },
+  "sharpHigher": {
+   "verdict": "match",
+   "note": "",
+   "_src": "68d384e1dede11e8"
+  },
+  "fourTerm": {
+   "verdict": "match",
+   "note": "",
+   "_src": "514fe0a15b5463ce"
+  },
+  "radical": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e7439bbb0ea988ea"
+  },
+  "quality": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6d26cd8c0493c4b4"
+  },
+  "heightThreshold": {
+   "verdict": "match",
+   "note": "",
+   "_src": "42437a7405b0d230"
+  },
+  "cutoff": {
+   "verdict": "match",
+   "note": "",
+   "_src": "2c2ab38c2c2d6183"
+  },
+  "Admissible": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0e89a9f6607c54ef"
+  },
+  "RawTriple": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4f67f598b2bfae54"
+  },
+  "ratio": {
+   "verdict": "match",
+   "note": "",
+   "_src": "40256a53078cd785"
+  },
+  "cut": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1ead45301fe60373"
+  },
+  "multipliers": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5d6194fe95220696"
+  },
+  "optimum": {
+   "verdict": "match",
+   "note": "",
+   "_src": "fb2c7728f2047daa"
+  },
+  "charge": {
+   "verdict": "match",
+   "note": "",
+   "_src": "65e5eb904ce79c23"
+  },
+  "cost": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4b4219ef96843896"
+  },
+  "radicalK": {
+   "verdict": "match",
+   "note": "",
+   "_src": "02cec023aa0cb77c"
+  },
+  "ratioField": {
+   "verdict": "match",
+   "note": "",
+   "_src": "cdc11ea5986568ea"
+  },
+  "tupleHeight": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b62d1a0f538f269b"
+  },
+  "CanCompute": {
+   "verdict": "match",
+   "note": "",
+   "_src": "63f925e445053537"
+  },
+  "Smallest": {
+   "verdict": "match",
+   "note": "",
+   "_src": "7abfb63ccf276d88"
+  },
+  "bad": {
+   "verdict": "match",
+   "note": "",
+   "_src": "dc4dc3f2918d1da4"
+  },
+  "toQbar": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3e2eb2412a058878"
+  },
+  "obstruction": {
+   "verdict": "match",
+   "note": "",
+   "_src": "12f753c0630441b3"
+  },
+  "eta": {
+   "verdict": "match",
+   "note": "",
+   "_src": "0baa2b9d4f82a148"
+  },
+  "wittLength": {
+   "verdict": "match",
+   "note": "",
+   "_src": "d04ad3ebdb0d7412"
+  },
+  "digitCount": {
+   "verdict": "match",
+   "note": "",
+   "_src": "287b360f722f4108"
+  },
+  "reduction": {
+   "verdict": "match",
+   "note": "",
+   "_src": "f9d4d297050ccc80"
+  },
+  "splitLemma": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4172564c4bfe0a4f"
+  },
+  "residual": {
+   "verdict": "match",
+   "note": "",
+   "_src": "550b9faa88614221"
+  },
+  "factors": {
+   "verdict": "match",
+   "note": "",
+   "_src": "1816204e31844939"
+  },
+  "polar": {
+   "verdict": "match",
+   "note": "",
+   "_src": "e6345c5d347a2b76"
+  },
+  "lineRetraction": {
+   "verdict": "match",
+   "note": "",
+   "_src": "35f0502c39f6f792"
+  },
+  "decoder": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b706dd1b81d27a8a"
+  },
+  "recipe": {
+   "verdict": "match",
+   "note": "",
+   "_src": "7b266a165dcffee1"
+  },
+  "activation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "a00d9d34ed79d56f"
+  },
+  "priceJump": {
+   "verdict": "match",
+   "note": "",
+   "_src": "8a4a435b130b4506"
+  },
+  "normDisc": {
+   "verdict": "match",
+   "note": "",
+   "_src": "72e0dd6a4601ac54"
+  },
+  "relJacobian": {
+   "verdict": "match",
+   "note": "",
+   "_src": "48a75d3b8de4081f"
+  },
+  "jacobianBound": {
+   "verdict": "match",
+   "note": "",
+   "_src": "b232248ce8337fff"
+  },
+  "sepJacobian": {
+   "verdict": "match",
+   "note": "",
+   "_src": "7a15841266cff2d7"
+  },
+  "Curve": {
+   "verdict": "match",
+   "note": "",
+   "_src": "47250e44c2479514"
+  },
+  "genus": {
+   "verdict": "match",
+   "note": "",
+   "_src": "4d317a61781b206b"
+  },
+  "Box": {
+   "verdict": "match",
+   "note": "",
+   "_src": "fc38d98a3c4d5e32"
+  },
+  "exceptional": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5c0e22f5d41bcc09"
+  },
+  "equation": {
+   "verdict": "match",
+   "note": "",
+   "_src": "9ae901d2616079a6"
+  },
+  "Estimate": {
+   "verdict": "match",
+   "note": "",
+   "_src": "6dcbb6f02f2bde34"
+  },
+  "Forced": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5e6d7e1f1ab5bbc0"
+  },
+  "elliptic": {
+   "verdict": "match",
+   "note": "",
+   "_src": "219694ad1e427887"
+  },
+  "effectiveAbc": {
+   "verdict": "match",
+   "note": "",
+   "_src": "3ebc32b79727e99b"
+  },
+  "formsBound": {
+   "verdict": "match",
+   "note": "",
+   "_src": "5bab93fc7eba165b"
+  }
+ },
+ "chapters": {
+  "claim": {
+   "intro": "This chapter is the statement everyone recognises, and nothing more. Two definitions fix the vocabulary --- the radical \\ref{radical}, the product of the distinct primes dividing a number, and the quality \\ref{quality}, the ratio of $\\log c$ to $\\log \\mathrm{rad}(abc)$ --- and three theorems give the conjecture in its three standard forms: finiteness of the exceptional triples \\ref{abc}, the uniform inequality with a constant \\ref{uniform}, and finiteness above a quality threshold \\ref{qualityThm}. The three are mutually derivable by short arguments, and the Lean proofs are short for that reason: \\ref{abc} follows from \\ref{uniform} at half the exponent, and \\ref{qualityThm} is a subset of \\ref{abc}.\n\nAll three rest on \\ref{reduction}, which deduces the inequality from the finite obstruction, so nothing in this chapter is where the work happens. A reader who wants the proof should take this chapter as notation and go on; a reader who only wants to know what was proved about the integers can stop here, with the caveat that the constant in \\ref{uniform} is purely existential --- the next chapter supplies one in closed form, and it is not a number anyone will use.",
+   "_src": "0cb61eff44a44fe4"
+  },
+  "effective": {
+   "intro": "Making the constant explicit means writing down every parameter the argument consumes, and this chapter does that: a saving $\\eta$ extracted from the exponent increment \\ref{eta}, a Witt length \\ref{wittLength}, a digit count \\ref{digitCount}, a height threshold \\ref{heightThreshold} and finally the multiplier \\ref{cutoff} itself. Each is a power tower built on the one before, so the multiplier is $3$ raised to a tower of height four. There is no estimate and no hidden constant anywhere in the chain, which is the point; the size is the price of that.\n\nThe mathematical content is \\ref{logRadical}: once $\\log c$ passes the height threshold, $\\log \\mathrm{rad}(abc)$ exceeds $(1-\\eta)\\log c$. This says a coprime sum cannot have a radical much smaller than itself, with an explicit meaning for 'much' and for 'large enough', and it is the output of the machinery described in the chapter on the integer proof. Everything else here and in the next chapter is bundled into one structure \\ref{effectiveAbc} and projected out of it; \\ref{explicitBound} is the first projection.",
+   "_src": "9fd32d288b57f63c"
+  },
+  "optimum": {
+   "intro": "Having a valid multiplier is weaker than knowing the best one, and this chapter closes that gap. The ratio \\ref{ratio} of a triple is what a multiplier must dominate, so the least valid multiplier is the supremum of the ratios over all admissible triples \\ref{Admissible}. \\ref{strictCutoff} confines that supremum to the finite region \\ref{cut} below the explicit cutoff, by showing every triple beyond it is beaten by $(1,1,2)$; \\ref{leastMultiplier} then gets finiteness, positivity, leastness and attainment in one statement. The definition \\ref{optimum} is a bare supremum, which Lean would give a junk value on a bad set, so that theorem is what makes the name honest.\n\nThe last two results are of a different kind. For a rational increment $p/q$, \\ref{primrecMaximizers} produces the cutoff and the complete list of maximising triples by primitive recursive functions, and \\ref{primrecOptimum} computes the optimum exactly, as a $q$-th root of an explicitly computed rational, together with every binary digit. So the optimal constant in the abc inequality is not merely well defined but effectively known --- even though the search region it is found in is astronomically large.",
+   "_src": "cc90af9553bd360f"
+  },
+  "machine": {
+   "intro": "This is where the proof actually happens. The argument is not a direct estimate but a contradiction: \\ref{obstruction} asserts that a certain configuration --- a seed at some scale giving probes with polynomial certificates over a number field --- simply cannot exist, and \\ref{reduction} turns that impossibility into the abc inequality by building such a configuration from a hypothetical supply of counterexamples. Everything between the two is the construction and the destruction of that configuration.\n\nBuilding it runs through the residual and certificate layer: \\ref{residual} produces residuals from an auxiliary polynomial, \\ref{factors} extracts the low-degree factors after separation, \\ref{splitLemma} converts these into polynomial certificates, and \\ref{recipe} supplies the counting --- one fixed list of monomials and tests, valid for every coordinate system and every ring of the right characteristic, with fewer tests than unknowns. Destroying it runs through the polarisation \\ref{polar}, itself built on the linear retraction \\ref{lineRetraction} and valid for all large primes, the decoding of \\ref{decoder}, and the cost layer, where \\ref{activation} converts a marked tensor into a price increase and \\ref{priceJump} turns that into a fixed gain at every winning step. A configuration that is tall would then have unbounded price, which is the contradiction. The docstrings in this chapter cite the paper by section, so they are the place to start when matching it against the written argument.",
+   "_src": "7d1ebb80cb18b009"
+  },
+  "four": {
+   "intro": "In four terms the question changes character. A solution of $a_0 + a_1 + a_2 + a_3 = 0$ with no term zero is a point of a surface, and the height inequality can genuinely fail along curves inside it, so some exceptional set is unavoidable. The chapter identifies it exactly. The test \\ref{Box} is a comparison of a curve's plane degree with its genus and its number of boundary points, and only genus $0$ and genus $1$ curves can pass it. The curves that pass have equations \\ref{bad}, their union is the locus \\ref{exceptional}, and their product \\ref{equation} is a single polynomial cutting it out.\n\n\\ref{Smallest} then says ten things at once, of which two are the substance: the height inequality \\ref{Estimate} holds off the locus, and the locus is contained in every closed set off which that inequality holds --- so it is not one exceptional set among many but the smallest possible one. The test is therefore sharp in both directions, and the harder direction is the converse: a curve passing the test really does force unbounded excess \\ref{Forced}, with the genus $1$ case resting on \\ref{elliptic}, which produces points of unbounded height on a Weierstrass model inside one fixed number field. Finally \\ref{CanCompute} makes the whole thing effective: from a rational $c > 1$ the equations can be written down. The theorem assembling all of this is \\ref{fourTerm}, and it is deduced from the uniform forms bound of the next chapter.",
+   "_src": "a76244806d49c317"
+  },
+  "higher": {
+   "intro": "This chapter is what the method really proves, and the integer statement is its shadow. The setting is a zero-sum tuple of $n+1$ non-zero elements of a number field $E$, with a base field $F$ underneath; the height \\ref{tupleHeight}, the radical \\ref{radicalK} and the ramification \\ref{charge} are all normalised by the absolute degree, so none of them changes when the field grows. That is what lets the base field vary, at the cost of the term \\ref{cost}. \\ref{sharpHigher} is the result: the height is bounded by $(1+\\varepsilon)$ times the radical plus ramification, off the zero locus of one homogeneous polynomial. Two things make it sharp. The coefficient of the radical is $1+\\varepsilon$, not a larger constant. And for $n = 2$ --- the three-term case, which contains classical abc --- the exceptional polynomial is $1$, so there is no exceptional locus at all.\n\nThe route down is \\ref{relJacobian}, \\ref{jacobianBound} and \\ref{sepJacobian}, which transport the problem to a statement about a determinant of logarithmic derivatives over an ultraproduct of number fields, and at the bottom \\ref{formsBound}, a bound on linear forms uniform over fields, tuples and the choice of index made at each place. That bound is also the engine of the four-term chapter. It is worth noticing what it is built from: the list form of the finite obstruction, together with \\ref{polar} and \\ref{activation} --- the same polarisation and cost machinery as the integer proof. The integer and higher-dimensional results are not two proofs but two readings of one obstruction.",
+   "_src": "98f297cca6946bc5"
+  }
+ }
+}

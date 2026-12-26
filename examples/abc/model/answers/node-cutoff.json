@@ -1,0 +1,9 @@
+{
+ "title": "The explicit multiplier",
+ "statement": "For a real exponent increment $\\delta$, the cutoff is $3^{\\,H(\\eta(\\delta))}$, where $H$ is \\ref{heightThreshold} and $\\eta$ is \\ref{eta}. It serves twice: as the valid multiplier $K_\\delta$ in the explicit inequality \\ref{explicitBound}, and as the bound below which the search for the least multiplier may be confined (\\ref{strictCutoff}). Unfolded, it is $3$ raised to $2^{(2^{(2^{\\lceil 64000/\\eta\\rceil})^{50}})^{3}}$ --- explicit, and astronomically large.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

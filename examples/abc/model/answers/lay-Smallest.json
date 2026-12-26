@@ -1,0 +1,8 @@
+{
+ "t": "The exceptional set is the smallest possible",
+ "lay": "Ten assertions in one. The exceptional equations are finitely many; their product cuts out exactly the exceptional set and has rational coefficients; that set is {{zariski|Zariski closed}} and does not swallow everything; none of it is isolated; the inequality holds everywhere outside it; and — the key clause — it sits inside every closed set outside which the inequality holds. In other words it is not one exceptional set among many but the smallest one there can be. The last two clauses close the loop: curves failing the test satisfy the inequality, and curves passing it genuinely break it.",
+ "idea": null,
+ "terms": {
+  "zariski": "Zariski closed"
+ }
+}

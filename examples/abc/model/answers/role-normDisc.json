@@ -1,0 +1,3 @@
+{
+ "why": "It measures the complexity of a field in a way that does not change when the field grows, which is the property that makes a varying base field possible."
+}

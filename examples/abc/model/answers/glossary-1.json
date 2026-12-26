@@ -1,0 +1,46 @@
+{
+ "radical": {
+  "name": "radical",
+  "d": "The product of the distinct primes dividing a number, each counted once however often it repeats. rad(8) = 2, rad(100) = 10, rad(30) = 30."
+ },
+ "coprime": {
+  "name": "coprime",
+  "d": "Two whole numbers are coprime when no prime divides both — their only common factor is 1. 8 and 15 are coprime; 8 and 12 are not."
+ },
+ "prime": {
+  "name": "prime",
+  "d": "A whole number above 1 divisible only by 1 and itself. In a number field the role is played by prime ideals, which behave the same way for these purposes."
+ },
+ "numberfield": {
+  "name": "number field",
+  "d": "The rational numbers extended by finitely many roots of polynomials — for instance all numbers a + b√2 with a and b rational. Its degree says how big the extension is."
+ },
+ "height": {
+  "name": "height",
+  "d": "A measure of how complicated a number or list of numbers is to write down — roughly the number of digits needed. Growing height is what the abc-type inequalities bound."
+ },
+ "genus": {
+  "name": "genus",
+  "d": "How many handles a curve has when drawn as a surface: 0 for a sphere, 1 for a doughnut, more for more complicated shapes. Only genus 0 and 1 curves can be exceptional here."
+ },
+ "algebraic": {
+  "name": "algebraic number",
+  "d": "A number that is a root of some polynomial with whole-number coefficients. √2 and i are algebraic; π is not."
+ },
+ "zariski": {
+  "name": "Zariski closed",
+  "d": "A set cut out by polynomial equations. In this setting it is the right notion of a 'thin' exceptional set: it cannot contain everything unless it is everything."
+ },
+ "primrec": {
+  "name": "primitive recursive",
+  "d": "A program built only from counting and bounded loops, with no possibility of running forever. Proving a function is primitive recursive is a strong form of saying it can really be computed."
+ },
+ "lean": {
+  "name": "Lean",
+  "d": "A proof assistant: a programming language in which theorems and proofs are written so a computer can check every step. A proof that compiles has been verified down to the axioms."
+ },
+ "sorry": {
+  "name": "sorry",
+  "d": "A placeholder in Lean standing for a proof that has not been given. A file containing one still compiles, with a warning, so checking for them is how you tell a finished proof from a sketch. Here they appear only in the challenge files, which state the theorems; the proofs live in separate modules."
+ }
+}

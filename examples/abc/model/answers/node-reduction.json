@@ -1,0 +1,9 @@
+{
+ "title": "From the obstruction to abc",
+ "statement": "If $\\mathrm{FiniteObstruction}$ holds, then $\\mathrm{Conjecture}$ holds: for every real $\\varepsilon > 0$ there is a real $K > 0$ with $c \\le K\\,\\mathrm{rad}(abc)^{1+\\varepsilon}$ for all naturals $a, b, c$ positive with $a + b = c$ and $\\gcd(a,b)=1$. This is the implication that makes abc a corollary: the arithmetic statement is deduced from the impossibility of the probe configuration.",
+ "proof": "Contrapositive in shape: a triple violating the bound at $\\varepsilon$, for an unbounded supply of counterexamples, is turned into a forbidden configuration and then into a seed giving probes. Building the certificates is \\ref{splitLemma}, feeding it the residuals is \\ref{residual}, and the counting that makes the certificate system small enough is \\ref{recipe}.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

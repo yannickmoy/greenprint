@@ -1,0 +1,6 @@
+{
+ "t": "Nothing far out competes",
+ "lay": "Every triple that counts whose c reaches the cutoff has a strictly smaller ratio than (1, 1, 2). Since (1, 1, 2) is itself below the cutoff, the winner must be below the cutoff too.",
+ "idea": "Read off the bundle.",
+ "terms": {}
+}

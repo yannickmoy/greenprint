@@ -1,0 +1,9 @@
+{
+ "title": "The abc conjecture",
+ "statement": "For every real $\\varepsilon > 0$, the set of triples $(a,b,c)$ of positive integers that are pairwise coprime, satisfy $a + b = c$, and satisfy $\\mathrm{rad}(abc)^{1+\\varepsilon} < c$, is finite. Coprimality is stated for the set $\\{a,b,c\\}$ pairwise, which is the usual hypothesis: for $a+b=c$ any one coprimality implies the others.",
+ "proof": "Apply \\ref{uniform} at the smaller exponent $\\varepsilon/2$ to get a constant $K$ with $c < K\\,\\mathrm{rad}(abc)^{1+\\varepsilon/2}$ for every such triple. For a triple in the exceptional set, $\\mathrm{rad}(abc)^{1+\\varepsilon} < c < K\\,\\mathrm{rad}(abc)^{1+\\varepsilon/2}$, so $\\mathrm{rad}(abc)^{\\varepsilon/2} < K$ and the radical is bounded by $K^{2/\\varepsilon}$. Feeding that back into the uniform bound bounds $c$, hence $a$ and $b$, by one constant $N$; the set embeds in the finite set $\\{(a,b,c) : a,b,c \\le N\\}$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,8 @@
+{
+ "t": "What changing the field costs",
+ "lay": "Every time the argument is allowed to enlarge the {{numberfield|number field}} it works over, it pays a price, and this is that price: the degree raised to a free parameter u, times one plus the normalised discriminant. The inequality below holds for every u > 0, with a constant depending on the choice.",
+ "idea": null,
+ "terms": {
+  "numberfield": "number field"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "t": "The radical of a number",
+ "lay": "The {{radical|radical}} of a number is what you get by multiplying together each different prime that divides it, counting repeats only once. The radical of 8 = 2×2×2 is just 2, and the radical of 100 = 2×2×5×5 is 10. So a number built from many repeated primes has a small radical.",
+ "idea": null,
+ "terms": {
+  "radical": "radical"
+ }
+}

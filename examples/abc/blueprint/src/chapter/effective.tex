@@ -1,0 +1,91 @@
+\chapter{An explicit constant}
+\label{chapter:effective}
+
+Making the constant explicit means writing down every parameter the argument consumes, and this chapter does that: a saving $\eta$ extracted from the exponent increment \ref{eta}, a Witt length \ref{wittLength}, a digit count \ref{digitCount}, a height threshold \ref{heightThreshold} and finally the multiplier \ref{cutoff} itself. Each is a power tower built on the one before, so the multiplier is $3$ raised to a tower of height four. There is no estimate and no hidden constant anywhere in the chain, which is the point; the size is the price of that.
+
+The mathematical content is \ref{logRadical}: once $\log c$ passes the height threshold, $\log \mathrm{rad}(abc)$ exceeds $(1-\eta)\log c$. This says a coprime sum cannot have a radical much smaller than itself, with an explicit meaning for 'much' and for 'large enough', and it is the output of the machinery described in the chapter on the integer proof. Everything else here and in the next chapter is bundled into one structure \ref{effectiveAbc} and projected out of it; \ref{explicitBound} is the first projection.
+
+\begin{theorem}[Radical bound above the threshold]
+\label{logRadical}
+\lean{OAI.NumberTheory.ABC.Effective.log_radical_bound}
+\leanok
+\uses{heightThreshold, radical}
+For every real $\eta$ with $0 < \eta < \tfrac12$ and all naturals $a, b, c$ with $a, b > 0$, $a + b = c$ and $\gcd(a,b) = 1$: if $\log c$ is at least the height threshold $H(\eta)$ of \ref{heightThreshold}, then \[(1 - \eta)\log c < \log \mathrm{rad}(abc).\] This is the analytic heart of the effective chapter: it says the radical of a coprime sum cannot be much smaller than $c$ itself, once $c$ is large enough, with an explicit meaning for 'large enough'. Note the hypothesis is $\gcd(a,b)=1$ only, not pairwise coprimality.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{decoder, polar, priceJump, recipe, residual, splitLemma}
+The bound follows from the non-vanishing statement for the specialised line together with the single-target estimate: the construction of \ref{obstruction} produces, for a hypothetical triple violating the bound, an auxiliary object whose non-vanishing at the target is incompatible with the counting in \ref{recipe}. The chain runs through the probe machinery of the chapter 'How the integer proof runs'.
+\end{proof}
+
+\begin{theorem}[The explicit abc inequality]
+\label{explicitBound}
+\lean{OAI.NumberTheory.ABC.Effective.explicit_abc_bound}
+\leanok
+\uses{cutoff, radical}
+For every real $\delta > 0$ and all naturals $a, b, c$ with $a, b > 0$, $a+b=c$ and $\gcd(a,b)=1$: \[c \le K_\delta \cdot \mathrm{rad}(abc)^{1+\delta},\] where $K_\delta$ is the explicit cutoff of \ref{cutoff}. The inequality is non-strict, the hypothesis is coprimality of $a$ and $b$ alone, and $c$ is not required to be positive separately (it follows from $a+b=c$ with $a,b>0$).
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{effectiveAbc}
+The $\mathrm{bound}$ field of \ref{effectiveAbc}, applied at $\delta$.
+\end{proof}
+
+\begin{definition}[The height threshold]
+\label{heightThreshold}
+\lean{OAI.NumberTheory.ABC.Effective.heightThreshold}
+\leanok
+\uses{digitCount}
+For a real $\eta$, the height threshold is $2^{k(\eta)^3}$, where $k$ is \ref{digitCount}. Above this threshold on $\log c$, the radical bound \ref{logRadical} applies.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The explicit multiplier]
+\label{cutoff}
+\lean{OAI.NumberTheory.ABC.Effective.cutoff}
+\leanok
+\uses{eta, heightThreshold}
+For a real exponent increment $\delta$, the cutoff is $3^{\,H(\eta(\delta))}$, where $H$ is \ref{heightThreshold} and $\eta$ is \ref{eta}. It serves twice: as the valid multiplier $K_\delta$ in the explicit inequality \ref{explicitBound}, and as the bound below which the search for the least multiplier may be confined (\ref{strictCutoff}). Unfolded, it is $3$ raised to $2^{(2^{(2^{\lceil 64000/\eta\rceil})^{50}})^{3}}$ --- explicit, and astronomically large.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The radical saving parameter]
+\label{eta}
+\lean{OAI.NumberTheory.ABC.Effective.eta}
+\leanok
+For a real exponent increment $\delta$, $\eta(\delta) = \dfrac{\delta}{1 + 2\delta}$. For $\delta > 0$ this lies in $(0, \tfrac12)$, which is the range the radical bound \ref{logRadical} requires, and it is the saving the argument extracts from an increment $\delta$ in the exponent.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The Witt length parameter]
+\label{wittLength}
+\lean{OAI.NumberTheory.ABC.Effective.wittLength}
+\leanok
+For a real $\eta$, $s(\eta) = 2^{\lceil 64000/\eta \rceil}$, a natural number: the ceiling of $64000/\eta$ as a natural number, used as an exponent of $2$. This is the parameter $s$ of Theorem A, the length of the Witt vectors the argument works with.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The digit parameter]
+\label{digitCount}
+\lean{OAI.NumberTheory.ABC.Effective.digitCount}
+\leanok
+\uses{wittLength}
+For a real $\eta$, $k(\eta) = 2^{s(\eta)^{50}}$, where $s$ is \ref{wittLength}. This is the parameter $k$ of Theorem A, the number of digits the construction needs.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Theorem A, bundled]
+\label{effectiveAbc}
+\lean{OAI.NumberTheory.ABC.Effective.effective_abc}
+\leanok
+\uses{Admissible, RawTriple, cut, cutoff, digitCount, eta, heightThreshold, multipliers, optimum, radical, ratio, wittLength}
+The structure $\mathrm{EffectiveBound}$ holds. Its nine fields package the whole effective chapter. $\mathrm{bound}$: the inequality $c \le K_\delta\,\mathrm{rad}(abc)^{1+\delta}$ with the explicit $K_\delta$ of \ref{cutoff}. $\mathrm{strict}$: every admissible triple at or beyond the cutoff has ratio strictly below that of $(1,1,2)$. $\mathrm{optimal}$: $\mathrm{cut}(\delta)$ is finite, $\mathrm{opt}(\delta) > 0$, it is the least valid multiplier and it is attained as the greatest ratio below the cutoff --- this is the headline of the chapter. $\mathrm{inputs}$: a positive rational has positive numerator and denominator and equals their real quotient. $\mathrm{threshold\_eq}$: the algorithm's threshold at $(p,q)$ is exactly $K_{p/q}$. $\mathrm{comparison}$: the decidable comparison of two admissible triples agrees with the order of their ratios. $\mathrm{enumeration}$: the computed list of winners is non-empty and contains exactly the admissible triples attaining the optimum. $\mathrm{value}$: the optimum's $q$-th power is an explicit rational, the optimum is its $q$-th root, and the dyadic function returns $\lfloor \mathrm{opt}(\delta)2^n\rfloor$ at every $n$. $\mathrm{effective}$: the threshold, the winners, the maximum power and the digit function are all primitive recursive. Five of the challenge theorems are projections out of this one structure: \ref{explicitBound}, \ref{strictCutoff}, \ref{leastMultiplier}, \ref{primrecMaximizers} and \ref{primrecOptimum}. \ref{logRadical} is not --- it is the input this structure is built from.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{logRadical}
+Everything is derived from \ref{logRadical} by the construction that turns the radical bound at a fixed $\eta$ into the inequality at $\delta$ with $\eta = \eta(\delta)$, and then confines the search for the least multiplier to the finite set below the cutoff.
+\end{proof}

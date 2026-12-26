@@ -71,7 +71,16 @@ def tex2html(s: str | None, titles: dict, bib: dict, aliases: dict | None = None
     s = re.sub(r"\\end\{(itemize|enumerate|description)\}", lambda m: "</ol>" if m.group(1) == "enumerate" else "</ul>", s)
     s = re.sub(r"\\item\s*(?:\[([^\]]*)\])?\s*", lambda m: "<li>" + (f"<b>{m.group(1)}</b> " if m.group(1) else ""), s)
     s = re.sub(r"\\(?:begin|end)\{(?:center|quote|quotation)\}", "", s)
+    # Spacing and layout commands have no meaning in HTML; left in, they print as their own source,
+    # which is what a reader sees on the page. Paragraph breaks already come from blank lines.
+    s = re.sub(r"\\(?:medskip|bigskip|smallskip|noindent|indent|par|newpage|clearpage|"
+               r"newline|linebreak|pagebreak|centering|raggedright|raggedleft|hfill|vfill)\b\s*", "", s)
+    s = re.sub(r"\\(?:vspace|hspace)\*?\s*\{[^{}]*\}\s*", "", s)
     s = s.replace("~", "&nbsp;").replace("``", "“").replace("''", "”")
+    # LaTeX dashes. Left alone they print as their own source, as `---` in the middle of a sentence.
+    # Code spans are left out of this: `--answers` is a flag, not a dash.
+    s = re.sub(r"(<code>.*?</code>)|---", lambda m: m.group(1) or "—", s, flags=re.S)
+    s = re.sub(r"(<code>.*?</code>)|--", lambda m: m.group(1) or "–", s, flags=re.S)
     s = re.sub(r"\\([%&#_])", r"\1", s)
     s = re.sub(r"\x00(\d+)\x00", lambda m: maths[int(m.group(1))], s)
     paras = [p.strip() for p in re.split(r"\n\s*\n", s) if p.strip()]

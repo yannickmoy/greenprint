@@ -1,0 +1,9 @@
+{
+ "title": "A plane curve in the open set",
+ "statement": "A curve is a polynomial $p$ in two variables over $K$ together with a proof that it is a plane curve: $p$ is irreducible, its leading coefficient in the lexicographic order is $1$ (a normalisation that makes the equation unique), and its zero locus meets the open set $U$ where the four coordinates $1, x_0, x_1, -1-x_0-x_1$ are all non-zero. The four-term setting is exactly this: a point of $U$ is a solution of $\\sum_{i} a_i = 0$ in four non-zero terms, normalised so that the first is $1$. The plane degree $m$ of a curve is the total degree of its polynomial.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

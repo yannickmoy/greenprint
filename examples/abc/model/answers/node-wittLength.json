@@ -1,0 +1,9 @@
+{
+ "title": "The Witt length parameter",
+ "statement": "For a real $\\eta$, $s(\\eta) = 2^{\\lceil 64000/\\eta \\rceil}$, a natural number: the ceiling of $64000/\\eta$ as a natural number, used as an exponent of $2$. This is the parameter $s$ of Theorem A, the length of the Witt vectors the argument works with.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

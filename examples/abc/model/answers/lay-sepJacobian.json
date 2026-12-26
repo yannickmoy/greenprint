@@ -1,0 +1,6 @@
+{
+ "t": "The estimate on a single chart",
+ "lay": "The local version of the determinant bound: on one chart, with fields cheap enough, the determinant obeys the bound up to any margin you like.",
+ "idea": "Choose a linkage for the tuple, which bounds things chart by chart. Then take a conjunction of five conditions that all eventually hold, and split the margin in half between the radical estimate and the growing scale.",
+ "terms": {}
+}

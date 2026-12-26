@@ -1,0 +1,9 @@
+{
+ "t": "What extra ramification costs",
+ "lay": "When you move from a {{numberfield|number field}} to a bigger one, some {{prime|primes}} split unevenly — they ramify. This totals up that extra ramification, weighted by size and divided by the degree. It sits on the same side of the inequality as the radical, because it plays the same role.",
+ "idea": null,
+ "terms": {
+  "numberfield": "number field",
+  "prime": "prime"
+ }
+}

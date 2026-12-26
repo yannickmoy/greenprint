@@ -1,0 +1,9 @@
+{
+ "title": "The product equation",
+ "statement": "For a real $c$, the finite product of the exceptional equations of \\ref{bad}, taken as a finproduct over that set. When the set is finite and its product non-zero --- both asserted in \\ref{Smallest} --- this single polynomial cuts out the whole exceptional locus.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

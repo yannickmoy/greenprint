@@ -1,0 +1,9 @@
+{
+ "title": "Triples of naturals",
+ "statement": "The type $\\mathbb{N} \\times \\mathbb{N} \\times \\mathbb{N}$ of ordered triples, abbreviated $\\mathrm{RawTriple}$. A triple $t$ is written with its components $t.1$, $t.2.1$, $t.2.2$ playing the roles of $a$, $b$, $c$. No condition is imposed by the type itself.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,9 @@
+{
+ "t": "Points that grow everywhere at once",
+ "lay": "On a curve of the form y² = x³ + ax + b you can find points whose x grows without bound at every place above 2 simultaneously, while never leaving one fixed {{numberfield|number field}}. The simultaneity is the whole point, and it is what makes {{genus|genus}}-1 curves genuinely exceptional rather than merely not covered.",
+ "idea": "Start at a point whose x is 1 over a large power of 2, chosen so that it already dominates a and b at every place above 2, and pick a matching y. Then keep doubling the point on the curve. Doubling squares the dominant behaviour at those places, so x keeps growing there; and every point you reach lies in the field the first one generated, which is a fixed finite extension.",
+ "terms": {
+  "numberfield": "number field",
+  "genus": "genus"
+ }
+}

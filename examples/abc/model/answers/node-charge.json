@@ -1,0 +1,9 @@
+{
+ "title": "Relative ramification",
+ "statement": "For number fields $F \\subseteq E$, \\[T(E/F) = \\frac{1}{[E:\\mathbb{Q}]}\\sum_{w}\\bigl(e_w(\\mathcal{O}_F) - 1\\bigr)\\log \\mathrm{N}(w),\\] the finite sum over the height-one primes $w$ of $\\mathcal{O}_E$ of the excess ramification index times the log norm, normalised by the absolute degree. It measures how much ramification $E$ adds over $F$, and it appears on the same side of the inequality as the radical.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

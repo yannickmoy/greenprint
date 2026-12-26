@@ -1,0 +1,8 @@
+{
+ "t": "The equations can be written down",
+ "lay": "The computability half. One program takes a fraction c and returns both the list of exceptional curve equations and their product over the rationals, with the {{algebraic|algebraic numbers}} in the coefficients given by codes precise enough to pin each one down uniquely. So this is not an abstract existence claim — you could run it.",
+ "idea": null,
+ "terms": {
+  "algebraic": "algebraic number"
+ }
+}

@@ -1,0 +1,65 @@
+\chapter{What abc says}
+\label{chapter:claim}
+
+This chapter is the statement everyone recognises, and nothing more. Two definitions fix the vocabulary --- the radical \ref{radical}, the product of the distinct primes dividing a number, and the quality \ref{quality}, the ratio of $\log c$ to $\log \mathrm{rad}(abc)$ --- and three theorems give the conjecture in its three standard forms: finiteness of the exceptional triples \ref{abc}, the uniform inequality with a constant \ref{uniform}, and finiteness above a quality threshold \ref{qualityThm}. The three are mutually derivable by short arguments, and the Lean proofs are short for that reason: \ref{abc} follows from \ref{uniform} at half the exponent, and \ref{qualityThm} is a subset of \ref{abc}.
+
+All three rest on \ref{reduction}, which deduces the inequality from the finite obstruction, so nothing in this chapter is where the work happens. A reader who wants the proof should take this chapter as notation and go on; a reader who only wants to know what was proved about the integers can stop here, with the caveat that the constant in \ref{uniform} is purely existential --- the next chapter supplies one in closed form, and it is not a number anyone will use.
+
+\begin{theorem}[The abc conjecture]
+\label{abc}
+\lean{OAI.NumberTheory.ABC.abc}
+\leanok
+\uses{radical}
+For every real $\varepsilon > 0$, the set of triples $(a,b,c)$ of positive integers that are pairwise coprime, satisfy $a + b = c$, and satisfy $\mathrm{rad}(abc)^{1+\varepsilon} < c$, is finite. Coprimality is stated for the set $\{a,b,c\}$ pairwise, which is the usual hypothesis: for $a+b=c$ any one coprimality implies the others.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{uniform}
+Apply \ref{uniform} at the smaller exponent $\varepsilon/2$ to get a constant $K$ with $c < K\,\mathrm{rad}(abc)^{1+\varepsilon/2}$ for every such triple. For a triple in the exceptional set, $\mathrm{rad}(abc)^{1+\varepsilon} < c < K\,\mathrm{rad}(abc)^{1+\varepsilon/2}$, so $\mathrm{rad}(abc)^{\varepsilon/2} < K$ and the radical is bounded by $K^{2/\varepsilon}$. Feeding that back into the uniform bound bounds $c$, hence $a$ and $b$, by one constant $N$; the set embeds in the finite set $\{(a,b,c) : a,b,c \le N\}$.
+\end{proof}
+
+\begin{theorem}[The uniform abc inequality]
+\label{uniform}
+\lean{OAI.NumberTheory.ABC.abc.variants.lt_constant_mul}
+\leanok
+\uses{radical}
+For every real $\varepsilon > 0$ there is a constant $K$ such that every triple $(a,b,c)$ of positive, pairwise coprime integers with $a + b = c$ satisfies $c < K\,\mathrm{rad}(abc)^{1+\varepsilon}$. The constant is existential here; \ref{explicitBound} gives one in closed form.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{obstruction, reduction}
+The effective statement \ref{reduction} derives from the finite obstruction \ref{obstruction} a constant $K$ valid for all coprime $a, b$ with $a+b=c$. The hypothesis here is pairwise coprimality of $\{a,b,c\}$, which gives $\gcd(a,c) = 1$ and hence $\gcd(a,b) = 1$ since $b = c - a$; passing from $\le K$ to $< K+1$ absorbs the strictness.
+\end{proof}
+
+\begin{theorem}[Finitely many triples of high quality]
+\label{qualityThm}
+\lean{OAI.NumberTheory.ABC.abc.variants.quality}
+\leanok
+\uses{quality}
+For every real $\varepsilon > 0$, there are only finitely many triples $(a,b,c)$ of positive, pairwise coprime integers with $a+b=c$ and $q(a,b,c) > 1 + \varepsilon$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{abc}
+The set is shown to be a subset of the one in \ref{abc}, at the same $\varepsilon$. Fix a triple in it. Since $a, b > 0$ and $a + b = c$ we have $c > 1$, so $\log c > 0$; as the quotient $q(a,b,c)$ exceeds $1+\varepsilon > 0$, its denominator $\log \mathrm{rad}(abc)$ is positive too. Clearing that positive denominator turns $q(a,b,c) > 1+\varepsilon$ into $(1+\varepsilon)\log \mathrm{rad}(abc) < \log c$, and since $\log$ is strictly monotone on the positive reals this is $\mathrm{rad}(abc)^{1+\varepsilon} < c$. A subset of a finite set is finite.
+\end{proof}
+
+\begin{definition}[The radical of an integer]
+\label{radical}
+\lean{OAI.NumberTheory.ABC.radical}
+\leanok
+For $n \in \mathbb{N}$, $\mathrm{rad}(n)$ is the product of the distinct primes dividing $n$, taken over the finset of prime factors of $n$. Thus $\mathrm{rad}(0) = \mathrm{rad}(1) = 1$, the empty product, and $\mathrm{rad}$ is squarefree on positive arguments. Only positive arguments occur in the statements below.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Quality of a triple]
+\label{quality}
+\lean{OAI.NumberTheory.ABC.quality}
+\leanok
+\uses{radical}
+For $a, b, c \in \mathbb{N}$, the quality is $q(a,b,c) = \dfrac{\log c}{\log \mathrm{rad}(abc)}$, a real number. Both logarithms are Lean's real logarithm, which returns $0$ outside the positive reals, so the quotient is a junk value unless $c > 0$ and $\mathrm{rad}(abc) \neq 1$; in the statement where it is used the triple is coprime with $a+b=c$, which puts it in that range.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}

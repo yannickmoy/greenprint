@@ -1,0 +1,9 @@
+{
+ "title": "Residuals from an auxiliary polynomial",
+ "statement": "If the stability lemma holds, then $\\mathrm{ResidualLemma}$ holds. Given $s\\rho \\le \\varepsilon/2$, a form $F$ of exponent $E < p$, probe vectors $z$ whose three evaluations satisfy the addition relation $F_0 + F_1 = F_2$ at every label point, and a Witt polynomial $f$ that is good at the target and does not vanish at the pair of values at the distinguished index, one obtains $\\mathrm{HasResidual}$ for $F$ at $i^\\star$. The three polynomials need only satisfy the addition relation at the label points, not identically. The docstring points to the passage from \\S 3 to \\S 4.5 of the paper.",
+ "proof": "Take the common part of $F$ and $f$, which is non-zero by the non-vanishing hypothesis. For each of the three coordinate directions, pull $f$ back along the corresponding change of coordinates, which controls its degree, and form the representative of $F$ in that direction. Its degree, its energy and its jets at every probe are bounded by the stability lemma together with the inclusion of low-order terms.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

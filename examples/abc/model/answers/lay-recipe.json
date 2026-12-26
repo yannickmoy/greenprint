@@ -1,0 +1,6 @@
+{
+ "t": "Few tests, one fixed list",
+ "lay": "A counting result with a striking uniformity. There is one list of monomials and one list of tests, with fewer tests than monomials, such that passing all the tests forces a strong conclusion — and the very same two lists work for every coordinate system and every coefficient ring of the right characteristic. Not having to redo the lists per situation is what makes the counting work.",
+ "idea": "A packing construction supplies the two lists with the required count. Pulling back along a change of coordinates preserves the properties the tests measure, which is why one list suffices for all of them.",
+ "terms": {}
+}

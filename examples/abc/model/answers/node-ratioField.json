@@ -1,0 +1,9 @@
+{
+ "title": "The field of coordinate ratios",
+ "statement": "For $F \\subseteq E$ and a family $a : \\iota \\to E$, the intermediate field obtained by adjoining to $F$ all ratios $a_i/a_j$. Its degree over $F$ measures how far the tuple is from being defined over $F$ up to scaling; bounding that degree by $b$ is the 'bounded relative degree' hypothesis of \\ref{sharpHigher}.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

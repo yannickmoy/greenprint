@@ -1,0 +1,8 @@
+{
+ "t": "The test for being exceptional",
+ "lay": "A two-case test on a curve: if its {{genus|genus}} is 0, its degree must be at least c times (boundary points − 2); if the genus is 1, at least c times the boundary points. Curves of higher genus fail automatically, so only spheres and doughnuts can ever be exceptional.",
+ "idea": null,
+ "terms": {
+  "genus": "genus"
+ }
+}

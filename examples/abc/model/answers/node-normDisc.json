@@ -1,0 +1,9 @@
+{
+ "title": "Normalised log discriminant",
+ "statement": "For a number field $F$, $\\log|\\mathrm{disc}(F)|$ divided by $[F:\\mathbb{Q}]$. Normalising by the degree makes the quantity stable under enlarging the field, which is what allows the base field to vary in \\ref{sharpHigher}.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

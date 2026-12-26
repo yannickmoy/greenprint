@@ -1,0 +1,9 @@
+{
+ "title": "The smallest four-term exception",
+ "statement": "Two statements at once: for every real $c > 1$ the structure \\ref{Smallest} holds at $c$; and \\ref{CanCompute} holds for the family of exceptional sets, relative to the identification \\ref{toQbar}. So in the four-term case the exceptional locus is not merely some closed set that the method happens to leave out --- it is the smallest closed set that can be left out, it is defined over $\\mathbb{Q}$, and its defining equations can be computed from $c$.",
+ "proof": "The first component of the minimal-exception result deduced from the uniform forms bound \\ref{formsBound}. That bound gives the estimate off the locus; the test \\ref{Box} is shown to be exactly the criterion by proving both directions --- curves failing it satisfy the estimate, and curves passing it force unbounded excess, the genus-one case resting on \\ref{elliptic}. Finiteness and rationality of the product equation come from the degree bound the forms bound supplies, and computability from the explicit encoding of the finitely many equations.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

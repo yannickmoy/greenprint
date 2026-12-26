@@ -28,6 +28,10 @@ Not mathematics, so it sets its own `[explain] purpose`. Its job is the gap betw
 
 The page exists for one distinction: over $\mathbb{Q}$ only the *rank* half is proved, while the full formula, leading coefficient included, is proved over function fields instead. It is also the example where following the dependency graph fails — the 28,700 declarations under the main theorem are machine-generated, almost undocumented and named `Join.C04.Company`, so the blueprint is rooted at the statements instead, out of eleven named files rather than a directory.
 
+**[abc](https://yannickmoy.github.io/greenprint/examples/abc/)** — OpenAI's December 2026 abc formalisation ([openai/math](https://github.com/openai/math)), independently replayed by [Andrew Sutherland](https://math.mit.edu/~drew/abc/). 58 results in 6 chapters.
+
+The counterpart to `bsd-rank`: there the dependency graph was unusable and the blueprint had to stop at the statements, here it works, so this one follows the argument down into the machinery. The page is built around two things the headline hides — that the explicit constant is a tower of exponentials nobody will compute with, though the *least* multiplier is pinned down exactly and its digits are computable; and that abc is a corollary of a general height inequality, proved over every number field, not a standalone argument about integers.
+
 ## From a blueprint in a format greenprint can't read
 
 **[prime-gaps](https://yannickmoy.github.io/greenprint/examples/prime-gaps/)** — Axiom Math's blueprint of their proof that prime gaps of at most 246 occur infinitely often, conditional on Bombieri–Vinogradov. Their page is their own design, with every formula already typeset by KaTeX and no TeX left in it, so `greenprint/katex2tex.py` reconstructs the LaTeX from the HTML.

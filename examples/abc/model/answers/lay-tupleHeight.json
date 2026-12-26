@@ -1,0 +1,8 @@
+{
+ "t": "How big a tuple is",
+ "lay": "The {{height|height}} of a list of numbers measures the arithmetic complexity of writing them down — roughly the number of digits needed. Dividing by the degree of the field makes it absolute, so it does not change if you choose to view the same numbers inside a bigger field.",
+ "idea": null,
+ "terms": {
+  "height": "height"
+ }
+}

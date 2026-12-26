@@ -1,0 +1,10 @@
+{
+ "t": "The radical, for a tuple",
+ "lay": "The {{radical|radical}} generalised past whole numbers. Instead of counting the distinct {{prime|primes}} dividing abc, it runs over the primes of a {{numberfield|number field}} and counts each one where the entries of the tuple do not all sit at the same depth. A prime where they agree contributes nothing — exactly as a repeated prime factor contributes only once.",
+ "idea": null,
+ "terms": {
+  "radical": "radical",
+  "prime": "prime",
+  "numberfield": "number field"
+ }
+}

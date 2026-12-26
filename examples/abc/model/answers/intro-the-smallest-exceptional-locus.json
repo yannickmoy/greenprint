@@ -1,0 +1,4 @@
+{
+ "title": "The smallest exceptional set",
+ "intro": "With four terms instead of three the question changes. Solutions now fill a surface, and the inequality really can fail along curves inside it, so some exceptional set is unavoidable. The chapter does better than admitting that: it identifies the exceptional set exactly. A simple test on a curve — comparing its degree with its {{genus|genus}} and its boundary points — turns out to be precisely the criterion, in both directions. Curves failing the test obey the inequality; curves passing it genuinely break it, unrepairably. And the resulting set is the smallest closed set that could possibly be excluded, defined over the rationals, with equations a program can print."
+}

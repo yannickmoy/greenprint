@@ -1,0 +1,9 @@
+{
+ "title": "The separated-chart estimate",
+ "statement": "Assume the joint radical bound. Then at any stage with cheap fields --- negligible field cost for the stage's parameters --- the separated Jacobian bound for that stage holds: for an algebraically independent tuple with separated indices, the Jacobian determinant obeys the bound along the stage's filter, up to any $\\varepsilon > 0$.",
+ "proof": "Choose a linkage for the independent tuple with the given separation, which yields a chart bound with constants $C_b$. Along the stage's filter take the conjunction of: the chart bound, the bound outside the selected set, eventual lightness of the linkage, the joint radical bound at $\\varepsilon/2$, and the eventual largeness of the stage's scale past $(\\sum_b C_b)/(\\varepsilon/2)$. Collecting the local contributions and dividing by the scale gives the bound with room $\\varepsilon/2 + \\varepsilon/2$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

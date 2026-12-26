@@ -1,0 +1,9 @@
+{
+ "title": "Computing the optimum itself",
+ "statement": "There exist a primitive recursive $\\mathrm{power} : \\mathbb{N}^2 \\to \\mathbb{N}\\times\\mathbb{N}$ and a primitive recursive $\\mathrm{digits} : (\\mathbb{N}\\times\\mathbb{N}) \\to \\mathbb{N} \\to \\mathbb{N}$ such that for all $p, q > 0$ with $\\delta = p/q$ and $v = \\mathrm{power}(p,q)$: $v_2 > 0$; $\\mathrm{opt}(\\delta)^q = v_1/v_2$ exactly; $\\mathrm{opt}(\\delta) = (v_1/v_2)^{1/q}$; and $\\mathrm{digits}((p,q), n) = \\lfloor \\mathrm{opt}(\\delta)\\cdot 2^n \\rfloor$ for every $n$. The optimal constant is thus an exact $q$-th root of an explicitly computed rational, with every binary digit computable.",
+ "proof": "$\\mathrm{power}$ is the maximum-power field of \\ref{effectiveAbc} and $\\mathrm{digits}$ is its dyadic field composed with it; the $\\mathrm{value}$ field gives the three identities, and primitive recursiveness of the composite follows from that of its parts.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

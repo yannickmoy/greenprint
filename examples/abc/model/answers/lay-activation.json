@@ -1,0 +1,6 @@
+{
+ "t": "Turning a mark into a price rise",
+ "lay": "A quantitative step in the cost bookkeeping: under a list of conditions about the layout and the two marked objects, the price genuinely goes up. Most of the conditions live in the specification rather than being spelt out in the statement.",
+ "idea": "Work stage by stage. At each stage both marked objects are reduced and the price is computed over the smaller field, and the per-stage gains are added up.",
+ "terms": {}
+}

@@ -1,0 +1,49 @@
+{
+ "intro": "OpenAI's December 2026 release contains a Lean proof of the abc conjecture, and three more results around it: an explicit constant together with the exact best one, a sharp higher-dimensional version over varying number fields, and the smallest possible exceptional set in the four-term case. What makes it worth reading closely is that the famous statement is the least of these — it falls out as a special case of the last — and that the explicit constant, though genuinely explicit, is a tower of exponentials.",
+ "steps": [
+  [
+   "A sum that shouldn't be smooth",
+   "Take two numbers with no common factor and add them: 1 + 8 = 9. Each is built from very few distinct {{prime|primes}} — 2 and 3 — so the {{radical|radical}} of 1×8×9 is only 6, less than 9 itself. Triples like this are rare and hard to find. The abc conjecture says they are not just rare but finite in number: fix any margin ε, and only finitely many coprime triples have c bigger than rad(abc) raised to the power 1+ε."
+  ],
+  [
+   "Three ways of saying it",
+   "The first chapter gives the conjecture in its three usual forms — finitely many exceptions, one constant that works for every triple, and finitely many triples of high quality. They are equivalent by short arguments, and the {{lean|Lean}} proofs of the first and third are a few lines each. None of the work is here. All three rest on machinery three chapters further down."
+  ],
+  [
+   "Naming the constant, and what it costs",
+   "Saying 'there is a constant K' is weaker than exhibiting one. The second chapter writes one out, and it is a tower: 3 raised to 2 raised to a power of a power of 2 raised to 64000/η. Nothing in it is approximated — that is what explicit means — but it is not a number anyone will use. The mathematics underneath is a single estimate: past a threshold, a sum of coprime numbers cannot be built almost entirely out of repeated primes."
+  ],
+  [
+   "The best constant is pinned down exactly",
+   "Then the project does something the size of that tower does not prepare you for. It proves the <em>best</em> possible constant exists, that an actual triple achieves it, and that the search can be confined to the region below the cutoff. For a fractional margin p/q it goes further: one program lists every winning triple, another gives the constant as an exact q-th root of a computed fraction, and a third returns any binary digit you ask for. The region is astronomically large and the answer is still computable."
+  ],
+  [
+   "The proof is a contradiction, not an estimate",
+   "Nothing in the real argument estimates a + b = c directly. Instead one elaborate configuration — a seed of small vectors, probes carrying short certificates modulo infinitely many primes — is shown to be impossible. Abc follows because a good supply of counterexamples would let you build exactly that configuration. Half the chapter builds it (residues, certificates, a counting argument with one fixed list of tests that works everywhere), and half destroys it: the price rises by a fixed amount at every winning step, so it cannot go on forever."
+  ],
+  [
+   "Four terms, and an exceptional set you cannot avoid",
+   "With a + b + c + d = 0 the solutions fill a surface, and the inequality really does fail along curves inside it. So some exceptional set is unavoidable — and the project identifies it exactly. A test comparing a curve's degree with its {{genus|genus}} and boundary points turns out to be precisely right in both directions: curves failing it obey the inequality, curves passing it break it unrepairably. What comes out is the <em>smallest</em> closed set that could be excluded, defined over the rationals, with equations a program prints."
+  ],
+  [
+   "abc was the shadow, not the theorem",
+   "The last chapter is what the method really proves: the same inequality for any number of terms summing to zero, over any {{numberfield|number field}}, with the field allowed to change — and with coefficient 1+ε on the {{radical|radical}}, which is as sharp as possible. For three terms the exceptional polynomial is trivial, so there are no exceptions at all, and classical abc drops out. The release's own scope note says as much: Lean proves abc over every number field, not only over the rationals."
+  ],
+  [
+   "One obstruction, two readings",
+   "The engine of that last chapter is a uniform bound on linear forms — and it is built from the list form of the same finite obstruction as the integer proof, using the same polarisation and the same cost bookkeeping. The integer result and the higher-dimensional one are not two proofs that happen to sit in one repository. They are two readings of a single impossibility."
+  ],
+  [
+   "Where the formalisation stands",
+   "All 58 statements on these pages are formalised in {{lean|Lean}} and machine-checked, with no {{sorry|gaps}} and using only Lean's three standard axioms. Andrew Sutherland replayed the eleven headline theorems through four independent kernels on a machine with its network cut, compiling Mathlib from source, and every check passed. But what a kernel confirms is that each proof is valid — not that each statement says what you think. That second question is what these pages are for, and it is worth two concrete reminders: the constant in the explicit inequality is a tower nobody will compute with, and the challenge files themselves contain `sorry` by design, because the statements live there while the proofs live in separate modules."
+  ]
+ ],
+ "terms": {
+  "prime": "prime",
+  "radical": "radical",
+  "lean": "Lean",
+  "genus": "genus",
+  "numberfield": "number field",
+  "sorry": "sorry"
+ }
+}

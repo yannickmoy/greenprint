@@ -1,0 +1,3 @@
+{
+ "why": "It is the first rung of the explicit constant: every later parameter is built on top of it, so naming it is what makes the final constant writable at all."
+}

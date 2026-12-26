@@ -1,0 +1,9 @@
+{
+ "title": "The explicit abc inequality",
+ "statement": "For every real $\\delta > 0$ and all naturals $a, b, c$ with $a, b > 0$, $a+b=c$ and $\\gcd(a,b)=1$: \\[c \\le K_\\delta \\cdot \\mathrm{rad}(abc)^{1+\\delta},\\] where $K_\\delta$ is the explicit cutoff of \\ref{cutoff}. The inequality is non-strict, the hypothesis is coprimality of $a$ and $b$ alone, and $c$ is not required to be positive separately (it follows from $a+b=c$ with $a,b>0$).",
+ "proof": "The $\\mathrm{bound}$ field of \\ref{effectiveAbc}, applied at $\\delta$.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

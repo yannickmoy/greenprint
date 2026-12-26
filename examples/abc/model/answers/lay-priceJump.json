@@ -1,0 +1,6 @@
+{
+ "t": "The price rises at every step",
+ "lay": "The result that makes the contradiction work: at any winning step of a record that is tall and decodable, the price at the next step exceeds the price at this one by a fixed positive amount. A fixed gain repeated indefinitely sends the price past every bound, which is why a tall record cannot exist.",
+ "idea": "It assembles the activation bound with the various bookkeeping specifications, which supply the per-step gain.",
+ "terms": {}
+}

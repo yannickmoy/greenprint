@@ -1,0 +1,9 @@
+{
+ "title": "Few tests suffice, uniformly",
+ "statement": "Let $K \\ge 1$ and $T$ be given with $D = T p^{s-1}$, $2 \\le s$, $s^6 \\le T$, $0 < \\varepsilon \\le 1/100$ and $120K \\le (\\varepsilon \\log s)^2$. Then there are a finite set $U$ of monomials and a finite set $B$ of tests with $K\\,|B| < |U|$, every monomial in $U$ of weight exactly $D$, and the following uniformity: for every commutative ring $R$ of characteristic $p$ and every Witt polynomial $f$ supported in $U$, and every $2\\times 2$ change of coordinates $c$, if all the tests in $B$ vanish on the pulled-back $f$ then the pullback is strong at $(\\varepsilon, D)$. The ratio of tests to unknowns is below $1/K$, and the same $U$ and $B$ work for every coordinate system and every such ring --- that uniformity is the point.",
+ "proof": "The packing construction supplies $U$ and $B$ with the counting bound from the hypotheses on $s$, $T$, $\\varepsilon$ and $K$. Strength is then established from the vanishing of the tests: pulling back preserves homogeneity and energy, so the low-degree conditions defining strength follow from the test equations.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

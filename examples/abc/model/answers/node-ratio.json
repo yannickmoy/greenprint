@@ -1,0 +1,9 @@
+{
+ "title": "The ratio of a triple",
+ "statement": "For a real $\\delta$ and a triple $t = (a,b,c)$, \\[\\rho_\\delta(t) = \\frac{c}{\\mathrm{rad}(abc)^{1+\\delta}}.\\] A multiplier $C$ is valid for $t$ exactly when $\\rho_\\delta(t) \\le C$, so the least valid multiplier is the supremum of these ratios.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

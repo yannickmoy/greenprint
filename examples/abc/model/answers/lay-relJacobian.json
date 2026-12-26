@@ -1,0 +1,6 @@
+{
+ "t": "From derivatives to Theorem B",
+ "lay": "A transfer step: an inequality about a determinant built from logarithmic derivatives implies the higher abc statement. The exceptional polynomial in Theorem B is exactly the one recording where that determinant vanishes — which is why there is no exceptional set when n = 2: with a single ratio there is nothing to degenerate.",
+ "idea": "Specialise the general inequality, pull out the piece needed, and translate between the zero-sum tuple and the ratios the determinant is formed from.",
+ "terms": {}
+}

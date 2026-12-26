@@ -1,0 +1,4 @@
+{
+ "title": "How the integer proof runs",
+ "intro": "This is where the proof actually happens, and its shape is worth knowing before the details. Nothing here estimates anything about a + b = c directly. Instead one elaborate configuration is shown to be impossible, and the abc inequality follows because a good supply of counterexamples would let you build exactly that configuration. Everything in the chapter is either machinery for building it — probes, residues, certificates, counting — or machinery for destroying it: polarisation, decoding, and a cost bookkeeping in which the price goes up by a fixed amount at every step, so that it cannot go on forever. The vocabulary is the authors' own and the docstrings cite their paper by section, so this chapter is the one to read alongside it."
+}

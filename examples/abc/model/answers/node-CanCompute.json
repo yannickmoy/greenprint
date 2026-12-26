@@ -1,0 +1,9 @@
+{
+ "title": "Computability of the exceptional equations",
+ "statement": "For a family of exceptional sets indexed by a real parameter, together with an identification of the ambient field with the algebraic numbers, this says there is a computable function sending a rational code for $c$ to a pair: a polynomial over $\\mathbb{Q}$ and a list of polynomials over the algebraic numbers. For every $c > 1$, the rational polynomial equals the product of the list; the list is exactly the set of exceptional equations at $c$, without repetition; and the complex algebraic coefficients are given by codes whose isolating intervals are valid, so that each code determines its number uniquely. The computability is honest: the output is a finite encoding from which the equations can actually be written down.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

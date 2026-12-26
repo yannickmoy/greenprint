@@ -1,0 +1,123 @@
+\chapter{abc over number fields, and in higher dimension}
+\label{chapter:higher}
+
+This chapter is what the method really proves, and the integer statement is its shadow. The setting is a zero-sum tuple of $n+1$ non-zero elements of a number field $E$, with a base field $F$ underneath; the height \ref{tupleHeight}, the radical \ref{radicalK} and the ramification \ref{charge} are all normalised by the absolute degree, so none of them changes when the field grows. That is what lets the base field vary, at the cost of the term \ref{cost}. \ref{sharpHigher} is the result: the height is bounded by $(1+\varepsilon)$ times the radical plus ramification, off the zero locus of one homogeneous polynomial. Two things make it sharp. The coefficient of the radical is $1+\varepsilon$, not a larger constant. And for $n = 2$ --- the three-term case, which contains classical abc --- the exceptional polynomial is $1$, so there is no exceptional locus at all.
+
+The route down is \ref{relJacobian}, \ref{jacobianBound} and \ref{sepJacobian}, which transport the problem to a statement about a determinant of logarithmic derivatives over an ultraproduct of number fields, and at the bottom \ref{formsBound}, a bound on linear forms uniform over fields, tuples and the choice of index made at each place. That bound is also the engine of the four-term chapter. It is worth noticing what it is built from: the list form of the finite obstruction, together with \ref{polar} and \ref{activation} --- the same polarisation and cost machinery as the integer proof. The integer and higher-dimensional results are not two proofs but two readings of one obstruction.
+
+\begin{theorem}[Sharp higher abc (Theorem B)]
+\label{sharpHigher}
+\lean{OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc}
+\leanok
+\uses{charge, cost, radicalK, ratioField, tupleHeight}
+For every $n \ge 2$, every real $\varepsilon > 0$ and every natural $b \ge 1$, there is a non-zero homogeneous polynomial $P \in \mathbb{Q}[x_1,\dots,x_n]$ --- equal to $1$ when $n = 2$ --- such that for every $u > 0$ there is a constant $C$ with the following property. For all number fields $F \subseteq E$ and every $a : \{0,\dots,n\} \to E$ with $\sum_i a_i = 0$, all $a_i \neq 0$, $P$ non-vanishing on the first $n$ coordinates, and $[F(a_i/a_j) : F] \le b$: \[h(a) \le (1+\varepsilon)\bigl(\mathrm{rad}(a) + T(E/F)\bigr) + C\,B_u(F).\] Two things make it sharp. The coefficient of the radical is $1 + \varepsilon$, not a larger constant. And for $n = 2$ --- the three-term case, which contains classical abc --- the exceptional polynomial is trivial, so there is no exceptional locus at all. The base field is allowed to vary, at the price of the cost term $B_u(F)$ and the ramification term $T(E/F)$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{formsBound, jacobianBound, relJacobian}
+The relative Jacobian inequality implies the theorem (\ref{relJacobian}), and that inequality is established over rational targets in \ref{jacobianBound} from the joint radical bound, which in turn is the uniform bound on linear forms \ref{formsBound}.
+\end{proof}
+
+\begin{definition}[Relative ramification]
+\label{charge}
+\lean{OAI.NumberTheory.Vojta.Unbounded.charge}
+\leanok
+For number fields $F \subseteq E$, \[T(E/F) = \frac{1}{[E:\mathbb{Q}]}\sum_{w}\bigl(e_w(\mathcal{O}_F) - 1\bigr)\log \mathrm{N}(w),\] the finite sum over the height-one primes $w$ of $\mathcal{O}_E$ of the excess ramification index times the log norm, normalised by the absolute degree. It measures how much ramification $E$ adds over $F$, and it appears on the same side of the inequality as the radical.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The cost of a base field]
+\label{cost}
+\lean{OAI.NumberTheory.Vojta.Unbounded.cost}
+\leanok
+\uses{normDisc}
+For a real $u$ and a number field $F$, $B_u(F) = [F:\mathbb{Q}]^u\,(1 + \mathrm{d}(F))$, where $\mathrm{d}$ is \ref{normDisc}. The exponent $u$ is a free parameter: the height inequality below holds for every $u > 0$, with a constant depending on it. This term is what the inequality pays for being allowed to change the field.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The logarithmic radical of a tuple]
+\label{radicalK}
+\lean{OAI.NumberTheory.Vojta.Unbounded.radical}
+\leanok
+For a family $a : \iota \to E$ over a number field $E$, \[\mathrm{rad}(a) = \frac{1}{[E:\mathbb{Q}]}\sum_{v}\log \mathrm{N}(v),\] the finite sum over those height-one primes $v$ at which the coordinates do not all have the same valuation. A prime where every coordinate has equal valuation contributes nothing, so this counts each prime of genuine contact once, without multiplicity --- the direct generalisation of counting the distinct primes dividing $abc$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[The field of coordinate ratios]
+\label{ratioField}
+\lean{OAI.NumberTheory.Vojta.Unbounded.ratioField}
+\leanok
+For $F \subseteq E$ and a family $a : \iota \to E$, the intermediate field obtained by adjoining to $F$ all ratios $a_i/a_j$. Its degree over $F$ measures how far the tuple is from being defined over $F$ up to scaling; bounding that degree by $b$ is the 'bounded relative degree' hypothesis of \ref{sharpHigher}.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Height of a tuple]
+\label{tupleHeight}
+\lean{OAI.NumberTheory.Vojta.Unbounded.tupleHeight}
+\leanok
+For a family $a : \iota \to E$ over a number field $E$, the absolute logarithmic projective height: Mathlib's logarithmic height of the family divided by $[E:\mathbb{Q}]$. Dividing by the degree makes it absolute, so it does not change when the family is viewed over a larger field.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{definition}[Normalised log discriminant]
+\label{normDisc}
+\lean{OAI.NumberTheory.Vojta.normalizedLogDiscriminant}
+\leanok
+For a number field $F$, $\log|\mathrm{disc}(F)|$ divided by $[F:\mathbb{Q}]$. Normalising by the degree makes the quantity stable under enlarging the field, which is what allows the base field to vary in \ref{sharpHigher}.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{definition}
+
+\begin{lemma}[Jacobian inequality implies Theorem B]
+\label{relJacobian}
+\lean{OAI.NumberTheory.Vojta.Unbounded.HigherAbc.of_relativeJacobian}
+\leanok
+\uses{charge, cost, radicalK, ratioField, tupleHeight}
+If the relative Jacobian bound holds, then sharp higher abc holds. The relative Jacobian bound is a statement about a field $K$ of essentially finite type over $\mathbb{Q}$ presented as an ultraproduct of number fields $E_i$ over base fields $F_i$ of uniformly bounded relative degree, with heights controlled by a scale $H_i$ tending to infinity and negligible field cost: it bounds a determinant of logarithmic derivatives taken in a basis of the differentials of $K$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Specialise the generic statement, extract the inequality at the relevant tuple, and reduce the zero-sum tuple of $n+1$ coordinates to the $n$ ratios on which the Jacobian is formed. The exceptional polynomial of Theorem B is the one recording where the Jacobian vanishes, which is why it is trivial when $n = 2$: a single ratio has no degeneracy to exclude.
+\end{proof}
+
+\begin{lemma}[Jacobian bound from the joint radical estimate]
+\label{jacobianBound}
+\lean{OAI.NumberTheory.Vojta.Unbounded.rationalJacobianBound_of_jointRadical}
+\leanok
+\uses{cost}
+If the joint radical bound holds, then the rational Jacobian bound holds. The joint radical bound says: for a finite index set and $\eta > 0$ there is a non-zero $P$ such that for every $u > 0$ there is $C$ with $(1-\eta)\sum_i h(z_i) \le \overline{\mathrm{rad}}(z) + C\,B_u(K)$ for every number field $K$ and every tuple $z$ with no coordinate $0$ or $1$ and $P(z) \neq 0$ --- the heights of the coordinates are almost entirely accounted for by the primes where the marked lines meet.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{sepJacobian}
+Reduce to generated targets, using valuative domination to pass from an arbitrary rational target to one generated by the chart, and at each stage combine the separated-chart estimate \ref{sepJacobian} with the ability to switch charts and the interpolation available at that stage.
+\end{proof}
+
+\begin{lemma}[The uniform bound on linear forms]
+\label{formsBound}
+\lean{OAI.NumberTheory.Vojta.Unbounded.LinearForms.uniformFormsBound}
+\leanok
+\uses{cost, radicalK}
+The uniform forms bound holds at the exceptional degree supplied by the jet count. Let $\alpha, \beta$ be finite, decidable, non-trivial index types and let $d$ be the degree function at $(|\alpha|, |\beta|)$. Then $d$ is computable, and for every finite non-empty $\gamma$, every indexing $\mathrm{idx} : \beta \to \alpha \to \gamma$, every base index, every family $M$ of unimodular integer matrices and every $E \ge 10|\alpha|$, there is a non-zero $P \in \mathbb{Q}[\alpha]$, homogeneous of degree $d(E)$, such that for every $u > 0$ there is a constant $C$ with the following property. For every number field $K$ and every $a : \gamma \to K$ with $P$ non-vanishing on $a \circ \mathrm{idx}(\mathrm{base})$, no coordinate zero, and each $M_b$ carrying $a \circ \mathrm{idx}(b)$ to $a \circ \mathrm{idx}(\mathrm{base})$, and for \emph{every} choice $\mathrm{sel}$ of an index of $\beta$ at each place of $K$: \[\mathrm{mean}_v \sum_i \lambda_a\bigl(v, \mathrm{idx}(\mathrm{sel}(v))(i)\bigr) \le \mathrm{fac}(\alpha,\gamma,E)\,h(a) + \mathrm{rad}(a) + C\,B_u(K),\] where $\mathrm{fac}(\alpha,\gamma,E) = |\alpha| + 100|\alpha|^2|\gamma|/E$. Three features matter: the compatibility hypothesis on the matrices, which says all the bases describe one tuple; the uniformity in $\mathrm{sel}$, so a different index may be chosen at every place; and the coefficient $\mathrm{fac}$ of the height, whose second term shrinks as $E$ grows --- $E \ge 10|\alpha|$ is only the floor, and $E$ is taken large in the application. This is the engine of the higher-dimensional chapter.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{activation, polar}
+The list form of the finite obstruction, together with the Witt polynomial bound from the jet count and the savings bound from the probe plan, gives the forms bound. Notably, the construction runs on the same machinery as the integer proof: it uses the polarisation \ref{polar} and the activation inequality \ref{activation} of the chapter on the integer argument. The integer and higher-dimensional results are not two proofs but two readings of one obstruction.
+\end{proof}
+
+\begin{lemma}[The separated-chart estimate]
+\label{sepJacobian}
+\lean{OAI.NumberTheory.Vojta.Unbounded.Switch.separatedJacobianBound}
+\leanok
+\uses{cost}
+Assume the joint radical bound. Then at any stage with cheap fields --- negligible field cost for the stage's parameters --- the separated Jacobian bound for that stage holds: for an algebraically independent tuple with separated indices, the Jacobian determinant obeys the bound along the stage's filter, up to any $\varepsilon > 0$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Choose a linkage for the independent tuple with the given separation, which yields a chart bound with constants $C_b$. Along the stage's filter take the conjunction of: the chart bound, the bound outside the selected set, eventual lightness of the linkage, the joint radical bound at $\varepsilon/2$, and the eventual largeness of the stage's scale past $(\sum_b C_b)/(\varepsilon/2)$. Collecting the local contributions and dividing by the scale gives the bound with room $\varepsilon/2 + \varepsilon/2$.
+\end{proof}

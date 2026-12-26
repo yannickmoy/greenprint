@@ -1,0 +1,9 @@
+{
+ "title": "The finite search space",
+ "statement": "For a real $\\delta$, $\\mathrm{cut}(\\delta)$ is the set of admissible triples $t$ with $c < K_\\delta$, the cutoff of \\ref{cutoff}. This is the region in which the optimum is attained; \\ref{leastMultiplier} shows it is finite.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

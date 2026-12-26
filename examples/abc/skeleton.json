@@ -1,0 +1,1886 @@
+{
+ "schema": "greenprint-skeleton/1",
+ "title": "The abc conjecture, formalised",
+ "lean": {
+  "root": "../../../omath/lean",
+  "repo_url": "https://github.com/openai/math",
+  "commit": "82134501e62799757b9ca899d24403885c3dd1bf"
+ },
+ "sources": [
+  {
+   "id": "docstrings",
+   "title": "docstrings of the Lean code",
+   "authority": "author",
+   "licence": "Apache-2.0",
+   "reuse": "quote"
+  },
+  {
+   "id": "scope",
+   "title": "the release's own scope note, lean/docs/383.md",
+   "authority": "author",
+   "licence": "Apache-2.0",
+   "reuse": "quote"
+  },
+  {
+   "id": "sutherland",
+   "title": "Andrew Sutherland, independent verification, math.mit.edu/~drew/abc/ (retrieved 2026-12-26)",
+   "authority": "third-party",
+   "reuse": "paraphrase"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "claim",
+   "title": "What abc says"
+  },
+  {
+   "id": "effective",
+   "title": "An explicit constant"
+  },
+  {
+   "id": "optimum",
+   "title": "The least multiplier, and computing it"
+  },
+  {
+   "id": "machine",
+   "title": "How the integer proof runs"
+  },
+  {
+   "id": "four",
+   "title": "The smallest exceptional locus"
+  },
+  {
+   "id": "higher",
+   "title": "abc over number fields, and in higher dimension"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "abc",
+   "decl": "OAI.NumberTheory.ABC.abc",
+   "file": "OAI/NumberTheory/ABC/Main.lean",
+   "line": 63,
+   "chapter": "claim",
+   "kind": "theorem",
+   "weight": 1
+  },
+  {
+   "id": "uniform",
+   "decl": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+   "file": "OAI/NumberTheory/ABC/Main.lean",
+   "line": 46,
+   "chapter": "claim",
+   "kind": "theorem",
+   "weight": 103
+  },
+  {
+   "id": "qualityThm",
+   "decl": "OAI.NumberTheory.ABC.abc.variants.quality",
+   "file": "OAI/NumberTheory/ABC/Main.lean",
+   "line": 93,
+   "chapter": "claim",
+   "kind": "theorem",
+   "weight": 2
+  },
+  {
+   "id": "logRadical",
+   "decl": "OAI.NumberTheory.ABC.Effective.log_radical_bound",
+   "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+   "line": 24,
+   "chapter": "effective",
+   "kind": "theorem",
+   "weight": 245
+  },
+  {
+   "id": "explicitBound",
+   "decl": "OAI.NumberTheory.ABC.Effective.explicit_abc_bound",
+   "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+   "line": 56,
+   "chapter": "effective",
+   "kind": "theorem",
+   "weight": 1
+  },
+  {
+   "id": "strictCutoff",
+   "decl": "OAI.NumberTheory.ABC.Effective.strict_cutoff",
+   "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+   "line": 62,
+   "chapter": "optimum",
+   "kind": "theorem",
+   "weight": 1
+  },
+  {
+   "id": "leastMultiplier",
+   "decl": "OAI.NumberTheory.ABC.Effective.optimal_multiplier",
+   "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+   "line": 68,
+   "chapter": "optimum",
+   "kind": "theorem",
+   "weight": 1
+  },
+  {
+   "id": "primrecMaximizers",
+   "decl": "OAI.NumberTheory.ABC.Effective.primrec_maximizers",
+   "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+   "line": 75,
+   "chapter": "optimum",
+   "kind": "theorem",
+   "weight": 1
+  },
+  {
+   "id": "primrecOptimum",
+   "decl": "OAI.NumberTheory.ABC.Effective.primrec_optimum",
+   "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+   "line": 86,
+   "chapter": "optimum",
+   "kind": "theorem",
+   "weight": 1
+  },
+  {
+   "id": "sharpHigher",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/SharpHigherAbc.lean",
+   "line": 11,
+   "chapter": "higher",
+   "kind": "theorem",
+   "weight": 687
+  },
+  {
+   "id": "fourTerm",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/MinimalException.lean",
+   "line": 11,
+   "chapter": "four",
+   "kind": "theorem",
+   "weight": 820
+  },
+  {
+   "id": "radical",
+   "decl": "OAI.NumberTheory.ABC.radical",
+   "file": "OAI/NumberTheory/ABC/Basic.lean",
+   "line": 12,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "quality",
+   "decl": "OAI.NumberTheory.ABC.quality",
+   "file": "OAI/NumberTheory/ABC/Main.lean",
+   "line": 40,
+   "chapter": "claim",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "heightThreshold",
+   "decl": "OAI.NumberTheory.ABC.Effective.heightThreshold",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 38,
+   "chapter": "effective",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "cutoff",
+   "decl": "OAI.NumberTheory.ABC.Effective.cutoff",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 41,
+   "chapter": "effective",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Admissible",
+   "decl": "OAI.NumberTheory.ABC.Effective.Admissible",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 57,
+   "chapter": "optimum",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "RawTriple",
+   "decl": "OAI.NumberTheory.ABC.Effective.RawTriple",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 54,
+   "chapter": "optimum",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "ratio",
+   "decl": "OAI.NumberTheory.ABC.Effective.ratio",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 64,
+   "chapter": "optimum",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "cut",
+   "decl": "OAI.NumberTheory.ABC.Effective.cut",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 61,
+   "chapter": "optimum",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "multipliers",
+   "decl": "OAI.NumberTheory.ABC.Effective.multipliers",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 71,
+   "chapter": "optimum",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "optimum",
+   "decl": "OAI.NumberTheory.ABC.Effective.optimum",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 68,
+   "chapter": "optimum",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "charge",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.charge",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/FieldTerms.lean",
+   "line": 18,
+   "chapter": "higher",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "cost",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.cost",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/FieldTerms.lean",
+   "line": 14,
+   "chapter": "higher",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "radicalK",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.radical",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/ProjectiveRadical.lean",
+   "line": 19,
+   "chapter": "higher",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "ratioField",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.ratioField",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/HigherAbc/HeightInequality.lean",
+   "line": 12,
+   "chapter": "higher",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "tupleHeight",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.tupleHeight",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/ProjectiveRadical.lean",
+   "line": 13,
+   "chapter": "higher",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "CanCompute",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.CanCompute",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/Algorithm/Computability.lean",
+   "line": 29,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Smallest",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.Smallest",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/ExceptionalLocus.lean",
+   "line": 68,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 5
+  },
+  {
+   "id": "bad",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.bad",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/ExceptionalLocus.lean",
+   "line": 39,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "toQbar",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.toQbar",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/AlgebraicClosure.lean",
+   "line": 34,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "obstruction",
+   "decl": "OAI.NumberTheory.ABC.finite_obstruction",
+   "file": "OAI/NumberTheory/ABC/FiniteObstruction.lean",
+   "line": 16,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 25
+  },
+  {
+   "id": "eta",
+   "decl": "OAI.NumberTheory.ABC.Effective.eta",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 29,
+   "chapter": "effective",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "wittLength",
+   "decl": "OAI.NumberTheory.ABC.Effective.wittLength",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 32,
+   "chapter": "effective",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "digitCount",
+   "decl": "OAI.NumberTheory.ABC.Effective.digitCount",
+   "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+   "line": 35,
+   "chapter": "effective",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "effectiveAbc",
+   "decl": "OAI.NumberTheory.ABC.Effective.effective_abc",
+   "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+   "line": 33,
+   "chapter": "effective",
+   "kind": "lemma",
+   "weight": 57
+  },
+  {
+   "id": "reduction",
+   "decl": "OAI.NumberTheory.ABC.Rational.reduction",
+   "file": "OAI/NumberTheory/ABC/Rational/Reduction.lean",
+   "line": 29,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 75
+  },
+  {
+   "id": "splitLemma",
+   "decl": "OAI.NumberTheory.ABC.Rational.splitLemma",
+   "file": "OAI/NumberTheory/ABC/Rational/Split.lean",
+   "line": 126,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 76
+  },
+  {
+   "id": "residual",
+   "decl": "OAI.NumberTheory.ABC.Rational.residual_of_stability",
+   "file": "OAI/NumberTheory/ABC/Rational/Residual.lean",
+   "line": 33,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 70
+  },
+  {
+   "id": "factors",
+   "decl": "OAI.NumberTheory.ABC.Rational.factors",
+   "file": "OAI/NumberTheory/ABC/Rational/Split.lean",
+   "line": 62,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 43
+  },
+  {
+   "id": "polar",
+   "decl": "OAI.NumberTheory.ABC.Polar.polar",
+   "file": "OAI/NumberTheory/ABC/Polar.lean",
+   "line": 22,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 191
+  },
+  {
+   "id": "lineRetraction",
+   "decl": "OAI.NumberTheory.ABC.Polar.lineRetraction",
+   "file": "OAI/NumberTheory/ABC/Polar/Linear.lean",
+   "line": 57,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 65
+  },
+  {
+   "id": "decoder",
+   "decl": "OAI.NumberTheory.ABC.Decoder.decoder",
+   "file": "OAI/NumberTheory/ABC/Decoder/Main.lean",
+   "line": 18,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 63
+  },
+  {
+   "id": "recipe",
+   "decl": "OAI.NumberTheory.ABC.Count.recipe",
+   "file": "OAI/NumberTheory/ABC/Count/Recipe.lean",
+   "line": 105,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 49
+  },
+  {
+   "id": "activation",
+   "decl": "OAI.NumberTheory.ABC.Cost.activation",
+   "file": "OAI/NumberTheory/ABC/Cost/FocusResult.lean",
+   "line": 93,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 45
+  },
+  {
+   "id": "priceJump",
+   "decl": "OAI.NumberTheory.ABC.Cost.price_jump",
+   "file": "OAI/NumberTheory/ABC/Cost/Main.lean",
+   "line": 30,
+   "chapter": "machine",
+   "kind": "lemma",
+   "weight": 46
+  },
+  {
+   "id": "normDisc",
+   "decl": "OAI.NumberTheory.Vojta.normalizedLogDiscriminant",
+   "file": "OAI/NumberTheory/Vojta/Statements.lean",
+   "line": 188,
+   "chapter": "higher",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "relJacobian",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.HigherAbc.of_relativeJacobian",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/HigherAbc/JacobianBound.lean",
+   "line": 29,
+   "chapter": "higher",
+   "kind": "lemma",
+   "weight": 59
+  },
+  {
+   "id": "jacobianBound",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.rationalJacobianBound_of_jointRadical",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Switch/RationalJacobianBound.lean",
+   "line": 34,
+   "chapter": "higher",
+   "kind": "lemma",
+   "weight": 186
+  },
+  {
+   "id": "formsBound",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.LinearForms.uniformFormsBound",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean",
+   "line": 23,
+   "chapter": "higher",
+   "kind": "lemma",
+   "weight": 632
+  },
+  {
+   "id": "sepJacobian",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Switch.separatedJacobianBound",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Switch/SeparatedJacobianBound.lean",
+   "line": 56,
+   "chapter": "higher",
+   "kind": "lemma",
+   "weight": 36
+  },
+  {
+   "id": "Curve",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.Curve",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/Plane/PlaneCurve.lean",
+   "line": 39,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "genus",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.genus",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/FunctionField/Places.lean",
+   "line": 116,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Box",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.Box",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/ExceptionalLocus.lean",
+   "line": 34,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "exceptional",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.exceptional",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/ExceptionalLocus.lean",
+   "line": 43,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "equation",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.equation",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/ExceptionalLocus.lean",
+   "line": 46,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Estimate",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.Estimate",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/ExceptionalLocus.lean",
+   "line": 54,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "Forced",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.Forced",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/ExceptionalLocus.lean",
+   "line": 61,
+   "chapter": "four",
+   "kind": "definition",
+   "weight": 1
+  },
+  {
+   "id": "elliptic",
+   "decl": "OAI.NumberTheory.Vojta.Unbounded.Four.Necessity.elliptic",
+   "file": "OAI/NumberTheory/Vojta/Unbounded/Four/Necessity/Dyadic.lean",
+   "line": 166,
+   "chapter": "four",
+   "kind": "lemma",
+   "weight": 7
+  }
+ ],
+ "edges": [
+  {
+   "from": "abc",
+   "to": "radical",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "abc",
+   "to": "uniform",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "uniform",
+   "to": "radical",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "uniform",
+   "to": "reduction",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "uniform",
+   "to": "obstruction",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "qualityThm",
+   "to": "quality",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "qualityThm",
+   "to": "abc",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "logRadical",
+   "to": "heightThreshold",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "logRadical",
+   "to": "radical",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "logRadical",
+   "to": "priceJump",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.one_target",
+    "OAI.NumberTheory.ABC.Effective.Price.obstruction"
+   ]
+  },
+  {
+   "from": "logRadical",
+   "to": "recipe",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.Line.nonvanishing",
+    "OAI.NumberTheory.ABC.Count.auxBound"
+   ]
+  },
+  {
+   "from": "logRadical",
+   "to": "decoder",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.one_target",
+    "OAI.NumberTheory.ABC.Effective.Assembly.criterion_of_transport"
+   ]
+  },
+  {
+   "from": "logRadical",
+   "to": "polar",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.one_target",
+    "OAI.NumberTheory.ABC.Effective.Assembly.criterion_of_transport",
+    "OAI.NumberTheory.ABC.Effective.Assembly.decodable"
+   ]
+  },
+  {
+   "from": "logRadical",
+   "to": "residual",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.Rational.log_radical_bound_of_nonvanishing",
+    "OAI.NumberTheory.ABC.Effective.Rational.build",
+    "OAI.NumberTheory.ABC.Effective.Rational.certificates"
+   ]
+  },
+  {
+   "from": "logRadical",
+   "to": "splitLemma",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.Rational.log_radical_bound_of_nonvanishing",
+    "OAI.NumberTheory.ABC.Effective.Rational.build",
+    "OAI.NumberTheory.ABC.Effective.Rational.certificates"
+   ]
+  },
+  {
+   "from": "explicitBound",
+   "to": "cutoff",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "explicitBound",
+   "to": "radical",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "explicitBound",
+   "to": "effectiveAbc",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "strictCutoff",
+   "to": "Admissible",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "strictCutoff",
+   "to": "RawTriple",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "strictCutoff",
+   "to": "cutoff",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "strictCutoff",
+   "to": "ratio",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "strictCutoff",
+   "to": "effectiveAbc",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "leastMultiplier",
+   "to": "cut",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "leastMultiplier",
+   "to": "multipliers",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "leastMultiplier",
+   "to": "optimum",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "leastMultiplier",
+   "to": "ratio",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "leastMultiplier",
+   "to": "effectiveAbc",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "primrecMaximizers",
+   "to": "RawTriple",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "primrecMaximizers",
+   "to": "effectiveAbc",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "primrecOptimum",
+   "to": "effectiveAbc",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "sharpHigher",
+   "to": "charge",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "sharpHigher",
+   "to": "cost",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "sharpHigher",
+   "to": "radicalK",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "sharpHigher",
+   "to": "ratioField",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "sharpHigher",
+   "to": "tupleHeight",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "sharpHigher",
+   "to": "relJacobian",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "sharpHigher",
+   "to": "formsBound",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.relativeJacobianBound",
+    "OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound"
+   ]
+  },
+  {
+   "from": "sharpHigher",
+   "to": "jacobianBound",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.relativeJacobianBound"
+   ]
+  },
+  {
+   "from": "fourTerm",
+   "to": "CanCompute",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "fourTerm",
+   "to": "Smallest",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "fourTerm",
+   "to": "bad",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "fourTerm",
+   "to": "toQbar",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "fourTerm",
+   "to": "elliptic",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.minimalException_of_forms",
+    "OAI.NumberTheory.Vojta.Unbounded.Four.necessity",
+    "OAI.NumberTheory.Vojta.Unbounded.Four.Necessity.setup",
+    "OAI.NumberTheory.Vojta.Unbounded.Four.Necessity.elliptic_setup"
+   ]
+  },
+  {
+   "from": "fourTerm",
+   "to": "genus",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.minimalException_of_forms",
+    "OAI.NumberTheory.Vojta.Unbounded.Four.suff"
+   ]
+  },
+  {
+   "from": "fourTerm",
+   "to": "formsBound",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "fourTerm",
+   "to": "tupleHeight",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.minimalException_of_forms",
+    "OAI.NumberTheory.Vojta.Unbounded.computableExceptionalDegree_of_forms",
+    "OAI.NumberTheory.Vojta.Unbounded.tupleHeight_eq"
+   ]
+  },
+  {
+   "from": "quality",
+   "to": "radical",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "heightThreshold",
+   "to": "digitCount",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "cutoff",
+   "to": "eta",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "cutoff",
+   "to": "heightThreshold",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Admissible",
+   "to": "RawTriple",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "ratio",
+   "to": "RawTriple",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "ratio",
+   "to": "radical",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "cut",
+   "to": "RawTriple",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "cut",
+   "to": "Admissible",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "cut",
+   "to": "cutoff",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "multipliers",
+   "to": "Admissible",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "multipliers",
+   "to": "radical",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "optimum",
+   "to": "cut",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "optimum",
+   "to": "ratio",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "cost",
+   "to": "normDisc",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Smallest",
+   "to": "Box",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Smallest",
+   "to": "Curve",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Smallest",
+   "to": "Estimate",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Smallest",
+   "to": "Forced",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Smallest",
+   "to": "bad",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.Four.union_eq"
+   ]
+  },
+  {
+   "from": "Smallest",
+   "to": "equation",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.Four.union_eq"
+   ]
+  },
+  {
+   "from": "Smallest",
+   "to": "exceptional",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.Four.union_eq"
+   ]
+  },
+  {
+   "from": "bad",
+   "to": "Box",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "obstruction",
+   "to": "priceJump",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Cost.no_transport"
+   ]
+  },
+  {
+   "from": "obstruction",
+   "to": "decoder",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Assembly.reduction",
+    "OAI.NumberTheory.ABC.Assembly.assembly"
+   ]
+  },
+  {
+   "from": "obstruction",
+   "to": "polar",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Assembly.reduction",
+    "OAI.NumberTheory.ABC.Assembly.assembly"
+   ]
+  },
+  {
+   "from": "digitCount",
+   "to": "wittLength",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "Admissible",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound",
+    "OAI.NumberTheory.ABC.Effective.winners",
+    "OAI.NumberTheory.ABC.Effective.candidates"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "RawTriple",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound",
+    "OAI.NumberTheory.ABC.Effective.winners",
+    "OAI.NumberTheory.ABC.Effective.compareLE",
+    "OAI.NumberTheory.ABC.Effective.powerCode"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "cut",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "cutoff",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound",
+    "OAI.NumberTheory.ABC.Effective.threshold_eq"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "digitCount",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound",
+    "OAI.NumberTheory.ABC.Effective.threshold_eq"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "eta",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound",
+    "OAI.NumberTheory.ABC.Effective.threshold_eq"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "heightThreshold",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound",
+    "OAI.NumberTheory.ABC.Effective.threshold_eq"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "multipliers",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "optimum",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "ratio",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "wittLength",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound",
+    "OAI.NumberTheory.ABC.Effective.threshold_eq"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "radical",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Effective.EffectiveBound"
+   ]
+  },
+  {
+   "from": "effectiveAbc",
+   "to": "logRadical",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "reduction",
+   "to": "radical",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Conjecture"
+   ]
+  },
+  {
+   "from": "reduction",
+   "to": "recipe",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Rational.forbidden",
+    "OAI.NumberTheory.ABC.Count.auxBound"
+   ]
+  },
+  {
+   "from": "reduction",
+   "to": "residual",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Rational.forbidden"
+   ]
+  },
+  {
+   "from": "reduction",
+   "to": "splitLemma",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.ABC.Rational.forbidden"
+   ]
+  },
+  {
+   "from": "splitLemma",
+   "to": "factors",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "polar",
+   "to": "lineRetraction",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "priceJump",
+   "to": "activation",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "relJacobian",
+   "to": "charge",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc"
+   ]
+  },
+  {
+   "from": "relJacobian",
+   "to": "cost",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc"
+   ]
+  },
+  {
+   "from": "relJacobian",
+   "to": "radicalK",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc"
+   ]
+  },
+  {
+   "from": "relJacobian",
+   "to": "ratioField",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc"
+   ]
+  },
+  {
+   "from": "relJacobian",
+   "to": "tupleHeight",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc"
+   ]
+  },
+  {
+   "from": "jacobianBound",
+   "to": "cost",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.RationalJacobianBound",
+    "OAI.NumberTheory.Vojta.Unbounded.NegligibleFieldCost"
+   ]
+  },
+  {
+   "from": "jacobianBound",
+   "to": "sepJacobian",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "formsBound",
+   "to": "cost",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.LinearForms.UniformFormsBound"
+   ]
+  },
+  {
+   "from": "formsBound",
+   "to": "radicalK",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.LinearForms.UniformFormsBound"
+   ]
+  },
+  {
+   "from": "formsBound",
+   "to": "activation",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.LinearForms.FiniteObstruction.listObstruction",
+    "OAI.NumberTheory.Vojta.Unbounded.LinearForms.TransportPrice.noTransport"
+   ]
+  },
+  {
+   "from": "formsBound",
+   "to": "polar",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.LinearForms.FiniteObstruction.listObstruction",
+    "OAI.NumberTheory.Vojta.Unbounded.LinearForms.FiniteObstruction.combine",
+    "OAI.NumberTheory.Vojta.Unbounded.LinearForms.FiniteObstruction.clash",
+    "OAI.NumberTheory.Vojta.Unbounded.LinearForms.FiniteObstruction.decodable",
+    "OAI.NumberTheory.Vojta.Unbounded.LinearForms.FiniteObstruction.masked_decode"
+   ]
+  },
+  {
+   "from": "sepJacobian",
+   "to": "cost",
+   "kind": "statement",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.NegligibleFieldCost"
+   ]
+  },
+  {
+   "from": "Box",
+   "to": "Curve",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "exceptional",
+   "to": "bad",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "equation",
+   "to": "bad",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Estimate",
+   "to": "cost",
+   "kind": "proof",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Estimate",
+   "to": "radicalK",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.Four.rad"
+   ]
+  },
+  {
+   "from": "Forced",
+   "to": "Curve",
+   "kind": "statement",
+   "from_lean": true,
+   "via": []
+  },
+  {
+   "from": "Forced",
+   "to": "radicalK",
+   "kind": "proof",
+   "from_lean": true,
+   "via": [
+    "OAI.NumberTheory.Vojta.Unbounded.Four.rad"
+   ]
+  }
+ ],
+ "fragments": [
+  {
+   "source": "docstrings",
+   "nodes": [
+    "abc"
+   ],
+   "text": "For every positive real number `ε`, there exist only finitely many triples `(a, b, c)` of coprime\npositive integers with `a + b = c` such that `c > rad(abc)^(1+ε)`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "uniform"
+   ],
+   "text": "For every positive real number `ε`, there exists a constant `K_ε` such that for all triples\n`(a, b, c)` of coprime positive integers with `a + b = c` we have `c < K_ε rad(abc)^(1+ε)`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "qualityThm"
+   ],
+   "text": "For every positive real number `ε`, there exist only finitely many triples `(a, b, c)` of coprime\npositive integers with `a + b = c` such that `q(a, b, c) > 1 + ε`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "logRadical"
+   ],
+   "text": "Above the height threshold, the logarithm of the radical exceeds\n`(1 - η) * log c`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "explicitBound"
+   ],
+   "text": "The explicit abc inequality for any positive real exponent increment."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "strictCutoff"
+   ],
+   "text": "Every admissible triple at or beyond the cutoff has smaller ratio than `(1, 1, 2)`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "leastMultiplier"
+   ],
+   "text": "The least valid multiplier is attained by a triple below the cutoff."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "primrecMaximizers"
+   ],
+   "text": "For positive rational increments the cutoff and all maximizing triples are\nuniformly primitive recursive."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "primrecOptimum"
+   ],
+   "text": "For increment `p/q`, primitive recursive functions compute the rational\n`q`-th power of the optimum and its dyadic approximations at every precision."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "sharpHigher"
+   ],
+   "text": "Theorem B. Sharp higher abc holds over varying number fields off a single\nhomogeneous equation. For triples this equation is 1."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "fourTerm"
+   ],
+   "text": "The smallest four-term exceptional locus and computability of its equations."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "radical"
+   ],
+   "text": "The product of the distinct prime divisors. Only positive arguments\nare used in the classical abc conjecture."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "quality"
+   ],
+   "text": "Quality `q(a, b, c)` of the triple `(a, b, c)` is defined as `q(a,b,c) = log (c) / log (rad(abc))`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "heightThreshold"
+   ],
+   "text": "The height threshold."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "cutoff"
+   ],
+   "text": "Threshold and valid multiplier in Theorem A."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Admissible"
+   ],
+   "text": "Primitive positive triples, with no ordering condition on the two summands."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "RawTriple"
+   ],
+   "text": "Ordered triples (a, b, c)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "ratio"
+   ],
+   "text": "Ratio used to compare triples."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "cut"
+   ],
+   "text": "The finite search space with c strictly below the cutoff."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "multipliers"
+   ],
+   "text": "Multipliers that work for all triples."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "optimum"
+   ],
+   "text": "The supremum of the ratios below the cutoff."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "charge"
+   ],
+   "text": "Relative ramification T(E/F)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "cost"
+   ],
+   "text": "Base-field cost Bᵤ(F)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "radicalK"
+   ],
+   "text": "Logarithmic radical: primes where the orders aren't all the same,\ncounted with log norm / absolute degree."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "ratioField"
+   ],
+   "text": "Field generated over F by the ratios of coordinates."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "tupleHeight"
+   ],
+   "text": "Absolute logarithmic projective height of a tuple."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "CanCompute"
+   ],
+   "text": "A computable function giving a list of all exceptional-curve equations,\nand one rational equation for their union (the product). In two variables:\nthe open part of the plane has first coordinate nonzero.\n\nConventions from `Transcendence.Effective.ExternalCodes`:\n* `RatCode` is numerator and denominator (denominator 0 codes rational 0).\n* `ComplexCode` gives real and imaginary parts separately as real algebraic\n  numbers (polynomial, isolating interval).\n* `PolyCode` is a list of terms (variable indices and coefficient code)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Smallest"
+   ],
+   "text": "The closed exception result at c."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "bad"
+   ],
+   "text": "Normalized equations passing the test."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "obstruction"
+   ],
+   "text": "Finite obstruction (§2; for the precise version see `ABC.Obstruction`)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "eta"
+   ],
+   "text": "The radical saving parameter for exponent increment δ."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "wittLength"
+   ],
+   "text": "The Witt length parameter s in Theorem A."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "digitCount"
+   ],
+   "text": "The digit parameter k in Theorem A."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "effectiveAbc"
+   ],
+   "text": "Theorem A with its explicit inequality and optimal multiplier. For rational\nexponent increments the optimum and all triples attaining it are computable."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "reduction"
+   ],
+   "text": "Classical abc, from the finite obstruction."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "splitLemma"
+   ],
+   "text": "From the residual condition to polynomial certificates for\nthe reductions of the integer probes."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "residual"
+   ],
+   "text": "Transfer from an auxiliary polynomial as in §3 to the residuals\nin three directions (§4.5)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "factors"
+   ],
+   "text": "The low degree factors after separation."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "polar"
+   ],
+   "text": "Equivariant polarization (§5), jet-compatible form."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "lineRetraction"
+   ],
+   "text": "Linear retraction theorem."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "decoder"
+   ],
+   "text": "Strong packet systems with robust decoding exist for all sufficiently large `q`."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "recipe"
+   ],
+   "text": "Count of tests needed per coordinate system. The ratio tests/unknowns is < 1/K;\nthe very same list of monomials and tests works for every system, over any characteristic\np coefficient ring."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "activation"
+   ],
+   "text": "Generic activation bound; see `Activation` for the precise hypotheses."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "priceJump"
+   ],
+   "text": "Price jump at a single winning label\n(Lemma `lem:price-jump` for effective abc in stack form)."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "relJacobian"
+   ],
+   "text": "The relative Jacobian inequality implies Theorem B."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "jacobianBound"
+   ],
+   "text": "The joint radical estimate implies the Jacobian bound on rational targets."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "sepJacobian"
+   ],
+   "text": "Separated-chart estimate at any stage with cheap fields."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Curve"
+   ],
+   "text": "Curves encoded as above."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "genus"
+   ],
+   "text": "Genus via maximum deficiency."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Box"
+   ],
+   "text": "Both tests include equality."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "exceptional"
+   ],
+   "text": "The claimed locus: union in U."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Estimate"
+   ],
+   "text": "Inequality on a set (intersected with U). For number fields inside K,\ncoordinates in E."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "Forced"
+   ],
+   "text": "Unbounded excess on the curve (even in intersection with any\nbasic open meeting the curve here), already over a fixed field."
+  },
+  {
+   "source": "docstrings",
+   "nodes": [
+    "elliptic"
+   ],
+   "text": "On a short Weierstrass model one can make `x` arbitrarily large\nsimultaneously at *all* places above 2, staying in one fixed number field."
+  }
+ ],
+ "stats": {
+  "closure": 4555,
+  "cited": 0
+ },
+ "notice": "This page explains eleven Lean theorems from OpenAI's December 2026 release, the four challenge\nsets about the abc conjecture. It was written from the Lean code and its docstrings; the\nrepository has no blueprint of its own. Three things are worth knowing before reading it.\n\n\\medskip\n\\noindent\\textbf{abc here is a corollary, not a separate argument.}\nThe proof of the classical statement over the integers does not stand alone. It is a special case\nof a general height inequality in the style of Vojta's conjecture, and the higher-dimensional\ntheorems below are the version that argument really proves. The release's own scope note says\nLean proves abc over every number field, not only over the rational numbers. A reader who wants\nthe shape of the proof should read the last two chapters, not only the first.\n\n\\medskip\n\\noindent\\textbf{The constant is explicit, and it is enormous.}\nThe effective chapter gives a multiplier $K_\\varepsilon$ in closed form: a tower of exponentials,\n$3$ raised to $2$ raised to a power of a power of $2^{\\lceil 64000/\\eta\\rceil}$. Nothing is\nhidden in it and nothing is approximated, but it is not a number anyone will compute with. What\nis proved is that the least valid multiplier exists, is attained by a triple below that cutoff,\nand for rational $\\varepsilon = p/q$ is computed exactly as a $q$-th root of a rational, with\nevery binary digit obtained by a primitive recursive function.\n\n\\medskip\n\\noindent\\textbf{What an independent check does and does not settle.}\nAndrew Sutherland (MIT) replayed exactly these eleven theorems through four independent kernels\non a sandboxed machine with Mathlib built from source, and all of them passed; they depend on\nLean's three standard axioms and nothing else. He is explicit that this does not settle whether\nthe Lean statements say what the papers claim, which is a separate question --- and the one this\npage exists to help with. He also records that the challenge files themselves contain\n\\texttt{sorry}: the statements live there and the proofs live in separate solution modules, which\nis the arrangement this blueprint reads. The match against the Formal Conjectures source text was\nchecked by comparing text, not by compiling the two against each other."
+}

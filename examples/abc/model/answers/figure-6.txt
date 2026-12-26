@@ -1,0 +1,14 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="A surface of four-term solutions with two exceptional curves removed, outside which the inequality holds">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<rect x="18" y="34" width="196" height="106" rx="6" fill="soft" stroke="mute"/>
+<text x="116" y="26" text-anchor="middle" font-size="11" fill="mute">all four-term solutions</text>
+<path d="M34,128 C78,98 98,66 118,42" fill="none" stroke="acc" stroke-width="2"/>
+<path d="M120,134 C156,112 182,96 204,58" fill="none" stroke="acc" stroke-width="2"/>
+<text x="116" y="84" text-anchor="middle" font-size="11" fill="ink">inequality holds</text>
+<text x="116" y="100" text-anchor="middle" font-size="11" fill="ink">everywhere here</text>
+<line x1="220" y1="62" x2="238" y2="62" stroke="acc" marker-end="url(#a)"/>
+<text x="274" y="54" text-anchor="middle" font-size="10" fill="acc">genus 0 or 1</text>
+<text x="274" y="70" text-anchor="middle" font-size="10" fill="acc">curves only</text>
+<text x="116" y="160" text-anchor="middle" font-size="11" fill="ink">and this is the smallest set</text>
+<text x="116" y="174" text-anchor="middle" font-size="11" fill="mute">that could be removed</text>
+</svg>

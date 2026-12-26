@@ -1,0 +1,9 @@
+{
+ "title": "Certificates from residuals",
+ "statement": "The proposition $\\mathrm{SplitLemma}$ holds. Given a prime $p$, a Witt length $s \\ge 3$, finite index types, a form $F$, reals $\\varepsilon$ and $\\rho \\in [0,1]$, integer probe vectors $z$ and a distinguished index $i^\\star$, suppose the residual condition $\\mathrm{HasResidual}$ holds and the number of coordinates is at most $T$. Then, with $J = \\lfloor \\rho T \\rfloor$ and $D = T p^{s-1}$, the reductions of the integer probes modulo $p$ carry a certificate at $i^\\star$ with weight bound $s^2 D$ and slack $\\rho D$. In words: the residual data is converted into explicit polynomial certificates for the reduced probes.",
+ "proof": "Extract the low-degree factors after separation (\\ref{factors}): an auxiliary Witt polynomial $\\Phi$ non-vanishing at the distinguished probe, together with, for each of the three directions, a mixed polynomial of controlled Witt degree witnessing the rectangle condition at every probe. Invert the jet of $\\Phi$, pair the resulting data against the shifted ordinary parts of the form, and the certificate conditions follow from the degree and rectangle bounds.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

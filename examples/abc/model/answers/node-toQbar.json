@@ -1,0 +1,9 @@
+{
+ "title": "The field of algebraic numbers",
+ "statement": "The ambient field $K$ of this chapter is the algebraic closure of $\\mathbb{Q}$ inside $\\mathbb{C}$, and $\\mathrm{toQbar}$ is the identity identification of $K$ with it as a $\\mathbb{Q}$-algebra. It appears in the statement of \\ref{fourTerm} because computability is asserted relative to a concrete encoding of algebraic numbers, and the identification is what ties the abstract field to that encoding.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

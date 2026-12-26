@@ -1,0 +1,144 @@
+\chapter{How the integer proof runs}
+\label{chapter:machine}
+
+This is where the proof actually happens. The argument is not a direct estimate but a contradiction: \ref{obstruction} asserts that a certain configuration --- a seed at some scale giving probes with polynomial certificates over a number field --- simply cannot exist, and \ref{reduction} turns that impossibility into the abc inequality by building such a configuration from a hypothetical supply of counterexamples. Everything between the two is the construction and the destruction of that configuration.
+
+Building it runs through the residual and certificate layer: \ref{residual} produces residuals from an auxiliary polynomial, \ref{factors} extracts the low-degree factors after separation, \ref{splitLemma} converts these into polynomial certificates, and \ref{recipe} supplies the counting --- one fixed list of monomials and tests, valid for every coordinate system and every ring of the right characteristic, with fewer tests than unknowns. Destroying it runs through the polarisation \ref{polar}, itself built on the linear retraction \ref{lineRetraction} and valid for all large primes, the decoding of \ref{decoder}, and the cost layer, where \ref{activation} converts a marked tensor into a price increase and \ref{priceJump} turns that into a fixed gain at every winning step. A configuration that is tall would then have unbounded price, which is the contradiction. The docstrings in this chapter cite the paper by section, so they are the place to start when matching it against the written argument.
+
+\begin{lemma}[The finite obstruction]
+\label{obstruction}
+\lean{OAI.NumberTheory.ABC.finite_obstruction}
+\leanok
+The proposition $\mathrm{FiniteObstruction}$ holds: for every scale $\sigma$, every seed over $\sigma$, and every number field $K$, the seed does not give probes over $K$. A scale fixes a master constant $S \ge 10^{10}$ and a positive number of channels; a seed over it fixes small integer vectors at separated heights together with the numerical parameters the construction needs. Giving probes means that, for infinitely many sizes $T$ and infinitely many primes $p$, there is probe data of polynomial size in $T$ carrying a certificate modulo $p$. The theorem says this configuration is impossible --- it is the one place where the argument becomes a contradiction, and everything in this chapter exists to produce it. The docstring points to \S 2 of the paper.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{decoder, polar, priceJump}
+The assembly reduction turns probes with polynomial certificates into transport data (a cost datum that wins at every index, is tall, and is decodable), and the no-transport result rules such data out. The first half rests on the decoding of \ref{decoder} and the polarisation of \ref{polar}; the second on the price jump \ref{priceJump}, which forces the price to grow at every step and so cannot hold along a tall datum.
+\end{proof}
+
+\begin{lemma}[From the obstruction to abc]
+\label{reduction}
+\lean{OAI.NumberTheory.ABC.Rational.reduction}
+\leanok
+\uses{radical}
+If $\mathrm{FiniteObstruction}$ holds, then $\mathrm{Conjecture}$ holds: for every real $\varepsilon > 0$ there is a real $K > 0$ with $c \le K\,\mathrm{rad}(abc)^{1+\varepsilon}$ for all naturals $a, b, c$ positive with $a + b = c$ and $\gcd(a,b)=1$. This is the implication that makes abc a corollary: the arithmetic statement is deduced from the impossibility of the probe configuration.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{recipe, residual, splitLemma}
+Contrapositive in shape: a triple violating the bound at $\varepsilon$, for an unbounded supply of counterexamples, is turned into a forbidden configuration and then into a seed giving probes. Building the certificates is \ref{splitLemma}, feeding it the residuals is \ref{residual}, and the counting that makes the certificate system small enough is \ref{recipe}.
+\end{proof}
+
+\begin{lemma}[Certificates from residuals]
+\label{splitLemma}
+\lean{OAI.NumberTheory.ABC.Rational.splitLemma}
+\leanok
+The proposition $\mathrm{SplitLemma}$ holds. Given a prime $p$, a Witt length $s \ge 3$, finite index types, a form $F$, reals $\varepsilon$ and $\rho \in [0,1]$, integer probe vectors $z$ and a distinguished index $i^\star$, suppose the residual condition $\mathrm{HasResidual}$ holds and the number of coordinates is at most $T$. Then, with $J = \lfloor \rho T \rfloor$ and $D = T p^{s-1}$, the reductions of the integer probes modulo $p$ carry a certificate at $i^\star$ with weight bound $s^2 D$ and slack $\rho D$. In words: the residual data is converted into explicit polynomial certificates for the reduced probes.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{factors}
+Extract the low-degree factors after separation (\ref{factors}): an auxiliary Witt polynomial $\Phi$ non-vanishing at the distinguished probe, together with, for each of the three directions, a mixed polynomial of controlled Witt degree witnessing the rectangle condition at every probe. Invert the jet of $\Phi$, pair the resulting data against the shifted ordinary parts of the form, and the certificate conditions follow from the degree and rectangle bounds.
+\end{proof}
+
+\begin{lemma}[Residuals from an auxiliary polynomial]
+\label{residual}
+\lean{OAI.NumberTheory.ABC.Rational.residual_of_stability}
+\leanok
+If the stability lemma holds, then $\mathrm{ResidualLemma}$ holds. Given $s\rho \le \varepsilon/2$, a form $F$ of exponent $E < p$, probe vectors $z$ whose three evaluations satisfy the addition relation $F_0 + F_1 = F_2$ at every label point, and a Witt polynomial $f$ that is good at the target and does not vanish at the pair of values at the distinguished index, one obtains $\mathrm{HasResidual}$ for $F$ at $i^\star$. The three polynomials need only satisfy the addition relation at the label points, not identically. The docstring points to the passage from \S 3 to \S 4.5 of the paper.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Take the common part of $F$ and $f$, which is non-zero by the non-vanishing hypothesis. For each of the three coordinate directions, pull $f$ back along the corresponding change of coordinates, which controls its degree, and form the representative of $F$ in that direction. Its degree, its energy and its jets at every probe are bounded by the stability lemma together with the inclusion of low-order terms.
+\end{proof}
+
+\begin{lemma}[Low-degree factors after separation]
+\label{factors}
+\lean{OAI.NumberTheory.ABC.Rational.factors}
+\leanok
+Fix a prime $p$, a Witt length $s$, a finite coordinate type $\sigma$, a form $F$ and a residual datum at $i^\star$ with $\rho \le 1$ and at most $T$ coordinates. Write $J = \lfloor \rho T\rfloor$ and $D = T p^{s-1}$. Then there is a Witt polynomial $\Phi$ not vanishing at the distinguished probe such that for each of the three directions there is a mixed polynomial $B$ of Witt degree at most $(s+2)D$, with total degree plus $J$ within the length budget of the form, and such that at every probe the shifted product of the ordinary part of the form with $B$ satisfies the rectangle condition relative to $\Phi$, with slack $\rho D$ and width $J$. This is a private lemma: it is the technical core \ref{splitLemma} consumes.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Set $J = \lfloor \rho T\rfloor$ and $D = T p^{s-1}$, and reduce the integer probes modulo $p$ into Witt vectors of length $s$. The residual datum supplies, in each of the three coordinate directions, a representative with controlled degree, energy and jets at every probe. Separating these by degree, the low-order part yields the auxiliary polynomial $\Phi$, which is non-zero at the distinguished probe precisely because the residual datum is non-degenerate there, and the remaining factors give, direction by direction, the mixed polynomial $B$. Its Witt degree is bounded by $(s+2)D$ because each of the three contributions costs at most $D$ and the shift costs $2D$, and the rectangle condition at each probe follows from the jet bounds, with slack $\rho D$ and width $J$ coming from the hypotheses $\rho \le 1$ and $|\sigma| \le T$.
+\end{proof}
+
+\begin{lemma}[Equivariant polarisation]
+\label{polar}
+\lean{OAI.NumberTheory.ABC.Polar.polar}
+\leanok
+The proposition $\mathrm{PolarStatement}$ holds. Let $A$ be an integer matrix on finite index types whose rows satisfy the second and fourth moment conditions, let $s > 0$ and $q \ge 2$. Then for all sufficiently large primes $p$ there exists a polarisation along $A$ at $(p,s)$ through weight $|I| q p^{s-1}/10000$ with per-channel degree bound $s q p^{s-1}$: a linear map on Witt polynomials fixing $1$, respecting the per-channel degree, and compatible with jets. 'Sufficiently large' is the eventually filter at infinity, so no explicit bound on $p$ is claimed here. The docstring points to \S 5 of the paper.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{lineRetraction}
+Apply the linear retraction \ref{lineRetraction} to $A$ at $q$, valid for all large $p$, and intersect with the primes exceeding $|I|q$. From the resulting left inverse of $A$ modulo $p$ and the retraction it provides, the triangular retraction theorem upgrades the linear retraction to one through weight $D$, using that the image of $A$ is weighted homogeneous and the divisibility of $D$ by $p^{s-1}$.
+\end{proof}
+
+\begin{lemma}[Linear retraction modulo large primes]
+\label{lineRetraction}
+\lean{OAI.NumberTheory.ABC.Polar.lineRetraction}
+\leanok
+The proposition $\mathrm{LineRetractionStatement}$ holds. For an integer matrix $A$ whose rows satisfy the moment conditions and for $q \ge 2$, for all sufficiently large primes $p$ two things hold at once: the columns of $A$ are independent modulo $p$, witnessed by an explicit left inverse $b$ with $\sum_i b_{j i} A_{i \ell} = \delta_{j\ell}$ in $\mathbb{Z}/p$; and there is a simultaneous retraction for the linear forms of $A$ modulo $p$ with degree budget $|I| q/10000$ and per-channel bound $q$.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Work with the index type $T = \mathrm{Fin}(q-1)$, so that $q = |T| + 1$, and set $D = |I|q/10000$. The moment conditions give $100 D \le |T \times I|$, which is the room the construction of the retraction needs; the left inverse modulo $p$ comes from the second moment condition, which makes $A^{\mathsf T}A$ a non-zero multiple of the identity and hence invertible once $p$ is large.
+\end{proof}
+
+\begin{lemma}[Robust decoding packets exist]
+\label{decoder}
+\lean{OAI.NumberTheory.ABC.Decoder.decoder}
+\leanok
+The decoder specification holds: strong packet systems with robust decoding exist for all sufficiently large $q$. This is what lets the argument read information back out of the configuration it has built, and it is one of the two halves the assembly reduction needs (\ref{obstruction} is the other consumer).
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The orbit statement provides the packet system as an orbit under the relevant group action, and the frame realisation turns an orbit into a realised frame; combining them gives the specification.
+\end{proof}
+
+\begin{lemma}[Few tests suffice, uniformly]
+\label{recipe}
+\lean{OAI.NumberTheory.ABC.Count.recipe}
+\leanok
+Let $K \ge 1$ and $T$ be given with $D = T p^{s-1}$, $2 \le s$, $s^6 \le T$, $0 < \varepsilon \le 1/100$ and $120K \le (\varepsilon \log s)^2$. Then there are a finite set $U$ of monomials and a finite set $B$ of tests with $K\,|B| < |U|$, every monomial in $U$ of weight exactly $D$, and the following uniformity: for every commutative ring $R$ of characteristic $p$ and every Witt polynomial $f$ supported in $U$, and every $2\times 2$ change of coordinates $c$, if all the tests in $B$ vanish on the pulled-back $f$ then the pullback is strong at $(\varepsilon, D)$. The ratio of tests to unknowns is below $1/K$, and the same $U$ and $B$ work for every coordinate system and every such ring --- that uniformity is the point.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+The packing construction supplies $U$ and $B$ with the counting bound from the hypotheses on $s$, $T$, $\varepsilon$ and $K$. Strength is then established from the vanishing of the tests: pulling back preserves homogeneity and energy, so the low-degree conditions defining strength follow from the test equations.
+\end{proof}
+
+\begin{lemma}[The activation bound]
+\label{activation}
+\lean{OAI.NumberTheory.ABC.Cost.activation}
+\leanok
+The proposition $\mathrm{Activation}$ holds. In a layout over a number field $K$ with a cold price $P$, an upper price over the residue field and a reduction map, given at least two stages, three distinguished planes forming a bonus configuration, a layout supported in the chosen set and factoring through an atom at the target plane, a known price $u$ for the old tensor and a lower bound $c$ for the distinguished one, a fixed overhead and an error bound on each of two errors, the activation inequality holds. It is the quantitative step that converts a marked tensor into a price increase, with the hypotheses recorded in the specification rather than in the theorem's own signature.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+Induct on the number of stages. At each stage reduce both marked tensors and price the ideal over the residue field, collecting the per-stage gains; the support of the focused scene stays inside the chosen set by the shape hypothesis, which is what allows the prices to be compared stage by stage.
+\end{proof}
+
+\begin{lemma}[The price rises at every winning step]
+\label{priceJump}
+\lean{OAI.NumberTheory.ABC.Cost.price_jump}
+\leanok
+The proposition $\mathrm{PriceJump}$ holds: for a cost datum over a number field $K$ at a scale $\sigma$, with a cold price admitting a menu and a recovery, at an index $i \ge 1$ at which the datum wins, is tall above the scale's threshold and is decodable, the real price at step $i+1$ exceeds the price at step $i$ by more than $1/\sigma.m^\star$. The cheapness required is only the separation condition in the winning hypothesis, relative to the target's height. Because the gain is a fixed positive amount at every step, a tall datum would drive the price past any bound --- which is how \ref{obstruction} becomes a contradiction.
+\provenance{the Lean code; docstrings of the Lean code (the authors of the proof or its formalisation). Machine-written; the statement was checked against the Lean statement.}
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{activation}
+Combine the bound specification, the marked bound and the test and tail specifications with the activation inequality \ref{activation}, which supplies the per-step gain.
+\end{proof}

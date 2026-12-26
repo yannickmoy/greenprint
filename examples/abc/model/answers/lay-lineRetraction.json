@@ -1,0 +1,8 @@
+{
+ "t": "Inverting the matrix mod p",
+ "lay": "The linear case. For a well-spread integer matrix and every large enough {{prime|prime}}, its columns stay independent modulo that prime — with an explicit left inverse written down — and there is a simultaneous retraction for its linear forms with a stated degree budget.",
+ "idea": "The spread condition makes the matrix times its transpose a non-zero multiple of the identity, so it becomes invertible once the prime is large. The same condition supplies the room the retraction needs.",
+ "terms": {
+  "prime": "prime"
+ }
+}

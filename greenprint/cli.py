@@ -434,10 +434,20 @@ def cmd_blueprint(a):
 def cmd_skeleton(a):
     import json as _json
     from .leanscan import Project
+    from .fetch import FetchError, resolve
     from .skeleton import build as build_skeleton
-    root = Path(a.lean_root)
-    if not root.is_dir():
-        raise SystemExit(f"No Lean project folder at {root}")
+    try:
+        root, url, commit, sub = resolve(a.lean_root, a.cache)
+    except FetchError as e:
+        raise SystemExit(str(e))
+    root = Path(root)
+    if url and not a.repo_url:
+        a.repo_url = url
+    if commit and not a.commit:
+        a.commit = commit
+    if sub and not a.folder:
+        print(f"Reading {sub} of {url} at {commit[:9]}. Declarations used from elsewhere in the "
+              f"repository will not be found; name wider folders with --folder to reach them.")
     if a.from_blueprint:
         from .frombp import skeleton_from_blueprint
         if is_site(a.from_blueprint):
@@ -520,7 +530,7 @@ def main(argv=None):
     p.add_argument("--refresh", action="store_true", help="ignore the existing links file and search again")
     p.set_defaults(f=cmd_links)
     p = sub.add_parser("skeleton", help="choose the milestones of a Lean project and write a skeleton for 'blueprint'")
-    p.add_argument("lean_root", help="the Lean project's folder")
+    p.add_argument("lean_root", help="the Lean project: a folder, or a GitHub URL (which may point inside the repository)")
     p.add_argument("--main", action="append", metavar="NAME",
                    help="full name of a main theorem (repeat for several)")
     p.add_argument("--from-blueprint", metavar="ENTRY",
@@ -535,6 +545,8 @@ def main(argv=None):
     p.add_argument("--repo-url")
     p.add_argument("--commit")
     p.add_argument("--licence", help="licence of the code (its docstrings are quoted only if one is given)")
+    p.add_argument("--cache", default=".greenprint-cache",
+                   help="where to clone, when the Lean project is given as a GitHub URL")
     p.add_argument("-o", "--output", default="skeleton.json")
     p.set_defaults(f=cmd_skeleton)
     p = sub.add_parser("blueprint", help="write a leanblueprint blueprint for a Lean project, from a skeleton")

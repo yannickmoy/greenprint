@@ -1,0 +1,9 @@
+{
+ "title": "The least multiplier is attained",
+ "statement": "For every real $\\delta > 0$, four things hold at once: $\\mathrm{cut}(\\delta)$ is finite; $\\mathrm{opt}(\\delta) > 0$; $\\mathrm{opt}(\\delta)$ is the least element of the set of valid multipliers; and it is the greatest element of the image of $\\mathrm{cut}(\\delta)$ under $\\rho_\\delta$ --- that is, the supremum is attained by an actual triple below the cutoff. This is what upgrades the existential constant of \\ref{uniform} to a well-defined optimal one.",
+ "proof": "The $\\mathrm{optimal}$ field of \\ref{effectiveAbc}, applied at $\\delta$. Finiteness of $\\mathrm{cut}(\\delta)$ comes from the bound $c < K_\\delta$ with $a+b=c$ and $a,b>0$; that no triple outside contributes is \\ref{strictCutoff}; that the resulting maximum bounds every admissible triple is \\ref{explicitBound}.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

@@ -1,0 +1,8 @@
+{
+ "t": "Constants that work",
+ "lay": "The set of numbers K for which c ≤ K × rad(abc)^(1+δ) holds for every triple that counts. The explicit constant is in this set, so it is not empty; the question is whether it has a smallest member.",
+ "idea": null,
+ "terms": {
+  "radical": "radical"
+ }
+}

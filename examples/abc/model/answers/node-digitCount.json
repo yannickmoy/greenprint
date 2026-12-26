@@ -1,0 +1,9 @@
+{
+ "title": "The digit parameter",
+ "statement": "For a real $\\eta$, $k(\\eta) = 2^{s(\\eta)^{50}}$, where $s$ is \\ref{wittLength}. This is the parameter $k$ of Theorem A, the number of digits the construction needs.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

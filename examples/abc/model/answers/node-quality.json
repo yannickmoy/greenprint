@@ -1,0 +1,9 @@
+{
+ "title": "Quality of a triple",
+ "statement": "For $a, b, c \\in \\mathbb{N}$, the quality is $q(a,b,c) = \\dfrac{\\log c}{\\log \\mathrm{rad}(abc)}$, a real number. Both logarithms are Lean's real logarithm, which returns $0$ outside the positive reals, so the quotient is a junk value unless $c > 0$ and $\\mathrm{rad}(abc) \\neq 1$; in the statement where it is used the triple is coprime with $a+b=c$, which puts it in that range.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

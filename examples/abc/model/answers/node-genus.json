@@ -1,0 +1,9 @@
+{
+ "title": "Genus by maximum deficiency",
+ "statement": "For a field $F$ over $K$, the genus is $\\sup_D (\\deg D + 1 - \\ell(D))$, over divisors $D$ supported on the places of $F$, where $\\ell(D)$ is the $K$-dimension of the Riemann space of $D$ and the supremum is taken in $\\mathbb{N}$ after truncating negatives. This is the Riemann--Roch deficiency definition of the genus, developed here from an abstract notion of place rather than imported; for a curve $s$, $g(s)$ is the genus of the function field of its normalisation, and $r(s)$ the number of distinct geometric points over the boundary.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

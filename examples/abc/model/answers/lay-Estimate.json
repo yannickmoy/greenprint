@@ -1,0 +1,10 @@
+{
+ "t": "The inequality, on a set",
+ "lay": "What it means for the inequality to hold on a region: for every point of the region, its {{height|height}} is at most c times its {{radical|radical}} plus a constant times the cost of whichever {{numberfield|number field}} the point happens to live in. The field is allowed to change from point to point.",
+ "idea": null,
+ "terms": {
+  "height": "height",
+  "radical": "radical",
+  "numberfield": "number field"
+ }
+}

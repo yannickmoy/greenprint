@@ -125,6 +125,59 @@ def scan_file(path: Path, rel: str) -> list[Decl]:
     return out
 
 
+
+# Names a declaration binds itself. Only plain identifiers can be binders, so a dotted name is
+# never removed, and a global that a binder shadows is dropped rather than guessed at -- which is
+# what Lean does with the name too. Types are uses, not binders: in `(F E : Type)` only `F` and `E`
+# are bound, and an instance binder `[Field F]` binds nothing at all.
+NAME = re.compile(r"[A-Za-z_\u03b1-\u03c9\u0391-\u03a9][\w'!?\u2080-\u2089]*")
+OPEN, CLOSE = "([{\u2983\u27e8", ")]}\u2984\u27e9"
+# `let x := ...`, `obtain \u27e8h, k\u27e9 := ...`: names bound before the assignment or the type
+TACTIC = re.compile(r"(?:^|[\s;\u00b7])(?:let|have|set|intro|rintro|obtain|rcases)\s+([^\n]{0,160})")
+HEAD = re.compile(r"[\u2200\u2203\u03bb]|\bfun\b")
+
+
+def _binder_chunk(chunk: str) -> set[str]:
+    """Names bound by a run of binders such as `(a b : T) {c : U} [Inst c] d e` or `p q : \u2115`."""
+    out: set[str] = set()
+    i, depth, group, plain = 0, 0, "", ""
+    while i < len(chunk):
+        ch = chunk[i]
+        if depth == 0 and ch in OPEN:
+            depth, group = 1, ch
+        elif depth:
+            group += ch
+            depth += (ch in OPEN) - (ch in CLOSE)
+            if not depth:
+                if group[0] not in "[\u2983":        # an instance binder binds no name
+                    out.update(NAME.findall(group[1:-1].split(":")[0]))
+                group = ""
+        elif ch == ":":
+            break                                     # `p q : \u2115` -- the rest is the type
+        else:
+            plain += ch
+        i += 1
+    return out | set(NAME.findall(plain))
+
+
+def bound_names(text: str) -> frozenset[str]:
+    """Plain identifiers the text binds, in its signature, its quantifiers and its tactics."""
+    text = text or ""
+    out: set[str] = set()
+    head = DECL_START.match(text.lstrip())
+    if head:                      # drop `theorem foo.bar.baz`: its own name binds nothing
+        sig = text.lstrip()[head.end():].split(":=")[0].strip()
+        _, _, rest = sig.partition(" ")      # past the declaration's own (possibly dotted) name
+        out |= _binder_chunk(rest)
+    for m in HEAD.finditer(text):
+        tail = text[m.end():]
+        stop = min((tail.find(c) for c in (",", "=>", "\u21a6") if c in tail), default=-1)
+        out |= _binder_chunk(tail[:stop] if stop >= 0 else tail[:120])
+    for m in TACTIC.finditer(text):
+        out.update(NAME.findall(m.group(1).split(":=")[0].split(" : ")[0]))
+    return frozenset(out)
+
+
 class Project:
     def __init__(self, root: Path, folders=None):
         self.root = Path(root)
@@ -143,8 +196,12 @@ class Project:
             for d in scan_file(p, rel):
                 self.decls.setdefault(d.name, d)
         for d in self.decls.values():
-            d.uses_statement = self.resolve_all(d.statement, d) - {d.name}
-            d.uses_body = self.resolve_all(d.body, d) - {d.name} - d.uses_statement
+            # A binder shadows a global of the same name, and `uses` is resolved by name alone, so
+            # without this `∀ p q : ℕ` in a statement is read as a use of a `def p` elsewhere in
+            # the repository. Such a name is then forced into the blueprint as a milestone.
+            bs, bb = bound_names(d.statement), bound_names(d.body)
+            d.uses_statement = self.resolve_all(d.statement, d, bs) - {d.name}
+            d.uses_body = self.resolve_all(d.body, d, bs | bb) - {d.name} - d.uses_statement
 
     def resolve(self, tok: str, d: Decl) -> str | None:
         if tok.startswith("_root_."):
@@ -164,11 +221,11 @@ class Project:
                     return cand
         return None
 
-    def resolve_all(self, text: str, d: Decl) -> set[str]:
+    def resolve_all(self, text: str, d: Decl, bound: frozenset[str] = frozenset()) -> set[str]:
         found = set()
         for tok in IDENT.findall(text):
             tok = tok.strip(".'")
-            if tok and not tok[0].isdigit():
+            if tok and not tok[0].isdigit() and tok.split(".")[0] not in bound:
                 r = self.resolve(tok, d)
                 if r:
                     found.add(r)

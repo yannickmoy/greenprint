@@ -68,3 +68,41 @@ def test_skeleton_from_an_existing_blueprint(tmp_path):
     assert "not marked \\leanok" in claims["two-sq"]
     assert "sq" not in claims and "sq-nonneg" not in claims
     assert any("Mini.gone" in m for m in rep.missing)
+
+
+def test_bound_names_does_not_eat_types():
+    """`(F E : Type) [Field F]` binds F and E; `Field` and `NumberField` stay uses."""
+    from greenprint.leanscan import bound_names
+    b = bound_names("theorem h : ∃ C : ℝ, ∀ (F E : Type) [Field F] [NumberField F], True")
+    assert {"C", "E", "F"} <= b
+    assert "Field" not in b and "NumberField" not in b and "ℝ" not in b
+
+
+def test_bound_names_quantifiers_and_tactics():
+    from greenprint.leanscan import bound_names
+    assert {"p", "q"} <= bound_names("theorem g : ∀ p q : ℕ, 0 < p → True")
+    assert "ℕ" not in bound_names("theorem g : ∀ p q : ℕ, 0 < p → True")
+    assert {"a", "b", "h"} <= bound_names("theorem f (a b : Nat) (h : Nat.Coprime a b) : True")
+    assert "Nat.Coprime" not in bound_names("theorem f (h : Nat.Coprime a b) : True")
+    assert {"K", "bound"} <= bound_names("  obtain ⟨K, _, bound⟩ := Rational.reduction x")
+    assert "x" in bound_names("def k := fun x => Nat.succ x")
+
+
+def test_binder_does_not_shadow_a_real_use(tmp_path):
+    """A global `def p` is not reported as used by a theorem whose statement binds `p`."""
+    (tmp_path / "A.lean").write_text(
+        "namespace N\n"
+        "/-- a global -/\ndef p : Nat := 1\n"
+        "/-- uses the global -/\ntheorem uses_it : p = 1 := rfl\n"
+        "/-- binds its own p -/\ntheorem binds_it : ∀ p : Nat, p = p := fun _ => rfl\n"
+        "end N\n")
+    pr = Project(tmp_path)
+    assert "N.p" in pr.uses("N.uses_it")
+    assert "N.p" not in pr.uses("N.binds_it")
+
+
+def test_bound_names_keeps_a_dotted_own_name_free(tmp_path):
+    """`theorem abc.variants.quality` must not bind `quality`, a declaration it uses."""
+    from greenprint.leanscan import bound_names
+    b = bound_names("theorem abc.variants.quality (ε : ℝ) : quality 1 1 2 > 1")
+    assert "quality" not in b and "ε" in b

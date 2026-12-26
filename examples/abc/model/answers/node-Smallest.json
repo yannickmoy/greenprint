@@ -1,0 +1,9 @@
+{
+ "title": "The smallest closed exception",
+ "statement": "For a real $c$, the structure asserts ten things about the exceptional locus at $c$ at once: the set of exceptional equations is finite; their product is non-zero and its locus is exactly the exceptional locus; that product is defined over $\\mathbb{Q}$, not merely over the algebraic numbers; the locus is Zariski closed in $U$ and proper, so some point of $U$ escapes it; no part of it is isolated, in the sense that any non-empty basic open piece is infinite; the estimate \\ref{Estimate} holds on the complement; it is contained in every closed set whose complement satisfies the estimate --- so it is the smallest such; the estimate holds on each individual curve failing the test \\ref{Box}; and each curve passing the test genuinely forces unbounded excess, in the sense of \\ref{Forced}. The last two make the test sharp in both directions: the test is exactly the criterion for being exceptional.",
+ "proof": "",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

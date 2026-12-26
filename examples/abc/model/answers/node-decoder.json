@@ -1,0 +1,9 @@
+{
+ "title": "Robust decoding packets exist",
+ "statement": "The decoder specification holds: strong packet systems with robust decoding exist for all sufficiently large $q$. This is what lets the argument read information back out of the configuration it has built, and it is one of the two halves the assembly reduction needs (\\ref{obstruction} is the other consumer).",
+ "proof": "The orbit statement provides the packet system as an orbit under the relevant group action, and the frame realisation turns an orbit into a realised frame; combining them gives the specification.",
+ "used_sources": [
+  "docstrings"
+ ],
+ "disagreements": []
+}

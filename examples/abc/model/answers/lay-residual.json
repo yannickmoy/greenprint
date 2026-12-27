@@ -1,6 +1,11 @@
 {
- "t": "Producing the residues",
- "lay": "The step before: starting from an auxiliary polynomial that does not vanish at the target, it produces the residue data in three directions. What it needs from the three polynomials involved is only that they add up correctly at the sample points, not everywhere.",
- "idea": "Take the shared part of the data, which is non-zero by hypothesis. In each of the three directions, pull the polynomial back along the matching change of coordinates — that keeps its degree under control — and the required bounds on degree, energy and derivatives follow.",
- "terms": {}
+ "t": "Producing the residuals",
+ "lay": "The step before. It starts from a {{polynomial|polynomial}} that is not zero at the chosen exception and is divisible, near every {{vector|vector}} of the {{seed|seed}}, by high powers of the factors of a, of b and of c. Dividing those powers out leaves three {{residual|residuals}}. The relation a + b = c is needed only at those vectors.",
+ "idea": "Take the part of the polynomial that matters near the vectors. Look at it in three ways, once for each of a, b and c, and divide out the known factors each time. What has to be checked is that the residuals do not become too large.",
+ "terms": {
+  "polynomial": "polynomial",
+  "vector": "vector",
+  "seed": "seed",
+  "residual": "residual"
+ }
 }

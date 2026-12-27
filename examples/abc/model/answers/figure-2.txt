@@ -1,18 +1,18 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="Three equivalent forms of the abc conjecture, each implying the next around a cycle">
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
-<rect x="100" y="12" width="120" height="34" rx="5" fill="soft" stroke="teal"/>
-<text x="160" y="27" text-anchor="middle" font-size="11" fill="ink">finitely many</text>
-<text x="160" y="40" text-anchor="middle" font-size="11" fill="mute">exceptions</text>
-<rect x="14" y="108" width="122" height="34" rx="5" fill="soft" stroke="teal"/>
-<text x="75" y="123" text-anchor="middle" font-size="11" fill="ink">one constant K</text>
-<text x="75" y="136" text-anchor="middle" font-size="11" fill="mute">for every triple</text>
-<rect x="184" y="108" width="122" height="34" rx="5" fill="soft" stroke="teal"/>
-<text x="245" y="123" text-anchor="middle" font-size="11" fill="ink">quality ≤ 1 + ε</text>
-<text x="245" y="136" text-anchor="middle" font-size="11" fill="mute">beyond a point</text>
-<line x1="106" y1="52" x2="78" y2="102" stroke="acc" marker-end="url(#a)"/>
-<line x1="142" y1="125" x2="178" y2="125" stroke="acc" marker-end="url(#a)"/>
-<line x1="242" y1="102" x2="214" y2="52" stroke="acc" marker-end="url(#a)"/>
-<text x="160" y="72" text-anchor="middle" font-size="10" fill="mute">each implies the next</text>
-<text x="160" y="88" text-anchor="middle" font-size="10" fill="mute">by a short argument</text>
-<text x="160" y="168" text-anchor="middle" font-size="11" fill="acc">all three rest on one deeper proof</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="For 1 + 8 = 9 the radical is 6, the boosted radical is 7.2 and c is 9, so K must be more than 1.25">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="160" y="18" text-anchor="middle" font-size="11" fill="mute">1 + 8 = 9, with ε = 0.1</text>
+<rect x="104" y="30" width="108" height="18" rx="2" fill="soft" stroke="teal"/>
+<text x="96" y="43" text-anchor="end" font-size="12" fill="ink">radical</text>
+<text x="220" y="43" text-anchor="start" font-size="12" fill="teal">6</text>
+<rect x="104" y="58" width="129" height="18" rx="2" fill="soft" stroke="teal"/>
+<text x="96" y="71" text-anchor="end" font-size="12" fill="ink">boosted</text>
+<text x="241" y="71" text-anchor="start" font-size="12" fill="teal">about 7.2</text>
+<rect x="104" y="86" width="162" height="18" rx="2" fill="none" stroke="ink"/>
+<text x="96" y="99" text-anchor="end" font-size="12" fill="ink">c</text>
+<text x="274" y="99" text-anchor="start" font-size="12" fill="ink">9</text>
+<line x1="233" y1="76" x2="233" y2="124" stroke="mute" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="266" y1="104" x2="266" y2="124" stroke="mute" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="234" y1="120" x2="264" y2="120" stroke="acc" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="160" y="142" text-anchor="middle" font-size="12" fill="acc">K must close this gap: more than 1.25</text>
+<text x="160" y="164" text-anchor="middle" font-size="11.5" fill="ink">quality: 6 to the power 1.23 is about 9</text>
 </svg>

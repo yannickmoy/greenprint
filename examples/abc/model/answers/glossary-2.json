@@ -1,0 +1,22 @@
+{
+ "zariski": {
+  "name": "Zariski closed",
+  "d": "Described by polynomial equations. On a surface, such a set is the whole surface, or finitely many curves and points, or empty."
+ },
+ "quality": {
+  "name": "quality",
+  "d": "The power to which the radical of a sum must be raised to give exactly c. For 1 + 8 = 9 the radical is 6, and 6 to the power 1.23 is about 9, so the quality is about 1.23. Most sums have quality below 1. A famous example, 2 + 6436341 = 6436343, has quality 1.63."
+ },
+ "lean": {
+  "name": "Lean",
+  "d": "A computer language in which mathematical statements and proofs are written so that a program can check every step."
+ },
+ "primrec": {
+  "name": "primitive recursive",
+  "d": "Computable by a program in which the number of repetitions of every loop is fixed before the loop starts, so that it always finishes."
+ },
+ "sorry": {
+  "name": "sorry",
+  "d": "The word that stands for a missing proof in Lean. The files that state these theorems contain it on purpose, because the proofs are kept in other files. The proofs themselves have none."
+ }
+}

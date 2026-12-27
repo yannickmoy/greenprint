@@ -1,9 +1,15 @@
 {
  "t": "The thing that cannot exist",
- "lay": "The pivot of the whole integer proof, and it is a negative statement: a certain elaborate configuration — a 'seed' of small vectors at separated sizes, together with 'probes' carrying short certificates modulo infinitely many {{prime|primes}} — can never be assembled, over any {{numberfield|number field}}. Everything else in this chapter exists either to build such a configuration or to rule it out.",
- "idea": "Two halves meet. One half shows that probes with certificates would yield a cost record that wins at every step and stays tall. The other half shows no such record exists, because the price jumps by a fixed amount at every winning step, so a tall record would have unbounded price.",
+ "lay": "The centre of the integer proof, and it is a negative statement. Take a {{seed|seed}}, that is, a list of short {{vector|vectors}} of whole numbers whose sizes are far apart. Suppose it came with {{probe|probes}} that are unusually small, and with {{certificate|certificates}} for infinitely many {{prime|primes}}. The theorem says that this combination can never occur, over any {{numberfield|number field}}.",
+ "idea": "Suppose it did occur. The certificates and probes would then give a list in which every position is a {{winning|winning step}}, so the {{price|price}} would rise by at least a fixed amount each time. But the total rise has a ceiling that does not depend on the length of the list, and the list is long enough to break through it.",
  "terms": {
+  "seed": "seed",
+  "vector": "vector",
+  "probe": "probe",
+  "certificate": "certificate",
   "prime": "prime",
-  "numberfield": "number field"
+  "numberfield": "number field",
+  "winning": "winning step",
+  "price": "price"
  }
 }

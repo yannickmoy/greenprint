@@ -1,6 +1,8 @@
 {
- "t": "The first tower",
- "lay": "The first of four stacked quantities that build the explicit constant: 2 raised to the power 64000/η, rounded up. Already for a modest margin this is a number with a great many digits.",
+ "t": "First exponential",
+ "lay": "The first of the numbers that build the explicit constant: s is 2 raised to the power 64000/η, rounded up. For a {{margin|margin}} of 1 it already has 57,798 digits.",
  "idea": null,
- "terms": {}
+ "terms": {
+  "margin": "margin ε"
+ }
 }

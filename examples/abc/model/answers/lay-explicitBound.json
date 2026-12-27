@@ -1,9 +1,10 @@
 {
  "t": "The inequality, with its constant",
- "lay": "The abc inequality written with the explicit constant rather than an unnamed one: c is at most K times rad(abc)^(1+δ), with K the tower above. Note it needs only a and b to be {{coprime|coprime}}, not all three pairs.",
+ "lay": "The abc inequality with a definite value for {{multiplier|K}} in place of an unnamed constant: c is at most K times the {{radical|radical}} raised to the power 1 + δ, where δ is the {{margin|margin}} and K is the enormous number defined above. It only asks a and b to be {{coprime|coprime}}.",
  "idea": "Read straight off the bundle.",
  "terms": {
-  "radical": "radical",
+  "multiplier": "the constant K",
+  "margin": "margin ε",
   "coprime": "coprime"
  }
 }

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="A machine check shows that the proofs are correct, not that the statements mean what the papers say">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="160" y="20" text-anchor="middle" font-size="12.5" fill="ink">58 of 58 statements proved in Lean</text>
+<rect x="12" y="34" width="142" height="92" rx="5" fill="soft" stroke="teal"/>
+<text x="83" y="54" text-anchor="middle" font-size="11" fill="teal">what the check shows</text>
+<text x="83" y="82" text-anchor="middle" font-size="12" fill="ink">the proofs</text>
+<text x="83" y="98" text-anchor="middle" font-size="12" fill="ink">are correct</text>
+<rect x="166" y="34" width="142" height="92" rx="5" fill="card" stroke="acc"/>
+<text x="237" y="54" text-anchor="middle" font-size="11" fill="acc">what it cannot show</text>
+<text x="237" y="76" text-anchor="middle" font-size="11.5" fill="ink">that the statements</text>
+<text x="237" y="92" text-anchor="middle" font-size="11.5" fill="ink">mean what the</text>
+<text x="237" y="108" text-anchor="middle" font-size="11.5" fill="ink">papers say</text>
+<text x="160" y="150" text-anchor="middle" font-size="11.5" fill="mute">for that, read the statements:</text>
+<text x="160" y="166" text-anchor="middle" font-size="11.5" fill="mute">one card for each, below</text>
+</svg>

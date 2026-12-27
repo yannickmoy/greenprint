@@ -9,10 +9,9 @@ theorems is 4,823 declarations in named mathematical modules (`Rational`, `Polar
 into the machinery rather than stopping at the statements.
 
 The roots are the eleven theorems of the four abc challenge sets, which are also exactly the
-eleven Andrew Sutherland replayed through four kernels at <https://math.mit.edu/~drew/abc/>.
-Three of them live outside the `ABC/` folder the repository groups them under: the higher-
-dimensional results are in `Vojta/Unbounded`, because in this development abc is a corollary of
-the Vojta machinery rather than a free-standing argument.
+eleven Andrew Sutherland checked independently at <https://math.mit.edu/~drew/abc/>. Two of them,
+the general theorem and the four-term one, live in `Vojta/Unbounded` and not in `ABC/`. They have
+their own proofs, which share tools with the proof of abc for whole numbers.
 """
 from __future__ import annotations
 
@@ -108,36 +107,31 @@ CHAPTERS = [
 
 NOTICE = r"""
 This page explains eleven Lean theorems from OpenAI's December 2026 release, the four challenge
-sets about the abc conjecture. It was written from the Lean code and its docstrings; the
+sets about the abc conjecture. It was written from the Lean code and its docstrings, because the
 repository has no blueprint of its own. Three things are worth knowing before reading it.
 
 \medskip
-\noindent\textbf{abc here is a corollary, not a separate argument.}
-The proof of the classical statement over the integers does not stand alone. It is a special case
-of a general height inequality in the style of Vojta's conjecture, and the higher-dimensional
-theorems below are the version that argument really proves. The release's own scope note says
-Lean proves abc over every number field, not only over the rational numbers. A reader who wants
-the shape of the proof should read the last two chapters, not only the first.
+\noindent\textbf{The integer theorem and the general theorem have separate proofs.}
+The general theorem allows any number of terms and any number field. With three terms it contains
+the abc inequality over every number field. But the Lean proof of abc for whole numbers does not go
+through it. The two are proved separately, on the same plan and with some shared tools.
 
 \medskip
 \noindent\textbf{The constant is explicit, and it is enormous.}
-The effective chapter gives a multiplier $K_\varepsilon$ in closed form: a tower of exponentials,
-$3$ raised to $2$ raised to a power of a power of $2^{\lceil 64000/\eta\rceil}$. Nothing is
-hidden in it and nothing is approximated, but it is not a number anyone will compute with. What
-is proved is that the least valid multiplier exists, is attained by a triple below that cutoff,
-and for rational $\varepsilon = p/q$ is computed exactly as a $q$-th root of a rational, with
-every binary digit obtained by a primitive recursive function.
+For an exponent $1+\delta$, the constant is $K = 3^{H}$, where $H = 2^{k^3}$, $k = 2^{s^{50}}$,
+$s = 2^{\lceil 64000/\eta\rceil}$ and $\eta = \delta/(1+2\delta)$. Nothing in it is approximate, but
+nobody will compute with it. It is also proved that a smallest valid constant exists and that one
+particular sum below $K$ requires it. For rational $\delta = p/q$ this smallest constant is the
+$q$-th root of a rational number, and a program can compute it.
 
 \medskip
 \noindent\textbf{What an independent check does and does not settle.}
-Andrew Sutherland (MIT) replayed exactly these eleven theorems through four independent kernels
-on a sandboxed machine with Mathlib built from source, and all of them passed; they depend on
-Lean's three standard axioms and nothing else. He is explicit that this does not settle whether
-the Lean statements say what the papers claim, which is a separate question --- and the one this
-page exists to help with. He also records that the challenge files themselves contain
-\texttt{sorry}: the statements live there and the proofs live in separate solution modules, which
-is the arrangement this blueprint reads. The match against the Formal Conjectures source text was
-checked by comparing text, not by compiling the two against each other.
+Andrew Sutherland (MIT) had several independent checkers replay these eleven theorems, in a sandbox
+without network access. All passed, using only Lean's three standard axioms. He points out that this
+does not settle whether the Lean statements say what the papers claim, which is a separate question.
+The commit he checked is not the one used here, but the abc files are identical in both. The files
+stating the theorems contain \texttt{sorry} on purpose: the proofs are kept in other files, and this
+page reads both.
 """
 
 SOURCES = [
@@ -146,7 +140,7 @@ SOURCES = [
     {"id": "scope", "title": "the release's own scope note, lean/docs/383.md", "authority": "author",
      "licence": "Apache-2.0", "reuse": "quote"},
     {"id": "sutherland", "title": "Andrew Sutherland, independent verification, math.mit.edu/~drew/abc/ "
-                                  "(retrieved 2026-12-26)", "authority": "third-party", "reuse": "paraphrase"},
+                                  "(retrieved 2026-12-27)", "authority": "third-party", "reuse": "paraphrase"},
 ]
 
 

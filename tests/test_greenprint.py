@@ -1,3 +1,5 @@
+import subprocess
+import shutil
 import json
 import re
 from pathlib import Path
@@ -461,3 +463,32 @@ def test_version(flag, capsys):
     with pytest.raises(SystemExit) as e:
         main([flag])
     assert e.value.code == 0 and capsys.readouterr().out.strip() == f"greenprint {__version__}"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node to run the page's script")
+def test_blank_line_in_a_story_step_starts_a_paragraph():
+    page = (Path(__file__).parents[1] / "greenprint" / "template.html").read_text(encoding="utf-8")
+    line = next(l for l in page.splitlines() if l.startswith("const paras="))
+    js = "const txt=s=>s;" + line + "process.stdout.write(paras('one\\n\\ntwo')+'|'+paras('one two'))"
+    out = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout
+    assert out == "<p>one</p><p>two</p>|<p>one two</p>"
+
+
+def test_story_prompt_asks_for_sense_not_completeness(tmp_path):
+    """A high-school reader must follow what is said; details may be left out. Each picture matches its step."""
+    from greenprint.explain import figure_prompt
+    _bp, model, _st = run(tmp_path)
+    story = next(p for p in model.prompts if "story of the whole proof" in p)
+    for rule in ("It is written for newcomers", "does not have to be complete", "It has to make sense",
+                 "better to skip a detail than to mention it without explaining it",
+                 "Use a formula only if it is short", "Say what a letter stands for"):
+        assert rule in story
+    assert "{{key|text}}" in story and "{{{{" not in story
+    fig = figure_prompt("T", [["One", "Take {{margin|the margin}} ε."], ["Two", "Then $K = 3^H$."]], 1)
+    assert "Then $K = 3^H$." in fig and "the same letters and names" in fig
+
+
+def test_paragraph_breaks_survive_the_repair_of_unescaped_latex():
+    from greenprint.explain import parse_json
+    raw = r'{"a": "First $\frac12$.\n\nTwo, then $\nu \neq 0$.\n\nin lower case"}'
+    assert parse_json(raw)["a"] == "First $\\frac12$.\n\nTwo, then $\\nu \\neq 0$.\n\nin lower case"

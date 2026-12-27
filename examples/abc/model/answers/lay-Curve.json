@@ -1,6 +1,10 @@
 {
  "t": "A curve among the solutions",
- "lay": "Four-term solutions of a + b + c + d = 0, scaled so the first is 1, form a two-dimensional picture. A curve in it is given by one irreducible polynomial equation in two variables, normalised so the equation is unique, whose solutions actually meet the region where none of the four terms vanishes. Its degree is the degree of that polynomial.",
+ "lay": "Four numbers adding up to zero, scaled so that the first is 1, form a {{surface|surface}}. A {{curve|curve}} in it is given by one {{polynomial|polynomial}} equation in two unknowns that cannot be factored. It must contain at least one point where none of the four numbers is zero. Its degree is the degree of the equation.",
  "idea": null,
- "terms": {}
+ "terms": {
+  "surface": "surface",
+  "curve": "curve",
+  "polynomial": "polynomial"
+ }
 }

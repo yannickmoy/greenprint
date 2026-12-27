@@ -9,7 +9,7 @@
 | `nodes.<label>.why` | "why it's here" |
 | `nodes.<label>.idea` | "how the proof goes" (`null` hides it) |
 | `chapters[]` | title, intro, and the order of results; move labels between chapters freely |
-| `story` | `intro` and `steps`, as `[heading, text]` pairs |
+| `story` | `intro` and `steps`, as `[heading, text]` pairs; a blank line in the text starts a new paragraph |
 | `story.figures` | one SVG per step, or `null` |
 | `glossary.<key>` | `name` and definition `d` |
 
@@ -19,7 +19,7 @@ In the text: `$...$` is maths, `{{key|words}}` links words to a glossary entry, 
 
 ## Illustrations
 
-After the story is written, greenprint asks for one small SVG per step — about 8 extra calls. Turn it off with `figures = false` or `--no-figures`. The model is asked for a concrete picture, a small worked example or the mechanism at work, and to label a simplified example as one.
+After the story is written, greenprint asks for one small SVG per step, so one extra call for each. Turn it off with `figures = false` or `--no-figures`. The model is asked for a concrete picture, a small worked example or the mechanism at work, and to label a simplified example as one.
 
 To draw or replace one yourself in `story.figures`:
 

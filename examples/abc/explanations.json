@@ -12,21 +12,21 @@
   },
   "eta": {
    "t": "The saving parameter",
-   "lay": "A small bookkeeping quantity: given the margin δ in the exponent, η is δ/(1+2δ). For positive δ it always lands between 0 and a half, which is the range the main estimate needs. It measures how much the argument can save on the {{radical|radical}}.",
+   "lay": "A small preparatory step: from the {{margin|margin}} (called δ in this chapter), compute η = δ/(1+2δ). For positive δ it always lies between 0 and a half, which is the range the main estimate needs. It says by what proportion the {{radical|radical}} is allowed to fall short.",
    "idea": null,
    "src": "d2ba29ceb5b6",
    "by": "answers in model",
-   "_d": "8dd5ef66b2c6",
+   "_d": "612dc83308e8",
    "why": "It converts the margin you want in the exponent into the saving the argument has to find in the {{radical|radical}}, which is the quantity the main estimate is phrased with.",
    "_dw": "7b27e690f823"
   },
   "wittLength": {
-   "t": "The first tower",
-   "lay": "The first of four stacked quantities that build the explicit constant: 2 raised to the power 64000/η, rounded up. Already for a modest margin this is a number with a great many digits.",
+   "t": "First exponential",
+   "lay": "The first of the numbers that build the explicit constant: s is 2 raised to the power 64000/η, rounded up. For a {{margin|margin}} of 1 it already has 57,798 digits.",
    "idea": null,
    "src": "b4f0c0489aee",
    "by": "answers in model",
-   "_d": "5122b44f7421",
+   "_d": "4bdcb00f434c",
    "why": "It is the first rung of the explicit constant: every later parameter is built on top of it, so naming it is what makes the final constant writable at all.",
    "_dw": "47464d679c67"
   },
@@ -41,24 +41,24 @@
    "_dw": "6a28a13febc1"
   },
   "residual": {
-   "t": "Producing the residues",
-   "lay": "The step before: starting from an auxiliary polynomial that does not vanish at the target, it produces the residue data in three directions. What it needs from the three polynomials involved is only that they add up correctly at the sample points, not everywhere.",
-   "idea": "Take the shared part of the data, which is non-zero by hypothesis. In each of the three directions, pull the polynomial back along the matching change of coordinates — that keeps its degree under control — and the required bounds on degree, energy and derivatives follow.",
+   "t": "Producing the residuals",
+   "lay": "The step before. It starts from a {{polynomial|polynomial}} that is not zero at the chosen exception and is divisible, near every {{vector|vector}} of the {{seed|seed}}, by high powers of the factors of a, of b and of c. Dividing those powers out leaves three {{residual|residuals}}. The relation a + b = c is needed only at those vectors.",
+   "idea": "Take the part of the polynomial that matters near the vectors. Look at it in three ways, once for each of a, b and c, and divide out the known factors each time. What has to be checked is that the residuals do not become too large.",
    "src": "e84e59db2b11",
    "by": "answers in model",
-   "_d": "92d3f36218fe",
-   "why": "It produces the residue data the certificate step consumes, starting from an auxiliary polynomial that survives at the target.",
-   "_dw": "96c3ae30495f"
+   "_d": "def24cf97378",
+   "why": "It produces the {{residual|residuals}} from which the certificates are made.",
+   "_dw": "51a488268f30"
   },
   "factors": {
    "t": "The low-degree factors",
-   "lay": "The private workhorse the certificate step uses. It extracts, from the residue data, one auxiliary polynomial that survives at the distinguished probe together with a companion in each of three directions, with explicit bounds on how big each is allowed to be.",
-   "idea": "Reduce the probes modulo the {{prime|prime}} into Witt vectors, split the representatives by degree, and take the low part as the auxiliary polynomial. It survives at the distinguished probe precisely because the residue data was non-degenerate there. The size bounds are bookkeeping on the three contributions and the shift.",
+   "lay": "A technical step used inside the previous conversion. From the {{residual|residuals}} it extracts one {{polynomial|polynomial}} that is not zero at the chosen exception, and a companion for each of a, b and c, with explicit limits on their size.",
+   "idea": "Compute {{modulo|modulo the prime p}} and sort the terms by degree. The part of low degree is the polynomial wanted. It is not zero at the chosen exception because the residuals were set up that way. The limits on size come from adding up the contributions.",
    "src": "613a54f85a34",
    "by": "answers in model",
-   "_d": "22dfd16b2c31",
-   "why": "It is the technical core the certificate step rests on, extracting from the residue data the polynomials with the size bounds that step needs.",
-   "_dw": "74db4d8e0279"
+   "_d": "d6ea3130c9f8",
+   "why": "It is the technical part of making a {{certificate|certificate}}: it provides the polynomials, with the limits on size that the conversion needs.",
+   "_dw": "a1ecb9f92c23"
   },
   "lineRetraction": {
    "t": "Inverting the matrix mod p",
@@ -72,11 +72,11 @@
   },
   "decoder": {
    "t": "Reading the information back",
-   "lay": "The argument builds an elaborate structure and then needs to extract information from it again. This supplies the means: packet systems that can be decoded robustly exist whenever the parameter is large enough.",
+   "lay": "The proof packs the information from the {{certificate|certificates}} into a larger structure and later has to read it out again, even when a small part has been corrupted by errors. This result says that a structure with a reliable way of reading it exists, whenever its size parameter is large enough.",
    "idea": "Two existing pieces are combined: an orbit construction provides the packet system, and a frame result turns the orbit into something usable.",
    "src": "fcae1456b53a",
    "by": "answers in model",
-   "_d": "a94236020f44",
+   "_d": "c3b3e60437e5",
    "why": "The argument builds a structure and must then read information back out of it; this supplies the means, and it is one of the two inputs the assembly step needs.",
    "_dw": "52eb18843624"
   },
@@ -91,14 +91,14 @@
    "_dw": "a8ccdcabc150"
   },
   "activation": {
-   "t": "Turning a mark into a price rise",
-   "lay": "A quantitative step in the cost bookkeeping: under a list of conditions about the layout and the two marked objects, the price genuinely goes up. Most of the conditions live in the specification rather than being spelt out in the statement.",
-   "idea": "Work stage by stage. At each stage both marked objects are reduced and the price is computed over the smaller field, and the per-stage gains are added up.",
+   "t": "What forces the price up",
+   "lay": "The inequality behind the {{bookkeeping|price bookkeeping}}. Under a list of conditions on how the grids are laid out, inserting one distinguished grid among many copies of another must raise the {{price|price}} by a definite amount. Most of the conditions are in a separate definition and are not visible in the statement.",
+   "idea": "Insert the distinguished grid at each possible position in turn and work through the positions one by one, adding up what each contributes to the price.",
    "src": "a18e88d2d0fb",
    "by": "answers in model",
-   "_d": "6c4f649cb7ec",
-   "why": "It converts a marked object into a quantified price increase, which is the raw material of the price-jump argument.",
-   "_dw": "a56ae60757c5"
+   "_d": "724247267c20",
+   "why": "It is the source of the price rise used in the next result. The chapter on any number of terms uses the same theorem.",
+   "_dw": "ec238dcd8b56"
   },
   "CanCompute": {
    "t": "The equations can be written down",
@@ -122,13 +122,13 @@
   },
   "Curve": {
    "t": "A curve among the solutions",
-   "lay": "Four-term solutions of a + b + c + d = 0, scaled so the first is 1, form a two-dimensional picture. A curve in it is given by one irreducible polynomial equation in two variables, normalised so the equation is unique, whose solutions actually meet the region where none of the four terms vanishes. Its degree is the degree of that polynomial.",
+   "lay": "Four numbers adding up to zero, scaled so that the first is 1, form a {{surface|surface}}. A {{curve|curve}} in it is given by one {{polynomial|polynomial}} equation in two unknowns that cannot be factored. It must contain at least one point where none of the four numbers is zero. Its degree is the degree of the equation.",
    "idea": null,
    "src": "4febc77f1042",
    "by": "answers in model",
-   "_d": "535f03d3a9b5",
-   "why": "The exceptional set is a union of curves, so this fixes what counts as one — including the normalisation that makes a curve's equation unique, which later lets curves be counted by their equations.",
-   "_dw": "917501934c97"
+   "_d": "43937b3a8cdc",
+   "why": "The solutions that have to be set aside lie on {{curve|curves}}, so the chapter first has to say what a curve is. Scaling each equation in a standard way means that curves can be counted by counting equations.",
+   "_dw": "e8b1de46b352"
   },
   "genus": {
    "t": "Genus",
@@ -137,8 +137,8 @@
    "src": "a438c08a1daf",
    "by": "answers in model",
    "_d": "bdb1f65b8fa2",
-   "why": "It is half of the test for being exceptional, and the reason only two kinds of curve can ever be exceptional: higher {{genus|genus}} fails the test automatically.",
-   "_dw": "6c35a7ee7c7c"
+   "why": "The {{genus|genus}} is one of the numbers the rule needs. Only curves of genus 0 or 1 can ever be set aside.",
+   "_dw": "4be674ce96d7"
   },
   "elliptic": {
    "t": "Points that grow everywhere at once",
@@ -147,8 +147,8 @@
    "src": "ad5af683e1b2",
    "by": "answers in model",
    "_d": "070e1bde56b7",
-   "why": "It supplies the failure in the {{genus|genus}}-1 case, which is what makes the test necessary and not merely sufficient. Everything turns on being able to grow at every relevant place at once without leaving one field.",
-   "_dw": "7a3c0d95e0a3"
+   "why": "It shows that {{curve|curves}} of {{genus|genus}} 1 that are set aside really do break the inequality, so the rule cannot be relaxed for them.",
+   "_dw": "81cb9d09eb26"
   },
   "charge": {
    "t": "What extra ramification costs",
@@ -202,21 +202,21 @@
   },
   "quality": {
    "t": "How far a sum overshoots",
-   "lay": "The quality of a triple compares the size of c with the size of the {{radical|radical}} of abc, on a logarithmic scale: it is log c divided by log rad(abc). A quality above 1 means c is bigger than its radical — the interesting case — and abc says the quality cannot stay much above 1.",
+   "lay": "The quality of a sum a + b = c is the power to which the {{radical|radical}} of abc must be raised to give exactly c. As a formula, it is log c divided by log rad(abc). A quality above 1 means that c is bigger than its radical, which is the interesting case. The conjecture says that quality cannot stay much above 1.",
    "idea": null,
    "src": "962610e2fd54",
    "by": "answers in model",
-   "_d": "8b72b74a9baa",
+   "_d": "e96787619de5",
    "why": "It repackages the inequality as a single number attached to each triple, which is the form used when people search for record examples.",
    "_dw": "f0306a8080ae"
   },
   "digitCount": {
-   "t": "The second tower",
-   "lay": "2 raised to the power (previous quantity)^50. Each step in this chain raises 2 to a power of the step before, so the numbers grow past any ordinary description very quickly.",
+   "t": "Second exponential",
+   "lay": "k is 2 raised to the power s^50, where s is the previous number. The 57,798-digit number is now only part of an exponent.",
    "idea": null,
    "src": "b58dee38ba11",
    "by": "answers in model",
-   "_d": "002f232a3eed",
+   "_d": "4c6184240df4",
    "why": "The second rung. Each rung exists so that the final constant can be written as a closed formula rather than left as 'some number depending on ε'.",
    "_dw": "51b6132d7a69"
   },
@@ -232,63 +232,63 @@
   },
   "ratio": {
    "t": "What a constant has to beat",
-   "lay": "For a triple, this is c divided by rad(abc) raised to the power 1+δ. A constant K works for that triple exactly when K is at least this ratio — so finding the best constant means finding the largest ratio.",
+   "lay": "For one sum, this is c divided by rad(abc)^(1+δ), where δ is the {{margin|margin}}. It is the smallest constant {{multiplier|K}} that works for that sum, so the best constant for all sums is the largest of these ratios.",
    "idea": null,
    "src": "d9de99ca38ae",
    "by": "answers in model",
-   "_d": "f2064e452253",
+   "_d": "75b333eaebac",
    "why": "A constant works for a triple precisely when it beats this number, so the best constant is the largest ratio. That reformulation is what turns the problem into a search.",
    "_dw": "91a372834d86"
   },
   "splitLemma": {
-   "t": "Turning residues into certificates",
-   "lay": "A technical conversion step: given residue data about the probes, it produces explicit polynomial certificates for their reductions modulo a {{prime|prime}}, with controlled size and a stated amount of slack.",
-   "idea": "Pull out the low-degree factors from the residue data. That gives an auxiliary polynomial that does not vanish at the distinguished probe, plus a controlled companion in each of three directions. Pairing them against the shifted data gives the certificate conditions.",
+   "t": "Turning residuals into certificates",
+   "lay": "A conversion step: given the {{residual|residuals}}, it produces a {{certificate|certificate}} for the {{probe|probes}}, computing {{modulo|modulo a prime p}}, with explicit limits on its size and on the error.",
+   "idea": "Extract the low-degree factors from the residuals. That gives a {{polynomial|polynomial}} that is not zero at the chosen exception, plus a companion for each of a, b and c. Combining them gives the certificate.",
    "src": "c4bb6cdf8d0a",
    "by": "answers in model",
-   "_d": "bd0ded9aebc0",
-   "why": "It supplies the certificates that make a configuration count as a genuine set of probes. Without them the configuration would not be the forbidden one.",
-   "_dw": "bc55de17fe48"
+   "_d": "53494c9a3dbe",
+   "why": "It supplies the {{certificate|certificates}}, without which the exceptions in the list could not be compared with each other.",
+   "_dw": "05e1ce82eb94"
   },
   "polar": {
    "t": "Polarisation",
-   "lay": "For a matrix whose rows are well spread — a condition on second and fourth moments — there is, for every large enough {{prime|prime}}, a linear operation that reorganises polynomials along that matrix while respecting degrees and derivatives. 'Large enough' here is genuinely unspecified: no explicit bound on the prime is claimed.",
+   "lay": "{{polarisation|Polarisation}} spreads an agreement between {{polynomial|polynomials}} over many independent directions, given by the rows of a well-balanced grid of whole numbers. Each direction then uses only a small share of the total degree. It works for every large enough {{prime|prime}}, without saying how large.",
    "idea": "It is upgraded from the linear case. The linear retraction below gives a left inverse of the matrix modulo the prime; a triangular argument then lifts that to the full weighted setting.",
    "src": "93a90e741ca2",
    "by": "answers in model",
-   "_d": "3746a643e515",
-   "why": "It is one half of what rules the configuration out, reorganising polynomials along a matrix while keeping degrees and derivatives under control. It is also used, unchanged, by the higher-dimensional chapter.",
-   "_dw": "a41c08995524"
+   "_d": "e6eea3873ff8",
+   "why": "It gives the proof room for error: a few directions can go wrong without spoiling the result. The {{certificate|certificates}} are passed through it before the price argument. The chapter on any number of terms uses the same theorem.",
+   "_dw": "8d25e63b0a70"
   },
   "priceJump": {
-   "t": "The price rises at every step",
-   "lay": "The result that makes the contradiction work: at any winning step of a record that is tall and decodable, the price at the next step exceeds the price at this one by a fixed positive amount. A fixed gain repeated indefinitely sends the price past every bound, which is why a tall record cannot exist.",
-   "idea": "It assembles the activation bound with the various bookkeeping specifications, which supply the per-step gain.",
-   "src": "b3f2f96fe548",
+   "t": "The price rises at each winning step",
+   "lay": "At any {{winning|winning step}} after the first position in the list, the {{price|price}} goes up by more than a certain fixed amount. This needs two conditions: the sizes in the list are large enough, and the information in the {{certificate|certificates}} can be read out.",
+   "idea": "Suppose the rise were smaller. Then the price of a combined table could be computed in two ways, and the {{bookkeeping|price bookkeeping}} gives two incompatible answers.",
+   "src": "cf0e0a423d51",
    "by": "answers in model",
-   "_d": "79274f1200d7",
-   "why": "It is the step that makes the contradiction: a fixed gain at every winning step sends the price past any bound, so no tall configuration can exist.",
-   "_dw": "9d948e2d1976"
+   "_d": "40dc754a12eb",
+   "why": "Every position in the list is a {{winning|winning step}}, so the {{price|price}} keeps rising by a fixed amount. The total rise has a ceiling, so the list cannot be long. This is the contradiction.",
+   "_dw": "340804e6416a"
   },
   "Box": {
-   "t": "The test for being exceptional",
-   "lay": "A two-case test on a curve: if its {{genus|genus}} is 0, its degree must be at least c times (boundary points − 2); if the genus is 1, at least c times the boundary points. Curves of higher genus fail automatically, so only spheres and doughnuts can ever be exceptional.",
+   "t": "The rule for setting a curve aside",
+   "lay": "The rule compares the degree of a {{curve|curve}} with its number of {{boundary|boundary points}}. Let c be the factor allowed on the {{radical|radical}}, for instance 1.1. If the {{genus|genus}} is 0, the curve is set aside when its degree is at least c × (boundary points − 2). If the genus is 1, it is set aside when its degree is at least c × (boundary points). Curves of higher genus are never set aside.",
    "idea": null,
    "src": "8797c16dc495",
    "by": "answers in model",
-   "_d": "777f4c2ec9ea",
-   "why": "It is the test, and the chapter's main claim is that this simple comparison is exactly right — not merely sufficient for a curve to be excluded, but necessary.",
-   "_dw": "cd9f0408d8de"
+   "_d": "1395df1a28cd",
+   "why": "The degree says how fast the numbers grow along the {{curve|curve}}, and the {{boundary|boundary points}} say how slowly the radical can grow. The chapter proves that this comparison decides exactly which curves break the inequality.",
+   "_dw": "bd9b7c0595cd"
   },
   "Forced": {
    "t": "Failure that cannot be patched",
-   "lay": "What it means for the inequality to fail on a curve, in a way that cannot be repaired. Not only do points of unbounded excess exist, they exist inside a single fixed {{numberfield|number field}}, and they are still there after you delete any smaller piece of the curve. So the failure is not concentrated somewhere you could simply cut out.",
+   "lay": "A precise way to say that the inequality fails badly on a {{curve|curve}}. Using numbers from one fixed {{numberfield|number field}}, there are points on the curve where the {{height|height}} exceeds what the inequality allows by as much as you like, and this stays true after any smaller part of the curve is removed.",
    "idea": null,
    "src": "a2ccc0511399",
    "by": "answers in model",
-   "_d": "d8781db0971b",
-   "why": "It is the converse direction, and the harder one: it says a curve passing the test genuinely breaks the inequality in a way no smaller deletion can repair. Without it the test would only be sufficient.",
-   "_dw": "fac986e1d672"
+   "_d": "08e0842eb1a7",
+   "why": "It is the other half of showing that the rule is right: every {{curve|curve}} set aside really does break the inequality, so none was set aside needlessly.",
+   "_dw": "8e15326c2f1e"
   },
   "cost": {
    "t": "What changing the field costs",
@@ -302,51 +302,51 @@
   },
   "heightThreshold": {
    "t": "Where the estimate switches on",
-   "lay": "2 raised to the power (previous quantity)^3. This is the point past which the main estimate below is valid: it applies once log c exceeds this threshold, which is to say once c is unimaginably large.",
+   "lay": "H is 2 raised to the power k^3, where k is the previous number. It marks the point past which the main estimate is valid: the estimate applies once log c is at least H.",
    "idea": null,
    "src": "fcdd492be824",
    "by": "answers in model",
-   "_d": "84f13f3fd5c9",
+   "_d": "1bc3cbb4505f",
    "why": "It is the point past which the main estimate is valid, so it fixes what 'large enough' means in the one place the proof needs that phrase to be explicit.",
    "_dw": "65bc17250cc5"
   },
   "multipliers": {
    "t": "Constants that work",
-   "lay": "The set of numbers K for which c ≤ K × rad(abc)^(1+δ) holds for every triple that counts. The explicit constant is in this set, so it is not empty; the question is whether it has a smallest member.",
+   "lay": "The set of numbers {{multiplier|K}} for which c ≤ K × rad(abc)^(1+δ) holds for every sum that counts. The explicit constant is in this set, so it is not empty. The question is whether it has a smallest member.",
    "idea": null,
    "src": "22d726601086",
    "by": "answers in model",
-   "_d": "a6d006e451e8",
+   "_d": "e601188ed173",
    "why": "It is the set whose least element the chapter is after. Naming it is what lets 'the best constant' be stated as a property rather than asserted.",
    "_dw": "4625801a4a81"
   },
   "obstruction": {
    "t": "The thing that cannot exist",
-   "lay": "The pivot of the whole integer proof, and it is a negative statement: a certain elaborate configuration — a 'seed' of small vectors at separated sizes, together with 'probes' carrying short certificates modulo infinitely many {{prime|primes}} — can never be assembled, over any {{numberfield|number field}}. Everything else in this chapter exists either to build such a configuration or to rule it out.",
-   "idea": "Two halves meet. One half shows that probes with certificates would yield a cost record that wins at every step and stays tall. The other half shows no such record exists, because the price jumps by a fixed amount at every winning step, so a tall record would have unbounded price.",
-   "src": "5a7623af8743",
+   "lay": "The centre of the integer proof, and it is a negative statement. Take a {{seed|seed}}, that is, a list of short {{vector|vectors}} of whole numbers whose sizes are far apart. Suppose it came with {{probe|probes}} that are unusually small, and with {{certificate|certificates}} for infinitely many {{prime|primes}}. The theorem says that this combination can never occur, over any {{numberfield|number field}}.",
+   "idea": "Suppose it did occur. The certificates and probes would then give a list in which every position is a {{winning|winning step}}, so the {{price|price}} would rise by at least a fixed amount each time. But the total rise has a ceiling that does not depend on the length of the list, and the list is long enough to break through it.",
+   "src": "2eb56e5702a4",
    "by": "answers in model",
-   "_d": "b7a673168156",
-   "why": "This is the pivot of the entire integer proof. Every piece of machinery in its chapter exists either to build the forbidden configuration or to rule it out, and the abc inequality is what falls out when it cannot be built.",
-   "_dw": "51371a0a37ec"
+   "_d": "ce867ee6c788",
+   "why": "This {{obstruction|obstruction}} is what the abc inequality is deduced from. The other results in this chapter serve either to build the forbidden object from exceptions to abc, or to show that it cannot exist.",
+   "_dw": "b19e3f5054b3"
   },
   "reduction": {
    "t": "From impossibility to abc",
-   "lay": "This is the bridge that makes abc a consequence rather than a target: if the configuration above is impossible, then the abc inequality holds. The argument runs the other way round — a plentiful supply of counterexamples to abc would let you build exactly the forbidden configuration.",
-   "idea": "Counterexamples are converted into probes, the probes are given polynomial certificates, and the counting shows those certificates are small enough to qualify. That is the forbidden configuration, so the counterexamples cannot exist.",
+   "lay": "If the object described above cannot exist, then the abc inequality holds. The argument runs backwards: if no {{multiplier|K}} worked, there would be a long list of ever larger {{exception|exceptions}}, and from such a list the forbidden object could be built.",
+   "idea": "Each exception gives one {{vector|vector}} of the {{seed|seed}} and three {{probe|probes}}. A counting argument shows that suitable {{certificate|certificates}} exist. Together these are exactly what the {{obstruction|obstruction}} rules out.",
    "src": "f632358664c8",
    "by": "answers in model",
-   "_d": "9fd4b8c58de7",
-   "why": "It is the bridge from an impossibility statement to an arithmetic one, and so the reason abc is a corollary here rather than a target attacked directly.",
-   "_dw": "cdcf34860516"
+   "_d": "dbcf3421bddd",
+   "why": "It links a statement about an impossible object to a statement about whole numbers.",
+   "_dw": "3fb184c901a6"
   },
   "bad": {
    "t": "The exceptional equations",
-   "lay": "The collection of equations belonging to curves that pass the test. Because equations are normalised, each exceptional curve contributes exactly one.",
+   "lay": "The equations of all the {{curve|curves}} that the rule sets aside. Each curve has exactly one equation in this list, because equations are scaled in a standard way.",
    "idea": null,
    "src": "4e01c31a75a9",
    "by": "answers in model",
-   "_d": "05528e50a00f",
+   "_d": "839b023c04ca",
    "why": "It turns the collection of exceptional curves into a collection of polynomials, which is what makes finiteness and computability statable.",
    "_dw": "fad5d222559a"
   },
@@ -370,16 +370,6 @@
    "why": "It is the transfer that turns a statement about derivatives into the height inequality, and it is where the exceptional polynomial of the main theorem comes from.",
    "_dw": "c08ec7a84aa3"
   },
-  "formsBound": {
-   "t": "The engine",
-   "lay": "A single uniform bound on linear forms, holding over every {{numberfield|number field}}, every tuple avoiding one exceptional polynomial, and every choice of which index to use at each place — that last uniformity is what makes it usable. It drives both the higher-dimensional chapter and the four-term chapter.",
-   "idea": "It comes from the list form of the same finite obstruction that drives the integer proof, together with counting bounds. It is worth noticing that it uses the polarisation and the activation bound from the integer chapter: the two halves of this project are not two proofs but two readings of one obstruction.",
-   "src": "bafe8b84ed41",
-   "by": "answers in model",
-   "_d": "b63ea3476361",
-   "why": "It is the engine underneath both the higher-dimensional and the four-term chapters — and it is built from the same obstruction and the same machinery as the integer proof.",
-   "_dw": "628f40926a1a"
-  },
   "sepJacobian": {
    "t": "The estimate on a single chart",
    "lay": "The local version of the determinant bound: on one chart, with fields cheap enough, the determinant obeys the bound up to any margin you like.",
@@ -392,41 +382,41 @@
   },
   "uniform": {
    "t": "One constant for all triples",
-   "lay": "The same statement as a single inequality rather than a finiteness claim: for each margin ε there is one number K such that every {{coprime|coprime}} triple satisfies c < K × rad(abc)^(1+ε). The two forms say the same thing, since finitely many exceptions can be absorbed by enlarging K.",
-   "idea": "This is the form the main machinery actually produces. It comes from the finite obstruction — the proof that a certain configuration cannot exist — by an argument that would build such a configuration out of a supply of counterexamples.",
+   "lay": "For each {{margin|margin}} ε there is one number {{multiplier|K}} such that every {{coprime|coprime}} sum satisfies c < K × rad(abc)^(1+ε). K depends on ε, but not on the sum: it is an allowance, fixed once, that covers all the exceptions.",
+   "idea": "This is where the main machinery delivers its result. The finite {{obstruction|obstruction}} says that a certain object cannot exist. If no K worked, there would be enough {{exception|exceptions}} to build that object.",
    "src": "7e7038008415",
    "by": "answers in model",
-   "_d": "45b5516c159e",
+   "_d": "9a3ca4f1ee2c",
    "why": "It is the form the machinery actually produces, and the form everything else is derived from — a single inequality is easier to build on than a finiteness claim.",
    "_dw": "fc6d22a2c23d"
   },
   "logRadical": {
    "t": "The radical can't be too small",
    "lay": "The real content of this chapter. If a and b are {{coprime|coprime}} and add to c, and c is past the threshold, then log of the {{radical|radical}} of abc is bigger than (1−η) times log c. In words: a sum of coprime numbers cannot be built almost entirely out of repeated primes.",
-   "idea": "This is the output of the long machinery described in the chapter on the integer proof. A triple that violated it would be turned into a configuration of probes and certificates, and that configuration is shown to be impossible.",
-   "src": "11b50e08fef3",
+   "idea": "This uses a variant of the argument in the chapter on the integer proof. There, a long list of {{exception|exceptions}} is turned into an object that cannot exist. Here a single exception, if large enough, already leads to a contradiction, and that is what makes an explicit threshold possible.",
+   "src": "98bbbcd18392",
    "by": "answers in model",
-   "_d": "a928a6cec8de",
+   "_d": "4057b4b4dffa",
    "why": "This is the one piece of real mathematics in the effective chapter. Everything else there and in the next chapter is derived from it by bookkeeping.",
    "_dw": "193ecabb4303"
   },
   "cutoff": {
    "t": "The explicit constant",
-   "lay": "The constant K in the abc inequality, written out: 3 raised to the height threshold — so 3 raised to 2 raised to a power of a power of 2. Nothing in it is estimated or hidden, which is the whole point of calling it explicit. It is also not a number anyone will ever compute with.",
+   "lay": "The value of the constant {{multiplier|K}} that is sure to work. It is the last of four numbers, each made by using the one before as an exponent. It is known exactly, but it is far too large to compute with.",
    "idea": null,
    "src": "042044a49243",
    "by": "answers in model",
-   "_d": "3ef9cd5d9c61",
+   "_d": "97fcdc628a4d",
    "why": "It does two jobs at once: it is the constant in the explicit inequality, and it bounds the region in which the best possible constant must be found. The second job is what makes the search for the optimum finite.",
    "_dw": "73c38307f7bf"
   },
   "exceptional": {
    "t": "The exceptional set",
-   "lay": "All the points lying on any curve that passes the test, taken together. This is the set of four-term solutions the inequality is allowed to miss.",
+   "lay": "All the points lying on any {{curve|curve}} that the rule sets aside, taken together. This is the set of four-term solutions for which the inequality is not claimed.",
    "idea": null,
    "src": "62bef2776a5e",
    "by": "answers in model",
-   "_d": "b6388b7d20d7",
+   "_d": "41edaa632be6",
    "why": "It is the set the inequality is allowed to miss, and the object the chapter proves is minimal.",
    "_dw": "a36de3a14d30"
   },
@@ -450,13 +440,23 @@
    "why": "It supplies the derivative inequality the transfer consumes, from an estimate that is itself an abc-type statement one level up.",
    "_dw": "510c3821c02b"
   },
+  "formsBound": {
+   "t": "The engine",
+   "lay": "A single uniform bound on linear forms, holding over every {{numberfield|number field}}, every tuple avoiding one exceptional polynomial, and every choice of which index to use at each place — that last uniformity is what makes it usable. It drives both the higher-dimensional chapter and the four-term chapter.",
+   "idea": "It rests on an {{obstruction|obstruction}} for lists of tuples: a certain list, with its {{probe|probes}} and {{certificate|certificates}}, cannot exist. That is a different theorem from the one used for whole numbers, but it is proved on the same plan and shares tools with it, among them {{polarisation|polarisation}} and the inequality that forces the {{price|price}} up.",
+   "src": "1add02e580ff",
+   "by": "answers in model",
+   "_d": "56cb2c02b69b",
+   "why": "Both the chapter on any number of terms and the chapter on four terms are deduced from it.",
+   "_dw": "fe3508dd32e1"
+  },
   "abc": {
    "t": "The conjecture itself",
-   "lay": "Take two {{coprime|coprime}} numbers a and b and add them to get c. The conjecture says c can hardly ever be much larger than the {{radical|radical}} of a×b×c. Precisely: fix any margin ε > 0; then only finitely many such triples have c larger than rad(abc) raised to the power 1+ε.",
+   "lay": "Take two {{coprime|coprime}} numbers a and b and add them to get c. The conjecture says that c can hardly ever be much larger than the {{radical|radical}} of a×b×c. Precisely: fix any {{margin|margin}} ε > 0. Then only finitely many sums have c larger than rad(abc) raised to the power 1+ε.",
    "idea": "This version follows from the uniform one. Apply the uniform inequality at half the margin. Any triple in the exceptional set is then squeezed from both sides, which forces its radical to be below a fixed bound; feeding that back bounds c itself, and so a and b. A set of triples with all three entries below a fixed number is finite.",
    "src": "cdc403e2c949",
    "by": "answers in model",
-   "_d": "c69b2026e1ed",
+   "_d": "44f43085e331",
    "why": "This is the statement the project is named for, and the one a reader will recognise. It is also the weakest thing proved here, which is the first thing the rest of the page is for.",
    "_dw": "822f105e9f26"
   },
@@ -472,31 +472,31 @@
   },
   "Smallest": {
    "t": "The exceptional set is the smallest possible",
-   "lay": "Ten assertions in one. The exceptional equations are finitely many; their product cuts out exactly the exceptional set and has rational coefficients; that set is {{zariski|Zariski closed}} and does not swallow everything; none of it is isolated; the inequality holds everywhere outside it; and — the key clause — it sits inside every closed set outside which the inequality holds. In other words it is not one exceptional set among many but the smallest one there can be. The last two clauses close the loop: curves failing the test satisfy the inequality, and curves passing it genuinely break it.",
+   "lay": "Ten facts about the set that is left out. The main ones: only finitely many {{curve|curves}} are set aside; the inequality holds everywhere else; and any other {{zariski|Zariski closed}} set that could be left out instead contains this one. So it is the smallest possible. Also, every curve that the rule keeps satisfies the inequality, and every curve that it sets aside breaks it.",
    "idea": null,
    "src": "4570cd24d9c9",
    "by": "answers in model",
-   "_d": "5cc7aadc5d2e",
+   "_d": "01fc1df7aba1",
    "why": "It assembles the chapter. Its decisive clause is that the exceptional set is contained in every closed set that could be excluded — so it is not one choice among many but the smallest possible.",
    "_dw": "627fb4c76b58"
   },
   "sharpHigher": {
    "t": "abc in higher dimension (Theorem B)",
-   "lay": "The statement the method really proves. Take n+1 non-zero numbers in a {{numberfield|number field}} adding to zero — for n = 2 that is just a + b = c in disguise — and suppose their ratios do not generate too big an extension. Then the {{height|height}} of the tuple is at most (1+ε) times its {{radical|radical}} plus ramification, plus a constant times the cost of the field. Two things make it sharp: the coefficient is 1+ε and not something larger, and for n = 2 the exceptional polynomial is trivial, so there are no exceptions at all.",
+   "lay": "Take any number of non-zero terms (at least three) in a {{numberfield|number field}} that add up to zero, and limit how large a field their ratios may generate. Then the {{height|height}} of the list is at most (1+ε) times its {{radical|radical}} (plus a similar term for ramification), plus a constant times a cost that depends on the field. Solutions of one particular {{polynomial|polynomial}} equation have to be set aside, except when there are three terms: then there are no exceptions at all.",
    "idea": "It is deduced from an inequality about a determinant of logarithmic derivatives, which in turn comes from a uniform bound on linear forms.",
    "src": "978192e4364e",
    "by": "answers in model",
-   "_d": "b979975fd1ca",
-   "why": "This is what the method really proves. The integer statement is a corollary of it, and the fact that the exceptional polynomial is trivial in the three-term case is why there are no exceptions there.",
-   "_dw": "802007eede21"
+   "_d": "54896b3a65d3",
+   "why": "It is the most general statement in this set, and for three terms it gives the abc inequality over every {{numberfield|number field}}. The Lean proof of abc for whole numbers is separate and does not use it.",
+   "_dw": "c4ec6871ac58"
   },
   "qualityThm": {
    "t": "Finitely many high-quality triples",
-   "lay": "Phrased with quality instead: for any margin ε, only finitely many {{coprime|coprime}} triples have quality above 1+ε. This is the form usually quoted when people hunt for record triples.",
+   "lay": "The same statement in terms of {{quality|quality}}: for any {{margin|margin}} ε, only finitely many {{coprime|coprime}} sums have quality above 1+ε. This is the form usually quoted when people hunt for record examples.",
    "idea": "It is literally the same set, rewritten. Since a and b are positive, c is bigger than 1, so log c is positive; and because the quality is above 1+ε, its denominator must be positive too. Multiplying out by that positive denominator turns the quality statement into the inequality of the previous theorem, so this set sits inside a finite one.",
    "src": "98f2af681433",
    "by": "answers in model",
-   "_d": "27b5d54e71c0",
+   "_d": "a15e8abe4df5",
    "why": "It is the form stated in terms of quality, so that the result matches how the conjecture is usually quoted and how records are tabulated.",
    "_dw": "18f42ab375a3"
   },
@@ -512,13 +512,13 @@
   },
   "fourTerm": {
    "t": "The four-term result",
-   "lay": "Both halves together: for every c > 1 the exceptional set is the smallest possible one, and its equations can be computed from c. This is the sharpest form of 'the inequality holds away from an exceptional set' — because here the exceptional set is pinned down exactly, rather than being whatever the method happened to leave out.",
-   "idea": "Deduced from the uniform bound on linear forms, which gives the inequality away from the locus. The test is then shown to be exactly right in both directions: curves failing it satisfy the inequality, and curves passing it force unbounded excess — the {{genus|genus}}-1 case using the points constructed on an elliptic curve.",
+   "lay": "For every factor c > 1 allowed on the {{radical|radical}}, the set of {{curve|curves}} left out by the rule is the smallest that can be left out, and a program can print the equations of these curves when c is a fraction.",
+   "idea": "The inequality away from finitely many curves comes from the general bound on linear forms in the last chapter. Then the rule is shown to be right in both directions: curves it keeps satisfy the inequality, and curves it sets aside break it. For {{genus|genus}} 1, the second part uses the points constructed on an elliptic curve.",
    "src": "6a23e928b5e2",
    "by": "answers in model",
-   "_d": "00cdaa1e4ffe",
-   "why": "It is the sharpest statement in the project: the exceptional set for four terms is not whatever the method left out, but the smallest set that could be left out, and its equations can be computed.",
-   "_dw": "414976cc22f1"
+   "_d": "df29bd47cb35",
+   "why": "It settles the four-term question completely: it says exactly which solutions must be left out, proves that no smaller set would do, and gives a way to compute them.",
+   "_dw": "249dc8efadc6"
   },
   "effectiveAbc": {
    "t": "Everything, in one package",
@@ -532,11 +532,11 @@
   },
   "explicitBound": {
    "t": "The inequality, with its constant",
-   "lay": "The abc inequality written with the explicit constant rather than an unnamed one: c is at most K times rad(abc)^(1+δ), with K the tower above. Note it needs only a and b to be {{coprime|coprime}}, not all three pairs.",
+   "lay": "The abc inequality with a definite value for {{multiplier|K}} in place of an unnamed constant: c is at most K times the {{radical|radical}} raised to the power 1 + δ, where δ is the {{margin|margin}} and K is the enormous number defined above. It only asks a and b to be {{coprime|coprime}}.",
    "idea": "Read straight off the bundle.",
    "src": "1283fc73cc75",
    "by": "answers in model",
-   "_d": "bb70075dbcc4",
+   "_d": "4271587c48e4",
    "why": "It is the abc inequality with a constant you can write down, which is the difference between knowing a bound exists and knowing one.",
    "_dw": "8838e6933423"
   },
@@ -552,31 +552,31 @@
   },
   "primrecMaximizers": {
    "t": "The winners can be listed",
-   "lay": "For a fractional margin p/q, simple step-by-step programs compute the cutoff and output the complete list of triples achieving the best constant. Nothing is left as 'exists somewhere': the list is finite and a program produces it.",
+   "lay": "When the {{margin|margin}} is a fraction p/q, a simple step-by-step program computes the cutoff and lists all the sums that need the best constant. The list is finite and complete, and the program is guaranteed to finish.",
    "idea": "The bundle already contains the programs and the proof that they are {{primrec|primitive recursive}}; this result just names them.",
    "src": "64a3877f61c2",
    "by": "answers in model",
-   "_d": "7d5583974ba2",
+   "_d": "82d6df746ada",
    "why": "It makes the previous result effective: not only is the winning set finite, a program prints it. That is a much stronger claim than finiteness.",
    "_dw": "fcd2c937328a"
   },
   "primrecOptimum": {
    "t": "The best constant can be computed",
-   "lay": "Also for a fractional margin p/q: a program outputs a fraction whose q-th root is exactly the best constant, and another program outputs any binary digit of it you ask for. So the optimal constant in abc is a concrete, computable number — for an input region nobody could ever enumerate by hand.",
+   "lay": "Again for a {{margin|margin}} that is a fraction p/q: one program outputs a fraction whose q-th root is exactly the best constant, and another outputs any binary digit of it. So the best constant is a definite, computable number, although the range to be searched is far too large for anyone to do it.",
    "idea": "The programs are fields of the bundle; combining them is routine, and composing two {{primrec|primitive recursive}} programs gives another one.",
    "src": "84500aa2af20",
    "by": "answers in model",
-   "_d": "6626c7e0227e",
+   "_d": "0b1589b99179",
    "why": "It computes the optimal constant itself, exactly and to any precision. This is as far as effectivity can be pushed, and it is the last word of the effective half of the project.",
    "_dw": "0c39f0a6c709"
   },
   "leastMultiplier": {
    "t": "The best constant exists and is reached",
-   "lay": "Four facts at once: the region below the cutoff holds only finitely many triples; the best constant is positive; it really is the smallest constant that works for every triple; and it is actually achieved by a specific triple, not merely approached. This turns 'there is some K' into 'there is a best K, and here is where it lives'.",
+   "lay": "Four facts at once. Only finitely many sums lie below the cutoff. The best constant is positive. It is the smallest {{multiplier|K}} that works for every sum. And one particular sum needs exactly that much, so the best constant is reached and not only approached.",
    "idea": "Finiteness comes from c being bounded and a + b = c with a, b positive. That no far-out triple can win is the previous result, and that the winner's ratio then bounds every triple is the explicit inequality.",
    "src": "039a380e9a7e",
    "by": "answers in model",
-   "_d": "09655a0dfa74",
+   "_d": "854b5ff01ba8",
    "why": "This is the headline of the chapter. It turns 'there is some constant' into 'there is a best constant, it is positive, and a specific triple achieves it'.",
    "_dw": "f9cc769b6f41"
   }
@@ -584,80 +584,213 @@
  "glossary": {
   "radical": {
    "name": "radical",
-   "d": "The product of the distinct primes dividing a number, each counted once however often it repeats. rad(8) = 2, rad(100) = 10, rad(30) = 30.",
+   "d": "Multiply together the different primes that divide a number, using each one only once. The radical of 8 = 2×2×2 is 2, and the radical of 100 = 2×2×5×5 is 10.",
    "by": "answers in model",
-   "_d": "a7c8a07cae8d"
+   "_d": "fbe751b54d00"
   },
   "coprime": {
    "name": "coprime",
-   "d": "Two whole numbers are coprime when no prime divides both — their only common factor is 1. 8 and 15 are coprime; 8 and 12 are not.",
+   "d": "Two whole numbers are coprime when no prime divides both. 8 and 15 are coprime; 8 and 12 are not, because 2 divides both.",
    "by": "answers in model",
-   "_d": "a293e5549ea2"
+   "_d": "f11b2757e3a3"
+  },
+  "margin": {
+   "name": "margin ε",
+   "d": "The number ε (epsilon), or δ in some of the statements below. It is the extra power given to the radical: 1 + ε instead of 1. You may choose any positive value. The smaller it is, the stronger the claim.",
+   "by": "answers in model",
+   "_d": "2bfd5ad240ba"
+  },
+  "polynomial": {
+   "name": "polynomial",
+   "d": "An expression made from unknowns by adding and multiplying, such as x² + 3xy − 5. Its degree is the largest number of unknowns multiplied together, here 2.",
+   "by": "answers in model",
+   "_d": "415ae52503f8"
+  },
+  "vector": {
+   "name": "vector",
+   "d": "A list of numbers treated as a single object, such as (3, 0, 7).",
+   "by": "answers in model",
+   "_d": "03bffe0ea272"
+  },
+  "seed": {
+   "name": "seed",
+   "d": "The starting data of the proof: one short vector of small whole numbers for each exception in the list, together with the size of that exception. The vector records the factors of a, b and c, written digit by digit. The sizes must be very far apart.",
+   "by": "answers in model",
+   "_d": "5cced6535b06"
+  },
+  "residual": {
+   "name": "residual",
+   "d": "What is left of a polynomial after known factors have been divided out, as 5 is what is left of 40 after dividing out 2×2×2. Here the known factors come from a, from b and from c in turn, which gives three residuals.",
+   "by": "answers in model",
+   "_d": "8b10db4ac4ef"
+  },
+  "modulo": {
+   "name": "modulo p",
+   "d": "Computing modulo p means keeping only the remainder after division by p, as a clock keeps only the remainder after division by 12.",
+   "by": "answers in model",
+   "_d": "787fcf350546"
+  },
+  "certificate": {
+   "name": "certificate",
+   "d": "For a prime p, a grid of polynomials that gives matching answers when multiplied by any of the three probes of the same exception, for every exception in the list. The match is only required modulo p and close to the exception's vector. At one chosen exception the answer is fixed in advance, so that a grid full of zeros does not count.",
+   "by": "answers in model",
+   "_d": "4131b6102d23"
   },
   "prime": {
    "name": "prime",
-   "d": "A whole number above 1 divisible only by 1 and itself. In a number field the role is played by prime ideals, which behave the same way for these purposes.",
+   "d": "A whole number above 1 that can only be divided by 1 and itself: 2, 3, 5, 7, 11 and so on. Number fields have an equivalent, called prime ideals.",
    "by": "answers in model",
-   "_d": "9eae1ae68405"
+   "_d": "950677a4fd15"
+  },
+  "bookkeeping": {
+   "name": "price bookkeeping",
+   "d": "The running account of the price while the exceptions are added one at a time: how much each of them must add, and how much they can add in total.",
+   "by": "answers in model",
+   "_d": "7e4d964743a3"
+  },
+  "price": {
+   "name": "price",
+   "d": "A number the proof attaches to a table of numbers. It measures how much information the table links together. Placing two independent tables side by side adds their prices, and simplifying a table never raises its price.",
+   "by": "answers in model",
+   "_d": "89d273321a94"
   },
   "algebraic": {
    "name": "algebraic number",
-   "d": "A number that is a root of some polynomial with whole-number coefficients. √2 and i are algebraic; π is not.",
+   "d": "A number that solves some polynomial equation with whole-number coefficients. √2 is algebraic; π is not.",
    "by": "answers in model",
-   "_d": "ba4e80403708"
+   "_d": "73ce9090bd8d"
+  },
+  "surface": {
+   "name": "surface",
+   "d": "A two-dimensional set of points. Here is why there are two dimensions and not three: four numbers with sum zero leave three free choices, but multiplying all four by the same number gives essentially the same solution, which removes one. Scaling the first number to 1 turns the surface into an ordinary plane, with the lines where some number is zero taken out. (The coordinates may be complex numbers; dimensions are counted in those.)",
+   "by": "answers in model",
+   "_d": "acd63d471535"
+  },
+  "curve": {
+   "name": "curve",
+   "d": "A one-dimensional set of points: here, the points of the surface that satisfy one more polynomial equation. The degree of the curve is the degree of that equation. A straight line has degree 1.",
+   "by": "answers in model",
+   "_d": "138b1f83ccdd"
   },
   "genus": {
    "name": "genus",
-   "d": "How many handles a curve has when drawn as a surface: 0 for a sphere, 1 for a doughnut, more for more complicated shapes. Only genus 0 and 1 curves can be exceptional here.",
+   "d": "A whole number that measures how complicated a curve is. With complex numbers a curve looks like a surface, and the genus is its number of holes: 0 for a sphere (lines and circles), 1 for a ring, and so on. A curve of genus 2 or more has only finitely many points in any one number field.",
    "by": "answers in model",
-   "_d": "615d4de536ee"
+   "_d": "49d5630c9dda"
   },
   "numberfield": {
    "name": "number field",
-   "d": "The rational numbers extended by finitely many roots of polynomials — for instance all numbers a + b√2 with a and b rational. Its degree says how big the extension is.",
+   "d": "The fractions, enlarged by adding finitely many solutions of polynomial equations. Adding √2, for example, gives all the numbers a + b√2 with a and b fractions.",
    "by": "answers in model",
-   "_d": "4e49efab1a55"
+   "_d": "ecb361e8df6f"
   },
   "height": {
    "name": "height",
-   "d": "A measure of how complicated a number or list of numbers is to write down — roughly the number of digits needed. Growing height is what the abc-type inequalities bound.",
+   "d": "A measure of how complicated a list of numbers is to write down. For whole numbers with no common factor it is the logarithm of the largest one, so roughly its number of digits.",
    "by": "answers in model",
-   "_d": "a63f4b92cfa2"
+   "_d": "518d912bc012"
+  },
+  "multiplier": {
+   "name": "the constant K",
+   "d": "The fixed number K in c < K × rad(abc)^(1+ε). It may depend on the margin ε but must be the same for every sum. Its role is to cover the exceptions, the sums for which K = 1 would not be enough.",
+   "by": "answers in model",
+   "_d": "f1ef700a5519"
+  },
+  "probe": {
+   "name": "probe",
+   "d": "A grid of whole numbers built from one exception. There are three per exception, made from a, b and c. Size is measured in several ways: as usual, and once for each prime, where “small” means divisible by a high power of that prime. For each way of measuring, keep the smallest of the three. On average these are smaller than would be possible for a single grid, and the proof exploits that.",
+   "by": "answers in model",
+   "_d": "be1dc9fed0a4"
+  },
+  "polarisation": {
+   "name": "polarisation",
+   "d": "A way of taking an agreement between polynomials that is known at one point and spreading it over many independent directions. Each direction then uses only a small share of the degree, which leaves room for errors in a few of them.",
+   "by": "answers in model",
+   "_d": "cdffa152a7aa"
+  },
+  "winning": {
+   "name": "winning step",
+   "d": "A position in the list of exceptions where two conditions hold: the exception is far larger than all those before it, and its probes are unusually small. If abc were false, one could make a list in which every position is a winning step.",
+   "by": "answers in model",
+   "_d": "bf67f2658ed2"
+  },
+  "boundary": {
+   "name": "boundary point",
+   "d": "A place where a curve leaves the allowed region because one of the numbers becomes zero compared with the others. The curve 1, −1, t, −t has two: one at t = 0, and one where t is infinitely large, so that 1 and −1 are zero in comparison.",
+   "by": "answers in model",
+   "_d": "9014afa8b3b0"
+  },
+  "obstruction": {
+   "name": "obstruction",
+   "d": "A theorem saying that a certain object cannot exist. It is used for proofs by contradiction: assume that the claim is false, build the object, and conclude that the claim must be true.",
+   "by": "answers in model",
+   "_d": "7d6bd0a2eb48"
+  },
+  "exception": {
+   "name": "exception",
+   "d": "A coprime sum a + b = c in which c is larger than rad(abc) to the power 1 + ε. With ε = 0.1, the sum 1 + 8 = 9 is an exception.",
+   "by": "answers in model",
+   "_d": "2dfa3222ff7a"
   },
   "zariski": {
    "name": "Zariski closed",
-   "d": "A set cut out by polynomial equations. In this setting it is the right notion of a 'thin' exceptional set: it cannot contain everything unless it is everything.",
+   "d": "Described by polynomial equations. On a surface, such a set is the whole surface, or finitely many curves and points, or empty.",
    "by": "answers in model",
-   "_d": "c4a0440dfe8a"
+   "_d": "7b9e0a9aa63f"
+  },
+  "quality": {
+   "name": "quality",
+   "d": "The power to which the radical of a sum must be raised to give exactly c. For 1 + 8 = 9 the radical is 6, and 6 to the power 1.23 is about 9, so the quality is about 1.23. Most sums have quality below 1. A famous example, 2 + 6436341 = 6436343, has quality 1.63.",
+   "by": "answers in model",
+   "_d": "5c96b9e6de50"
   },
   "lean": {
    "name": "Lean",
-   "d": "A proof assistant: a programming language in which theorems and proofs are written so a computer can check every step. A proof that compiles has been verified down to the axioms.",
+   "d": "A computer language in which mathematical statements and proofs are written so that a program can check every step.",
    "by": "answers in model",
-   "_d": "1de212056582"
+   "_d": "eaa46f582480"
   },
   "primrec": {
    "name": "primitive recursive",
-   "d": "A program built only from counting and bounded loops, with no possibility of running forever. Proving a function is primitive recursive is a strong form of saying it can really be computed.",
+   "d": "Computable by a program in which the number of repetitions of every loop is fixed before the loop starts, so that it always finishes.",
    "by": "answers in model",
-   "_d": "4e522303e19c"
+   "_d": "3e30f923b087"
   },
   "sorry": {
    "name": "sorry",
-   "d": "A placeholder in Lean standing for a proof that has not been given. A file containing one still compiles, with a warning, so checking for them is how you tell a finished proof from a sketch. Here they appear only in the challenge files, which state the theorems; the proofs live in separate modules.",
+   "d": "The word that stands for a missing proof in Lean. The files that state these theorems contain it on purpose, because the proofs are kept in other files. The proofs themselves have none.",
    "by": "answers in model",
-   "_d": "36ae5f559bbb"
+   "_d": "5a5d8f490bfc"
   }
  },
  "terms": {
   "radical": "radical",
+  "margin": "margin ε",
+  "polynomial": "polynomial",
+  "vector": "vector",
+  "seed": "seed",
+  "residual": "residual",
+  "modulo": "modulo p",
   "prime": "prime",
+  "certificate": "certificate",
+  "bookkeeping": "price bookkeeping",
+  "price": "price",
   "algebraic": "algebraic number",
+  "surface": "surface",
+  "curve": "curve",
   "genus": "genus",
   "numberfield": "number field",
   "height": "height",
   "coprime": "coprime",
+  "multiplier": "the constant K",
+  "probe": "probe",
+  "polarisation": "polarisation",
+  "winning": "winning step",
+  "boundary": "boundary point",
+  "exception": "exception",
+  "obstruction": "obstruction",
   "zariski": "Zariski closed",
+  "quality": "quality",
   "lean": "Lean",
   "primrec": "primitive recursive",
   "sorry": "sorry"
@@ -666,7 +799,7 @@
   {
    "id": "what-abc-says",
    "title": "What abc says",
-   "intro": "The conjecture in the form you have probably met it, and nothing more. Two definitions set the vocabulary — the {{radical|radical}} of a number, and the quality of a triple — and three statements say the same thing three ways. Their proofs here are short, because none of the work happens in this chapter: all three rest on the long argument that comes later. Read this as notation, then keep going.",
+   "intro": "The conjecture in the form you have probably met. Two definitions set the vocabulary, the {{radical|radical}} and the {{quality|quality}} of a sum, and three theorems say the same thing in three ways. The proofs are short because the hard part is elsewhere: all three rest on the chapter on the integer proof.",
    "nodes": [
     "qualityThm",
     "abc",
@@ -679,7 +812,7 @@
   {
    "id": "an-explicit-constant",
    "title": "An explicit constant",
-   "intro": "'Only finitely many exceptions' leaves a constant unnamed. This chapter names it, and the result is startling: four stacked powers, 3 raised to 2 raised to a power of a power of 2. Nothing in it is estimated, which is exactly the point of calling it explicit — but nobody will ever compute with it. The real mathematics here is a single estimate saying that a sum of {{coprime|coprime}} numbers cannot be built almost entirely from repeated primes, once the numbers are large enough. The chapter's threshold for 'large enough' is what the tower measures.",
+   "intro": "The previous chapter says that some constant {{multiplier|K}} exists. This one gives a definite value that works. It is made in four stages, each using the previous number as an exponent, and it is far too large to use. It comes from one estimate: once c is past a certain size, a sum of {{coprime|coprime}} numbers never has a {{radical|radical}} much below c.",
    "nodes": [
     "explicitBound",
     "effectiveAbc",
@@ -695,7 +828,7 @@
   {
    "id": "the-best-constant-exactly",
    "title": "The best constant, exactly",
-   "intro": "Knowing some constant works is weaker than knowing the best one. This chapter closes that gap, and the answer is sharper than the previous chapter's size suggests. The best constant exists, it is reached by an actual triple, and it is found inside a region you can describe. Better: for a fractional margin it is computable — a program lists every winning triple, and another returns any binary digit of the constant you ask for. The search region is astronomically large, and the answer is still effective.",
+   "intro": "Knowing that some constant works is weaker than knowing the best one. This chapter shows that there is a best constant, that one particular sum needs exactly that much, and that this sum lies below the cutoff of the previous chapter. When the {{margin|margin}} is a fraction, the best constant can be computed exactly, at least in principle: the range to be searched is finite but immense.",
    "nodes": [
     "leastMultiplier",
     "primrecMaximizers",
@@ -713,11 +846,11 @@
   {
    "id": "how-the-integer-proof-runs",
    "title": "How the integer proof runs",
-   "intro": "This is where the proof actually happens, and its shape is worth knowing before the details. Nothing here estimates anything about a + b = c directly. Instead one elaborate configuration is shown to be impossible, and the abc inequality follows because a good supply of counterexamples would let you build exactly that configuration. Everything in the chapter is either machinery for building it — probes, residues, certificates, counting — or machinery for destroying it: polarisation, decoding, and a cost bookkeeping in which the price goes up by a fixed amount at every step, so that it cannot go on forever. The vocabulary is the authors' own and the docstrings cite their paper by section, so this chapter is the one to read alongside it.",
+   "intro": "The core of the proof of abc for whole numbers. It works by contradiction. If abc failed, there would be a long list of {{exception|exceptions}}, each far larger than the last. The first half of the chapter turns such a list into an object made of a {{seed|seed}}, {{probe|probes}} and {{certificate|certificates}}. The second half shows that this object cannot exist: its {{price|price}} would have to rise by a fixed amount at every position in the list, yet the total rise is limited. The docstrings refer to sections of the paper, so this is the chapter to read next to it.",
    "nodes": [
+    "obstruction",
     "polar",
     "activation",
-    "obstruction",
     "reduction",
     "splitLemma",
     "residual",
@@ -732,7 +865,7 @@
   {
    "id": "the-smallest-exceptional-set",
    "title": "The smallest exceptional set",
-   "intro": "With four terms instead of three the question changes. Solutions now fill a surface, and the inequality really can fail along curves inside it, so some exceptional set is unavoidable. The chapter does better than admitting that: it identifies the exceptional set exactly. A simple test on a curve — comparing its degree with its {{genus|genus}} and its boundary points — turns out to be precisely the criterion, in both directions. Curves failing the test obey the inequality; curves passing it genuinely break it, unrepairably. And the resulting set is the smallest closed set that could possibly be excluded, defined over the rationals, with equations a program can print.",
+   "intro": "This chapter asks a new question: what if four numbers, instead of three, add up to zero? The solutions now form a {{surface|surface}}, and the inequality fails along certain {{curve|curves}} in it, so some solutions have to be left out. A simple rule, comparing the degree of a curve with its {{genus|genus}} and its {{boundary|boundary points}}, says which. The chapter proves that the rule is exactly right, that no smaller set can be left out, and that the equations of these curves can be computed.",
    "nodes": [
     "fourTerm",
     "CanCompute",
@@ -753,7 +886,7 @@
   {
    "id": "abc-in-higher-dimension",
    "title": "abc in higher dimension",
-   "intro": "This chapter is what the method really proves; the integer statement in the first chapter is its shadow. The setting is any number of terms adding to zero, over any {{numberfield|number field}}, with the field allowed to vary — and the inequality holds with coefficient 1+ε on the {{radical|radical}}, which is as sharp as it can be. For three terms there is no exceptional set at all. The machinery underneath turns out to be the same machinery as the integer proof: the two results are not two proofs but two readings of one obstruction.",
+   "intro": "The most general result: the same inequality for any number of terms adding up to zero, taken from any {{numberfield|number field}}, outside the solutions of one {{polynomial|polynomial}} equation. With three terms there is nothing to leave out, so it includes abc over every number field. It is proved separately from the abc theorem for whole numbers. The two proofs follow the same plan and share some tools, such as {{polarisation|polarisation}}.",
    "nodes": [
     "sharpHigher",
     "charge",
@@ -770,63 +903,68 @@
    "source": "abc over number fields, and in higher dimension"
   }
  ],
- "_dch": "3e4bcc263fb0",
+ "_dch": "afcffa5028ad",
  "story": {
-  "intro": "OpenAI's December 2026 release contains a Lean proof of the abc conjecture, and three more results around it: an explicit constant together with the exact best one, a sharp higher-dimensional version over varying number fields, and the smallest possible exceptional set in the four-term case. What makes it worth reading closely is that the famous statement is the least of these — it falls out as a special case of the last — and that the explicit constant, though genuinely explicit, is a tower of exponentials.",
+  "intro": "The abc conjecture says that when you add two whole numbers with no common factor, the numbers involved cannot all be built from very few primes. OpenAI's December 2026 release proves it in Lean. It also finds the best possible constant in the statement, and answers similar questions about four numbers or more. This page explains what was proved and gives an idea of how.",
   "steps": [
    [
-    "A sum that shouldn't be smooth",
-    "Take two numbers with no common factor and add them: 1 + 8 = 9. Each is built from very few distinct {{prime|primes}} — 2 and 3 — so the {{radical|radical}} of 1×8×9 is only 6, less than 9 itself. Triples like this are rare and hard to find. The abc conjecture says they are not just rare but finite in number: fix any margin ε, and only finitely many coprime triples have c bigger than rad(abc) raised to the power 1+ε."
+    "A sum that looks too simple",
+    "Take two numbers with no common factor and add them: 1 + 8 = 9. Now multiply together the different {{prime|primes}} that divide any of the three. Only 2 and 3 do, so you get 6. This product is called the {{radical|radical}}, and here it is smaller than the sum itself.\n\nThat is unusual. For 3 + 5 = 8 the radical is 30, and among some 60 million such sums a + b = c with c up to 20,000, only 204 have a radical below c. There are infinitely many of them, but the abc conjecture says that c never beats the radical by much."
    ],
    [
-    "Three ways of saying it",
-    "The first chapter gives the conjecture in its three usual forms — finitely many exceptions, one constant that works for every triple, and finitely many triples of high quality. They are equivalent by short arguments, and the {{lean|Lean}} proofs of the first and third are a few lines each. None of the work is here. All three rest on machinery three chapters further down."
+    "What “not by much” means",
+    "Give the radical a small boost by raising it to a power slightly above 1, say 1.1. The extra 0.1 is called the {{margin|margin}}, written ε. It can be as small as you like, but not zero.\n\nThe conjecture says that once ε is chosen, there is one fixed number {{multiplier|K}} that settles every sum: c is always less than K times the boosted radical. For 1 + 8 = 9, the boosted radical is about 7.2, so K has to be more than 1.25.\n\nPeople also speak of the {{quality|quality}} of a sum. It is the power that turns the radical into exactly c, about 1.23 for 1 + 8 = 9. In these terms, only finitely many sums have a quality above 1 + ε."
    ],
    [
-    "Naming the constant, and what it costs",
-    "Saying 'there is a constant K' is weaker than exhibiting one. The second chapter writes one out, and it is a tower: 3 raised to 2 raised to a power of a power of 2 raised to 64000/η. Nothing in it is approximated — that is what explicit means — but it is not a number anyone will use. The mathematics underneath is a single estimate: past a threshold, a sum of coprime numbers cannot be built almost entirely out of repeated primes."
+    "A value for K that is sure to work",
+    "Knowing that some K exists does not tell you how big it is. The project also gives a definite value that works. It is built by using a number as an exponent, then using the result as an exponent, and so on, four times in all.\n\nNumbers made this way grow beyond imagination. For ε = 1, the first of the four already has 57,798 digits. The second has more digits than there are atoms in the universe, and there are two more to go. The last one is K.\n\nNobody will ever compute with this K. The point is that it is known exactly, and not only known to exist."
    ],
    [
-    "The best constant is pinned down exactly",
-    "Then the project does something the size of that tower does not prepare you for. It proves the <em>best</em> possible constant exists, that an actual triple achieves it, and that the search can be confined to the region below the cutoff. For a fractional margin p/q it goes further: one program lists every winning triple, another gives the constant as an exact q-th root of a computed fraction, and a third returns any binary digit you ask for. The region is astronomically large and the answer is still computable."
+    "The best K",
+    "That K is far larger than necessary. What is the smallest one that works? Each sum needs a K of its own. With ε = 0.1, the sum 1 + 8 = 9 needs 1.25, 3 + 125 = 128 needs 3.04 and 1 + 4374 = 4375 needs 12.2. One K has to serve them all, so the best K is the largest of these needs.\n\nBut there are infinitely many sums, so there might be no largest need: they could creep up towards a limit without ever reaching it. The project proves that this does not happen. Very large sums all need little, so only finitely many sums are in the running. One of them needs the most, and what it needs is the best K.\n\nWhen ε is a fraction such as 1/10, a computer could in principle find that sum by trying them all. In practice there are far too many."
    ],
    [
-    "The proof is a contradiction, not an estimate",
-    "Nothing in the real argument estimates a + b = c directly. Instead one elaborate configuration — a seed of small vectors, probes carrying short certificates modulo infinitely many primes — is shown to be impossible. Abc follows because a good supply of counterexamples would let you build exactly that configuration. Half the chapter builds it (residues, certificates, a counting argument with one fixed list of tests that works everywhere), and half destroys it: the price rises by a fixed amount at every winning step, so it cannot go on forever."
+    "The proof: suppose there are too many exceptions",
+    "The proof is by contradiction. Suppose that abc is false, so that for some ε no K is large enough. Then there are {{exception|exceptions}} as large as you like, and you can line up a long list of them, each enormously larger than the one before.\n\nEach exception is turned into three tables of whole numbers, called {{probe|probes}}: one for a, one for b and one for c. An exception has many repeated primes, and this makes its probes unusually small.\n\nThe proof then finds a {{certificate|certificate}}: a single table that fits the probes of every exception in the list, and so ties them all together. Finding it is the most technical part of the proof, and it is left out here."
    ],
    [
-    "Four terms, and an exceptional set you cannot avoid",
-    "With a + b + c + d = 0 the solutions fill a surface, and the inequality really does fail along curves inside it. So some exceptional set is unavoidable — and the project identifies it exactly. A test comparing a curve's degree with its {{genus|genus}} and boundary points turns out to be precisely right in both directions: curves failing it obey the inequality, curves passing it break it unrepairably. What comes out is the <em>smallest</em> closed set that could be excluded, defined over the rationals, with equations a program prints."
+    "A price that must rise, under a fixed ceiling",
+    "Now go down the list, one exception at a time, and keep a running number called the {{price|price}}. Roughly, it measures how much information the probes seen so far contain. Two facts about it clash.\n\nFirst, each new exception pushes the price up by at least a certain fixed amount. This is where the small probes and the certificate are used. Second, the price can only rise by a limited amount in total, however long the list is.\n\nIt is like climbing stairs in a room with a ceiling: if every stair has at least a certain height, there cannot be many stairs. So the list cannot be long, abc cannot be false, and some K works after all."
    ],
    [
-    "abc was the shadow, not the theorem",
-    "The last chapter is what the method really proves: the same inequality for any number of terms summing to zero, over any {{numberfield|number field}}, with the field allowed to change — and with coefficient 1+ε on the {{radical|radical}}, which is as sharp as possible. For three terms the exceptional polynomial is trivial, so there are no exceptions at all, and classical abc drops out. The release's own scope note says as much: Lean proves abc over every number field, not only over the rationals."
+    "A new question: four numbers instead of three",
+    "In a + b = c, the three numbers a, b and −c add up to zero. What if four numbers add up to zero? This is a more general question, with a theorem of its own. It is not needed for abc.\n\nFour numbers leave more freedom than three. The solutions with three numbers can be laid out along a line. With four, they fill a {{surface|surface}}, like the points of a sheet of paper.\n\nBut now the numbers can beat their radical by a lot. In 1 − 1 + 1024 − 1024 = 0 the only prime is 2, and a higher power of 2 would do just as well as 1024. All the solutions of this kind, 1 − 1 + t − t = 0, lie on one {{curve|curve}} drawn on the sheet. That curve has to be left out. Are there others?"
    ],
    [
-    "One obstruction, two readings",
-    "The engine of that last chapter is a uniform bound on linear forms — and it is built from the list form of the same finite obstruction as the integer proof, using the same polarisation and the same cost bookkeeping. The integer result and the higher-dimensional one are not two proofs that happen to sit in one repository. They are two readings of a single impossibility."
+    "Which curves have to be left out",
+    "Think of a race. As you move along a curve, the four numbers grow, and so does their radical. If the numbers can win the race, the curve has to be left out. If the radical keeps up, the curve is harmless.\n\nThe project proves that the winner can be read off the curve itself. What counts most is how many {{boundary|boundary points}} it has, that is, places where one of the four numbers becomes zero compared with the others. Each of them brings in new primes, which helps the radical. The curve of the previous step has only two, and the numbers win. A typical straight line has four, and the radical keeps up. The exact rule is on one of the cards below.\n\nOnly finitely many curves have to be left out, and leaving out fewer would not be enough."
    ],
    [
-    "Where the formalisation stands",
-    "All 58 statements on these pages are formalised in {{lean|Lean}} and machine-checked, with no {{sorry|gaps}} and using only Lean's three standard axioms. Andrew Sutherland replayed the eleven headline theorems through four independent kernels on a machine with its network cut, compiling Mathlib from source, and every check passed. But what a kernel confirms is that each proof is valid — not that each statement says what you think. That second question is what these pages are for, and it is worth two concrete reminders: the constant in the explicit inequality is a tower nobody will compute with, and the challenge files themselves contain `sorry` by design, because the statements live there while the proofs live in separate modules."
+    "Any number of terms, and other kinds of numbers",
+    "The most general theorem allows any number of terms adding up to zero, and not only whole numbers: they can also be numbers such as 1 + √2, taken from any {{numberfield|number field}}. Again, some solutions have to be left out. With three terms there is nothing to leave out, so this theorem contains a version of abc for all these numbers.\n\nIt has its own proof, and the proof of abc for whole numbers does not depend on it. But the idea is the same: a long list of exceptions, and a price that would have to rise through a fixed ceiling."
+   ],
+   [
+    "What has been checked, and by whom",
+    "All 58 statements on this page are proved in {{lean|Lean}}, with no {{sorry|gaps}}. The mathematician Andrew Sutherland (MIT) also had several independent programs check the eleven main theorems again, and all of them passed.\n\nSuch a check shows that the proofs are correct. It does not show that the formal statements mean what the papers say they mean. For that, someone has to read them, and the cards below explain them one at a time."
    ]
   ],
   "by": "answers in model",
-  "_d": "bccc217fe98f",
+  "_d": "1c004cd12c94",
   "_dp": "747d77d2abf2",
-  "_dn": "0d0c85396bd3",
+  "_dn": "da68064f1165",
   "figures": [
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The triple 1 plus 8 equals 9, with its radical 6 shown smaller than 9\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"160\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" fill=\"ink\">1 + 8 = 9</text>\n<rect x=\"26\" y=\"40\" width=\"72\" height=\"40\" rx=\"5\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"62\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">8 = 2·2·2</text>\n<text x=\"62\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"mute\">one prime</text>\n<rect x=\"124\" y=\"40\" width=\"72\" height=\"40\" rx=\"5\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"160\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">9 = 3·3</text>\n<text x=\"160\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"mute\">one prime</text>\n<rect x=\"222\" y=\"40\" width=\"72\" height=\"40\" rx=\"5\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"258\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">1</text>\n<text x=\"258\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"mute\">no primes</text>\n<line x1=\"160\" y1=\"86\" x2=\"160\" y2=\"108\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"160\" y=\"126\" text-anchor=\"middle\" font-size=\"13\" fill=\"teal\">rad(1·8·9) = 2·3 = 6</text>\n<text x=\"160\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" fill=\"acc\">6 &lt; 9</text>\n<text x=\"160\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">abc: only finitely many such</text>\n</svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Three equivalent forms of the abc conjecture, each implying the next around a cycle\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<rect x=\"100\" y=\"12\" width=\"120\" height=\"34\" rx=\"5\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"160\" y=\"27\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">finitely many</text>\n<text x=\"160\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">exceptions</text>\n<rect x=\"14\" y=\"108\" width=\"122\" height=\"34\" rx=\"5\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"75\" y=\"123\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">one constant K</text>\n<text x=\"75\" y=\"136\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">for every triple</text>\n<rect x=\"184\" y=\"108\" width=\"122\" height=\"34\" rx=\"5\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"245\" y=\"123\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">quality ≤ 1 + ε</text>\n<text x=\"245\" y=\"136\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">beyond a point</text>\n<line x1=\"106\" y1=\"52\" x2=\"78\" y2=\"102\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<line x1=\"142\" y1=\"125\" x2=\"178\" y2=\"125\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<line x1=\"242\" y1=\"102\" x2=\"214\" y2=\"52\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"160\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"mute\">each implies the next</text>\n<text x=\"160\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"mute\">by a short argument</text>\n<text x=\"160\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" fill=\"acc\">all three rest on one deeper proof</text>\n</svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Four stacked exponents building the explicit constant, each tower raised on the one below\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"160\" y=\"18\" text-anchor=\"middle\" font-size=\"12\" fill=\"mute\">margin ε  →  saving η</text>\n<rect x=\"60\" y=\"30\" width=\"200\" height=\"24\" rx=\"4\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"160\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">s = 2 ^ ⌈64000/η⌉</text>\n<line x1=\"160\" y1=\"56\" x2=\"160\" y2=\"66\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"60\" y=\"68\" width=\"200\" height=\"24\" rx=\"4\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"160\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">k = 2 ^ (s ^ 50)</text>\n<line x1=\"160\" y1=\"94\" x2=\"160\" y2=\"104\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"60\" y=\"106\" width=\"200\" height=\"24\" rx=\"4\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"160\" y=\"122\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">H = 2 ^ (k ^ 3)</text>\n<line x1=\"160\" y1=\"132\" x2=\"160\" y2=\"142\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"60\" y=\"144\" width=\"200\" height=\"24\" rx=\"4\" fill=\"card\" stroke=\"acc\"/>\n<text x=\"160\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" fill=\"acc\">K = 3 ^ H</text>\n</svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A number line of triples with the winning ratio marked below the cutoff and nothing competing beyond it\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"160\" y=\"18\" text-anchor=\"middle\" font-size=\"12\" fill=\"mute\">ratio of each triple</text>\n<line x1=\"20\" y1=\"100\" x2=\"300\" y2=\"100\" stroke=\"ink\"/>\n<line x1=\"206\" y1=\"56\" x2=\"206\" y2=\"116\" stroke=\"mute\"/>\n<text x=\"206\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">cutoff K</text>\n<circle cx=\"44\" cy=\"90\" r=\"4\" fill=\"teal\"/>\n<circle cx=\"72\" cy=\"80\" r=\"4\" fill=\"teal\"/>\n<circle cx=\"110\" cy=\"70\" r=\"4\" fill=\"teal\"/>\n<circle cx=\"138\" cy=\"86\" r=\"4\" fill=\"teal\"/>\n<circle cx=\"170\" cy=\"78\" r=\"4\" fill=\"teal\"/>\n<circle cx=\"110\" cy=\"52\" r=\"6\" fill=\"acc\"/>\n<text x=\"110\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" fill=\"acc\">the winner</text>\n<circle cx=\"236\" cy=\"94\" r=\"3\" fill=\"mute\"/>\n<circle cx=\"262\" cy=\"96\" r=\"3\" fill=\"mute\"/>\n<circle cx=\"286\" cy=\"97\" r=\"3\" fill=\"mute\"/>\n<text x=\"256\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">all smaller</text>\n<text x=\"100\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">finite search</text>\n<line x1=\"150\" y1=\"148\" x2=\"178\" y2=\"148\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"240\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">exact answer</text>\n<text x=\"160\" y=\"172\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">every digit computable</text>\n</svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Counterexamples would build a configuration that is proved impossible, so no counterexamples exist\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<rect x=\"12\" y=\"56\" width=\"90\" height=\"42\" rx=\"5\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"57\" y=\"73\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">many abc</text>\n<text x=\"57\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">exceptions</text>\n<line x1=\"106\" y1=\"77\" x2=\"128\" y2=\"77\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"117\" y=\"48\" text-anchor=\"middle\" font-size=\"10\" fill=\"mute\">build</text>\n<rect x=\"134\" y=\"56\" width=\"80\" height=\"42\" rx=\"5\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"174\" y=\"73\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">seed with</text>\n<text x=\"174\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">probes</text>\n<line x1=\"220\" y1=\"77\" x2=\"244\" y2=\"77\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"250\" y=\"56\" width=\"58\" height=\"42\" rx=\"5\" fill=\"card\" stroke=\"acc\"/>\n<text x=\"279\" y=\"73\" text-anchor=\"middle\" font-size=\"10\" fill=\"acc\">price</text>\n<text x=\"279\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"acc\">unbounded</text>\n<text x=\"160\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">impossible</text>\n<text x=\"160\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">so the exceptions are few</text>\n<text x=\"160\" y=\"166\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">the price rises a fixed step each time</text>\n</svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A surface of four-term solutions with two exceptional curves removed, outside which the inequality holds\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<rect x=\"18\" y=\"34\" width=\"196\" height=\"106\" rx=\"6\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"116\" y=\"26\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">all four-term solutions</text>\n<path d=\"M34,128 C78,98 98,66 118,42\" fill=\"none\" stroke=\"acc\" stroke-width=\"2\"/>\n<path d=\"M120,134 C156,112 182,96 204,58\" fill=\"none\" stroke=\"acc\" stroke-width=\"2\"/>\n<text x=\"116\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">inequality holds</text>\n<text x=\"116\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">everywhere here</text>\n<line x1=\"220\" y1=\"62\" x2=\"238\" y2=\"62\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<text x=\"274\" y=\"54\" text-anchor=\"middle\" font-size=\"10\" fill=\"acc\">genus 0 or 1</text>\n<text x=\"274\" y=\"70\" text-anchor=\"middle\" font-size=\"10\" fill=\"acc\">curves only</text>\n<text x=\"116\" y=\"160\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">and this is the smallest set</text>\n<text x=\"116\" y=\"174\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">that could be removed</text>\n</svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Classical abc sits inside the higher theorem as the case of three terms over the rationals\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<ellipse cx=\"160\" cy=\"96\" rx=\"140\" ry=\"56\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"160\" y=\"22\" text-anchor=\"middle\" font-size=\"11\" fill=\"teal\">n+1 terms, any number field</text>\n<ellipse cx=\"160\" cy=\"100\" rx=\"78\" ry=\"30\" fill=\"card\" stroke=\"mute\"/>\n<text x=\"160\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">3 terms over ℚ</text>\n<text x=\"160\" y=\"112\" text-anchor=\"middle\" font-size=\"11\" fill=\"acc\">classical abc</text>\n<text x=\"160\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">for 3 terms there are no exceptions at all</text>\n<text x=\"160\" y=\"177\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">the famous case is the smallest one</text>\n</svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"One finite obstruction read two ways, giving both the integer result and the higher-dimensional one\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<rect x=\"92\" y=\"18\" width=\"136\" height=\"38\" rx=\"6\" fill=\"card\" stroke=\"acc\"/>\n<text x=\"160\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">one obstruction</text>\n<text x=\"160\" y=\"48\" text-anchor=\"middle\" font-size=\"10\" fill=\"mute\">polarisation + cost</text>\n<line x1=\"126\" y1=\"60\" x2=\"86\" y2=\"96\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<line x1=\"194\" y1=\"60\" x2=\"234\" y2=\"96\" stroke=\"acc\" marker-end=\"url(#a)\"/>\n<rect x=\"14\" y=\"100\" width=\"124\" height=\"44\" rx=\"5\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"76\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">integer abc</text>\n<text x=\"76\" y=\"134\" text-anchor=\"middle\" font-size=\"10\" fill=\"mute\">a + b = c in ℕ</text>\n<rect x=\"182\" y=\"100\" width=\"124\" height=\"44\" rx=\"5\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"244\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">higher abc</text>\n<text x=\"244\" y=\"134\" text-anchor=\"middle\" font-size=\"10\" fill=\"mute\">tuples, any field</text>\n<text x=\"160\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">not two proofs: two readings</text>\n</svg>",
-   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"All 58 statements checked by Lean, with what a kernel check does and does not settle\">\n<defs><marker id=\"a\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"5\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"160\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" fill=\"ink\">58 of 58 checked by Lean</text>\n<rect x=\"16\" y=\"32\" width=\"136\" height=\"68\" rx=\"5\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"84\" y=\"50\" text-anchor=\"middle\" font-size=\"11\" fill=\"teal\">no gaps</text>\n<text x=\"84\" y=\"68\" text-anchor=\"middle\" font-size=\"11\" fill=\"teal\">3 standard axioms</text>\n<text x=\"84\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"teal\">4 kernels agreed</text>\n<rect x=\"168\" y=\"32\" width=\"136\" height=\"68\" rx=\"5\" fill=\"none\" stroke=\"acc\" stroke-dasharray=\"4 3\"/>\n<text x=\"236\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" fill=\"acc\">a tower of a constant</text>\n<text x=\"236\" y=\"68\" text-anchor=\"middle\" font-size=\"10\" fill=\"acc\">sorry in statements</text>\n<text x=\"236\" y=\"86\" text-anchor=\"middle\" font-size=\"10\" fill=\"acc\">proofs sit elsewhere</text>\n<text x=\"160\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">a kernel says each proof is valid</text>\n<text x=\"160\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">not what each statement means</text>\n<text x=\"160\" y=\"166\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">that is what these pages are for</text>\n</svg>"
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Two coprime sums compared with their radicals: 1 + 8 = 9 has radical 6, below 9, while 3 + 5 = 8 has radical 30, above 8\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"8\" refY=\"5\" viewBox=\"0 0 10 10\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"84\" y=\"26\" text-anchor=\"middle\" font-size=\"15\" fill=\"ink\">1 + 8 = 9</text>\n<text x=\"84\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" fill=\"mute\">primes: 2, 3</text>\n<text x=\"84\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" fill=\"teal\">radical 2·3 = 6</text>\n<text x=\"236\" y=\"26\" text-anchor=\"middle\" font-size=\"15\" fill=\"ink\">3 + 5 = 8</text>\n<text x=\"236\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" fill=\"mute\">primes: 2, 3, 5</text>\n<text x=\"236\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" fill=\"teal\">radical 2·3·5 = 30</text>\n<line x1=\"160\" y1=\"14\" x2=\"160\" y2=\"160\" stroke=\"mute\" stroke-width=\"1.2\"/>\n<rect x=\"24\" y=\"84\" width=\"90\" height=\"14\" rx=\"2\" fill=\"none\" stroke=\"ink\"/>\n<text x=\"136\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">c = 9</text>\n<rect x=\"24\" y=\"106\" width=\"60\" height=\"14\" rx=\"2\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"94\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"teal\">6</text>\n<rect x=\"176\" y=\"84\" width=\"30\" height=\"14\" rx=\"2\" fill=\"none\" stroke=\"ink\"/>\n<text x=\"230\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">c = 8</text>\n<rect x=\"176\" y=\"106\" width=\"112\" height=\"14\" rx=\"2\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"300\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"teal\">30</text>\n<text x=\"84\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">radical below c: rare</text>\n<text x=\"236\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"mute\">the usual case</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"For 1 + 8 = 9 the radical is 6, the boosted radical is 7.2 and c is 9, so K must be more than 1.25\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"8\" refY=\"5\" viewBox=\"0 0 10 10\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"160\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">1 + 8 = 9, with ε = 0.1</text>\n<rect x=\"104\" y=\"30\" width=\"108\" height=\"18\" rx=\"2\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"96\" y=\"43\" text-anchor=\"end\" font-size=\"12\" fill=\"ink\">radical</text>\n<text x=\"220\" y=\"43\" text-anchor=\"start\" font-size=\"12\" fill=\"teal\">6</text>\n<rect x=\"104\" y=\"58\" width=\"129\" height=\"18\" rx=\"2\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"96\" y=\"71\" text-anchor=\"end\" font-size=\"12\" fill=\"ink\">boosted</text>\n<text x=\"241\" y=\"71\" text-anchor=\"start\" font-size=\"12\" fill=\"teal\">about 7.2</text>\n<rect x=\"104\" y=\"86\" width=\"162\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"ink\"/>\n<text x=\"96\" y=\"99\" text-anchor=\"end\" font-size=\"12\" fill=\"ink\">c</text>\n<text x=\"274\" y=\"99\" text-anchor=\"start\" font-size=\"12\" fill=\"ink\">9</text>\n<line x1=\"233\" y1=\"76\" x2=\"233\" y2=\"124\" stroke=\"mute\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n<line x1=\"266\" y1=\"104\" x2=\"266\" y2=\"124\" stroke=\"mute\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n<line x1=\"234\" y1=\"120\" x2=\"264\" y2=\"120\" stroke=\"acc\" stroke-width=\"1.8\" marker-end=\"url(#a)\"/>\n<text x=\"160\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">K must close this gap: more than 1.25</text>\n<text x=\"160\" y=\"164\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"ink\">quality: 6 to the power 1.23 is about 9</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Four numbers, each made by using the one before as an exponent: 57,798 digits, then more digits than atoms in the universe, then far more, and finally K\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"8\" refY=\"5\" viewBox=\"0 0 10 10\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<rect x=\"14\" y=\"10\" width=\"116\" height=\"28\" rx=\"5\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"72\" y=\"28\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">1st number</text>\n<text x=\"142\" y=\"28\" text-anchor=\"start\" font-size=\"11.5\" fill=\"mute\">57,798 digits</text>\n<line x1=\"72\" y1=\"39\" x2=\"72\" y2=\"51\" stroke=\"acc\" stroke-width=\"1.2\" marker-end=\"url(#a)\"/>\n<rect x=\"14\" y=\"52\" width=\"116\" height=\"28\" rx=\"5\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"72\" y=\"70\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">2nd number</text>\n<text x=\"142\" y=\"70\" text-anchor=\"start\" font-size=\"11.5\" fill=\"mute\">more digits than atoms</text>\n<line x1=\"72\" y1=\"81\" x2=\"72\" y2=\"93\" stroke=\"acc\" stroke-width=\"1.2\" marker-end=\"url(#a)\"/>\n<rect x=\"14\" y=\"94\" width=\"116\" height=\"28\" rx=\"5\" fill=\"soft\" stroke=\"mute\"/>\n<text x=\"72\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">3rd number</text>\n<text x=\"142\" y=\"112\" text-anchor=\"start\" font-size=\"11.5\" fill=\"mute\">far beyond that</text>\n<line x1=\"72\" y1=\"123\" x2=\"72\" y2=\"135\" stroke=\"acc\" stroke-width=\"1.2\" marker-end=\"url(#a)\"/>\n<rect x=\"14\" y=\"136\" width=\"116\" height=\"28\" rx=\"5\" fill=\"card\" stroke=\"acc\"/>\n<text x=\"72\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">4th number: K</text>\n<text x=\"142\" y=\"154\" text-anchor=\"start\" font-size=\"11.5\" fill=\"mute\">known, never computed</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Bars showing the K that several sums need: 1.25, 0.76, 3.04 and 12.2. Very large sums all need little, so one of the finitely many before it needs the most\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"8\" refY=\"5\" viewBox=\"0 0 10 10\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"14\" y=\"18\" text-anchor=\"start\" font-size=\"11\" fill=\"mute\">K needed by each sum, ε = 0.1</text>\n<line x1=\"14\" y1=\"130\" x2=\"306\" y2=\"130\" stroke=\"ink\" stroke-width=\"1.2\"/>\n<rect x=\"27\" y=\"121.25\" width=\"26\" height=\"8.75\" rx=\"2\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"40\" y=\"116.25\" text-anchor=\"middle\" font-size=\"11\" fill=\"teal\">1.25</text>\n<text x=\"40\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">1+8</text>\n<rect x=\"75\" y=\"124.68\" width=\"26\" height=\"5.32\" rx=\"2\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"88\" y=\"119.68\" text-anchor=\"middle\" font-size=\"11\" fill=\"teal\">0.76</text>\n<text x=\"88\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">5+27</text>\n<rect x=\"123\" y=\"108.72\" width=\"26\" height=\"21.28\" rx=\"2\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"136\" y=\"103.72\" text-anchor=\"middle\" font-size=\"11\" fill=\"teal\">3.04</text>\n<text x=\"136\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">3+125</text>\n<rect x=\"171\" y=\"44.60000000000001\" width=\"26\" height=\"85.39999999999999\" rx=\"2\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"184\" y=\"39.60000000000001\" text-anchor=\"middle\" font-size=\"11\" fill=\"teal\">12.2</text>\n<text x=\"184\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">1+4374</text>\n<line x1=\"228\" y1=\"28\" x2=\"228\" y2=\"130\" stroke=\"mute\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n<text x=\"268\" y=\"144\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"mute\">very large sums</text>\n<rect x=\"242\" y=\"125\" width=\"8\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"254\" y=\"125\" width=\"8\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"266\" y=\"125\" width=\"8\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"278\" y=\"125\" width=\"8\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"mute\"/>\n<rect x=\"290\" y=\"125\" width=\"8\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"mute\"/>\n<text x=\"270\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">all need</text>\n<text x=\"270\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">little</text>\n<text x=\"160\" y=\"164\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">finitely many in the running,</text>\n<text x=\"160\" y=\"177\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">so there is a largest: the best K</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A list of exceptions, each far larger than the last; each gives three small probes, and one certificate ties all the probes together\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"8\" refY=\"5\" viewBox=\"0 0 10 10\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<rect x=\"14\" y=\"10\" width=\"46\" height=\"24\" rx=\"5\" fill=\"card\" stroke=\"mute\"/>\n<text x=\"37.0\" y=\"26\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">1st</text>\n<rect x=\"72\" y=\"10\" width=\"64\" height=\"24\" rx=\"5\" fill=\"card\" stroke=\"mute\"/>\n<text x=\"104.0\" y=\"26\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">2nd</text>\n<rect x=\"148\" y=\"10\" width=\"92\" height=\"24\" rx=\"5\" fill=\"card\" stroke=\"mute\"/>\n<text x=\"194.0\" y=\"26\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">3rd</text>\n<text x=\"276\" y=\"26\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"ink\">exceptions</text>\n<line x1=\"37\" y1=\"36\" x2=\"37\" y2=\"50\" stroke=\"acc\" stroke-width=\"1.2\" marker-end=\"url(#a)\"/>\n<rect x=\"10\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"18\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"10\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"18\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"29\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"37\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"29\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"37\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"48\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"56\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"48\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"56\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<line x1=\"37\" y1=\"74\" x2=\"37\" y2=\"98\" stroke=\"mute\" stroke-width=\"1.2\"/>\n<line x1=\"104\" y1=\"36\" x2=\"104\" y2=\"50\" stroke=\"acc\" stroke-width=\"1.2\" marker-end=\"url(#a)\"/>\n<rect x=\"77\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"85\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"77\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"85\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"96\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"104\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"96\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"104\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"115\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"123\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"115\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"123\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<line x1=\"104\" y1=\"74\" x2=\"104\" y2=\"98\" stroke=\"mute\" stroke-width=\"1.2\"/>\n<line x1=\"194\" y1=\"36\" x2=\"194\" y2=\"50\" stroke=\"acc\" stroke-width=\"1.2\" marker-end=\"url(#a)\"/>\n<rect x=\"167\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"175\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"167\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"175\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"186\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"194\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"186\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"194\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"205\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"213\" y=\"54\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"205\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<rect x=\"213\" y=\"62\" width=\"8\" height=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<line x1=\"194\" y1=\"74\" x2=\"194\" y2=\"98\" stroke=\"mute\" stroke-width=\"1.2\"/>\n<text x=\"270\" y=\"64\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"teal\">3 small</text>\n<text x=\"270\" y=\"78\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"teal\">probes each</text>\n<rect x=\"14\" y=\"100\" width=\"226\" height=\"28\" rx=\"5\" fill=\"card\" stroke=\"acc\"/>\n<text x=\"127\" y=\"118\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"acc\">one certificate</text>\n<text x=\"276\" y=\"118\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"mute\">ties them all</text>\n<text x=\"160\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">each exception far larger than the last</text>\n<text x=\"160\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">list as long as you like, if abc is false</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A staircase: the price rises by at least a fixed amount with each exception, until it meets a fixed ceiling\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"8\" refY=\"5\" viewBox=\"0 0 10 10\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<line x1=\"20\" y1=\"40\" x2=\"300\" y2=\"40\" stroke=\"acc\" stroke-width=\"2\"/>\n<text x=\"160\" y=\"30\" text-anchor=\"middle\" font-size=\"11\" fill=\"acc\">ceiling: same for any length of list</text>\n<polyline points=\"24,150 62,150 62,131 100,131 100,112 138,112 138,93 176,93 176,74 214,74 214,55 252,55 252,36 282,36\" fill=\"none\" stroke=\"teal\" stroke-width=\"2\"/>\n<text x=\"66\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" fill=\"teal\">price</text>\n<text x=\"210\" y=\"136\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">each exception</text>\n<text x=\"210\" y=\"150\" text-anchor=\"middle\" font-size=\"11\" fill=\"ink\">raises it by a fixed amount</text>\n<text x=\"160\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">so the list cannot be long</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"Three numbers with sum zero lie on a line. Four numbers fill a sheet, and the curve 1 minus 1 plus t minus t on it must be left out\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"8\" refY=\"5\" viewBox=\"0 0 10 10\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"80\" y=\"20\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"mute\">3 numbers: a line</text>\n<line x1=\"20\" y1=\"72\" x2=\"140\" y2=\"72\" stroke=\"teal\" stroke-width=\"2.5\"/>\n<text x=\"80\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">nothing to leave out</text>\n<line x1=\"152\" y1=\"12\" x2=\"152\" y2=\"146\" stroke=\"mute\" stroke-width=\"1.2\"/>\n<text x=\"236\" y=\"20\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"mute\">4 numbers: a sheet</text>\n<polygon points=\"184,34 306,34 288,112 166,112\" fill=\"soft\" stroke=\"teal\"/>\n<line x1=\"190\" y1=\"103\" x2=\"284\" y2=\"43\" stroke=\"acc\" stroke-width=\"2.2\"/>\n<text x=\"236\" y=\"130\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"acc\">1 − 1 + t − t = 0</text>\n<text x=\"236\" y=\"144\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"acc\">must be left out</text>\n<text x=\"160\" y=\"170\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"ink\">1 − 1 + 1024 − 1024: only prime is 2</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A race between the size of the numbers and their radical along two curves: on the first the numbers win, on a typical line the radical keeps up\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"8\" refY=\"5\" viewBox=\"0 0 10 10\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<line x1=\"160\" y1=\"12\" x2=\"160\" y2=\"150\" stroke=\"mute\" stroke-width=\"1.2\"/>\n<text x=\"80\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">1 − 1 + t − t = 0</text>\n<text x=\"240\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">a typical line</text>\n<text x=\"80\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">2 boundary points</text>\n<text x=\"240\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">4 boundary points</text>\n<text x=\"14\" y=\"62\" text-anchor=\"start\" font-size=\"11\" fill=\"ink\">numbers</text>\n<line x1=\"14\" y1=\"72\" x2=\"84\" y2=\"72\" stroke=\"ink\" stroke-width=\"5\"/>\n<text x=\"14\" y=\"96\" text-anchor=\"start\" font-size=\"11\" fill=\"teal\">radical</text>\n<line x1=\"14\" y1=\"106\" x2=\"26\" y2=\"106\" stroke=\"teal\" stroke-width=\"5\"/>\n<text x=\"174\" y=\"62\" text-anchor=\"start\" font-size=\"11\" fill=\"ink\">numbers</text>\n<line x1=\"174\" y1=\"72\" x2=\"244\" y2=\"72\" stroke=\"ink\" stroke-width=\"5\"/>\n<text x=\"174\" y=\"96\" text-anchor=\"start\" font-size=\"11\" fill=\"teal\">radical</text>\n<line x1=\"174\" y1=\"106\" x2=\"290\" y2=\"106\" stroke=\"teal\" stroke-width=\"5\"/>\n<text x=\"80\" y=\"134\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">numbers win</text>\n<text x=\"80\" y=\"149\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">left out</text>\n<text x=\"240\" y=\"134\" text-anchor=\"middle\" font-size=\"12\" fill=\"teal\">radical keeps up</text>\n<text x=\"240\" y=\"149\" text-anchor=\"middle\" font-size=\"12\" fill=\"teal\">harmless</text>\n<text x=\"160\" y=\"172\" text-anchor=\"middle\" font-size=\"11\" fill=\"mute\">how fast each one grows along the curve</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"The general theorem allows any number of terms and other kinds of numbers; with three terms it is a version of abc and nothing is left out\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"8\" refY=\"5\" viewBox=\"0 0 10 10\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<rect x=\"10\" y=\"14\" width=\"300\" height=\"120\" rx=\"8\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"160\" y=\"34\" text-anchor=\"middle\" font-size=\"11\" fill=\"teal\">terms adding up to zero, other numbers too</text>\n<rect x=\"24\" y=\"46\" width=\"132\" height=\"76\" rx=\"5\" fill=\"card\" stroke=\"acc\"/>\n<text x=\"90\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"ink\">3 terms</text>\n<text x=\"90\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"mute\">nothing left out</text>\n<text x=\"90\" y=\"109\" text-anchor=\"middle\" font-size=\"12\" fill=\"acc\">a version of abc</text>\n<rect x=\"168\" y=\"46\" width=\"128\" height=\"76\" rx=\"5\" fill=\"card\" stroke=\"mute\"/>\n<text x=\"232\" y=\"68\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"ink\">4 or more</text>\n<text x=\"232\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"mute\">some solutions</text>\n<text x=\"232\" y=\"104\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"mute\">left out</text>\n<text x=\"160\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">numbers such as 1 + √2 are allowed</text>\n</svg>",
+   "<svg viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"A machine check shows that the proofs are correct, not that the statements mean what the papers say\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"8\" refY=\"5\" viewBox=\"0 0 10 10\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"acc\"/></marker></defs>\n<text x=\"160\" y=\"20\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"ink\">58 of 58 statements proved in Lean</text>\n<rect x=\"12\" y=\"34\" width=\"142\" height=\"92\" rx=\"5\" fill=\"soft\" stroke=\"teal\"/>\n<text x=\"83\" y=\"54\" text-anchor=\"middle\" font-size=\"11\" fill=\"teal\">what the check shows</text>\n<text x=\"83\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">the proofs</text>\n<text x=\"83\" y=\"98\" text-anchor=\"middle\" font-size=\"12\" fill=\"ink\">are correct</text>\n<rect x=\"166\" y=\"34\" width=\"142\" height=\"92\" rx=\"5\" fill=\"card\" stroke=\"acc\"/>\n<text x=\"237\" y=\"54\" text-anchor=\"middle\" font-size=\"11\" fill=\"acc\">what it cannot show</text>\n<text x=\"237\" y=\"76\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"ink\">that the statements</text>\n<text x=\"237\" y=\"92\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"ink\">mean what the</text>\n<text x=\"237\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"ink\">papers say</text>\n<text x=\"160\" y=\"150\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"mute\">for that, read the statements:</text>\n<text x=\"160\" y=\"166\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"mute\">one card for each, below</text>\n</svg>"
   ],
-  "_dfig": "60fa9bec1fe7"
+  "_dfig": "e19908e0ca3c"
  },
  "meta": {
   "model": "answers in model",

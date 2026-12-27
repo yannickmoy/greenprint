@@ -1,6 +1,8 @@
 {
  "t": "The exceptional equations",
- "lay": "The collection of equations belonging to curves that pass the test. Because equations are normalised, each exceptional curve contributes exactly one.",
+ "lay": "The equations of all the {{curve|curves}} that the rule sets aside. Each curve has exactly one equation in this list, because equations are scaled in a standard way.",
  "idea": null,
- "terms": {}
+ "terms": {
+  "curve": "curve"
+ }
 }

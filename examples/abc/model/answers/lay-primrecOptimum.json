@@ -1,8 +1,9 @@
 {
  "t": "The best constant can be computed",
- "lay": "Also for a fractional margin p/q: a program outputs a fraction whose q-th root is exactly the best constant, and another program outputs any binary digit of it you ask for. So the optimal constant in abc is a concrete, computable number — for an input region nobody could ever enumerate by hand.",
+ "lay": "Again for a {{margin|margin}} that is a fraction p/q: one program outputs a fraction whose q-th root is exactly the best constant, and another outputs any binary digit of it. So the best constant is a definite, computable number, although the range to be searched is far too large for anyone to do it.",
  "idea": "The programs are fields of the bundle; combining them is routine, and composing two {{primrec|primitive recursive}} programs gives another one.",
  "terms": {
+  "margin": "margin ε",
   "primrec": "primitive recursive"
  }
 }

@@ -1,3 +1,3 @@
 {
- "why": "This is the pivot of the entire integer proof. Every piece of machinery in its chapter exists either to build the forbidden configuration or to rule it out, and the abc inequality is what falls out when it cannot be built."
+ "why": "This {{obstruction|obstruction}} is what the abc inequality is deduced from. The other results in this chapter serve either to build the forbidden object from exceptions to abc, or to show that it cannot exist."
 }

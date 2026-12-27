@@ -1,6 +1,9 @@
 {
- "t": "Turning a mark into a price rise",
- "lay": "A quantitative step in the cost bookkeeping: under a list of conditions about the layout and the two marked objects, the price genuinely goes up. Most of the conditions live in the specification rather than being spelt out in the statement.",
- "idea": "Work stage by stage. At each stage both marked objects are reduced and the price is computed over the smaller field, and the per-stage gains are added up.",
- "terms": {}
+ "t": "What forces the price up",
+ "lay": "The inequality behind the {{bookkeeping|price bookkeeping}}. Under a list of conditions on how the grids are laid out, inserting one distinguished grid among many copies of another must raise the {{price|price}} by a definite amount. Most of the conditions are in a separate definition and are not visible in the statement.",
+ "idea": "Insert the distinguished grid at each possible position in turn and work through the positions one by one, adding up what each contributes to the price.",
+ "terms": {
+  "bookkeeping": "price bookkeeping",
+  "price": "price"
+ }
 }

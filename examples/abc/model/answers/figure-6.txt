@@ -1,14 +1,10 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="A surface of four-term solutions with two exceptional curves removed, outside which the inequality holds">
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
-<rect x="18" y="34" width="196" height="106" rx="6" fill="soft" stroke="mute"/>
-<text x="116" y="26" text-anchor="middle" font-size="11" fill="mute">all four-term solutions</text>
-<path d="M34,128 C78,98 98,66 118,42" fill="none" stroke="acc" stroke-width="2"/>
-<path d="M120,134 C156,112 182,96 204,58" fill="none" stroke="acc" stroke-width="2"/>
-<text x="116" y="84" text-anchor="middle" font-size="11" fill="ink">inequality holds</text>
-<text x="116" y="100" text-anchor="middle" font-size="11" fill="ink">everywhere here</text>
-<line x1="220" y1="62" x2="238" y2="62" stroke="acc" marker-end="url(#a)"/>
-<text x="274" y="54" text-anchor="middle" font-size="10" fill="acc">genus 0 or 1</text>
-<text x="274" y="70" text-anchor="middle" font-size="10" fill="acc">curves only</text>
-<text x="116" y="160" text-anchor="middle" font-size="11" fill="ink">and this is the smallest set</text>
-<text x="116" y="174" text-anchor="middle" font-size="11" fill="mute">that could be removed</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="A staircase: the price rises by at least a fixed amount with each exception, until it meets a fixed ceiling">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<line x1="20" y1="40" x2="300" y2="40" stroke="acc" stroke-width="2"/>
+<text x="160" y="30" text-anchor="middle" font-size="11" fill="acc">ceiling: same for any length of list</text>
+<polyline points="24,150 62,150 62,131 100,131 100,112 138,112 138,93 176,93 176,74 214,74 214,55 252,55 252,36 282,36" fill="none" stroke="teal" stroke-width="2"/>
+<text x="66" y="118" text-anchor="middle" font-size="12" fill="teal">price</text>
+<text x="210" y="136" text-anchor="middle" font-size="11" fill="ink">each exception</text>
+<text x="210" y="150" text-anchor="middle" font-size="11" fill="ink">raises it by a fixed amount</text>
+<text x="160" y="172" text-anchor="middle" font-size="12" fill="acc">so the list cannot be long</text>
 </svg>

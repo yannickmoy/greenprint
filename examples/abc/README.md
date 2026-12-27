@@ -6,11 +6,11 @@ This blueprint covers **58 results in 6 chapters**, built from the Lean with no 
 
 ## Three things worth knowing
 
-**abc here is a corollary, not a standalone argument.** The integer statement is deduced from the impossibility of a configuration called the *finite obstruction*; the same obstruction, in list form, drives the higher-dimensional theorem. The release's own scope note says Lean proves abc over every number field, not only over ℚ. The last two chapters are what the method really gives; the first chapter is the special case everyone recognises.
+**The integer theorem and the general theorem have separate proofs.** The general theorem allows any number of terms and any number field, so with three terms it contains abc over every number field. But the Lean proof of abc for whole numbers does not go through it. The two follow the same plan and share some tools.
 
-**The constant is explicit, and it is enormous.** `cutoff δ` unfolds to 3 raised to 2 raised to a power of a power of 2^⌈64000/η⌉. Nothing is hidden and nothing is estimated — but nobody will compute with it. What is genuinely proved is sharper than the size suggests: the *least* valid multiplier exists, is attained by a triple below that cutoff, and for rational ε = p/q is an exact q-th root of a computed rational whose every binary digit a primitive recursive function returns.
+**The constant is explicit, and it is enormous.** For the exponent 1 + δ, `cutoff δ` is 3^H, with H = 2^(k³), k = 2^(s⁵⁰), s = 2^⌈64000/η⌉ and η = δ/(1+2δ). Nobody will compute with it. A smallest valid constant is also proved to exist, and for a fraction δ = p/q a program can compute it exactly.
 
-**An independent check settles less than it sounds like.** Sutherland replayed exactly these eleven theorems through four kernels on a network-cut machine with Mathlib built from source; all passed, on Lean's three standard axioms and nothing else. He is explicit that whether the Lean statements say what the papers claim is a separate question — which is the question this page exists to help with. The challenge files themselves carry `sorry`: statements live there, proofs live in solution modules, and that split is what this blueprint reads.
+**An independent check settles less than it sounds like.** Sutherland had several independent checkers replay these eleven theorems in a sandbox without network access, and all of them passed. He points out that whether the Lean statements say what the papers claim is a separate question. The commit he checked, `d8a83e9`, is not the one used here, but the abc files are identical in both.
 
 ## What is in each chapter
 
@@ -23,7 +23,7 @@ This blueprint covers **58 results in 6 chapters**, built from the Lean with no 
 | The smallest exceptional locus | 13 | four-term solutions, the genus/degree test, computable equations |
 | abc over number fields, and in higher dimension | 11 | Theorem B, the Jacobian bounds, the uniform forms bound |
 
-The eleven roots are exactly Sutherland's eleven theorems. Three of them live outside `OAI/NumberTheory/ABC/` — the higher-dimensional results are under `Vojta/Unbounded`, which is itself the finding that abc is a corollary here.
+The eleven roots are exactly Sutherland's eleven theorems. Two of them, the general theorem and the four-term one, are not in `OAI/NumberTheory/ABC/` but in `OAI/NumberTheory/Vojta/Unbounded/`.
 
 ## Why the dependency graph works here (and didn't for BSD)
 
@@ -31,7 +31,7 @@ The companion example [`bsd-rank`](../bsd-rank/) had to stop at the statement su
 
 The closure under the eleven roots is **4,823 declarations**, 29% carrying docstrings, in modules named for what they do — `Rational`, `Polar`, `Decoder`, `Count`, `Cost`, `LinearForms`, `Four`. The docstrings cite the paper by section. `Main.lean` contains a readable tactic proof with comments. So the milestones come from the dominator tree, and the blueprint follows the argument down into the machinery rather than describing only its conclusions.
 
-One structural finding fell out of that: `uniformFormsBound`, the engine of the higher-dimensional chapter, uses `Polar.polar` and `Cost.activation` — the same polarisation and cost machinery as the integer proof. The two results are not two proofs but two readings of one obstruction.
+The graph also shows how the two proofs are related. `uniformFormsBound`, on which the general and four-term theorems rest, uses `Polar.polar` and `Cost.activation` from the integer proof, but not `finite_obstruction`: it has its own version, `ListObstruction`.
 
 ## How it was made
 

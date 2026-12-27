@@ -1,10 +1,11 @@
 {
  "t": "abc in higher dimension (Theorem B)",
- "lay": "The statement the method really proves. Take n+1 non-zero numbers in a {{numberfield|number field}} adding to zero — for n = 2 that is just a + b = c in disguise — and suppose their ratios do not generate too big an extension. Then the {{height|height}} of the tuple is at most (1+ε) times its {{radical|radical}} plus ramification, plus a constant times the cost of the field. Two things make it sharp: the coefficient is 1+ε and not something larger, and for n = 2 the exceptional polynomial is trivial, so there are no exceptions at all.",
+ "lay": "Take any number of non-zero terms (at least three) in a {{numberfield|number field}} that add up to zero, and limit how large a field their ratios may generate. Then the {{height|height}} of the list is at most (1+ε) times its {{radical|radical}} (plus a similar term for ramification), plus a constant times a cost that depends on the field. Solutions of one particular {{polynomial|polynomial}} equation have to be set aside, except when there are three terms: then there are no exceptions at all.",
  "idea": "It is deduced from an inequality about a determinant of logarithmic derivatives, which in turn comes from a uniform bound on linear forms.",
  "terms": {
   "numberfield": "number field",
+  "height": "height",
   "radical": "radical",
-  "height": "height"
+  "polynomial": "polynomial"
  }
 }

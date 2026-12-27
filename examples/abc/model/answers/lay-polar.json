@@ -1,8 +1,10 @@
 {
  "t": "Polarisation",
- "lay": "For a matrix whose rows are well spread — a condition on second and fourth moments — there is, for every large enough {{prime|prime}}, a linear operation that reorganises polynomials along that matrix while respecting degrees and derivatives. 'Large enough' here is genuinely unspecified: no explicit bound on the prime is claimed.",
+ "lay": "{{polarisation|Polarisation}} spreads an agreement between {{polynomial|polynomials}} over many independent directions, given by the rows of a well-balanced grid of whole numbers. Each direction then uses only a small share of the total degree. It works for every large enough {{prime|prime}}, without saying how large.",
  "idea": "It is upgraded from the linear case. The linear retraction below gives a left inverse of the matrix modulo the prime; a triangular argument then lifts that to the full weighted setting.",
  "terms": {
+  "polarisation": "polarisation",
+  "polynomial": "polynomial",
   "prime": "prime"
  }
 }

@@ -30,7 +30,7 @@ The page exists for one distinction: over $\mathbb{Q}$ only the *rank* half is p
 
 **[abc](https://yannickmoy.github.io/greenprint/examples/abc/)** — OpenAI's December 2026 abc formalisation ([openai/math](https://github.com/openai/math)), independently replayed by [Andrew Sutherland](https://math.mit.edu/~drew/abc/). 58 results in 6 chapters.
 
-The counterpart to `bsd-rank`: there the dependency graph was unusable and the blueprint had to stop at the statements, here it works, so this one follows the argument down into the machinery. The page is built around two things the headline hides — that the explicit constant is a tower of exponentials nobody will compute with, though the *least* multiplier is pinned down exactly and its digits are computable; and that abc is a corollary of a general height inequality, proved over every number field, not a standalone argument about integers.
+The counterpart to `bsd-rank`: there the dependency graph was unusable and the blueprint had to stop at the statements, here it works, so this one follows the argument down into the machinery. The page explains the proof for whole numbers, the explicit constant (far too large to use) and the best possible one, and two extensions: sums of four numbers, and sums of any number of terms over number fields.
 
 ## From a blueprint in a format greenprint can't read
 

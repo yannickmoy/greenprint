@@ -1,8 +1,12 @@
 {
  "t": "One constant for all triples",
- "lay": "The same statement as a single inequality rather than a finiteness claim: for each margin ε there is one number K such that every {{coprime|coprime}} triple satisfies c < K × rad(abc)^(1+ε). The two forms say the same thing, since finitely many exceptions can be absorbed by enlarging K.",
- "idea": "This is the form the main machinery actually produces. It comes from the finite obstruction — the proof that a certain configuration cannot exist — by an argument that would build such a configuration out of a supply of counterexamples.",
+ "lay": "For each {{margin|margin}} ε there is one number {{multiplier|K}} such that every {{coprime|coprime}} sum satisfies c < K × rad(abc)^(1+ε). K depends on ε, but not on the sum: it is an allowance, fixed once, that covers all the exceptions.",
+ "idea": "This is where the main machinery delivers its result. The finite {{obstruction|obstruction}} says that a certain object cannot exist. If no K worked, there would be enough {{exception|exceptions}} to build that object.",
  "terms": {
-  "coprime": "coprime"
+  "margin": "margin ε",
+  "multiplier": "the constant K",
+  "coprime": "coprime",
+  "obstruction": "obstruction",
+  "exception": "exception"
  }
 }

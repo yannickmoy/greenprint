@@ -1,15 +1,14 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="All 58 statements checked by Lean, with what a kernel check does and does not settle">
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
-<text x="160" y="20" text-anchor="middle" font-size="13" fill="ink">58 of 58 checked by Lean</text>
-<rect x="16" y="32" width="136" height="68" rx="5" fill="soft" stroke="teal"/>
-<text x="84" y="50" text-anchor="middle" font-size="11" fill="teal">no gaps</text>
-<text x="84" y="68" text-anchor="middle" font-size="11" fill="teal">3 standard axioms</text>
-<text x="84" y="86" text-anchor="middle" font-size="11" fill="teal">4 kernels agreed</text>
-<rect x="168" y="32" width="136" height="68" rx="5" fill="none" stroke="acc" stroke-dasharray="4 3"/>
-<text x="236" y="50" text-anchor="middle" font-size="10" fill="acc">a tower of a constant</text>
-<text x="236" y="68" text-anchor="middle" font-size="10" fill="acc">sorry in statements</text>
-<text x="236" y="86" text-anchor="middle" font-size="10" fill="acc">proofs sit elsewhere</text>
-<text x="160" y="124" text-anchor="middle" font-size="11" fill="mute">a kernel says each proof is valid</text>
-<text x="160" y="142" text-anchor="middle" font-size="12" fill="acc">not what each statement means</text>
-<text x="160" y="166" text-anchor="middle" font-size="11" fill="ink">that is what these pages are for</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="The general theorem allows any number of terms and other kinds of numbers; with three terms it is a version of abc and nothing is left out">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<rect x="10" y="14" width="300" height="120" rx="8" fill="soft" stroke="teal"/>
+<text x="160" y="34" text-anchor="middle" font-size="11" fill="teal">terms adding up to zero, other numbers too</text>
+<rect x="24" y="46" width="132" height="76" rx="5" fill="card" stroke="acc"/>
+<text x="90" y="68" text-anchor="middle" font-size="12.5" fill="ink">3 terms</text>
+<text x="90" y="88" text-anchor="middle" font-size="11.5" fill="mute">nothing left out</text>
+<text x="90" y="109" text-anchor="middle" font-size="12" fill="acc">a version of abc</text>
+<rect x="168" y="46" width="128" height="76" rx="5" fill="card" stroke="mute"/>
+<text x="232" y="68" text-anchor="middle" font-size="12.5" fill="ink">4 or more</text>
+<text x="232" y="88" text-anchor="middle" font-size="11.5" fill="mute">some solutions</text>
+<text x="232" y="104" text-anchor="middle" font-size="11.5" fill="mute">left out</text>
+<text x="160" y="158" text-anchor="middle" font-size="12" fill="ink">numbers such as 1 + √2 are allowed</text>
 </svg>

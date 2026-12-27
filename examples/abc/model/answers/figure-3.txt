@@ -1,15 +1,18 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="Four stacked exponents building the explicit constant, each tower raised on the one below">
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
-<text x="160" y="18" text-anchor="middle" font-size="12" fill="mute">margin ε  →  saving η</text>
-<rect x="60" y="30" width="200" height="24" rx="4" fill="soft" stroke="mute"/>
-<text x="160" y="46" text-anchor="middle" font-size="12" fill="ink">s = 2 ^ ⌈64000/η⌉</text>
-<line x1="160" y1="56" x2="160" y2="66" stroke="acc" marker-end="url(#a)"/>
-<rect x="60" y="68" width="200" height="24" rx="4" fill="soft" stroke="mute"/>
-<text x="160" y="84" text-anchor="middle" font-size="12" fill="ink">k = 2 ^ (s ^ 50)</text>
-<line x1="160" y1="94" x2="160" y2="104" stroke="acc" marker-end="url(#a)"/>
-<rect x="60" y="106" width="200" height="24" rx="4" fill="soft" stroke="mute"/>
-<text x="160" y="122" text-anchor="middle" font-size="12" fill="ink">H = 2 ^ (k ^ 3)</text>
-<line x1="160" y1="132" x2="160" y2="142" stroke="acc" marker-end="url(#a)"/>
-<rect x="60" y="144" width="200" height="24" rx="4" fill="card" stroke="acc"/>
-<text x="160" y="160" text-anchor="middle" font-size="13" fill="acc">K = 3 ^ H</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="Four numbers, each made by using the one before as an exponent: 57,798 digits, then more digits than atoms in the universe, then far more, and finally K">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<rect x="14" y="10" width="116" height="28" rx="5" fill="soft" stroke="mute"/>
+<text x="72" y="28" text-anchor="middle" font-size="12" fill="ink">1st number</text>
+<text x="142" y="28" text-anchor="start" font-size="11.5" fill="mute">57,798 digits</text>
+<line x1="72" y1="39" x2="72" y2="51" stroke="acc" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="14" y="52" width="116" height="28" rx="5" fill="soft" stroke="mute"/>
+<text x="72" y="70" text-anchor="middle" font-size="12" fill="ink">2nd number</text>
+<text x="142" y="70" text-anchor="start" font-size="11.5" fill="mute">more digits than atoms</text>
+<line x1="72" y1="81" x2="72" y2="93" stroke="acc" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="14" y="94" width="116" height="28" rx="5" fill="soft" stroke="mute"/>
+<text x="72" y="112" text-anchor="middle" font-size="12" fill="ink">3rd number</text>
+<text x="142" y="112" text-anchor="start" font-size="11.5" fill="mute">far beyond that</text>
+<line x1="72" y1="123" x2="72" y2="135" stroke="acc" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="14" y="136" width="116" height="28" rx="5" fill="card" stroke="acc"/>
+<text x="72" y="154" text-anchor="middle" font-size="12" fill="acc">4th number: K</text>
+<text x="142" y="154" text-anchor="start" font-size="11.5" fill="mute">known, never computed</text>
 </svg>

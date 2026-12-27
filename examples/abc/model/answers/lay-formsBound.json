@@ -1,8 +1,13 @@
 {
  "t": "The engine",
  "lay": "A single uniform bound on linear forms, holding over every {{numberfield|number field}}, every tuple avoiding one exceptional polynomial, and every choice of which index to use at each place — that last uniformity is what makes it usable. It drives both the higher-dimensional chapter and the four-term chapter.",
- "idea": "It comes from the list form of the same finite obstruction that drives the integer proof, together with counting bounds. It is worth noticing that it uses the polarisation and the activation bound from the integer chapter: the two halves of this project are not two proofs but two readings of one obstruction.",
+ "idea": "It rests on an {{obstruction|obstruction}} for lists of tuples: a certain list, with its {{probe|probes}} and {{certificate|certificates}}, cannot exist. That is a different theorem from the one used for whole numbers, but it is proved on the same plan and shares tools with it, among them {{polarisation|polarisation}} and the inequality that forces the {{price|price}} up.",
  "terms": {
-  "numberfield": "number field"
+  "numberfield": "number field",
+  "obstruction": "obstruction",
+  "probe": "probe",
+  "certificate": "certificate",
+  "polarisation": "polarisation",
+  "price": "price"
  }
 }

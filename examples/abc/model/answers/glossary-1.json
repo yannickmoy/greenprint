@@ -1,46 +1,102 @@
 {
  "radical": {
   "name": "radical",
-  "d": "The product of the distinct primes dividing a number, each counted once however often it repeats. rad(8) = 2, rad(100) = 10, rad(30) = 30."
+  "d": "Multiply together the different primes that divide a number, using each one only once. The radical of 8 = 2×2×2 is 2, and the radical of 100 = 2×2×5×5 is 10."
  },
  "coprime": {
   "name": "coprime",
-  "d": "Two whole numbers are coprime when no prime divides both — their only common factor is 1. 8 and 15 are coprime; 8 and 12 are not."
+  "d": "Two whole numbers are coprime when no prime divides both. 8 and 15 are coprime; 8 and 12 are not, because 2 divides both."
+ },
+ "margin": {
+  "name": "margin ε",
+  "d": "The number ε (epsilon), or δ in some of the statements below. It is the extra power given to the radical: 1 + ε instead of 1. You may choose any positive value. The smaller it is, the stronger the claim."
+ },
+ "polynomial": {
+  "name": "polynomial",
+  "d": "An expression made from unknowns by adding and multiplying, such as x² + 3xy − 5. Its degree is the largest number of unknowns multiplied together, here 2."
+ },
+ "vector": {
+  "name": "vector",
+  "d": "A list of numbers treated as a single object, such as (3, 0, 7)."
+ },
+ "seed": {
+  "name": "seed",
+  "d": "The starting data of the proof: one short vector of small whole numbers for each exception in the list, together with the size of that exception. The vector records the factors of a, b and c, written digit by digit. The sizes must be very far apart."
+ },
+ "residual": {
+  "name": "residual",
+  "d": "What is left of a polynomial after known factors have been divided out, as 5 is what is left of 40 after dividing out 2×2×2. Here the known factors come from a, from b and from c in turn, which gives three residuals."
+ },
+ "modulo": {
+  "name": "modulo p",
+  "d": "Computing modulo p means keeping only the remainder after division by p, as a clock keeps only the remainder after division by 12."
+ },
+ "certificate": {
+  "name": "certificate",
+  "d": "For a prime p, a grid of polynomials that gives matching answers when multiplied by any of the three probes of the same exception, for every exception in the list. The match is only required modulo p and close to the exception's vector. At one chosen exception the answer is fixed in advance, so that a grid full of zeros does not count."
  },
  "prime": {
   "name": "prime",
-  "d": "A whole number above 1 divisible only by 1 and itself. In a number field the role is played by prime ideals, which behave the same way for these purposes."
+  "d": "A whole number above 1 that can only be divided by 1 and itself: 2, 3, 5, 7, 11 and so on. Number fields have an equivalent, called prime ideals."
  },
- "numberfield": {
-  "name": "number field",
-  "d": "The rational numbers extended by finitely many roots of polynomials — for instance all numbers a + b√2 with a and b rational. Its degree says how big the extension is."
+ "bookkeeping": {
+  "name": "price bookkeeping",
+  "d": "The running account of the price while the exceptions are added one at a time: how much each of them must add, and how much they can add in total."
  },
- "height": {
-  "name": "height",
-  "d": "A measure of how complicated a number or list of numbers is to write down — roughly the number of digits needed. Growing height is what the abc-type inequalities bound."
- },
- "genus": {
-  "name": "genus",
-  "d": "How many handles a curve has when drawn as a surface: 0 for a sphere, 1 for a doughnut, more for more complicated shapes. Only genus 0 and 1 curves can be exceptional here."
+ "price": {
+  "name": "price",
+  "d": "A number the proof attaches to a table of numbers. It measures how much information the table links together. Placing two independent tables side by side adds their prices, and simplifying a table never raises its price."
  },
  "algebraic": {
   "name": "algebraic number",
-  "d": "A number that is a root of some polynomial with whole-number coefficients. √2 and i are algebraic; π is not."
+  "d": "A number that solves some polynomial equation with whole-number coefficients. √2 is algebraic; π is not."
  },
- "zariski": {
-  "name": "Zariski closed",
-  "d": "A set cut out by polynomial equations. In this setting it is the right notion of a 'thin' exceptional set: it cannot contain everything unless it is everything."
+ "surface": {
+  "name": "surface",
+  "d": "A two-dimensional set of points. Here is why there are two dimensions and not three: four numbers with sum zero leave three free choices, but multiplying all four by the same number gives essentially the same solution, which removes one. Scaling the first number to 1 turns the surface into an ordinary plane, with the lines where some number is zero taken out. (The coordinates may be complex numbers; dimensions are counted in those.)"
  },
- "primrec": {
-  "name": "primitive recursive",
-  "d": "A program built only from counting and bounded loops, with no possibility of running forever. Proving a function is primitive recursive is a strong form of saying it can really be computed."
+ "curve": {
+  "name": "curve",
+  "d": "A one-dimensional set of points: here, the points of the surface that satisfy one more polynomial equation. The degree of the curve is the degree of that equation. A straight line has degree 1."
  },
- "lean": {
-  "name": "Lean",
-  "d": "A proof assistant: a programming language in which theorems and proofs are written so a computer can check every step. A proof that compiles has been verified down to the axioms."
+ "genus": {
+  "name": "genus",
+  "d": "A whole number that measures how complicated a curve is. With complex numbers a curve looks like a surface, and the genus is its number of holes: 0 for a sphere (lines and circles), 1 for a ring, and so on. A curve of genus 2 or more has only finitely many points in any one number field."
  },
- "sorry": {
-  "name": "sorry",
-  "d": "A placeholder in Lean standing for a proof that has not been given. A file containing one still compiles, with a warning, so checking for them is how you tell a finished proof from a sketch. Here they appear only in the challenge files, which state the theorems; the proofs live in separate modules."
+ "numberfield": {
+  "name": "number field",
+  "d": "The fractions, enlarged by adding finitely many solutions of polynomial equations. Adding √2, for example, gives all the numbers a + b√2 with a and b fractions."
+ },
+ "height": {
+  "name": "height",
+  "d": "A measure of how complicated a list of numbers is to write down. For whole numbers with no common factor it is the logarithm of the largest one, so roughly its number of digits."
+ },
+ "multiplier": {
+  "name": "the constant K",
+  "d": "The fixed number K in c < K × rad(abc)^(1+ε). It may depend on the margin ε but must be the same for every sum. Its role is to cover the exceptions, the sums for which K = 1 would not be enough."
+ },
+ "probe": {
+  "name": "probe",
+  "d": "A grid of whole numbers built from one exception. There are three per exception, made from a, b and c. Size is measured in several ways: as usual, and once for each prime, where “small” means divisible by a high power of that prime. For each way of measuring, keep the smallest of the three. On average these are smaller than would be possible for a single grid, and the proof exploits that."
+ },
+ "polarisation": {
+  "name": "polarisation",
+  "d": "A way of taking an agreement between polynomials that is known at one point and spreading it over many independent directions. Each direction then uses only a small share of the degree, which leaves room for errors in a few of them."
+ },
+ "winning": {
+  "name": "winning step",
+  "d": "A position in the list of exceptions where two conditions hold: the exception is far larger than all those before it, and its probes are unusually small. If abc were false, one could make a list in which every position is a winning step."
+ },
+ "boundary": {
+  "name": "boundary point",
+  "d": "A place where a curve leaves the allowed region because one of the numbers becomes zero compared with the others. The curve 1, −1, t, −t has two: one at t = 0, and one where t is infinitely large, so that 1 and −1 are zero in comparison."
+ },
+ "obstruction": {
+  "name": "obstruction",
+  "d": "A theorem saying that a certain object cannot exist. It is used for proofs by contradiction: assume that the claim is false, build the object, and conclude that the claim must be true."
+ },
+ "exception": {
+  "name": "exception",
+  "d": "A coprime sum a + b = c in which c is larger than rad(abc) to the power 1 + ε. With ε = 0.1, the sum 1 + 8 = 9 is an exception."
  }
 }

@@ -1,4 +1,4 @@
 {
  "title": "abc in higher dimension",
- "intro": "This chapter is what the method really proves; the integer statement in the first chapter is its shadow. The setting is any number of terms adding to zero, over any {{numberfield|number field}}, with the field allowed to vary — and the inequality holds with coefficient 1+ε on the {{radical|radical}}, which is as sharp as it can be. For three terms there is no exceptional set at all. The machinery underneath turns out to be the same machinery as the integer proof: the two results are not two proofs but two readings of one obstruction."
+ "intro": "The most general result: the same inequality for any number of terms adding up to zero, taken from any {{numberfield|number field}}, outside the solutions of one {{polynomial|polynomial}} equation. With three terms there is nothing to leave out, so it includes abc over every number field. It is proved separately from the abc theorem for whole numbers. The two proofs follow the same plan and share some tools, such as {{polarisation|polarisation}}."
 }

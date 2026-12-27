@@ -1,6 +1,6 @@
 {
- "t": "The second tower",
- "lay": "2 raised to the power (previous quantity)^50. Each step in this chain raises 2 to a power of the step before, so the numbers grow past any ordinary description very quickly.",
+ "t": "Second exponential",
+ "lay": "k is 2 raised to the power s^50, where s is the previous number. The 57,798-digit number is now only part of an exponent.",
  "idea": null,
  "terms": {}
 }

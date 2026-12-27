@@ -1,8 +1,10 @@
 {
  "t": "Finitely many high-quality triples",
- "lay": "Phrased with quality instead: for any margin ε, only finitely many {{coprime|coprime}} triples have quality above 1+ε. This is the form usually quoted when people hunt for record triples.",
+ "lay": "The same statement in terms of {{quality|quality}}: for any {{margin|margin}} ε, only finitely many {{coprime|coprime}} sums have quality above 1+ε. This is the form usually quoted when people hunt for record examples.",
  "idea": "It is literally the same set, rewritten. Since a and b are positive, c is bigger than 1, so log c is positive; and because the quality is above 1+ε, its denominator must be positive too. Multiplying out by that positive denominator turns the quality statement into the inequality of the previous theorem, so this set sits inside a finite one.",
  "terms": {
+  "quality": "quality",
+  "margin": "margin ε",
   "coprime": "coprime"
  }
 }

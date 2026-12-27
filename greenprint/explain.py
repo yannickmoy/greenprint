@@ -176,7 +176,7 @@ def progress_brief(bp: Blueprint, done: dict, chapters: list) -> str:
     return "\n".join(lines)
 
 
-def story_prompt(bp: Blueprint, done: dict, chapters: list) -> str:
+def story_prompt(bp: Blueprint, done: dict, chapters: list, audience: str = "a curious reader with high-school mathematics") -> str:
     roots = bp.main_results()[:4]
     main = "\n".join(f"- {done.get(r, {}).get('t', r)}: {done.get(r, {}).get('lay', '')}\n  statement: {bp.nodes[r].statement[:600]}" for r in roots)
     chs = "\n".join(f"- {c['title']}: {c['intro']}" for c in chapters)
@@ -190,8 +190,15 @@ Its chapters:
 
 {progress_brief(bp, done, chapters)}
 {notice}
-Write the story of the whole proof for a newcomer: 5-9 short steps, each a heading and 2-4 sentences, from what is being proved, through the key ideas in order, to how the pieces fit together.
-The last step must say plainly where the formalisation in Lean stands, using the status above: how much is formalised, whether the main result is, and which parts are still open (by name, in plain words). If everything is formalised, say that Lean has checked every statement listed here - but if the notice above limits what that means, say what it limits, because the count above cannot see hypotheses that the formalisation leaves undischarged. If the status is not recorded, end with the mathematics instead. Use concrete examples and analogies. Use {{{{key|text}}}} glossary markup for technical terms (reuse the keys given in earlier answers where possible; new keys are fine).
+Write the story of the whole proof for a newcomer: 5-12 short steps, from what is being proved, through the key ideas in order, to how the pieces fit together. Each step is a heading and one idea, in 2-6 plain sentences; a longer step can be broken into short paragraphs with a blank line between them.
+It is written for {audience}, to give the idea of the proof and not to let anyone check it. The story does not have to be complete. It has to make sense:
+- Leave out what is not needed to follow the idea: technical conditions, intermediate quantities, the names of tools. It is better to skip a detail than to mention it without explaining it. Where a gap would puzzle the reader, say in a few words that something is left out.
+- Prefer words, a small example with numbers, or an everyday comparison to a formula. Use a formula only if it is short and this reader can read it at a glance. For anything heavier, say what it does or how big it is ("a number with far too many digits to write down").
+- What you do mention, the reader must be able to understand. Say what a letter stands for when it first appears, and do not change its name later. Give glossary markup to a term that needs a definition, including an everyday word used in a special sense (a "seed", a "price"). A step with more than three or four such terms has too many: drop some.
+- When you say that something exists, is the best possible or passes a test, say in plain words what that means, if possible on an example.
+- When a step moves on to a more general or a different question, say so.
+Do not refer to a picture: one is drawn afterwards from the text, and it can be missing. Before answering, reread the story as this reader would, and explain or remove whatever they could not make sense of.
+The last step must say plainly where the formalisation in Lean stands, using the status above: how much is formalised, whether the main result is, and which parts are still open (by name, in plain words). If everything is formalised, say that Lean has checked every statement listed here - but if the notice above limits what that means, say what it limits, because the count above cannot see hypotheses that the formalisation leaves undischarged. If the status is not recorded, end with the mathematics instead. Use concrete examples and analogies, with numbers you have checked. Glossary markup is {{{{key|text}}}} (reuse the keys given in earlier answers where possible; new keys are fine).
 Also write "intro": one paragraph (2-3 sentences) saying what the project proves and why it is interesting.
 Return JSON: {{"intro": "...", "steps": [["heading", "text"], ...], "terms": {{"key": "display name"}}}}"""
 
@@ -209,6 +216,7 @@ STEP {i + 1}: {h}
 {plain}
 
 The picture should make the step easier to follow than the words alone: a concrete small example, the mechanism at work, or a before/after. Not decoration, not a portrait of the text. It must be mathematically correct; if you use a simpler example than the real proof does, say so in a label.
+It must also agree with the text of the step, which the reader sees right below it: the same example, the same numbers, the same letters and names. Do not add formulas, symbols or terms that the text does not use.
 
 Rules, strictly:
 - Exactly one <svg viewBox="0 0 320 180" role="img" aria-label="one sentence describing the picture">…</svg>.
@@ -223,7 +231,8 @@ Reply with the SVG only."""
 
 # --------------------------------------------------------------- the pass
 BAD_ESCAPE = re.compile(r'(?<!\\)((?:\\\\)*)\\(?!["\\/bfnrtu])')
-TEX_ESCAPE = re.compile(r'(?<!\\)((?:\\\\)*)\\([bfnrt])(?=[a-zA-Z])')
+# \n before a capital, or right after another \n, is a paragraph break and not the start of \nu
+TEX_ESCAPE = re.compile(r'(?<!\\)((?:\\\\)*)\\([bfrt](?=[a-zA-Z])|(?<!\\n\\)n(?=[a-z]))')
 
 
 def parse_json(text: str):
@@ -562,8 +571,8 @@ class Explainer:
             self.log("  the formalisation has moved on since the story was written: rewriting the story")
         elif st and (not self.again("story") or edited):
             return
-        out = self.ask(story_prompt(self.bp, self.store["nodes"], self.store["chapters"]),
-                       lambda o: [(h, t) for h, t in o["steps"]] and o["intro"], max_tokens=4000, what="the story",
+        out = self.ask(story_prompt(self.bp, self.store["nodes"], self.store["chapters"], self.audience),
+                       lambda o: [(h, t) for h, t in o["steps"]] and o["intro"], max_tokens=8000, what="the story",
                        key="story")
         if out is None:
             return

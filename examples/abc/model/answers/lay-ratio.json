@@ -1,8 +1,9 @@
 {
  "t": "What a constant has to beat",
- "lay": "For a triple, this is c divided by rad(abc) raised to the power 1+δ. A constant K works for that triple exactly when K is at least this ratio — so finding the best constant means finding the largest ratio.",
+ "lay": "For one sum, this is c divided by rad(abc)^(1+δ), where δ is the {{margin|margin}}. It is the smallest constant {{multiplier|K}} that works for that sum, so the best constant for all sums is the largest of these ratios.",
  "idea": null,
  "terms": {
-  "radical": "radical"
+  "margin": "margin ε",
+  "multiplier": "the constant K"
  }
 }

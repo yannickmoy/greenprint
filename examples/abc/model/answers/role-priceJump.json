@@ -1,3 +1,3 @@
 {
- "why": "It is the step that makes the contradiction: a fixed gain at every winning step sends the price past any bound, so no tall configuration can exist."
+ "why": "Every position in the list is a {{winning|winning step}}, so the {{price|price}} keeps rising by a fixed amount. The total rise has a ceiling, so the list cannot be long. This is the contradiction."
 }

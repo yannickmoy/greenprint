@@ -1,6 +1,6 @@
 {
  "t": "How far a sum overshoots",
- "lay": "The quality of a triple compares the size of c with the size of the {{radical|radical}} of abc, on a logarithmic scale: it is log c divided by log rad(abc). A quality above 1 means c is bigger than its radical — the interesting case — and abc says the quality cannot stay much above 1.",
+ "lay": "The quality of a sum a + b = c is the power to which the {{radical|radical}} of abc must be raised to give exactly c. As a formula, it is log c divided by log rad(abc). A quality above 1 means that c is bigger than its radical, which is the interesting case. The conjecture says that quality cannot stay much above 1.",
  "idea": null,
  "terms": {
   "radical": "radical"

@@ -1,17 +1,20 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="The triple 1 plus 8 equals 9, with its radical 6 shown smaller than 9">
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
-<text x="160" y="24" text-anchor="middle" font-size="14" fill="ink">1 + 8 = 9</text>
-<rect x="26" y="40" width="72" height="40" rx="5" fill="soft" stroke="mute"/>
-<text x="62" y="56" text-anchor="middle" font-size="12" fill="ink">8 = 2·2·2</text>
-<text x="62" y="72" text-anchor="middle" font-size="12" fill="mute">one prime</text>
-<rect x="124" y="40" width="72" height="40" rx="5" fill="soft" stroke="mute"/>
-<text x="160" y="56" text-anchor="middle" font-size="12" fill="ink">9 = 3·3</text>
-<text x="160" y="72" text-anchor="middle" font-size="12" fill="mute">one prime</text>
-<rect x="222" y="40" width="72" height="40" rx="5" fill="soft" stroke="mute"/>
-<text x="258" y="56" text-anchor="middle" font-size="12" fill="ink">1</text>
-<text x="258" y="72" text-anchor="middle" font-size="12" fill="mute">no primes</text>
-<line x1="160" y1="86" x2="160" y2="108" stroke="acc" marker-end="url(#a)"/>
-<text x="160" y="126" text-anchor="middle" font-size="13" fill="teal">rad(1·8·9) = 2·3 = 6</text>
-<text x="160" y="148" text-anchor="middle" font-size="14" fill="acc">6 &lt; 9</text>
-<text x="160" y="168" text-anchor="middle" font-size="11" fill="mute">abc: only finitely many such</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="Two coprime sums compared with their radicals: 1 + 8 = 9 has radical 6, below 9, while 3 + 5 = 8 has radical 30, above 8">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="84" y="26" text-anchor="middle" font-size="15" fill="ink">1 + 8 = 9</text>
+<text x="84" y="46" text-anchor="middle" font-size="12" fill="mute">primes: 2, 3</text>
+<text x="84" y="64" text-anchor="middle" font-size="12" fill="teal">radical 2·3 = 6</text>
+<text x="236" y="26" text-anchor="middle" font-size="15" fill="ink">3 + 5 = 8</text>
+<text x="236" y="46" text-anchor="middle" font-size="12" fill="mute">primes: 2, 3, 5</text>
+<text x="236" y="64" text-anchor="middle" font-size="12" fill="teal">radical 2·3·5 = 30</text>
+<line x1="160" y1="14" x2="160" y2="160" stroke="mute" stroke-width="1.2"/>
+<rect x="24" y="84" width="90" height="14" rx="2" fill="none" stroke="ink"/>
+<text x="136" y="96" text-anchor="middle" font-size="12" fill="ink">c = 9</text>
+<rect x="24" y="106" width="60" height="14" rx="2" fill="soft" stroke="teal"/>
+<text x="94" y="118" text-anchor="middle" font-size="12" fill="teal">6</text>
+<rect x="176" y="84" width="30" height="14" rx="2" fill="none" stroke="ink"/>
+<text x="230" y="96" text-anchor="middle" font-size="12" fill="ink">c = 8</text>
+<rect x="176" y="106" width="112" height="14" rx="2" fill="soft" stroke="teal"/>
+<text x="300" y="118" text-anchor="middle" font-size="12" fill="teal">30</text>
+<text x="84" y="148" text-anchor="middle" font-size="12" fill="acc">radical below c: rare</text>
+<text x="236" y="148" text-anchor="middle" font-size="12" fill="mute">the usual case</text>
 </svg>

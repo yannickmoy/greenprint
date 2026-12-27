@@ -1,4 +1,4 @@
 {
  "title": "An explicit constant",
- "intro": "'Only finitely many exceptions' leaves a constant unnamed. This chapter names it, and the result is startling: four stacked powers, 3 raised to 2 raised to a power of a power of 2. Nothing in it is estimated, which is exactly the point of calling it explicit — but nobody will ever compute with it. The real mathematics here is a single estimate saying that a sum of {{coprime|coprime}} numbers cannot be built almost entirely from repeated primes, once the numbers are large enough. The chapter's threshold for 'large enough' is what the tower measures."
+ "intro": "The previous chapter says that some constant {{multiplier|K}} exists. This one gives a definite value that works. It is made in four stages, each using the previous number as an exponent, and it is far too large to use. It comes from one estimate: once c is past a certain size, a sum of {{coprime|coprime}} numbers never has a {{radical|radical}} much below c."
 }

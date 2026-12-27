@@ -1,8 +1,10 @@
 {
  "t": "The four-term result",
- "lay": "Both halves together: for every c > 1 the exceptional set is the smallest possible one, and its equations can be computed from c. This is the sharpest form of 'the inequality holds away from an exceptional set' — because here the exceptional set is pinned down exactly, rather than being whatever the method happened to leave out.",
- "idea": "Deduced from the uniform bound on linear forms, which gives the inequality away from the locus. The test is then shown to be exactly right in both directions: curves failing it satisfy the inequality, and curves passing it force unbounded excess — the {{genus|genus}}-1 case using the points constructed on an elliptic curve.",
+ "lay": "For every factor c > 1 allowed on the {{radical|radical}}, the set of {{curve|curves}} left out by the rule is the smallest that can be left out, and a program can print the equations of these curves when c is a fraction.",
+ "idea": "The inequality away from finitely many curves comes from the general bound on linear forms in the last chapter. Then the rule is shown to be right in both directions: curves it keeps satisfy the inequality, and curves it sets aside break it. For {{genus|genus}} 1, the second part uses the points constructed on an elliptic curve.",
  "terms": {
+  "radical": "radical",
+  "curve": "curve",
   "genus": "genus"
  }
 }

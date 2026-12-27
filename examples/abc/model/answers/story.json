@@ -1,49 +1,62 @@
 {
- "intro": "OpenAI's December 2026 release contains a Lean proof of the abc conjecture, and three more results around it: an explicit constant together with the exact best one, a sharp higher-dimensional version over varying number fields, and the smallest possible exceptional set in the four-term case. What makes it worth reading closely is that the famous statement is the least of these — it falls out as a special case of the last — and that the explicit constant, though genuinely explicit, is a tower of exponentials.",
+ "intro": "The abc conjecture says that when you add two whole numbers with no common factor, the numbers involved cannot all be built from very few primes. OpenAI's December 2026 release proves it in Lean. It also finds the best possible constant in the statement, and answers similar questions about four numbers or more. This page explains what was proved and gives an idea of how.",
  "steps": [
   [
-   "A sum that shouldn't be smooth",
-   "Take two numbers with no common factor and add them: 1 + 8 = 9. Each is built from very few distinct {{prime|primes}} — 2 and 3 — so the {{radical|radical}} of 1×8×9 is only 6, less than 9 itself. Triples like this are rare and hard to find. The abc conjecture says they are not just rare but finite in number: fix any margin ε, and only finitely many coprime triples have c bigger than rad(abc) raised to the power 1+ε."
+   "A sum that looks too simple",
+   "Take two numbers with no common factor and add them: 1 + 8 = 9. Now multiply together the different {{prime|primes}} that divide any of the three. Only 2 and 3 do, so you get 6. This product is called the {{radical|radical}}, and here it is smaller than the sum itself.\n\nThat is unusual. For 3 + 5 = 8 the radical is 30, and among some 60 million such sums a + b = c with c up to 20,000, only 204 have a radical below c. There are infinitely many of them, but the abc conjecture says that c never beats the radical by much."
   ],
   [
-   "Three ways of saying it",
-   "The first chapter gives the conjecture in its three usual forms — finitely many exceptions, one constant that works for every triple, and finitely many triples of high quality. They are equivalent by short arguments, and the {{lean|Lean}} proofs of the first and third are a few lines each. None of the work is here. All three rest on machinery three chapters further down."
+   "What “not by much” means",
+   "Give the radical a small boost by raising it to a power slightly above 1, say 1.1. The extra 0.1 is called the {{margin|margin}}, written ε. It can be as small as you like, but not zero.\n\nThe conjecture says that once ε is chosen, there is one fixed number {{multiplier|K}} that settles every sum: c is always less than K times the boosted radical. For 1 + 8 = 9, the boosted radical is about 7.2, so K has to be more than 1.25.\n\nPeople also speak of the {{quality|quality}} of a sum. It is the power that turns the radical into exactly c, about 1.23 for 1 + 8 = 9. In these terms, only finitely many sums have a quality above 1 + ε."
   ],
   [
-   "Naming the constant, and what it costs",
-   "Saying 'there is a constant K' is weaker than exhibiting one. The second chapter writes one out, and it is a tower: 3 raised to 2 raised to a power of a power of 2 raised to 64000/η. Nothing in it is approximated — that is what explicit means — but it is not a number anyone will use. The mathematics underneath is a single estimate: past a threshold, a sum of coprime numbers cannot be built almost entirely out of repeated primes."
+   "A value for K that is sure to work",
+   "Knowing that some K exists does not tell you how big it is. The project also gives a definite value that works. It is built by using a number as an exponent, then using the result as an exponent, and so on, four times in all.\n\nNumbers made this way grow beyond imagination. For ε = 1, the first of the four already has 57,798 digits. The second has more digits than there are atoms in the universe, and there are two more to go. The last one is K.\n\nNobody will ever compute with this K. The point is that it is known exactly, and not only known to exist."
   ],
   [
-   "The best constant is pinned down exactly",
-   "Then the project does something the size of that tower does not prepare you for. It proves the <em>best</em> possible constant exists, that an actual triple achieves it, and that the search can be confined to the region below the cutoff. For a fractional margin p/q it goes further: one program lists every winning triple, another gives the constant as an exact q-th root of a computed fraction, and a third returns any binary digit you ask for. The region is astronomically large and the answer is still computable."
+   "The best K",
+   "That K is far larger than necessary. What is the smallest one that works? Each sum needs a K of its own. With ε = 0.1, the sum 1 + 8 = 9 needs 1.25, 3 + 125 = 128 needs 3.04 and 1 + 4374 = 4375 needs 12.2. One K has to serve them all, so the best K is the largest of these needs.\n\nBut there are infinitely many sums, so there might be no largest need: they could creep up towards a limit without ever reaching it. The project proves that this does not happen. Very large sums all need little, so only finitely many sums are in the running. One of them needs the most, and what it needs is the best K.\n\nWhen ε is a fraction such as 1/10, a computer could in principle find that sum by trying them all. In practice there are far too many."
   ],
   [
-   "The proof is a contradiction, not an estimate",
-   "Nothing in the real argument estimates a + b = c directly. Instead one elaborate configuration — a seed of small vectors, probes carrying short certificates modulo infinitely many primes — is shown to be impossible. Abc follows because a good supply of counterexamples would let you build exactly that configuration. Half the chapter builds it (residues, certificates, a counting argument with one fixed list of tests that works everywhere), and half destroys it: the price rises by a fixed amount at every winning step, so it cannot go on forever."
+   "The proof: suppose there are too many exceptions",
+   "The proof is by contradiction. Suppose that abc is false, so that for some ε no K is large enough. Then there are {{exception|exceptions}} as large as you like, and you can line up a long list of them, each enormously larger than the one before.\n\nEach exception is turned into three tables of whole numbers, called {{probe|probes}}: one for a, one for b and one for c. An exception has many repeated primes, and this makes its probes unusually small.\n\nThe proof then finds a {{certificate|certificate}}: a single table that fits the probes of every exception in the list, and so ties them all together. Finding it is the most technical part of the proof, and it is left out here."
   ],
   [
-   "Four terms, and an exceptional set you cannot avoid",
-   "With a + b + c + d = 0 the solutions fill a surface, and the inequality really does fail along curves inside it. So some exceptional set is unavoidable — and the project identifies it exactly. A test comparing a curve's degree with its {{genus|genus}} and boundary points turns out to be precisely right in both directions: curves failing it obey the inequality, curves passing it break it unrepairably. What comes out is the <em>smallest</em> closed set that could be excluded, defined over the rationals, with equations a program prints."
+   "A price that must rise, under a fixed ceiling",
+   "Now go down the list, one exception at a time, and keep a running number called the {{price|price}}. Roughly, it measures how much information the probes seen so far contain. Two facts about it clash.\n\nFirst, each new exception pushes the price up by at least a certain fixed amount. This is where the small probes and the certificate are used. Second, the price can only rise by a limited amount in total, however long the list is.\n\nIt is like climbing stairs in a room with a ceiling: if every stair has at least a certain height, there cannot be many stairs. So the list cannot be long, abc cannot be false, and some K works after all."
   ],
   [
-   "abc was the shadow, not the theorem",
-   "The last chapter is what the method really proves: the same inequality for any number of terms summing to zero, over any {{numberfield|number field}}, with the field allowed to change — and with coefficient 1+ε on the {{radical|radical}}, which is as sharp as possible. For three terms the exceptional polynomial is trivial, so there are no exceptions at all, and classical abc drops out. The release's own scope note says as much: Lean proves abc over every number field, not only over the rationals."
+   "A new question: four numbers instead of three",
+   "In a + b = c, the three numbers a, b and −c add up to zero. What if four numbers add up to zero? This is a more general question, with a theorem of its own. It is not needed for abc.\n\nFour numbers leave more freedom than three. The solutions with three numbers can be laid out along a line. With four, they fill a {{surface|surface}}, like the points of a sheet of paper.\n\nBut now the numbers can beat their radical by a lot. In 1 − 1 + 1024 − 1024 = 0 the only prime is 2, and a higher power of 2 would do just as well as 1024. All the solutions of this kind, 1 − 1 + t − t = 0, lie on one {{curve|curve}} drawn on the sheet. That curve has to be left out. Are there others?"
   ],
   [
-   "One obstruction, two readings",
-   "The engine of that last chapter is a uniform bound on linear forms — and it is built from the list form of the same finite obstruction as the integer proof, using the same polarisation and the same cost bookkeeping. The integer result and the higher-dimensional one are not two proofs that happen to sit in one repository. They are two readings of a single impossibility."
+   "Which curves have to be left out",
+   "Think of a race. As you move along a curve, the four numbers grow, and so does their radical. If the numbers can win the race, the curve has to be left out. If the radical keeps up, the curve is harmless.\n\nThe project proves that the winner can be read off the curve itself. What counts most is how many {{boundary|boundary points}} it has, that is, places where one of the four numbers becomes zero compared with the others. Each of them brings in new primes, which helps the radical. The curve of the previous step has only two, and the numbers win. A typical straight line has four, and the radical keeps up. The exact rule is on one of the cards below.\n\nOnly finitely many curves have to be left out, and leaving out fewer would not be enough."
   ],
   [
-   "Where the formalisation stands",
-   "All 58 statements on these pages are formalised in {{lean|Lean}} and machine-checked, with no {{sorry|gaps}} and using only Lean's three standard axioms. Andrew Sutherland replayed the eleven headline theorems through four independent kernels on a machine with its network cut, compiling Mathlib from source, and every check passed. But what a kernel confirms is that each proof is valid — not that each statement says what you think. That second question is what these pages are for, and it is worth two concrete reminders: the constant in the explicit inequality is a tower nobody will compute with, and the challenge files themselves contain `sorry` by design, because the statements live there while the proofs live in separate modules."
+   "Any number of terms, and other kinds of numbers",
+   "The most general theorem allows any number of terms adding up to zero, and not only whole numbers: they can also be numbers such as 1 + √2, taken from any {{numberfield|number field}}. Again, some solutions have to be left out. With three terms there is nothing to leave out, so this theorem contains a version of abc for all these numbers.\n\nIt has its own proof, and the proof of abc for whole numbers does not depend on it. But the idea is the same: a long list of exceptions, and a price that would have to rise through a fixed ceiling."
+  ],
+  [
+   "What has been checked, and by whom",
+   "All 58 statements on this page are proved in {{lean|Lean}}, with no {{sorry|gaps}}. The mathematician Andrew Sutherland (MIT) also had several independent programs check the eleven main theorems again, and all of them passed.\n\nSuch a check shows that the proofs are correct. It does not show that the formal statements mean what the papers say they mean. For that, someone has to read them, and the cards below explain them one at a time."
   ]
  ],
  "terms": {
   "prime": "prime",
   "radical": "radical",
-  "lean": "Lean",
-  "genus": "genus",
+  "margin": "margin ε",
+  "multiplier": "the constant K",
+  "quality": "quality",
+  "exception": "exception",
+  "probe": "probe",
+  "certificate": "certificate",
+  "price": "price",
+  "surface": "surface",
+  "curve": "curve",
+  "boundary": "boundary point",
   "numberfield": "number field",
+  "lean": "Lean",
   "sorry": "sorry"
  }
 }

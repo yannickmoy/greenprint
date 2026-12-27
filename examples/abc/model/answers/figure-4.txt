@@ -1,22 +1,28 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="A number line of triples with the winning ratio marked below the cutoff and nothing competing beyond it">
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
-<text x="160" y="18" text-anchor="middle" font-size="12" fill="mute">ratio of each triple</text>
-<line x1="20" y1="100" x2="300" y2="100" stroke="ink"/>
-<line x1="206" y1="56" x2="206" y2="116" stroke="mute"/>
-<text x="206" y="132" text-anchor="middle" font-size="11" fill="mute">cutoff K</text>
-<circle cx="44" cy="90" r="4" fill="teal"/>
-<circle cx="72" cy="80" r="4" fill="teal"/>
-<circle cx="110" cy="70" r="4" fill="teal"/>
-<circle cx="138" cy="86" r="4" fill="teal"/>
-<circle cx="170" cy="78" r="4" fill="teal"/>
-<circle cx="110" cy="52" r="6" fill="acc"/>
-<text x="110" y="42" text-anchor="middle" font-size="11" fill="acc">the winner</text>
-<circle cx="236" cy="94" r="3" fill="mute"/>
-<circle cx="262" cy="96" r="3" fill="mute"/>
-<circle cx="286" cy="97" r="3" fill="mute"/>
-<text x="256" y="76" text-anchor="middle" font-size="11" fill="mute">all smaller</text>
-<text x="100" y="152" text-anchor="middle" font-size="11" fill="ink">finite search</text>
-<line x1="150" y1="148" x2="178" y2="148" stroke="acc" marker-end="url(#a)"/>
-<text x="240" y="152" text-anchor="middle" font-size="11" fill="ink">exact answer</text>
-<text x="160" y="172" text-anchor="middle" font-size="11" fill="mute">every digit computable</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="Bars showing the K that several sums need: 1.25, 0.76, 3.04 and 12.2. Very large sums all need little, so one of the finitely many before it needs the most">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="14" y="18" text-anchor="start" font-size="11" fill="mute">K needed by each sum, ε = 0.1</text>
+<line x1="14" y1="130" x2="306" y2="130" stroke="ink" stroke-width="1.2"/>
+<rect x="27" y="121.25" width="26" height="8.75" rx="2" fill="soft" stroke="teal"/>
+<text x="40" y="116.25" text-anchor="middle" font-size="11" fill="teal">1.25</text>
+<text x="40" y="144" text-anchor="middle" font-size="11" fill="ink">1+8</text>
+<rect x="75" y="124.68" width="26" height="5.32" rx="2" fill="soft" stroke="teal"/>
+<text x="88" y="119.68" text-anchor="middle" font-size="11" fill="teal">0.76</text>
+<text x="88" y="144" text-anchor="middle" font-size="11" fill="ink">5+27</text>
+<rect x="123" y="108.72" width="26" height="21.28" rx="2" fill="soft" stroke="teal"/>
+<text x="136" y="103.72" text-anchor="middle" font-size="11" fill="teal">3.04</text>
+<text x="136" y="144" text-anchor="middle" font-size="11" fill="ink">3+125</text>
+<rect x="171" y="44.60000000000001" width="26" height="85.39999999999999" rx="2" fill="soft" stroke="teal"/>
+<text x="184" y="39.60000000000001" text-anchor="middle" font-size="11" fill="teal">12.2</text>
+<text x="184" y="144" text-anchor="middle" font-size="11" fill="ink">1+4374</text>
+<line x1="228" y1="28" x2="228" y2="130" stroke="mute" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="268" y="144" text-anchor="middle" font-size="9.5" fill="mute">very large sums</text>
+<rect x="242" y="125" width="8" height="5" rx="1" fill="none" stroke="mute"/>
+<rect x="254" y="125" width="8" height="5" rx="1" fill="none" stroke="mute"/>
+<rect x="266" y="125" width="8" height="5" rx="1" fill="none" stroke="mute"/>
+<rect x="278" y="125" width="8" height="5" rx="1" fill="none" stroke="mute"/>
+<rect x="290" y="125" width="8" height="5" rx="1" fill="none" stroke="mute"/>
+<text x="270" y="100" text-anchor="middle" font-size="11" fill="mute">all need</text>
+<text x="270" y="114" text-anchor="middle" font-size="11" fill="mute">little</text>
+<text x="160" y="164" text-anchor="middle" font-size="12" fill="ink">finitely many in the running,</text>
+<text x="160" y="177" text-anchor="middle" font-size="12" fill="acc">so there is a largest: the best K</text>
 </svg>

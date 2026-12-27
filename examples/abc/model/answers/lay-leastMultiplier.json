@@ -1,6 +1,8 @@
 {
  "t": "The best constant exists and is reached",
- "lay": "Four facts at once: the region below the cutoff holds only finitely many triples; the best constant is positive; it really is the smallest constant that works for every triple; and it is actually achieved by a specific triple, not merely approached. This turns 'there is some K' into 'there is a best K, and here is where it lives'.",
+ "lay": "Four facts at once. Only finitely many sums lie below the cutoff. The best constant is positive. It is the smallest {{multiplier|K}} that works for every sum. And one particular sum needs exactly that much, so the best constant is reached and not only approached.",
  "idea": "Finiteness comes from c being bounded and a + b = c with a, b positive. That no far-out triple can win is the previous result, and that the winner's ratio then bounds every triple is the explicit inequality.",
- "terms": {}
+ "terms": {
+  "multiplier": "the constant K"
+ }
 }

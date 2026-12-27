@@ -1,3 +1,3 @@
 {
- "why": "The exceptional set is a union of curves, so this fixes what counts as one — including the normalisation that makes a curve's equation unique, which later lets curves be counted by their equations."
+ "why": "The solutions that have to be set aside lie on {{curve|curves}}, so the chapter first has to say what a curve is. Scaling each equation in a standard way means that curves can be counted by counting equations."
 }

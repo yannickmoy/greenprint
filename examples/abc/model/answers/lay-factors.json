@@ -1,8 +1,10 @@
 {
  "t": "The low-degree factors",
- "lay": "The private workhorse the certificate step uses. It extracts, from the residue data, one auxiliary polynomial that survives at the distinguished probe together with a companion in each of three directions, with explicit bounds on how big each is allowed to be.",
- "idea": "Reduce the probes modulo the {{prime|prime}} into Witt vectors, split the representatives by degree, and take the low part as the auxiliary polynomial. It survives at the distinguished probe precisely because the residue data was non-degenerate there. The size bounds are bookkeeping on the three contributions and the shift.",
+ "lay": "A technical step used inside the previous conversion. From the {{residual|residuals}} it extracts one {{polynomial|polynomial}} that is not zero at the chosen exception, and a companion for each of a, b and c, with explicit limits on their size.",
+ "idea": "Compute {{modulo|modulo the prime p}} and sort the terms by degree. The part of low degree is the polynomial wanted. It is not zero at the chosen exception because the residuals were set up that way. The limits on size come from adding up the contributions.",
  "terms": {
-  "prime": "prime"
+  "residual": "residual",
+  "polynomial": "polynomial",
+  "modulo": "modulo p"
  }
 }

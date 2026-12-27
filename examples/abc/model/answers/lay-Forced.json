@@ -1,8 +1,10 @@
 {
  "t": "Failure that cannot be patched",
- "lay": "What it means for the inequality to fail on a curve, in a way that cannot be repaired. Not only do points of unbounded excess exist, they exist inside a single fixed {{numberfield|number field}}, and they are still there after you delete any smaller piece of the curve. So the failure is not concentrated somewhere you could simply cut out.",
+ "lay": "A precise way to say that the inequality fails badly on a {{curve|curve}}. Using numbers from one fixed {{numberfield|number field}}, there are points on the curve where the {{height|height}} exceeds what the inequality allows by as much as you like, and this stays true after any smaller part of the curve is removed.",
  "idea": null,
  "terms": {
-  "numberfield": "number field"
+  "curve": "curve",
+  "numberfield": "number field",
+  "height": "height"
  }
 }

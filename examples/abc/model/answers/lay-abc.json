@@ -1,9 +1,10 @@
 {
  "t": "The conjecture itself",
- "lay": "Take two {{coprime|coprime}} numbers a and b and add them to get c. The conjecture says c can hardly ever be much larger than the {{radical|radical}} of a×b×c. Precisely: fix any margin ε > 0; then only finitely many such triples have c larger than rad(abc) raised to the power 1+ε.",
+ "lay": "Take two {{coprime|coprime}} numbers a and b and add them to get c. The conjecture says that c can hardly ever be much larger than the {{radical|radical}} of a×b×c. Precisely: fix any {{margin|margin}} ε > 0. Then only finitely many sums have c larger than rad(abc) raised to the power 1+ε.",
  "idea": "This version follows from the uniform one. Apply the uniform inequality at half the margin. Any triple in the exceptional set is then squeezed from both sides, which forces its radical to be below a fixed bound; feeding that back bounds c itself, and so a and b. A set of triples with all three entries below a fixed number is finite.",
  "terms": {
+  "coprime": "coprime",
   "radical": "radical",
-  "coprime": "coprime"
+  "margin": "margin ε"
  }
 }

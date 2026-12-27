@@ -1,0 +1,56 @@
+{
+  "intro": "This project proves Fermat's Last Theorem for a large family of prime exponents: if $p$ is an odd prime of a special kind called regular, then $x^p+y^p=z^p$ has no whole-number solutions apart from the trivial ones where one of the three numbers is zero. It follows Kummer's nineteenth-century route, which breaks the sum $x^p+y^p$ into small pieces inside a larger number system and then shows the pieces cannot fit together. It is interesting both as the first serious attack on Fermat's equation for infinitely many exponents and as a tour of the ideas that modern number theory grew out of.",
+  "steps": [
+    [
+      "What is being proved",
+      "Fermat's equation asks for whole numbers $x$, $y$ and $z$ with $x^p+y^p=z^p$, where $p$ is a fixed prime, say $p=3$ or $p=5$. There are always boring answers where one of the three is zero, such as $0^5+3^5=3^5$, so those are set aside; the claim is that nothing else works. Hunt by hand and you keep just missing: $1^3+2^3=9$, and $9$ sits between the cubes $8$ and $27$. The theorem here proves that there is indeed nothing else, for every odd prime $p$ of a special kind called {{regular|regular}} — a large class of primes, though not yet all of them."
+    ],
+    [
+      "A new number that breaks the sum into pieces",
+      "The first idea is to stop treating $x^p+y^p$ as one lump and split it into $p$ pieces. For that you need a new number {{zeta|ζ}}, which is not an ordinary whole number but which satisfies $\\zeta^p=1$. With $p=3$ the sum splits as $x^3+y^3=(x+y)(x+\\zeta y)(x+\\zeta^2 y)$, and for any odd $p$ it splits the same way into $p$ simple pieces. So a solution of Fermat's equation would be saying: a product of $p$ pieces equals $z^p$, a perfect $p$-th power."
+    ],
+    [
+      "Why that is progress, and what can go wrong",
+      "For ordinary whole numbers, if two numbers with {{coprime|no common factor}} multiply to a perfect cube, each of them must itself be a cube: $8\\times 27=216=6^3$, and $8$ and $27$ are both cubes. The plan is to run that argument on the $p$ pieces: each piece would have to be a $p$-th power, and then the numbers can be compared until something absurd comes out.\n\nThe catch is that this reasoning quietly assumes every number has only one way of being factorised into primes, and in these enlarged number systems that can fail. The classic warning is $6=2\\times 3=(1+\\sqrt{-5})\\times(1-\\sqrt{-5})$: the same number pulled apart in two genuinely different ways."
+    ],
+    [
+      "Measuring the failure, and what 'regular' means",
+      "The repair is to factorise not single numbers but whole collections of numbers, called {{ideal|ideals}}; for those, factorisation into primes becomes unique again. How far the repaired world differs from the ordinary one is measured by a single whole number, the {{class_number|class number}}. It equals $1$ exactly when ordinary factorisation was already fine, and it is bigger when it was not.\n\nA prime $p$ is called <b>regular</b> when $p$ does not divide the class number of the number system built from ζ. That one condition is the whole hypothesis of the theorem, and it is precisely what later lets the argument step back from collections to actual numbers."
+    ],
+    [
+      "Two cases, split by one question",
+      "The proof now divides according to a single question: does $p$ divide one of $x$, $y$, $z$? One may assume at the outset that the three share no common factor, since any common factor can be cancelled, and then at most one of them can be a multiple of $p$. Case I is when none of them is; Case II is when one of them is. Case I is the one Kummer's method handles most directly, and Case II needs considerably more care."
+    ],
+    [
+      "Case I: nothing is a multiple of p",
+      "In Case I the $p$ pieces turn out to share no factors with each other, so the repaired factorisation gives what we hoped for: each piece is a perfect $p$-th power multiplied by a {{unit|unit}} — a number that divides $1$, the counterpart of $+1$ and $-1$ among ordinary whole numbers. Regularity is exactly what licenses that step; without it the repaired world would not hand back ordinary numbers at all. From there, comparing the remainders of the two sides after division by $p$ gives a flat contradiction, so no solution of this kind exists."
+    ],
+    [
+      "Case II: the awkward case, attacked by descent",
+      "In Case II exactly one of $x$, $y$, $z$ is a multiple of $p$, and now the pieces do share something: one special number, {{lambda|λ = 1 − ζ}}, which is the single place where $p$ itself comes apart in the new system. Everything delicate in this case is delicate at λ.\n\nThe trick is to prove something more general than what is wanted: a whole family of equations, in which λ appears raised to some power, has no solutions. The extra room is what makes {{descent|infinite descent}} possible — from any solution one manufactures another in which λ appears to a strictly smaller power. Since a count of whole steps cannot keep dropping forever without going below zero, there was no solution in the first place."
+    ],
+    [
+      "Kummer's lemma: taming the leftover units",
+      "The descent keeps throwing up units, and it only closes up if those units are $p$-th powers. <b>Kummer's lemma</b> says that when $p$ is regular, a unit that is close to an ordinary whole number — it agrees with one after division by $p$ — really is a $p$-th power. This is the deepest part of the whole proof.\n\nThe argument is by contradiction. If some unit were not a $p$-th power, one could enlarge the number system once more by adjoining a $p$-th root of it, and classical results about such enlargements then produce a factorisation failure which disappears when raised to the $p$-th power but is genuine on its own. A failure of exactly that shape forces $p$ to divide the class number, which is what being regular rules out."
+    ],
+    [
+      "Groundwork: which numbers count as whole",
+      "Both cases rest on facts about the world of ζ that must be pinned down first, and the most basic of them is a different kind of question: in such a world, which numbers deserve to be called whole numbers? The worry is real — in the world built from $\\sqrt5$, the fraction-looking $\\tfrac{1+\\sqrt5}{2}$ satisfies $t^2=t+1$ and so behaves in every way like a whole number. The groundwork shows there is no such hidden extra for ζ: the whole numbers there are exactly the ones you can write using ζ with ordinary whole-number coefficients. Proving that needs general ways of measuring a number system, one of which is a kind of size called the {{norm|norm}}."
+    ],
+    [
+      "Where the Lean formalisation stands",
+      "The blueprint lists 45 results, of which 29 are fully formalised in Lean: 17 were already in Lean's mathematics library and 12 were proved for this project. The final theorem itself is formalised, but 7 of the results it leans on are unfinished, so Lean has not yet checked the argument from top to bottom. Chapter by chapter, the plan and the whole of Case I are complete, the measuring toolbox is nearly complete (13 of 14), the world of ζ stands at 5 of 9, Case II at 2 of 5, and the inside of Kummer's lemma at only 1 of 9.\n\nThe gaps sit where this story said the depth is. Not yet formalised, by name: 'Derivative at a root', 'On the unit circle means a root of unity' and 'Clearing denominators'. Three more — 'The different', 'Computing the different with derivatives' and 'The different detects ramification' — do not yet have a Lean statement of their own; they are part of the machinery behind the groundwork described in the previous step."
+    ]
+  ],
+  "terms": {
+    "regular": "regular prime",
+    "zeta": "ζ",
+    "coprime": "coprime",
+    "ideal": "ideal",
+    "class_number": "class number",
+    "unit": "unit",
+    "lambda": "λ = 1 − ζ",
+    "descent": "infinite descent",
+    "norm": "norm"
+  }
+}

@@ -1,0 +1,76 @@
+{
+ "intro": "This project is a Lean formalisation of an announced proof of the Riemann Hypothesis, the claim that all the interesting zeros of the zeta function line up on a single vertical line, together with its generalisation to a whole family of related functions built from repeating number patterns. The question matters because those zeros control how irregularly the prime numbers are spread out, and it has been open for more than a century. The blueprint below follows the argument from that statement, through the prime counts it is translated into, to the deep inputs the proof leans on.",
+ "steps": [
+  [
+   "What the Riemann Hypothesis says",
+   "The story is about the {{zeta|zeta function}}, a rule that takes a {{complex_number|complex number}} $s$ (a number written $a+bi$, where $i$ stands for a square root of $-1$) and returns another number. For some choices of $s$ the answer is exactly zero. A few of those zeros are dull and completely known: they sit at $-2$, $-4$, $-6$ and so on down the negative even numbers. The {{riemann_hypothesis|Riemann Hypothesis}} says that every <em>other</em> zero has {{real_part|real part}} exactly $1/2$ — the real part being the $a$ in $a+bi$ — so all of them stand on one vertical line; the lowest one above the horizontal axis is at about $0.5 + 14.13\\,i$. The single point $s=1$ is set aside throughout, because the function blows up there."
+  ],
+  [
+   "A bigger family of the same question",
+   "The proof does not attack the zeta function on its own. It works with a whole family: instead of counting all whole numbers alike, one weights them by a repeating pattern of numbers that is compatible with multiplication — a {{dirichlet_character|Dirichlet character}}, written $\\chi$, for instance the pattern $1, 0, -1, 0$ repeated forever. Each pattern has its own function, its {{dirichlet_l_function|L-function}} $L(s,\\chi)$, and the {{grh|Generalised Riemann Hypothesis}} says the same thing about each of them: inside the band where the real part of $s$ is strictly between $0$ and $1$, they vanish only where the real part is exactly $1/2$. This is a more general question than the one in step 1, and it contains it, because the dullest pattern $1, 1, 1, \\dots$ gives the zeta function back."
+  ],
+  [
+   "A mirror: one side of the line is enough",
+   "These functions have a built-in symmetry. A zero at $s$ forces a matching zero at $1-s$ for the partner pattern, so a zero with real part $0.3$ comes with one of real part $0.7$ — the two real parts always add up to $1$, and the mirror is the line at $1/2$. Suppose we knew that none of these functions ever vanished strictly to the <em>right</em> of that line. Then nothing could vanish strictly to the left either, since its mirror partner would have to sit on the forbidden right-hand side, and every zero inside the {{critical_strip|band}} would be squeezed onto $1/2$ exactly. From here on, the target is only that one-sided claim: no zeros with real part greater than $1/2$."
+  ],
+  [
+   "Only the basic patterns need checking",
+   "Patterns can be padded out: a pattern that repeats every $12$ steps may really be a shorter one in disguise, and the shortest honest version is called its {{primitive_character|basic pattern}}. The L-function of the padded version equals the basic one's multiplied by a handful of simple extra factors, and those factors are never zero as long as the real part of $s$ is positive. So a zero of the padded version is always a zero of the basic one, and it is enough to prove the one-sided claim for basic patterns. This is a narrowing of the job, not a step forward in the mathematics."
+  ],
+  [
+   "Primes, with the expected amount subtracted",
+   "Zeros of these functions are tied to the primes. Count the primes up to some size $x$ with suitable weights, work out the amount the standard theory predicts, and subtract it; what is left over is the pure irregularity, and this is what the blueprint calls the {{prime_leftover|leftover}}. The blueprint fixes the trend exactly rather than approximately: the total weighted error in counting primes comes out as $-1-\\gamma$, where $\\gamma$ is about $0.577$. The same subtraction is done for the counts twisted by each pattern, and the pieces are added into one combined leftover.\n\nThe whole problem is now a size question: how large does that leftover get as $x$ grows?"
+  ],
+  [
+   "Zeros turned into blow-ups",
+   "To connect the two sides, the blueprint rewrites the growing prime sums as a function $\\Phi$ of a complex number $s$, using a standard change of viewpoint (a {{mellin_transform|transform}}, in the way that listening to a chord and reading off its separate pitches is a change of viewpoint, not new information). Where the real part of $s$ is positive, $\\Phi$ is smooth except at isolated points where it shoots off to infinity, called {{pole|poles}} — and those points are exactly the zeros of the L-functions, together with their mirror images. So \"where can these functions be zero?\" and \"where can $\\Phi$ blow up?\" are the same question, and the second one is visibly about primes. This step is a dictionary, not a proof of anything about zeros."
+  ],
+  [
+   "A ceiling far out forbids zeros to the right",
+   "Here is the engine that turns size into position. Pick a number $\\theta$ between $0$ and $1$. If the combined leftover never grows faster than roughly $x^{\\theta}$, then none of the L-functions in play has a zero whose real part is greater than $\\theta$. Better still, the ceiling need not hold for every $x$: it is enough that it holds on long {{stretch|stretches}} of sizes — from some $Y$ up to $Y$ raised to a power slightly above $1$, say from a trillion up to a trillion to the power $1.1$ — with such stretches available as far out as we please. Taking $\\theta$ a shade above $1/2$ gives precisely what step 3 asked for."
+  ],
+  [
+   "The real target: keeping the leftover near the square root",
+   "Everything now rests on one estimate: the leftover should be no bigger than about $\\sqrt{x}$ on suitable stretches. The blueprint's prime-sum lemma delivers this in the form $x^{1/2+c\\varepsilon}$, where $\\varepsilon$ is a small {{tolerance|tolerance}} chosen by hand and the multiplier $c$ depends on the setting but not on $x$; with $\\varepsilon$ tiny, that exponent is barely more than $1/2$, so the bound is barely more than $\\sqrt{x}$. It holds for every large enough $x$ in a {{window|window}}, the set of sizes for which all the needed estimates are available at once, and at each {{level|level}}, the basic setting the argument is set up in. The order of the choices is what makes this enough: one first supposes that some unwanted zero exists, and only then picks $\\varepsilon$ small enough to rule out that particular zero."
+  ],
+  [
+   "The raw materials: grids, hosts and sets without coincidences",
+   "Producing such a window is where the construction work lives, and it is built from concrete ingredients. One is a family of regular grids of points ({{lattice|lattices}}) whose sizes must obey strict rules and whose accumulated losses, collected prime by prime, must stay under a fixed limit once $x$ is large. Another is a {{host|host}} for every pattern — the blueprint has a result whose job is to supply one for each, though the material here does not say what a host actually is, so take it as a container the argument needs. A third is sets of whole numbers with no short coincidences ({{behrend_set|Behrend sets}}): no member is exactly halfway between two others, for example.\n\nThose sets come from a pretty geometric trick. Take points with whole-number coordinates sitting on a sphere, chosen so that no three of them lie on a straight line, and pack each point's coordinates into a single number as its digits in a large enough base that the digits never interfere. A short coincidence between three of the numbers would force three of the points onto one line, which cannot happen."
+  ],
+  [
+   "The deepest input: from symmetry to matrices",
+   "One part of the proof reaches well beyond anything elementary. Over certain number systems — for instance the numbers $a+bi$ where $a$ and $b$ are fractions — the blueprint builds a bridge from highly symmetric objects of analysis to {{galois_representation|Galois representations}}, which turn the symmetries of algebraic numbers into matrices. It first writes down the claim that such objects can be carried from one symmetry group to any sufficiently large one by a {{theta_lift|theta lift}}, and then shows that claim holds; out of this comes the link it names the <b>Galois row</b>. A reader at this level cannot follow the content here; the thing to retain is that it is a supply of deep facts for the earlier steps, and that it is the heaviest machinery in the proof."
+  ],
+  [
+   "Putting it together: every pattern at once",
+   "The last part of the argument is bookkeeping of \"if–then\" statements. A short record of results quoted from the research literature, plus the Galois row of step 10, is expanded into the much longer checklists that the construction of step 9 wants; those feed into a theorem with seven named inputs, and its conclusion is called <b>EveryCharacter</b>: for every Dirichlet character $\\chi$, the function $L(s,\\chi)$ is never zero where the real part of $s$ is greater than $1/2$ — again leaving aside the point $s=1$ for the dullest patterns. That is the one-sided claim of step 3. Feeding it back through the mirror of step 3 and the reduction of step 4 gives the Generalised Riemann Hypothesis inside the band, and taking the dullest pattern gives the Riemann Hypothesis for the zeta function itself."
+  ],
+  [
+   "What Lean has checked, and what that means",
+   "Every one of the 107 results listed in this blueprint is formalised in Lean, including the final statements of the Riemann Hypothesis and of its generalisation to L-functions: nothing in the list is left open, and \"formalised\" here means that the Lean source of the statement contains no placeholder standing in for a missing proof. Two qualifications matter, though. The proof is an announced one (a release of 20 November 2026 by L. Alpöge) and has not been refereed; this blueprint was written by a language model from the Lean code, with each statement compared against its Lean original by a second model, and reading it is no substitute for reading the code, which greenprint did not itself build — others report two independent machine checks of it.\n\nThe second qualification is about what the count can see. Many chapters, including those behind steps 9, 10 and 11, are deliberately of the \"if–then\" kind: they take named inputs, among them results quoted from the research literature, and show what follows. Lean faithfully checks those implications, but a count of formalised statements cannot tell you which assumptions were handed in rather than proved from the ground up, so the standing of those borrowed inputs is a question about the mathematical literature, not about the machine check."
+  ]
+ ],
+ "terms": {
+  "riemann_hypothesis": "Riemann Hypothesis",
+  "zeta": "zeta function",
+  "complex_number": "complex number",
+  "real_part": "real part",
+  "dirichlet_character": "Dirichlet character",
+  "dirichlet_l_function": "L-function",
+  "grh": "Generalised Riemann Hypothesis",
+  "critical_strip": "critical strip",
+  "primitive_character": "primitive (basic) character",
+  "prime_leftover": "leftover",
+  "mellin_transform": "Mellin transform",
+  "pole": "pole",
+  "stretch": "stretch",
+  "tolerance": "tolerance",
+  "window": "window",
+  "level": "level",
+  "lattice": "lattice",
+  "host": "host",
+  "behrend_set": "Behrend set",
+  "galois_representation": "Galois representation",
+  "theta_lift": "theta lift"
+ }
+}

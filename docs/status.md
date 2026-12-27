@@ -27,7 +27,7 @@ When the formalisation moves on, running `greenprint explain` again rewrites the
 To rewrite one part deliberately:
 
 ```sh
-greenprint explain --redo story
+greenprint explain --redo story,figures
 ```
 
 Parts: `nodes`, `roles`, `glossary`, `chapters`, `story`, `figures`. Repeat the flag for several. As with `--force`, your own edits survive.

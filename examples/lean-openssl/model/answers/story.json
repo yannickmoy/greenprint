@@ -1,41 +1,61 @@
 {
- "intro": "This project writes down, in the proof language {{lean|Lean}}, exactly what OpenSSL's {{tls|TLS}} 1.3 client is supposed to do when a program asks it to open a secure connection, and states precisely what it would mean for a piece of software to get that right. It also proves one genuine security result about a small part of it. What makes it interesting is as much what it leaves out as what it contains: the model is here, and the proof that OpenSSL's own code matches the model is not.",
- "steps": [
-  [
-   "The question",
-   "Almost every padlock in a web browser is produced by the same few pieces of software, and OpenSSL is the most widely used of them. Testing such software shows that it works in the situations somebody thought to try. The ambition here is different: to state what correct behaviour <em>is</em>, so precisely that a machine can check a claim about it."
+  "intro": "This project writes down, in a language where a machine checks every statement, exactly what OpenSSL's TLS 1.3 client — the code behind the padlock in a great many browsers and servers — does when an application asks it to do something, and what it would take for another program to count as a correct version of it. On top of that description it proves one genuine security statement: that the signature check inside the description cannot be fooled by a forged signature unless the long-standing RSA scheme itself can be broken. What makes it worth reading closely is the distance between this description and the announcement it was released with: the proof that OpenSSL's own code matches the description is not part of it.",
+  "steps": [
+    [
+      "What this project is about",
+      "When your browser shows a padlock, the program at your end is following a set of rules called {{tls|TLS}}: the rules for opening a private conversation with a website. OpenSSL is one of the most widely used programs that follows them. This project writes out, in {{lean|Lean}} — a language in which every statement has to be checked by a machine, so nothing can be waved through — a complete description of how the client side of one version of OpenSSL (version 4.1.0) behaves. That description is the product. The repository exists to say what a correct client <em>is</em>, not to inspect any particular piece of running software."
+    ],
+    [
+      "The model, and the one question it answers",
+      "Call that description the {{model|model}}. It answers a single question: when the application — your browser, say — asks the client to do something, what does the client do and what does it hand back? The whole thing is built from just two parts, how a connection starts and what one single request does, and everything else is reached from one of those two.\n\nTwo small design choices make this workable. The client's settings carry their own little proofs that they make sense, so settings that are nonsense cannot even be written down. And the state of the conversation is kept as an ordinary record — a form with its fields filled in — so the client can stop whenever it is waiting to hear from the other side, and pick up again at the next request."
+    ],
+    [
+      "What \"correct\" is defined to mean here",
+      "Before any client can be called correct, someone has to say what correct means, and the project sets that out in four small pieces, none of which mentions web traffic at all. The definition is: a program counts as correct if, in every situation where the model finishes and produces an answer, the program produces the same answer. Everything the project can claim is shaped by that sentence, so it is worth seeing what it leaves out. It is {{partial_correctness|partial}}: about runs where the model never finishes it says nothing whatsoever. And it is stated for one fixed setting of the client's options, not for the many ways OpenSSL can be configured."
+    ],
+    [
+      "The opening conversation",
+      "Before any real data moves, the two sides hold an opening conversation: they introduce themselves, settle on how the traffic will be encrypted, and the website proves who it is. The project writes this out in order, message by message, from the client's very first one up to the moment ordinary data can start flowing — reading it in sequence is the quickest way to see what this client demands of a server. Around it sits the machinery that lets one long conversation be spread across many separate requests from the application: send what you can, wait, carry on."
+    ],
+    [
+      "Offering a key to agree on",
+      "To end up with a shared secret, the client makes a matched pair — a public half it can send to anyone and a private half it keeps — and puts the public half into its very first message. For the modern option it makes two pairs at once and sends both: one of the classical kind, and one of a {{ml_kem|post-quantum}} kind, meaning one designed to stay safe even against a future quantum computer. There are two cases in this part that cannot actually arise, and for those the model deliberately says the program never finishes; by the definition in the previous step, that means the promise of correctness covers nothing at all there."
+    ],
+    [
+      "Deciding whom to trust",
+      "Everything the opening conversation achieves rests on one judgement: is this really the website it claims to be? The client decides from a {{certificate|certificate}} — a signed document vouching for the website's key — by building a chain from it up to an authority it already trusts, checking the dates and the signatures along the way, checking that the name on it is the site that was asked for, and only then checking the website's own signature with the key it has just accepted. This is the part where the model departs most often from the written standards, and every departure is written down in the source rather than quietly smoothed over."
+    ],
+    [
+      "Turning the conversation into keys",
+      "Next the conversation so far has to become actual keys. Two ingredients do the whole job: one short fingerprint of everything that has been said, and one key-making step used over and over with a different label each time, so a single source yields a separate key for every purpose. The two directions — what the client sends and what it receives — are deliberately not built the same way. One real shortcoming is recorded right here: the sending side never switches to a fresh key at the point where the encryption method requires it."
+    ],
+    [
+      "The algorithms underneath",
+      "At the bottom sit the individual algorithms, each written against its own standard rather than against TLS. Two of them handle {{rsa|RSA}}, the long-established scheme in which a key has a public half for checking signatures and a private half for making them. Both, as modelled here, accept somewhat more than their standard allows — they will say yes to some odd inputs a strict reading would turn down — and the source marks each spot where that happens. Those extra cases matter for what comes next, because a security claim about this checker has to survive them."
+    ],
+    [
+      "Forging would mean breaking RSA",
+      "This step is of a different kind from all the others. Everywhere else the project says what the client does; here it proves something about one piece of it, namely the model's own RSA signature check — the loose one from the previous step, not a tidied-up version. What it proves is that a {{forgery|forgery}} — a signature on a message that nobody holding the private half ever signed, which the check nevertheless accepts — cannot be produced unless RSA itself can be broken.\n\nThe argument runs backwards. Suppose somebody could forge. Then a small, cheap {{reduction|converter}} that runs that forger just once turns them into somebody who breaks RSA, with almost the same chance of success; the project pins the converter's size and running cost down to concrete numbers. Since breaking RSA is believed to be out of reach, forging must be too. The proof assumes an {{random_oracle|idealised hash}}: the scrambling function used along the way is treated as if it answered every fresh question with a fresh random number, which no real function does."
+    ],
+    [
+      "The small print on that proof",
+      "The project states three limits itself, and they belong with the result. First, it rules out a signature on a message that was never signed, but not a second, different signature on a message that was signed already. Second, the converter's cost is counted against a price list for machine operations that the authors chose themselves and did not show to match any real computer. Third, the numbers are not claimed to be the best obtainable; a sharper argument might do better. The project's own notes add that AI agents wrote this proof."
+    ],
+    [
+      "What the correctness stamp covers, and where Lean stands",
+      "There is exactly one program in the repository that carries the correctness proof, and it is the model itself, compiled and offered as its own implementation. That makes the requirement say that the model agrees with the model, so there is nothing to show and nothing is shown; the proof obligation is discharged by handing the assumption straight back as the conclusion. It is useful in a practical way — it can be compiled and run, and the repository's example HTTPS client does run it — but it says nothing about any other program. The proof described in the December 2026 announcement, the one about OpenSSL's own compiled code, is a second thing of the same kind and is not here, and the release says nothing about publishing it.\n\nAs for the machine checking: of the statements listed in this blueprint, all 48 are fully formalised in Lean, including all three headline results — the model itself, the model checked against itself, and the RSA result. So Lean has checked every statement listed here. What that count cannot show you is how much each statement promises: correctness is partial and tied to one configuration, the only stamped program is the model checked against itself, and the RSA result rules out signatures on unsigned messages only, over a price list the authors chose. The project also notes that nobody has independently reviewed either the Lean or this blueprint."
+    ]
   ],
-  [
-   "Writing down what “correct” means",
-   "You cannot prove a program correct until you have said what correct means, and saying so is most of the work. The project writes a second, careful description of the client in {{lean|Lean}}, a language in which a computer checks every step of an argument. That description is the yardstick; it is not OpenSSL's code, and it is deliberately much shorter and easier to read."
-  ],
-  [
-   "The promise, stated carefully",
-   "A program counts as correct here when, for every sequence of requests on which the yardstick finishes, the program also finishes and returns exactly the same answers, in the same order, along with the same record of which of the server's messages it accepted. The direction matters: where the yardstick itself never finishes, nothing whatever is promised. That is why this is called a <em>partial</em> notion of correctness."
-  ],
-  [
-   "What the client actually does",
-   "The yardstick then spells out the client in full: the opening conversation from the first hello to the moment ordinary data can flow; the decision about whose {{certificate|certificate}} to trust; the way a short {{hash|fingerprint}} of the conversation is turned into keys; and the sealing and opening of each {{record|packet}}. It is written so the client can be paused whenever it needs more data from the network and resumed at the next request, which is how the real library behaves."
-  ],
-  [
-   "Where the model follows OpenSSL, not the rulebook",
-   "A model of a real program is not the same as a model of the standard, and the difference shows up more than a dozen times. An IP address used as a site name is matched as though it were a name. A clean shutdown can be reported to the application as though the connection had been cut. In OpenSSL's default mode the client switches to its own encryption keys so late that a complaint about the server's reply goes out unencrypted. Each of these is written into the source as a deliberate departure, which is arguably the most useful thing the model offers a reader: a list of the places where reading the standard would mislead you."
-  ],
-  [
-   "One real security proof",
-   "Separately, the project proves something that is not about agreement with a yardstick at all. It shows that the model's own check of an {{rsa|RSA}} signature belongs to a scheme nobody can forge, provided RSA itself cannot be broken: anyone able to forge a signature could be turned into someone able to break RSA, at a cost the theorem pins down to concrete numbers. This matters because the check as written accepts some keys and signatures the standard does not, so the textbook security argument would not have applied to it."
-  ],
-  [
-   "Where Lean actually stands",
-   "Every one of the 48 statements on these pages is formalised in {{lean|Lean}}, and the machine has checked each of them; there are no gaps, no assumed steps and no escape hatches in the parts shown here. But the count cannot tell you what those statements are about, and three limits matter more than the number. First, the only program in this repository carrying the correctness stamp is the yardstick itself, offered as its own implementation, so the requirement reduces to the yardstick agreeing with the yardstick and is discharged without doing any work. The proof that OpenSSL's own compiled code matches the yardstick, the roughly 11 million lines of Lean described in the December 2026 announcement, is not in this repository, and the release says nothing about publishing it. Second, what is stated covers one fixed configuration of the client and says nothing about runs that never finish. Third, the signature result rules out forging a signature on a message never signed, but not a second signature on one already signed, and its cost accounting rests on a price list the authors chose and did not show to match real hardware; the project says so itself, and says that AI agents wrote that proof. Nobody has independently reviewed either the Lean or these pages."
-  ]
- ],
- "terms": {
-  "lean": "Lean",
-  "tls": "TLS",
-  "certificate": "certificate",
-  "hash": "fingerprint",
-  "record": "packet",
-  "rsa": "RSA"
- }
+  "terms": {
+    "tls": "TLS",
+    "lean": "Lean",
+    "model": "model",
+    "partial_correctness": "partial",
+    "ml_kem": "post-quantum",
+    "certificate": "certificate",
+    "rsa": "RSA",
+    "forgery": "forgery",
+    "reduction": "converter",
+    "random_oracle": "idealised hash"
+  }
 }

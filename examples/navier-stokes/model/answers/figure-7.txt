@@ -1,0 +1,19 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="Fast pulses average out to zero, yet together they produce a steady average push that cancels the leftover stress.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="acc"/>
+    </marker>
+  </defs>
+  <line x1="16" y1="46" x2="150" y2="46" stroke="mute" stroke-dasharray="4 4"/>
+  <polyline points="16,46 22,34 28,58 34,34 40,58 46,34 52,58 58,34 64,58 70,34 76,58 82,34 88,58 94,34 100,58 106,34 112,58 118,34 124,58 130,34 136,58 142,34 150,46" fill="none" stroke="teal"/>
+  <text x="16" y="24" font-size="12" fill="ink">fast pulses</text>
+  <text x="162" y="50" font-size="11" fill="mute">average out to 0</text>
+  <line x1="85" y1="64" x2="85" y2="92" stroke="acc" marker-end="url(#a)"/>
+  <text x="94" y="80" font-size="11" fill="ink">pulses push steadily</text>
+  <line x1="30" y1="130" x2="190" y2="130" stroke="mute"/>
+  <rect x="40" y="102" width="50" height="28" fill="soft" stroke="teal"/>
+  <text x="65" y="146" font-size="11" fill="ink" text-anchor="middle">average push</text>
+  <rect x="130" y="130" width="50" height="28" fill="soft" stroke="mute"/>
+  <text x="155" y="170" font-size="11" fill="ink" text-anchor="middle">leftover stress</text>
+  <text x="196" y="136" font-size="12" fill="acc">they cancel</text>
+</svg>

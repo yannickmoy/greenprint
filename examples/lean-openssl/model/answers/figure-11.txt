@@ -1,0 +1,13 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="The only program with the proof is the model, checked against itself in a loop so there is nothing to show; it compiles and runs but says nothing about other programs, and all 48 statements are checked in Lean">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="160" y="22" text-anchor="middle" font-size="12" fill="mute">the only program with the proof</text>
+<rect x="24" y="40" width="100" height="34" rx="3" fill="soft" stroke="teal"/>
+<text x="74" y="62" text-anchor="middle" font-size="12" fill="teal">the model</text>
+<path d="M124,48 C150,40 150,74 126,66" fill="none" stroke="acc" marker-end="url(#a)"/>
+<text x="230" y="58" text-anchor="middle" font-size="11" fill="ink">checked against itself</text>
+<text x="230" y="78" text-anchor="middle" font-size="11" fill="acc">nothing to show</text>
+<text x="160" y="104" text-anchor="middle" font-size="11" fill="ink">it compiles and runs</text>
+<text x="160" y="122" text-anchor="middle" font-size="11" fill="mute">says nothing about other programs</text>
+<text x="160" y="146" text-anchor="middle" font-size="12" fill="teal">all 48 statements checked in Lean</text>
+<text x="160" y="166" text-anchor="middle" font-size="11" fill="mute">OpenSSL's own code: not here</text>
+</svg>

@@ -1,13 +1,21 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="The correctness requirement is met only by the model compared with itself; the proof about OpenSSL's code is absent.">
-<text x="12" y="24" font-size="12" fill="ink">Programs that are &#8220;correct&#8221;</text>
-<rect x="12" y="34" width="296" height="110" fill="none" stroke="mute"/>
-<rect x="26" y="52" width="124" height="54" fill="soft" stroke="teal"/>
-<text x="36" y="76" font-size="12" fill="ink">model vs model</text>
-<text x="36" y="94" font-size="11" fill="mute">proof is one line</text>
-<rect x="170" y="52" width="124" height="54" fill="none" stroke="acc" stroke-dasharray="5 4"/>
-<text x="178" y="76" font-size="11" fill="acc">OpenSSL vs model</text>
-<text x="194" y="94" font-size="11" fill="acc">not included</text>
-<text x="26" y="130" font-size="11" fill="mute">compiles and runs</text>
-<text x="170" y="130" font-size="11" fill="mute">about 11M lines</text>
-<text x="12" y="170" font-size="11" fill="ink">All 48 statements here checked by Lean</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="A fingerprint of everything said feeds one key-making step, reused with a different label each time to give a key for sending, a key for receiving and more, with the sending key never refreshed">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<rect x="14" y="30" width="116" height="44" rx="3" fill="soft" stroke="teal"/>
+<text x="72" y="48" text-anchor="middle" font-size="11" fill="teal">fingerprint of</text>
+<text x="72" y="64" text-anchor="middle" font-size="11" fill="teal">everything said</text>
+<line x1="72" y1="78" x2="72" y2="96" stroke="teal" marker-end="url(#a)"/>
+<rect x="14" y="100" width="116" height="44" rx="3" fill="card" stroke="ink"/>
+<text x="72" y="118" text-anchor="middle" font-size="11" fill="ink">one key-making</text>
+<text x="72" y="134" text-anchor="middle" font-size="11" fill="ink">step, reused</text>
+<text x="222" y="24" text-anchor="middle" font-size="11" fill="teal">a different label each time</text>
+<line x1="130" y1="110" x2="172" y2="50" stroke="teal" marker-end="url(#a)"/>
+<line x1="130" y1="120" x2="172" y2="88" stroke="teal" marker-end="url(#a)"/>
+<line x1="130" y1="130" x2="172" y2="124" stroke="teal" marker-end="url(#a)"/>
+<rect x="176" y="36" width="132" height="26" rx="2" fill="card" stroke="acc"/>
+<text x="242" y="53" text-anchor="middle" font-size="11" fill="ink">key for sending</text>
+<rect x="176" y="76" width="132" height="26" rx="2" fill="card" stroke="mute"/>
+<text x="242" y="93" text-anchor="middle" font-size="11" fill="ink">key for receiving</text>
+<rect x="176" y="116" width="132" height="26" rx="2" fill="card" stroke="mute"/>
+<text x="242" y="133" text-anchor="middle" font-size="11" fill="mute">…and so on</text>
+<text x="160" y="164" text-anchor="middle" font-size="11" fill="acc">sending key is never refreshed</text>
 </svg>

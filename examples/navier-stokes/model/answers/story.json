@@ -1,0 +1,63 @@
+{
+  "intro": "This project proves that a perfectly smooth fluid flow can break down in finite time, provided you are allowed to stir the fluid with a smooth outside push: for every thickness of fluid there is a push that drives a fluid starting at rest into a breakdown, with no smooth flow able to last for all time. That settles two of the alternatives listed by the Clay Mathematics Institute in its description of the Navier\u2013Stokes prize problem, the famous open question about whether fluid equations always have nice solutions. What makes it unusual is that the whole argument has been written out as a Lean proof, a form a computer can check line by line.",
+  "steps": [
+    [
+      "The equations, and the question nobody could settle",
+      "The {{navier_stokes|Navier\u2013Stokes equations}} are the standard rules for how a fluid moves. They keep track of the {{velocity_field|velocity}} \u2014 the speed and direction of the fluid at every point of space and every moment of time \u2014 and they contain one number for how sticky or syrupy the fluid is, its {{viscosity|viscosity}}, written $\\nu$. Honey has a large $\\nu$, water a small one; in this story $\\nu$ can be any positive number you like.\n\nThe long-standing question is whether a flow that starts out perfectly {{smooth|smooth}} \u2014 no corners, no sudden jumps, no infinite speeds \u2014 has to stay smooth forever, or whether it can tear itself apart after a finite time. The Clay Mathematics Institute offers a prize for settling this, and its description lists several different ways the question might be answered."
+    ],
+    [
+      "What is proved here: a push that breaks the flow",
+      "The result proved in this project is that smoothness can fail, if you are allowed to push the fluid from outside. Whatever the viscosity $\\nu$, one can write down a smooth {{external_force|outside push}} $f$ \u2014 think of a stirring pattern, applied everywhere, that is itself perfectly smooth and dies away very quickly \u2014 under which the fluid cannot go on behaving nicely.\n\nIn the construction the fluid even starts at rest, like a perfectly still pool, so the push does all of the work. What goes wrong is a {{blowup|blowup}}: as the clock approaches time $1$, the top speed in the flow grows past every limit you care to name. So there is no smooth flow of this fluid defined for all time: however you try to continue it, smoothness must give out by the time the clock reaches $1$."
+    ],
+    [
+      "The same breakdown in two worlds",
+      "The project proves this twice, because the prize description asks the question in two settings.\n\nThe first is all of three-dimensional space. Here one has to be careful: a flow could look bad merely because more and more motion was fed in from far away, so the claim includes a fairness condition \u2014 the total {{kinetic_energy|energy of motion}} in the fluid, the overall amount of movement it contains, stays under one fixed ceiling for all time. Even so, no smooth flow lasts forever.\n\nThe second is a world that repeats like wallpaper: space is cut into unit cubes and exactly the same thing happens in every cube, which mathematicians call a {{torus|torus}}. There the fluid is automatically confined, and again no smooth repeating flow lasts for all time. These two statements are the alternatives labelled (C) and (D) in the Clay Institute's list."
+    ],
+    [
+      "The plan: build an almost-solution, then repair it forever",
+      "Nobody can write down a breaking flow directly. The strategy instead is to build something that <em>nearly</em> obeys the equations, and then to fix it.\n\nAt any stage the almost-flow fails the equations by some leftover amount, which can be thought of as a fake extra push that would have to be added to make the equations come out exactly right. That leftover is called the {{residual|residual}}. The proof adds correction after correction, each one shrinking the residual, and arranges that the infinitely many corrections add up to something sensible. In the limit the leftover disappears, and what remains is a genuine flow \u2014 one driven by an honest smooth push, and one that breaks down."
+    ],
+    [
+      "A template for how the fluid moves",
+      "The first ingredient is the main shape of the motion, a fixed template called the leading {{profile|profile}}. Picture fluid running along an axis and swirling around it at the same time, as water does as it spirals down a drain; the profile says how fast it runs and how fast it swirls at each place.\n\nThe template is not free to be anything. What decides whether it is usable is its {{stress|stress}}: roughly, the friction-like push that neighbouring parts of the fluid exert on each other. The construction needs that push to point in an allowed range of directions at every point, a restriction the blueprint calls the cone bound. The chapter checks this stretch by stretch along the flow, and fixes one template, once and for all, that the rest of the construction can then sharpen to whatever accuracy is needed later."
+    ],
+    [
+      "Keeping things under control near the axis",
+      "Close to the axis the template alone is too crude, so it is refined by a chain of corrections, one of order $1$, one of order $2$, one of order $3$, and so on. Each is computed from the ones already in hand \u2014 a {{recursion|recursion}}, like a recipe in which every step uses the result of the step before.\n\nTwo safety checks come with them. A guiding path, the one the construction follows through this region, is shown to stay inside its permitted limits all the way along; and a basic quantity on the axis is shown never to drop below $\\tfrac14$ over the whole range used, so it stays safely away from zero rather than quietly degenerating. (The exact definitions of these two quantities are technical and are left out here.)"
+    ],
+    [
+      "Fast wiggles that cancel the leftover",
+      "The repairs themselves are made of {{pulse|pulses}}: pieces of flow that wiggle very fast, added on top of the main motion. The point of wiggling fast is that each pulse almost averages out and so barely changes the overall picture, yet pulses interacting with themselves produce a steady average push.\n\nThat average push is the useful part. The pulses are chosen so that the push they generate together matches the leftover stress the current stage still carries, and therefore cancels it. The chapter shows that one single kit of pulses, with fixed sizes and fixed cutoffs, works for every case the proof will need \u2014 the ingredients do not have to be re-tuned for each repair, which is what makes the endless repetition possible."
+    ],
+    [
+      "Each round leaves less to fix",
+      "The repairs are organised into rounds, called {{correction_cycle|correction cycles}}. This part of the proof does the bookkeeping: it checks that the starting almost-flow satisfies the conditions a round requires, that a round can always be carried out in full, and that it hands those same conditions on to the next round, so the process never stalls.\n\nIt also shows the real gain: after a round, the averaged part of the residual is genuinely smaller, in a precise sense, apart from one specific piece that is set aside and dealt with separately. Finally it collects, into a few tidy records, the size limits for the velocity, the {{pressure_field|pressure}} and the other quantities at every stage, together with a simple rule for bounding what is left over after cutting off an endless sum. Those records are exactly what the last step needs."
+    ],
+    [
+      "Adding the infinitely many repairs together",
+      "Now the pieces are assembled. The corrections are switched on one after another according to a carefully chosen timetable, packed ever closer together as time approaches $1$. Because each correction is much smaller than the one before, the endless sum settles down: it produces one velocity, one pressure, and one external push, and the push is smooth and fades extremely fast at late times.\n\nThe flow itself does not settle down. A single number measuring how big and how wrinkly the flow is, its {{sobolev_norm|roughness measure}}, grows without any bound as the clock approaches $1$ \u2014 the blowup. The chapter also checks that ingredients meeting all the earlier requirements really do exist, which matters: without that, the whole thing would only be a recipe conditional on something that might be impossible, rather than an actual flow. With it, the two breakdown theorems follow."
+    ],
+    [
+      "Where the Lean proof stands",
+      "Every statement listed in this blueprint has been written out in Lean and contains no gaps of the kind Lean can flag: $54$ of $54$ results are fully formalised, including both main theorems \u2014 the breakdown in all of space and the breakdown in the repeating wallpaper world. Nothing listed here is left open, and no chapter is only partly done.\n\nTwo honest limits should be stated with that. First, a result counts as formalised here when its Lean source contains no placeholder standing in for a missing argument; the blueprint's own notice records that the code itself was not compiled as part of producing this account, and such a count cannot see an assumption that the formalisation simply never discharges. Second, the proof was produced by AI agents and has not been peer reviewed; the blueprint was written by a language model from the Lean source, with each statement compared against its Lean version by a second model."
+    ]
+  ],
+  "terms": {
+    "navier_stokes": "Navier\u2013Stokes equations",
+    "velocity_field": "velocity",
+    "viscosity": "viscosity",
+    "smooth": "smooth",
+    "external_force": "outside push",
+    "blowup": "blowup",
+    "kinetic_energy": "energy of motion",
+    "torus": "torus",
+    "residual": "residual",
+    "profile": "profile",
+    "stress": "stress",
+    "recursion": "recursion",
+    "pulse": "pulses",
+    "correction_cycle": "correction cycles",
+    "pressure_field": "pressure",
+    "sobolev_norm": "roughness measure"
+  }
+}

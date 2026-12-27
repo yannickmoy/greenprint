@@ -31,4 +31,3 @@ A figure you edit is never redrawn, and it keeps its story step from being rewri
 
 Every figure passes a strict sanitizer before it reaches the page: only plain drawing elements and attributes survive, and scripts, event handlers, links, images, styles and outside references are removed. A malformed or malicious figure can't run anything — at worst it shows without its offending parts, or not at all.
 
-The flt-regular example ships eight hand-drawn figures.

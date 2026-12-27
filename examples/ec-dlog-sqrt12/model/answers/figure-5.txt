@@ -1,13 +1,23 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="The theorem gives the shape of the bound but leaves its constant unnamed.">
-<text x="12" y="28" font-size="12" fill="ink">What is proved</text>
-<rect x="12" y="40" width="130" height="44" fill="soft" stroke="teal"/>
-<text x="26" y="68" font-size="13" fill="ink">L[1/2, c]</text>
-<text x="160" y="68" font-size="12" fill="mute">for some c &gt; 0</text>
-<text x="12" y="112" font-size="12" fill="ink">What c is</text>
-<line x1="12" y1="132" x2="290" y2="132" stroke="mute"/>
-<text x="12" y="150" font-size="11" fill="mute">0</text>
-<text x="150" y="150" font-size="11" fill="mute">3.46</text>
-<text x="270" y="150" font-size="11" fill="mute">huge</text>
-<text x="104" y="124" font-size="14" fill="acc">? ? ? ? ?</text>
-<text x="12" y="172" font-size="11" fill="acc">its value decides if real keys are at risk</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="The real puzzle is padded to a much longer input, the polynomial promise is measured against that padded length, so a modest bound there becomes a big budget for the real puzzle">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="160" y="20" text-anchor="middle" font-size="12" fill="ink">the input is stretched first</text>
+<rect x="20" y="42" width="56" height="22" rx="2" fill="soft" stroke="teal"/>
+<text x="48" y="36" text-anchor="middle" font-size="11" fill="ink">real puzzle</text>
+<line x1="80" y1="53" x2="98" y2="53" stroke="acc" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="104" y="42" width="196" height="22" rx="2" fill="none" stroke="ink"/>
+<rect x="104" y="42" width="56" height="22" fill="soft" stroke="teal"/>
+<text x="202" y="36" text-anchor="middle" font-size="11" fill="ink">padded length</text>
+<text x="230" y="57" text-anchor="middle" font-size="11" fill="mute">padding</text>
+<line x1="104" y1="72" x2="300" y2="72" stroke="mute" stroke-width="1.2"/>
+<line x1="104" y1="66" x2="104" y2="72" stroke="mute" stroke-width="1.2"/>
+<line x1="300" y1="66" x2="300" y2="72" stroke="mute" stroke-width="1.2"/>
+<text x="202" y="88" text-anchor="middle" font-size="11" fill="acc">polynomial in this length</text>
+<text x="87" y="106" text-anchor="middle" font-size="11" fill="ink">it gives back</text>
+<rect x="20" y="112" width="134" height="56" rx="2" fill="soft" stroke="teal"/>
+<text x="87" y="128" text-anchor="middle" font-size="11" fill="ink">when P returns</text>
+<text x="87" y="144" text-anchor="middle" font-size="11" fill="ink">smallest hops to Q</text>
+<text x="87" y="160" text-anchor="middle" font-size="11" fill="mute">or: no hops work</text>
+<rect x="166" y="112" width="142" height="46" rx="2" fill="none" stroke="mute"/>
+<text x="237" y="132" text-anchor="middle" font-size="11" fill="ink">a modest bound here</text>
+<text x="237" y="150" text-anchor="middle" font-size="11" fill="ink">becomes a big budget</text>
 </svg>

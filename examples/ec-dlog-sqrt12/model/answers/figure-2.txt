@@ -1,19 +1,24 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="The input word holds the field, the curve and the two points, and nothing else.">
-<text x="12" y="24" font-size="12" fill="ink">What is on the tape</text>
-<rect x="12" y="34" width="66" height="34" fill="soft" stroke="teal"/>
-<text x="30" y="56" font-size="11" fill="ink">field</text>
-<rect x="84" y="34" width="66" height="34" fill="soft" stroke="teal"/>
-<text x="100" y="56" font-size="11" fill="ink">curve</text>
-<rect x="156" y="34" width="54" height="34" fill="soft" stroke="teal"/>
-<text x="176" y="56" font-size="11" fill="ink">P</text>
-<rect x="216" y="34" width="54" height="34" fill="soft" stroke="teal"/>
-<text x="236" y="56" font-size="11" fill="ink">Q</text>
-<text x="12" y="100" font-size="12" fill="ink">What is not</text>
-<rect x="12" y="110" width="88" height="30" fill="none" stroke="mute" stroke-dasharray="5 4"/>
-<text x="20" y="130" font-size="11" fill="mute">point count</text>
-<rect x="108" y="110" width="88" height="30" fill="none" stroke="mute" stroke-dasharray="5 4"/>
-<text x="116" y="130" font-size="11" fill="mute">its factors</text>
-<rect x="204" y="110" width="66" height="30" fill="none" stroke="mute" stroke-dasharray="5 4"/>
-<text x="212" y="130" font-size="11" fill="mute">any hint</text>
-<text x="12" y="166" font-size="11" fill="acc">rivals often assume these</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="A puzzle written down exactly: the field size q, the curve and P and Q are handed in and nothing else, the machine reads it, and a correct answer is the smallest hops reaching Q or none, finished inside a time budget">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="160" y="20" text-anchor="middle" font-size="12" fill="ink">one puzzle, written down exactly</text>
+<rect x="10" y="54" width="84" height="66" rx="2" fill="soft" stroke="teal"/>
+<text x="52" y="46" text-anchor="middle" font-size="11" fill="teal">handed in</text>
+<text x="52" y="74" text-anchor="middle" font-size="11" fill="ink">field size q</text>
+<text x="52" y="93" text-anchor="middle" font-size="11" fill="ink">the curve</text>
+<text x="52" y="112" text-anchor="middle" font-size="11" fill="ink">P and Q</text>
+<line x1="98" y1="87" x2="112" y2="87" stroke="acc" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="116" y="54" width="60" height="66" rx="2" fill="card" stroke="ink"/>
+<text x="146" y="82" text-anchor="middle" font-size="12" fill="ink">machine</text>
+<text x="146" y="100" text-anchor="middle" font-size="11" fill="mute">reads it</text>
+<line x1="180" y1="87" x2="196" y2="87" stroke="acc" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="200" y="54" width="108" height="66" rx="2" fill="soft" stroke="teal"/>
+<text x="254" y="46" text-anchor="middle" font-size="11" fill="teal">correct answer</text>
+<text x="254" y="74" text-anchor="middle" font-size="11" fill="ink">smallest hops</text>
+<text x="254" y="90" text-anchor="middle" font-size="11" fill="ink">that reach Q</text>
+<text x="254" y="106" text-anchor="middle" font-size="11" fill="mute">or none work</text>
+<text x="52" y="136" text-anchor="middle" font-size="11" fill="mute">nothing else</text>
+<circle cx="40" cy="160" r="13" fill="none" stroke="ink"/>
+<line x1="40" y1="160" x2="40" y2="151" stroke="ink" stroke-width="1.4"/>
+<line x1="40" y1="160" x2="47" y2="160" stroke="ink" stroke-width="1.4"/>
+<text x="62" y="164" font-size="11" fill="ink">finish inside the budget</text>
 </svg>

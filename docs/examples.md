@@ -4,7 +4,7 @@ Each folder in [`examples/`](../examples/) is a complete greenprint project — 
 
 ## From a blueprint its authors wrote
 
-**[flt-regular](https://yannickmoy.github.io/greenprint/examples/flt-regular/)** — [Fermat's Last Theorem for regular primes](https://github.com/leanprover-community/flt-regular), with explanations written and checked by hand, and eight hand-drawn figures. Run `greenprint build` in the folder to rebuild it.
+**[flt-regular](https://yannickmoy.github.io/greenprint/examples/flt-regular/)** — [Fermat's Last Theorem for regular primes](https://github.com/leanprover-community/flt-regular), with its 45 results explained and checked by hand. Its story and figures are machine-written; `model/` holds the prompts' answers, so `greenprint explain --answers model` reproduces them. Run `greenprint build` in the folder to rebuild the page.
 
 Its `entry` can point either at the LaTeX sources or at the [published blueprint](https://leanprover-community.github.io/flt-regular/blueprint/). The explanations are keyed by the blueprint's labels, so they work with both.
 

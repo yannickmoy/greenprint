@@ -27,7 +27,7 @@ from pathlib import Path
 from .figures import sanitize_svg
 from .status import DONE, LABEL, SHORT, ORDER, summary
 from .llm import BackendError, Pending
-from .parse import Blueprint
+from .parse import Blueprint, plain_math
 
 NODE_FIELDS = ("t", "lay", "idea")
 
@@ -139,7 +139,7 @@ def regroup_prompt(bp: Blueprint, done: dict) -> str:
 {rows}
 
 Group them into 3-8 chapters in the order a curious newcomer should read them: start from the final theorem(s) and the main line of the argument, and put general tools and background last. Every id must appear in exactly one chapter.
-Return JSON: {{"chapters": [{{"title": "plain chapter title", "nodes": ["id", ...]}}, ...]}}"""
+Return JSON: {{"chapters": [{{"title": "plain chapter title, in words and plain characters (no $maths$: it is shown in menus that cannot render it)", "nodes": ["id", ...]}}, ...]}}"""
 
 
 def chapter_prompt(title: str, items: list[tuple[str, str]]) -> str:
@@ -147,7 +147,7 @@ def chapter_prompt(title: str, items: list[tuple[str, str]]) -> str:
     return f"""A chapter of the blueprint, currently titled "{title}", contains these results:
 {rows}
 
-Return JSON: {{"title": "a plain, specific chapter title (at most 8 words)", "intro": "2-4 sentences saying what this chapter establishes and how it fits the overall proof"}}"""
+Return JSON: {{"title": "a plain, specific chapter title (at most 8 words), in words and plain characters: it is shown in menus that cannot render maths, so write x squared, not $x^2$", "intro": "2-4 sentences saying what this chapter establishes and how it fits the overall proof"}}"""
 
 
 def progress_brief(bp: Blueprint, done: dict, chapters: list) -> str:
@@ -533,8 +533,10 @@ class Explainer:
                            key="intro-" + (re.sub(r"[^a-z0-9]+", "-", (source or title).lower()).strip("-")[:40] or "x"))
             if out is None:
                 out = {"title": title or "Results", "intro": ""}
-            chapters.append(dict(id=re.sub(r"[^a-z0-9]+", "-", out["title"].lower()).strip("-")[:40] or f"ch{len(chapters)}",
-                                 title=out["title"], intro=out["intro"], nodes=ks, source=source))
+            # the title also goes in a <select>, which renders no maths: spell any out
+            t = plain_math(out["title"]) or out["title"]
+            chapters.append(dict(id=re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:40] or f"ch{len(chapters)}",
+                                 title=t, intro=out["intro"], nodes=ks, source=source))
         seen = set()
         for c in chapters:            # make ids unique
             while c["id"] in seen:
@@ -571,11 +573,14 @@ class Explainer:
             self.log("  the formalisation has moved on since the story was written: rewriting the story")
         elif st and (not self.again("story") or edited):
             return
+        # a step is a [heading, text] pair; anything a model adds after the text is dropped rather
+        # than wasting a retry, which is what the figure pass does with it too
         out = self.ask(story_prompt(self.bp, self.store["nodes"], self.store["chapters"], self.audience),
-                       lambda o: [(h, t) for h, t in o["steps"]] and o["intro"], max_tokens=8000, what="the story",
-                       key="story")
+                       lambda o: [(s[0], s[1]) for s in o["steps"]] and o["intro"], max_tokens=8000,
+                       what="the story", key="story")
         if out is None:
             return
+        out["steps"] = [[s[0], s[1]] for s in out["steps"]]
         for tk, tv in (out.get("terms") or {}).items():
             if re.fullmatch(r"\w+", tk):
                 self.store["terms"].setdefault(tk, tv)

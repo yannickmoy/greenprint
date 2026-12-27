@@ -1,53 +1,62 @@
 {
- "intro": "Two releases of this repository are about the same problem: given two points on an elliptic curve over a {{finite_field|finite field}}, find how many times the first must be added to itself to reach the second. It is the problem whose supposed hardness protects a great deal of present-day encryption. One release proves that a particular algorithm solves it, and gives a time bound with an unnamed constant. The other works out the constant, but only from assumptions it never proves. Read together, they do not establish the headline bound — and the repository says so itself.",
- "steps": [
-  [
-   "The question",
-   "Adding a point to itself many times is easy; working out how many times somebody did it is thought to be hard. {{dlog|Elliptic curve cryptography}} rests on that asymmetry. A method that is much faster than trying every possibility would matter, and both of these releases claim one."
+  "intro": "This project is about the oldest question in elliptic-curve arithmetic: given a point and a target, how many times must you add the point to itself to land on the target? Two Lean developments are put side by side here. One proves that a single fixed machine answers the question for every finite field and every curve on it, inside a time budget far smaller than plain trial and error; the other works out the particular constant $\\sqrt{12}$ that the published bound claims. Part of what makes the pair interesting is the seam between them: neither of them on its own supports the headline.",
+  "steps": [
+    [
+      "The puzzle: how many hops?",
+      "On an {{elliptic_curve|elliptic curve}} there is a rule for \"adding\" two points to get a third, so you can start at a point $P$ and keep adding it to itself: $P$, then $P+P$, then $P+P+P$, and so on. The {{discrete_log|discrete logarithm}} puzzle is: given $P$ and a second point $Q$, how many hops of $P$ land you exactly on $Q$ — or is $Q$ never reached at all?\n\nPicture hopping round a circle of 12 positions in steps of 5. You visit 5, 10, 3, 8, 1, 6, 11, 4, 9: nine hops to reach position 9. On a real curve the points do not arrive in any tidy order, so there is nothing to read off, and the obvious method is to keep hopping and watch for the target. On a large curve that takes longer than anyone could wait."
+    ],
+    [
+      "Writing the puzzle down exactly",
+      "The points of the curve do not have ordinary numbers as coordinates; they live in a {{finite_field|finite field}}, a world with only finitely many \"numbers\" in it, in which you can still add, subtract, multiply and divide. The {{field_size|field size}}, written $q$, is simply how many numbers that world contains.\n\nNothing can be proved until the puzzle is written down precisely, and one chapter does only that. It fixes what a single puzzle consists of, exactly which bits of information the machine is handed — and, just as importantly, which it is not — and what counts as a correct answer: the smallest number of hops, or an honest report that no number of hops works. It also pins down what it means to finish inside a given time budget."
+    ],
+    [
+      "A speed between slow and fast",
+      "The time budget here is not quoted in seconds or in steps, but on a scale that sits between the two speeds people usually talk about. It grows faster than any fixed power of the number of digits of $q$, so it is not what computer scientists call fast; but it grows more slowly than any fixed power of $q$ itself, so it is much better than hopping one point at a time.\n\nThe second half of that is one of the headline statements: pick any power of the field size you like, however small — a millionth power, say — and from some point on the budget stays below it. A budget on this scale comes with a number attached, its {{rate|rate}}, and that number is what the whole second release is about."
+    ],
+    [
+      "Turning a search into a calculation",
+      "The method comes from Katherine Stange's {{elliptic_net|elliptic nets}}. The idea is to attach a value to each index, arranged so that the value is zero exactly when the matching combination of points is the curve's \"zero\" point. Asking \"is the answer this number of hops?\" then becomes asking \"is this value zero?\", and that is something you compute rather than something you search for.\n\nThe difficulty is awkward: the natural way of computing those values divides by the very quantity that becomes zero at the answer. You would be dividing by zero precisely where you want to look. Most of that chapter is spent clearing those divisions away, one after another, until a single expression with no division left in it decides the question."
+    ],
+    [
+      "The method as a program, and why it is quick",
+      "Next the algorithm appears as a plain function: hand it a puzzle and it gives back how long it takes $P$ to return to the start, together with the smallest number of hops that reaches $Q$ — or the report that no number does. Results around it show that one single program computes this function, and that it runs in time polynomial in the width of its input.\n\nThere is a catch worth knowing, because it is where the whole generous time allowance comes from. The input is first stretched out to a length that depends on the field size, a step called {{padding|padding}}; the \"polynomial\" promise is measured against the stretched length, not the real one. So a modest-looking bound on the padded input becomes the much larger budget of the previous step when read back in terms of the actual puzzle."
+    ],
+    [
+      "Easy puzzles are spotted first",
+      "Before any of the heavy machinery runs, the machine checks one cheap thing: whether $P$ comes back to the start quickly, that is, whether its {{period|period}} is small. In the circle-of-12 example, hops of 5 have period 12 — twelve hops bring you back to where you began.\n\nIf the period is below a fixed cutoff, the whole computation is finished in polynomial time, and only the remaining puzzles need the generous allowance. This test is run on the puzzle exactly as it was handed in, before any stretching."
+    ],
+    [
+      "One machine, chosen before any curve",
+      "The program is then turned into a machine with a single {{tape|tape}}: a long strip of cells that it reads and writes one at a time. The headline claim takes its final shape here, and the order of the words is the whole content. It is not \"for each curve there is some machine\"; it is \"there is one machine, with one finite table of instructions, and one {{clock|clock}} fixed in advance, that handles every field and every curve\". A further result carries this from fields written down in one expected form to all finite fields, since every finite field can be written that way.\n\nWhat none of these statements does is say what the constant in the time bound actually is. They say that <em>some</em> positive constant works, and leave it unnamed — which is exactly the gap the $\\sqrt{12}$ chapters try to close."
+    ],
+    [
+      "A run only sees what it reads",
+      "A separate chapter builds a small toolkit. A machine can only be affected by the cells its head actually visits, and this is made precise: if a run stays inside a chosen window of the tape, then changing the symbols outside that window changes nothing about the run, and those outside symbols are still there when it ends. That lets a stretch of a long run be studied on a small piece of tape instead of all of it.\n\nThere is a condition to notice. To apply this to the real algorithm you must first know that its run stays inside its window, and that is an {{assumption|assumption}} here rather than something proved — the surrounding paper's prose supplies it."
+    ],
+    [
+      "Where $\\sqrt{12}$ comes from",
+      "Now the question changes. It is no longer \"is there a budget at all?\" but \"what is the best constant for it?\" The method is modelled as five stages, and each stage is given a cost. Two of those costs pull against each other: tuning the method to make one stage cheaper makes another dearer. The total is therefore smallest exactly where the two balance, and that balance point turns out to be $\\sqrt{12}$, which is about 3.46. This chapter carries out that calculation and checks it.\n\nEverything in the chapter is conditional, and the reason is simple: the five stage costs are assumed, not worked out from the algorithm. So the conclusion reads \"if the stages cost what we have assumed, then the constant is $\\sqrt{12}$\"."
+    ],
+    [
+      "Do the two halves speak the same language?",
+      "Two releases are in play, and each has its own definition of \"halts within a budget\" and \"grows at a given rate\". A short chapter checks that the two sets of definitions coincide. The agreements hold by unfolding what the words mean, not by any argument — the two sides turn out to have written the same thing in different notation.\n\nThe source itself points out what that does and does not buy you: agreeing on definitions tells you nothing about whether any particular solver is correct or fast. It only means the two halves can be read together."
+    ],
+    [
+      "What Lean has checked, and what is still open",
+      "Every statement listed in this blueprint is fully checked by Lean: all 74 of them, including the three headline results — the full claim with the definitions unfolded, its extension to every finite field, and the quick handling of easy cases. So there are no unfinished proofs here.\n\nBut a machine check confirms \"if the assumptions, then the conclusion\", and a count of checked statements cannot see assumptions that are left standing. Two are left standing. One is the window condition of the step above: that a run only visits addresses inside its window. The other is the five stage costs behind the $\\sqrt{12}$ calculation. Alongside that, the proved algorithm result never names its constant.\n\nPut plainly: the algorithm is proved correct and proved to finish inside a budget on that in-between scale, with the constant left unnamed; and the value $\\sqrt{12}$ is derived from assumptions that are not themselves established. No result here proves the bound with the constant $\\sqrt{12}$, and the repository says so itself, noting that this bound awaits full formal verification. Both releases also state that the work is primarily AI-generated and awaits human review, the earlier one adding that as of that version no part of it had been both checked and understood by a human; nobody has reviewed these pages either."
+    ]
   ],
-  [
-   "What the machine is given",
-   "Before anything can be proved, the problem has to be written down exactly. The input is a single {{bit_string|bit string}}: the field, the curve's coefficients, and the two points. What is <em>not</em> in it is the interesting part. There is no count of the points on the curve, no factorisation of that count, and no hint of any kind. The required answer is pinned down in both directions: report failure precisely when no answer exists, and otherwise return the smallest one."
-  ],
-  [
-   "The algorithm, and what is proved about it",
-   "The first release gives the method and proves it right. There is one fixed {{turing_machine|machine}} — chosen before any particular field or curve, with no table tailored to the field's size — which on every puzzle halts with the correct answer within its {{clock|clock}}, and that clock grows more slowly than any fixed power of the {{field_size|field size}}. There are no leftover hypotheses here. This part is finished work."
-  ],
-  [
-   "How it searches, instead of trying every multiple",
-   "The method rests on an idea of Katherine Stange's from 2011: an {{elliptic_net|elliptic net}}. Attach a number to each index, following a few simple rules — chiefly a fixed three-term relation among any three indices. These numbers are arranged so that the one at index n is zero <em>exactly</em> when n times the first point equals the second. Finding the {{logarithm|logarithm}} turns into finding where this family of numbers vanishes, and vanishing can be detected by calculating rather than by searching. The obstacle is that the natural way to use the relation divides by the very value that is zero at the answer. The paper's third section is devoted to clearing those denominators once and for all, so that a single expression — one sum along a chain of waypoints, with no division anywhere — is non-zero precisely at a solution."
-  ],
-  [
-   "The constant nobody names",
-   "The time bound has the shape {{l_notation|L[1/2, c]}} for a constant c, and the theorem says only that <em>some</em> c greater than zero works. The constant comes out of the machinery that turns the method into a machine, and the statement never says what it is. For cryptography that distinction is everything: whether a method threatens real key sizes depends entirely on the value of c, and a proof that some positive constant exists tells you nothing about it."
-  ],
-  [
-   "Where √12 comes from",
-   "The second release goes after the constant. Model the method as five stages, give each a cost, and the total is smallest when the exponent is √12, which is about 3.46 — the two competing terms balance exactly there, because their difference is a perfect square divided by twice the work parameter. That calculation is carried out and checked."
-  ],
-  [
-   "The assumptions underneath it",
-   "But the calculation rests on things the Lean never establishes. The stage costs are assumed rather than derived from the algorithm. The claim that a run only touches the part of the {{tape|tape}} it is supposed to is assumed as a hypothesis of every result that uses it. Both come from the paper's prose. Every statement in this release is an implication whose left-hand side stays open."
-  ],
-  [
-   "How the two fit together",
-   "So one release proves the algorithm correct with an unnamed constant, and the other derives the constant from premises it does not prove. Neither — and not the two combined — yields a checked proof that the problem can be solved in {{l_notation|L[1/2, √12]}} time. The gap is not hidden: the repository's own table records that the Lean theorem leaves c unspecified and that the √12 bound awaits full formal verification."
-  ],
-  [
-   "Where the formalisation in {{lean|Lean}} stands",
-   "Every one of the 56 statements on these pages is formalised, and the machine has checked each one: no gaps, no assumed steps, no escape hatches. But what the machine checks is each statement as written, and most of them are conditional. The algorithm's correctness and its {{l_notation|L[1/2, c]}} bound are unconditional; everything concerning √12 is an implication from premises supplied by prose. Both releases state that the work is primarily AI-generated and awaits human review, and the one proving the algorithm adds that no part of it has been both checked and understood by a human as of that version. Nobody has independently reviewed the mathematics, or these pages."
-  ]
- ],
- "terms": {
-  "finite_field": "finite field",
-  "dlog": "Elliptic curve cryptography",
-  "bit_string": "bit string",
-  "turing_machine": "machine",
-  "clock": "clock",
-  "field_size": "field size",
-  "l_notation": "L[1/2, c]",
-  "tape": "tape",
-  "lean": "Lean",
-  "elliptic_net": "elliptic net"
- }
+  "terms": {
+    "elliptic_curve": "elliptic curve",
+    "discrete_log": "discrete logarithm",
+    "finite_field": "finite field",
+    "field_size": "field size",
+    "rate": "rate",
+    "elliptic_net": "elliptic net",
+    "padding": "padding",
+    "period": "period",
+    "tape": "tape",
+    "clock": "clock",
+    "assumption": "assumption"
+  }
 }

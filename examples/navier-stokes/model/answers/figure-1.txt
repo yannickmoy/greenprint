@@ -1,0 +1,23 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="A smooth starting flow branches into two possible futures: staying smooth forever, or tearing apart, with nobody able to say which.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="acc"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="teal">
+    <path d="M18 66 C40 56 64 76 92 66"/>
+    <path d="M18 84 C40 74 64 94 92 84"/>
+    <path d="M18 102 C40 92 64 112 92 102"/>
+  </g>
+  <text x="12" y="48" font-size="12" fill="ink">smooth start</text>
+  <line x1="96" y1="84" x2="106" y2="84" stroke="acc" marker-end="url(#a)"/>
+  <circle cx="112" cy="84" r="4" fill="acc"/>
+  <line x1="117" y1="80" x2="170" y2="52" stroke="mute" marker-end="url(#a)"/>
+  <line x1="117" y1="88" x2="170" y2="120" stroke="mute" marker-end="url(#a)"/>
+  <path d="M178 50 C190 42 204 58 218 50 C232 42 246 58 262 50" fill="none" stroke="teal"/>
+  <text x="219" y="34" font-size="11" fill="ink" text-anchor="middle">stays smooth forever</text>
+  <polyline points="178,122 186,114 194,132 202,106 210,136 218,98 226,140 234,90 244,144" fill="none" stroke="acc"/>
+  <text x="215" y="158" font-size="11" fill="ink" text-anchor="middle">or tears apart</text>
+  <text x="150" y="88" font-size="12" fill="acc" text-anchor="middle">which?</text>
+  <text x="12" y="168" font-size="12" fill="mute">any viscosity ν &gt; 0</text>
+</svg>

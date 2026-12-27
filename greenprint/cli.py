@@ -340,7 +340,7 @@ def cmd_explain(a):
     ex = Explainer(bp, cfg["explanations"], backend, audience=cfg["audience"], language=cfg["language"],
                    purpose=cfg["purpose"],
                    workers=workers, force=a.force, figures=cfg["figures"] and not a.no_figures,
-                   redo=a.redo or ())
+                   redo=[p for group in (a.redo or ()) for p in group])
     if not a.dry_run and not a.answers and not a.yes:
         todo = sum(1 for k, n in bp.nodes.items() if ex.again("nodes") or ex.store["nodes"].get(k, {}).get("src") != n.digest())
         print(f"{todo} of {len(bp.nodes)} results need (re)writing; a full run from scratch makes about "
@@ -489,7 +489,17 @@ def cmd_skeleton(a):
     print(f"Wrote {a.output}. Edit chapters, titles and sources if you like, then: greenprint blueprint {a.output}")
 
 
-def main(argv=None):
+def _parts(value: str) -> list[str]:
+    """One part of the explanations, or several separated by commas."""
+    out = [v.strip() for v in value.split(",") if v.strip()]
+    bad = [v for v in out if v not in PARTS]
+    if bad or not out:
+        raise argparse.ArgumentTypeError(
+            f"invalid choice: {', '.join(bad) or value!r} (choose from {', '.join(PARTS)})")
+    return out
+
+
+def build_parser():
     ap = argparse.ArgumentParser(prog="greenprint", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-v", "--version", action="version", version=f"greenprint {__version__}",
                     help="print greenprint's version and exit")
@@ -510,9 +520,10 @@ def main(argv=None):
     p.set_defaults(f=cmd_backends)
     p = sub.add_parser("explain", parents=[common], help="draft the plain-language layers with Claude or Codex")
     p.add_argument("--force", action="store_true", help="redo machine-written text too (human edits are still kept)")
-    p.add_argument("--redo", action="append", choices=PARTS, metavar="PART",
+    p.add_argument("--redo", action="append", type=_parts, metavar="PART",
                    help="rewrite only this part's machine-written text, e.g. --redo story "
-                        f"(one of {', '.join(PARTS)}; repeat for several; human edits are still kept)")
+                        f"(one of {', '.join(PARTS)}; repeat, or separate with commas; "
+                        "human edits are still kept)")
     p.add_argument("--dry-run", metavar="DIR", help="write the prompts to DIR instead of calling the model")
     p.add_argument("--answers", metavar="DIR",
                    help="work from a folder instead of a model: each prompt is written to DIR/prompts/<key>.md "
@@ -567,7 +578,11 @@ def main(argv=None):
     p.add_argument("-o", "--output")
     p.add_argument("--explanations", help="explanations file to use instead of the one greenprint.toml names")
     p.set_defaults(f=cmd_build)
-    a = ap.parse_args(argv)
+    return ap
+
+
+def main(argv=None):
+    a = build_parser().parse_args(argv)
     a.f(a)
 
 

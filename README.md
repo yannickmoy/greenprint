@@ -8,7 +8,7 @@ A blueprint, made with [leanblueprint](https://github.com/PatrickMassot/leanblue
 
 Each page has four parts:
 
-- **The story** — the whole proof in 5–9 steps, each with a small drawing.
+- **The story** — the whole proof in 5–12 steps, each with a small drawing.
 - **The map** — the dependency graph. Hover a result to light up what it needs and what needs it.
 - **Chapters** — each result opens in layers: plain words, why it's here, how the proof goes, then the blueprint's own statement and proof, then its Lean name linked to the source line.
 - **A glossary** — technical words are dotted; hover or tap for a definition.
@@ -19,7 +19,7 @@ A language model drafts the plain-language layers, working **bottom-up through t
 
 | Page | What it shows |
 |---|---|
-| [flt-regular](https://yannickmoy.github.io/greenprint/examples/flt-regular/) | Fermat's Last Theorem for regular primes, with hand-drawn figures |
+| [flt-regular](https://yannickmoy.github.io/greenprint/examples/flt-regular/) | Fermat's Last Theorem for regular primes, with its results explained by hand |
 | [Riemann Hypothesis](https://yannickmoy.github.io/greenprint/examples/riemann-hypothesis/) | 107 results, from Lean code that had no blueprint at all |
 | [ec-dlog-sqrt12](https://yannickmoy.github.io/greenprint/examples/ec-dlog-sqrt12/) | two releases on one claimed cryptographic bound, the elliptic nets under it, and the gap between them |
 | [lean-openssl](https://yannickmoy.github.io/greenprint/examples/lean-openssl/) | Axiom Math's TLS 1.3 model, and the gap between the announcement and the released artifact |

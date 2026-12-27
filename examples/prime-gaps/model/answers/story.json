@@ -1,0 +1,57 @@
+{
+  "intro": "This project proves that however far out along the number line you go, you can still find two neighbouring {{prime|prime numbers}} that differ by at most $246$. That is surprising, because primes thin out as numbers get bigger and the typical gap between them grows without limit, yet close pairs never stop appearing. The proof gets there from one standard fact about how evenly primes are shared out among remainders, plus a long piece of bookkeeping that turns the search for close primes into a search for a single well-chosen function.",
+  "steps": [
+    [
+      "What the theorem says",
+      "A {{prime|prime}} is a whole number bigger than $1$ whose only divisors are $1$ and itself: $2, 3, 5, 7, 11, \\ldots$. Primes spread out as you go further along the number line, and you can find stretches of a million consecutive numbers with no prime at all. Even so, this proof shows that close pairs keep turning up forever: no matter how far out you look, there is still a pair of neighbouring primes differing by at most $246$, like $89$ and $97$, which differ by $8$.\n\nNote what is <em>not</em> claimed. The proof does not say the gap $246$ occurs infinitely often, and it does not find any particular pair; it only says that pairs this close never run out."
+    ],
+    [
+      "Patterns the primes are allowed to fill",
+      "Instead of hunting for one pair, the proof slides a fixed <em>pattern</em> of shifts along the number line. A pattern is a short list such as $0, 2, 6$: placing it at $n$ means looking at the three numbers $n$, $n+2$, $n+6$ together, and hoping that two of them are prime at once ($5, 7, 11$ is such a placement).\n\nSome patterns are hopeless. For $0, 2, 4$, one of $n$, $n+2$, $n+4$ is always a multiple of $3$, so that pattern can almost never be all primes. A pattern is called {{admissible|admissible}} when no prime causes a blockage of this kind — for every prime $p$, some remainder is left free, so $p$ is not forced to divide one of the shifted numbers. The whole proof is about admissible patterns, and the final answer comes from one of width $246$."
+    ],
+    [
+      "The one hard fact about primes that is assumed",
+      "The proof needs to know that primes are not bunched up when you sort numbers by their remainders. Sort the numbers up to some size by their remainder after division by $7$, say; the primes should be shared out roughly equally among the remainders $1, 2, 3, 4, 5, 6$ (remainder $0$ holds only $7$ itself).\n\nThe precise form needed is called a {{level_of_distribution|level of distribution}}: it says that this even sharing holds on average for every divisor up to a certain size, and the proof needs every size up to roughly the square root of the range. That this holds is a known theorem (Bombieri–Vinogradov), quoted here rather than reproved. It is the only input about primes themselves; everything else is combinatorics and calculus."
+    ],
+    [
+      "Scoring numbers instead of hunting for them",
+      "The central device is a {{sieve|sieve}}: rather than deciding for each $n$ whether its shifted numbers are prime, every $n$ in a large range gets a {{weight|weight}}, a score that is never negative. The weights are built to be large for the $n$ whose shifted numbers have no small prime factors, since those are the promising candidates, and small otherwise.\n\nThe point of scores is that they can be added up. You cannot compute, for a single $n$, how many of its shifted numbers are prime; but you can compute totals of these weights over the whole range, with the errors kept under control. Much of the project is exactly this: careful estimates of such totals."
+    ],
+    [
+      "Two totals, and what their ratio means",
+      "Two totals are compared. The first adds the weight of every $n$ in the range. The second adds, for each slot in the pattern, the weight of those $n$ for which that particular shifted number is prime; so a single $n$ with two primes among its shifted numbers is counted twice.\n\nIf the second total comes out bigger than the first, then on average each $n$ carries more than one prime among its shifted numbers — and an average above one forces at least one actual $n$ to have two. Doing this for larger and larger ranges gives infinitely many such $n$, hence infinitely many close pairs of primes. So the whole theorem reduces to making one total beat the other."
+    ],
+    [
+      "From sums over whole numbers to a question about a shape",
+      "Here the question changes character. The weights are not guessed one by one: they are read off from a single {{smooth_function|smooth}} function $F$ of $50$ variables, living on a region where the variables are non-negative and their total is limited — a {{simplex|corner-shaped region}}. Choose $F$, and the weights, and therefore both totals, are determined.\n\nWhen the two totals are worked out, the answer is the same comparison for $F$: both come out as {{integral|accumulated totals}} of $F$ (roughly, volumes under its graph) — one of $F$ squared over the whole region, the others of $F$ squared after summing over one variable at a time. Their ratio is called the <em>score</em> of $F$. So the search for good weights becomes the search for a function with a high score, which is a question in calculus with no primes in it."
+    ],
+    [
+      "Why the target is the number 4",
+      "The score needed depends on what is known about primes. With a level of distribution going up to roughly the square root of the range — the known fact quoted above — the threshold works out to $4$: an {{admissible|admissible}} pattern of $50$ shifts catches two primes infinitely often as soon as some function on the region scores above $4$.\n\nGetting the threshold down to exactly $4$ takes an extra trick. The sieve is allowed to reach slightly further than the known fact strictly licenses, by an amount set by a small number $\\varepsilon$, and each weight, being a square of a sum, is split into a kept part and a leftover part. Throwing away the leftover square — legitimate, since a square is never negative — leaves a total that is smaller but still big enough."
+    ],
+    [
+      "Beating 4 with exact fractions",
+      "What remains is to exhibit one function scoring more than $4$. Instead of an approximation, the function is built out of simple polynomials that treat all $50$ variables alike. For those, every accumulated total appearing in the score is given by a finite formula in {{factorial|factorials}} (products like $5\\times4\\times3\\times2\\times1$), so the whole question becomes a single inequality between {{rational_number|exact fractions}} — no rounding, no numerical estimate.\n\nA short explicit list of fractions, with $\\varepsilon=\\frac{1}{25}$, passes that test, scoring $4.00430625\\ldots$, just above the required $4$. The margin is tiny, but since every number involved is an exact fraction, a tiny margin is as good as a large one."
+    ],
+    [
+      "The pattern of width 246",
+      "The argument so far works for any {{admissible|admissible}} pattern of $50$ shifts, and the two primes it produces lie within the pattern's width — the largest shift minus the smallest. To get a number, one specific pattern is pinned down: a list of $50$ whole numbers running from $0$ to $246$.\n\nTwo things are checked about it. Its width is exactly $246$, and it is admissible, meaning no prime is forced to divide one of the shifted numbers wherever the pattern is placed. Combining this with the previous steps: infinitely many placements of the pattern contain two primes, and those two primes are at most $246$ apart — which is the theorem."
+    ],
+    [
+      "Where the Lean formalisation stands",
+      "The blueprint lists $255$ results, of which $158$ are fully formalised in the proof assistant Lean ($3$ of them coming from Lean's mathematics library); $97$ have no Lean statement of their own. The main statement about gaps of at most $246$ is itself formalised in Lean, and the long estimation chapters are in good shape — the chapter computing the total of all weights has $24$ of its $25$ results done.\n\nThe gaps are concentrated in the final chapters, and they are exactly the ones that supply the numbers. Nothing is formalised in the chapter that stretches the sieve to the threshold $4$ ($0$ of $29$ results), nothing in the chapter proving that some function scores above $4$ ($0$ of $15$), and nothing in the chapter checking the $50$-number pattern of width $246$ ($0$ of $3$); the final assembly chapter has $1$ of its $5$ results. Among the unfinished items are basic pieces that much else leans on, such as the counting function with optional filters, a small fixed safety margin, and the total squared size of a function.\n\nTwo cautions about these counts. A formalised main statement can still rest on hypotheses that the formalisation has not discharged, and a count of results cannot see that. And this report was produced by reading the authors' published blueprint and comparing statements with a language model; it did not build or run the Lean code itself."
+    ]
+  ],
+  "terms": {
+    "prime": "prime",
+    "admissible": "admissible",
+    "level_of_distribution": "level of distribution",
+    "sieve": "sieve",
+    "weight": "weight",
+    "smooth_function": "smooth function",
+    "simplex": "corner-shaped region",
+    "integral": "integral",
+    "factorial": "factorial",
+    "rational_number": "rational number"
+  }
+}

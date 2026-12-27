@@ -1,0 +1,23 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="All 54 of 54 results are written out in Lean, including the two main theorems, with two honest limits noted: the code was not compiled here and the proof is not peer reviewed.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="acc"/>
+    </marker>
+  </defs>
+  <rect x="14" y="30" width="96" height="60" fill="soft" stroke="teal"/>
+  <text x="62" y="56" font-size="15" fill="acc" text-anchor="middle">54 of 54</text>
+  <text x="62" y="76" font-size="12" fill="ink" text-anchor="middle">in Lean</text>
+  <g stroke="mute">
+    <line x1="114" y1="54" x2="138" y2="44" marker-end="url(#a)"/>
+    <line x1="114" y1="70" x2="138" y2="72" marker-end="url(#a)"/>
+  </g>
+  <text x="126" y="24" font-size="11" fill="mute">both main theorems</text>
+  <text x="146" y="48" font-size="12" fill="ink">all of space</text>
+  <text x="146" y="76" font-size="12" fill="ink">wallpaper world</text>
+  <rect x="14" y="104" width="292" height="66" fill="none" stroke="mute"/>
+  <text x="24" y="124" font-size="12" fill="ink">two honest limits</text>
+  <circle cx="24" cy="139" r="2" fill="mute"/>
+  <text x="32" y="143" font-size="11" fill="ink">code not compiled here</text>
+  <circle cx="24" cy="157" r="2" fill="mute"/>
+  <text x="32" y="161" font-size="11" fill="ink">not peer reviewed; AI agents</text>
+</svg>

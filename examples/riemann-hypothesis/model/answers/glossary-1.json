@@ -1,0 +1,14 @@
+{
+  "prime_leftover": {
+    "name": "leftover",
+    "d": "What remains after you count the primes up to a size $x$ with suitable weights and subtract the amount the standard theory predicts. It is the pure irregularity in how the primes fall — the part the expected trend does not account for — and the same subtraction is done for the counts twisted by each pattern, the pieces being added into one combined leftover. The whole problem turns into a size question: how large does this leftover get as $x$ grows?"
+  },
+  "stretch": {
+    "name": "stretch",
+    "d": "A long run of sizes, from some starting size $Y$ up to $Y$ raised to a power slightly above $1$ — for instance from a trillion up to a trillion to the power $1.1$. The bound on the leftover need not hold at every size: it is enough that it holds on stretches like this, with such stretches available as far out as one pleases."
+  },
+  "tolerance": {
+    "name": "tolerance",
+    "d": "A small positive number $\\varepsilon$ chosen by hand that says how much the bound on the leftover is allowed to exceed $\\sqrt{x}$; the estimate takes the form $x^{1/2+c\\varepsilon}$, so with $\\varepsilon$ tiny the exponent is barely more than $1/2$. The order of the choices matters: one first supposes that some unwanted zero exists, and only then picks the tolerance small enough to rule out that particular zero."
+  }
+}

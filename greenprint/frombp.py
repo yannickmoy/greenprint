@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 from .leanscan import scan_file
-from .parse import Blueprint
+from .parse import Blueprint, plain_math
 
 KIND = {"theorem": "theorem", "proposition": "proposition", "lemma": "lemma", "corollary": "corollary",
         "definition": "definition"}
@@ -78,7 +78,7 @@ def skeleton_from_blueprint(bp: Blueprint, root: Path, out: Path, repo_url: str 
             while cid in {c["id"] for c in chapters}:
                 cid += "-2"
             ids[t] = cid
-            chapters.append({"id": cid, "title": re.sub(r"\$[^$]*\$", "", t).strip() or t, "title_tex": t,
+            chapters.append({"id": cid, "title": plain_math(t) or t, "title_tex": t,
                              "intro": ""})           # given (empty): no model writes chapter introductions
     nodes, edges, missing = [], [], []
     for n in nodes_in:

@@ -1,11 +1,1 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="An elliptic curve with rational points that can be added together.">
-<line x1="20" y1="120" x2="300" y2="120" stroke="mute"/><line x1="90" y1="18" x2="90" y2="162" stroke="mute"/>
-<path d="M118,20 C96,52 92,96 108,120 C124,144 150,156 186,160" fill="none" stroke="teal"/>
-<path d="M118,160 C96,128 92,84 108,60 C124,36 150,24 186,20" fill="none" stroke="teal" opacity="0"/>
-<path d="M118,20 C150,34 180,56 206,86 C232,116 258,142 292,154" fill="none" stroke="teal"/>
-<circle cx="112" cy="104" r="4" fill="acc"/><text x="94" y="98" font-size="11" fill="acc">P</text>
-<circle cx="150" cy="140" r="4" fill="acc"/><text x="140" y="158" font-size="11" fill="acc">2P</text>
-<circle cx="214" cy="94" r="4" fill="acc"/><text x="222" y="90" font-size="11" fill="acc">3P</text>
-<text x="20" y="34" font-size="12" fill="ink">y&#178; = x&#179; + ax + b</text>
-<text x="20" y="176" font-size="11" fill="mute">rational points add to give rational points</text>
-</svg>
+<svg viewBox="0 0 320 180" role="img" aria-label="The curve y squared equals x cubed minus 2 drawn on the left with the point (3,5) marked, and on the right the check that 27 minus 2 is 25, which is 5 squared, so (3,5) is a rational point."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs><g><line x1="15" y1="90" x2="134" y2="90" stroke="mute"/><text x="140" y="94" font-size="11" fill="mute" text-anchor="middle">x</text><polyline points="23,90 30,80 41,73 62,61 83,49 99,40 114,30 122,25" fill="none" stroke="teal"/><polyline points="23,90 30,100 41,107 62,119 83,131 99,140 114,150 122,155" fill="none" stroke="teal"/><circle cx="114" cy="30" r="4" fill="acc"/><text x="90" y="22" font-size="12" fill="ink" text-anchor="middle">(3, 5)</text><path d="M124,36L144,54" fill="none" stroke="acc" marker-end="url(#a)"/><rect x="150" y="28" width="160" height="124" rx="4" fill="card" stroke="mute"/><text x="230" y="50" font-size="14" fill="ink" text-anchor="middle">y² = x³ − 2</text><text x="230" y="74" font-size="12" fill="ink" text-anchor="middle">x = 3, y = 5</text><text x="230" y="96" font-size="12" fill="ink" text-anchor="middle">27 − 2 = 25</text><text x="230" y="118" font-size="13" fill="ink" text-anchor="middle">25 = 5²</text><text x="230" y="142" font-size="11" fill="mute" text-anchor="middle">a rational point</text></g></svg>

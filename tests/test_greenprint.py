@@ -277,8 +277,9 @@ def test_no_figures_option(tmp_path):
 
 def test_example_figures_survive_sanitizer():
     st = json.loads((HERE.parent / "examples" / "flt-regular" / "explanations.json").read_text())
-    assert len(st["story"]["figures"]) == 8
-    assert all(sanitize_svg(f, f"t{i}") for i, f in enumerate(st["story"]["figures"]))
+    figs = st["story"]["figures"]
+    assert len(figs) == len(st["story"]["steps"]) and all(figs)
+    assert all(sanitize_svg(f, f"t{i}") for i, f in enumerate(figs))
 
 
 # --------------------------------------------------------------- Lean links
@@ -492,3 +493,28 @@ def test_paragraph_breaks_survive_the_repair_of_unescaped_latex():
     from greenprint.explain import parse_json
     raw = r'{"a": "First $\frac12$.\n\nTwo, then $\nu \neq 0$.\n\nin lower case"}'
     assert parse_json(raw)["a"] == "First $\\frac12$.\n\nTwo, then $\\nu \\neq 0$.\n\nin lower case"
+
+
+def test_redo_accepts_commas_and_repeats():
+    """--redo story,figures must work, not only --redo story --redo figures."""
+    from greenprint.cli import build_parser
+    one = build_parser().parse_args(["explain", "--redo", "story,figures"])
+    assert [p for g in one.redo for p in g] == ["story", "figures"]
+    two = build_parser().parse_args(["explain", "--redo", "story", "--redo", "figures"])
+    assert [p for g in two.redo for p in g] == ["story", "figures"]
+    with pytest.raises(SystemExit):
+        build_parser().parse_args(["explain", "--redo", "story,nonsense"])
+
+
+def test_story_step_with_a_trailing_extra_is_accepted(tmp_path):
+    """A model that returns ["heading", "text", ""] should not cost a retry."""
+    class M(FakeModel):
+        def complete(self, system, user, max_tokens=None):
+            if "story of the whole proof" not in user:
+                return super().complete(system, user, max_tokens)
+            self.prompts.append(user)
+            return json.dumps({"intro": "i", "steps": [["h", "t", ""], ["h2", "t2"]], "terms": {}})
+    model = M()
+    _bp, _m, st = run(tmp_path, model=model)
+    assert st["story"]["steps"] == [["h", "t"], ["h2", "t2"]]
+    assert sum("story of the whole proof" in p for p in model.prompts) == 1

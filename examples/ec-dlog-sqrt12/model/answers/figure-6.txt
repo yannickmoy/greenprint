@@ -1,13 +1,17 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="Two competing costs balance where the exponent equals the square root of twelve.">
-<line x1="34" y1="146" x2="300" y2="146" stroke="mute"/>
-<line x1="34" y1="18" x2="34" y2="146" stroke="mute"/>
-<text x="286" y="164" font-size="11" fill="mute">t</text>
-<path d="M44,30 C80,92 120,122 180,134 C220,141 260,144 296,145" fill="none" stroke="teal"/>
-<text x="56" y="44" font-size="11" fill="teal">10/t</text>
-<path d="M44,140 C90,104 130,86 170,82 C210,80 250,96 296,124" fill="none" stroke="acc"/>
-<text x="214" y="78" font-size="11" fill="acc">6/t + t/2</text>
-<line x1="170" y1="82" x2="170" y2="146" stroke="mute" stroke-dasharray="4 3"/>
-<circle cx="170" cy="82" r="3" fill="ink"/>
-<text x="146" y="164" font-size="11" fill="ink">t = &#8730;12</text>
-<text x="12" y="16" font-size="11" fill="ink">cost</text>
+<svg viewBox="0 0 320 180" role="img" aria-label="A first cheap test asks whether the period of P is small enough: if yes the work finishes in polynomial time, if no the generous budget is needed, and the test is run on the puzzle as handed in">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
+<text x="160" y="20" text-anchor="middle" font-size="11" fill="mute">circle of 12: hops of 5 have period 12</text>
+<rect x="12" y="38" width="96" height="46" rx="2" fill="soft" stroke="teal"/>
+<text x="60" y="58" text-anchor="middle" font-size="12" fill="ink">period of P</text>
+<text x="60" y="76" text-anchor="middle" font-size="11" fill="ink">small enough?</text>
+<line x1="112" y1="54" x2="146" y2="48" stroke="acc" stroke-width="1.8" marker-end="url(#a)"/>
+<line x1="112" y1="70" x2="146" y2="100" stroke="acc" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="150" y="32" width="158" height="40" rx="2" fill="soft" stroke="teal"/>
+<text x="229" y="50" text-anchor="middle" font-size="11" fill="acc">yes: polynomial time</text>
+<text x="229" y="66" text-anchor="middle" font-size="11" fill="mute">done cheaply</text>
+<rect x="150" y="84" width="158" height="40" rx="2" fill="none" stroke="mute"/>
+<text x="229" y="102" text-anchor="middle" font-size="11" fill="ink">no: generous budget</text>
+<text x="229" y="118" text-anchor="middle" font-size="11" fill="mute">the heavy machinery</text>
+<text x="160" y="148" text-anchor="middle" font-size="11" fill="ink">tested on the puzzle as handed in</text>
+<text x="160" y="166" text-anchor="middle" font-size="11" fill="mute">before any stretching</text>
 </svg>

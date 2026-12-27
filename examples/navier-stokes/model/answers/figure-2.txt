@@ -1,0 +1,25 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="A graph of the top speed in the fluid: it starts at rest and shoots past every limit as the clock approaches time 1, driven by a smooth push f.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="acc"/>
+    </marker>
+  </defs>
+  <line x1="40" y1="30" x2="40" y2="140" stroke="ink"/>
+  <line x1="40" y1="140" x2="272" y2="140" stroke="ink"/>
+  <text x="62" y="22" font-size="12" fill="ink" text-anchor="middle">top speed</text>
+  <text x="288" y="146" font-size="11" fill="mute" text-anchor="middle">time</text>
+  <text x="36" y="154" font-size="11" fill="mute" text-anchor="middle">0</text>
+  <text x="250" y="154" font-size="11" fill="acc" text-anchor="middle">1</text>
+  <line x1="250" y1="140" x2="250" y2="22" stroke="acc" stroke-dasharray="4 4"/>
+  <path d="M40 140 C120 138 200 130 232 92 C244 72 249 46 250 26" fill="none" stroke="teal"/>
+  <text x="48" y="130" font-size="11" fill="ink">starts at rest</text>
+  <text x="140" y="48" font-size="11" fill="ink" text-anchor="middle">past every limit</text>
+  <text x="242" y="30" font-size="12" fill="acc" text-anchor="end">blowup</text>
+  <g stroke="acc">
+    <line x1="80" y1="156" x2="80" y2="144" marker-end="url(#a)"/>
+    <line x1="120" y1="156" x2="120" y2="144" marker-end="url(#a)"/>
+    <line x1="160" y1="156" x2="160" y2="144" marker-end="url(#a)"/>
+    <line x1="200" y1="156" x2="200" y2="144" marker-end="url(#a)"/>
+  </g>
+  <text x="140" y="170" font-size="11" fill="ink" text-anchor="middle">smooth push f</text>
+</svg>

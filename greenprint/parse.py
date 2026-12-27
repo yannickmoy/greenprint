@@ -409,3 +409,48 @@ def parse_blueprint(entry: Path, envs=THEOREM_ENVS, bib: Path | None = None) -> 
     return Blueprint(title=title, nodes=nodes, macros=macros, bib=bibmap, github=github,
                      dochome=dochome, home=home, problems=problems, aliases=alias,
                      notice=take_macro(content, "blueprintnotice")[1])
+
+
+# ---- maths in a title ------------------------------------------------------
+# Chapter titles reach places that cannot render maths: a <select> menu, a page title, a file
+# name. Deleting the maths mangles them ("the auxiliary $y$-variables" loses its subject, and two
+# chapters differing only in $S_1$ and $S_2$ collide), so it is spelled out in plain characters.
+_SUB = {c: s for c, s in zip("0123456789+-=()aehijklmnoprstuvx", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ")}
+_SUP = {c: s for c, s in zip("0123456789+-=()abcdefghijklmnoprstuvwxyz",
+                             "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ")}
+
+
+def _tex_symbols(s: str) -> str:
+    from .katex2tex import SYM
+    pairs = sorted(((tex, uni) for uni, tex in SYM.items() if len(uni) == 1 and tex.startswith("\\")),
+                   key=lambda p: -len(p[0]))
+    for tex, uni in pairs:
+        s = re.sub(re.escape(tex) + r"(?![A-Za-z])", uni, s)
+    return s
+
+
+def _script(body: str, table: dict) -> str | None:
+    out = "".join(table.get(c, "") for c in body)
+    return out if len(out) == len(body) and body else None
+
+
+def plain_math(title: str) -> str:
+    """A title with its `$...$` spelled out in plain characters: `$S_{1}(\\lambda)$` -> `S₁(λ)`."""
+    def one(m: re.Match) -> str:
+        s = _tex_symbols(m.group(1))
+        s = re.sub(r"\\(?:math(?:bb|cal|bf|rm|sf|scr|it|frak|tt)|text(?:bf|it|rm)?|boldsymbol|operatorname)"
+                   r"\s*\{([^{}]*)\}", r"\1", s)
+        for mark, table in (("_", _SUB), ("^", _SUP)):
+            def script(mm: re.Match) -> str:
+                body = mm.group(1) if mm.group(1) is not None else mm.group(2)
+                return _script(body, table) or (mark + body)
+            s = re.sub(re.escape(mark) + r"(?:\{([^{}]*)\}|(.))", script, s)
+        s = re.sub(r"\\[,;!:> ]|\\quad|\\qquad", " ", s)
+        s = re.sub(r"\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", r"\1/\2", s)
+        s = re.sub(r"\\sqrt\s*\{([^{}]*)\}", "\u221a" + r"\1", s)
+        s = re.sub(r"\\left|\\right", "", s)
+        s = re.sub(r"\\[A-Za-z]+\s*", "", s)          # any command with no plain spelling
+        s = s.replace("{", "").replace("}", "")
+        return re.sub(r"\s+", " ", s).strip()
+    out = re.sub(r"\$([^$]*)\$", one, title)
+    return re.sub(r"\s+", " ", out).strip()

@@ -1,15 +1,1 @@
-<svg viewBox="0 0 320 180" role="img" aria-label="Counting solutions modulo each prime builds the L-function, whose vanishing should equal the rank.">
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs>
-<text x="12" y="24" font-size="11" fill="ink">count solutions mod each prime</text>
-<rect x="12" y="34" width="40" height="30" fill="soft" stroke="mute"/><text x="26" y="54" font-size="11" fill="ink">2</text>
-<rect x="58" y="34" width="40" height="30" fill="soft" stroke="mute"/><text x="72" y="54" font-size="11" fill="ink">3</text>
-<rect x="104" y="34" width="40" height="30" fill="soft" stroke="mute"/><text x="118" y="54" font-size="11" fill="ink">5</text>
-<text x="150" y="54" font-size="12" fill="mute">...</text>
-<line x1="90" y1="70" x2="90" y2="94" stroke="acc" marker-end="url(#a)"/>
-<rect x="12" y="100" width="150" height="34" fill="soft" stroke="teal"/>
-<text x="26" y="122" font-size="12" fill="ink">the L-function</text>
-<line x1="168" y1="117" x2="200" y2="117" stroke="acc" marker-end="url(#a)"/>
-<rect x="206" y="100" width="100" height="34" fill="soft" stroke="acc"/>
-<text x="224" y="122" font-size="12" fill="ink">the rank</text>
-<text x="12" y="166" font-size="11" fill="acc">the conjecture: these two agree</text>
-</svg>
+<svg viewBox="0 0 320 180" role="img" aria-label="The curve with the tangent line drawn at the point (3,5); the line meets the curve again near the left end, giving the new point with x equal to 129 over 100 and y equal to minus 383 over 1000."><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="acc"/></marker></defs><g><line x1="112" y1="95" x2="300" y2="95" stroke="mute"/><polyline points="120,95 132,85 150,78 176,69 203,60 229,51 251,43 274,35 282,32" fill="none" stroke="teal"/><polyline points="120,95 132,105 150,112 176,121 203,130 229,139 251,147 274,155 282,158" fill="none" stroke="teal"/><path d="M122,90L282,32" fill="none" stroke="ink"/><line x1="122" y1="91" x2="122" y2="99" stroke="mute"/><circle cx="274" cy="35" r="3.5" fill="ink"/><circle cx="122" cy="100" r="4" fill="acc"/><text x="280" y="22" font-size="12" fill="ink" text-anchor="middle">(3, 5)</text><text x="175" y="30" font-size="12" fill="ink" text-anchor="middle">tangent line</text><rect x="8" y="86" width="96" height="60" rx="4" fill="card" stroke="mute"/><text x="56" y="106" font-size="12" fill="ink" text-anchor="middle">new point</text><text x="56" y="124" font-size="11" fill="ink" text-anchor="middle">x = 129/100</text><text x="56" y="140" font-size="11" fill="ink" text-anchor="middle">y = −383/1000</text><path d="M104,110L117,102" fill="none" stroke="acc" marker-end="url(#a)"/><text x="160" y="168" font-size="11" fill="mute" text-anchor="middle">repeat to get more points</text></g></svg>

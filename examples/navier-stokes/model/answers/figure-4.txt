@@ -1,0 +1,27 @@
+<svg viewBox="0 0 320 180" role="img" aria-label="Bars for the residual shrink after each correction is added, and in the limit the residual reaches zero, leaving a genuine flow.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="acc"/>
+    </marker>
+  </defs>
+  <line x1="20" y1="132" x2="306" y2="132" stroke="mute"/>
+  <g fill="soft" stroke="teal">
+    <rect x="28" y="56" width="24" height="76"/>
+    <rect x="88" y="90" width="24" height="42"/>
+    <rect x="148" y="110" width="24" height="22"/>
+    <rect x="208" y="121" width="24" height="11"/>
+  </g>
+  <g stroke="acc">
+    <line x1="54" y1="124" x2="84" y2="124" marker-end="url(#a)"/>
+    <line x1="114" y1="124" x2="144" y2="124" marker-end="url(#a)"/>
+    <line x1="174" y1="124" x2="204" y2="124" marker-end="url(#a)"/>
+    <line x1="234" y1="124" x2="258" y2="124" marker-end="url(#a)"/>
+  </g>
+  <text x="272" y="136" font-size="14" fill="mute" text-anchor="middle">…</text>
+  <circle cx="296" cy="132" r="4" fill="acc"/>
+  <text x="296" y="118" font-size="12" fill="acc" text-anchor="middle">0</text>
+  <text x="40" y="48" font-size="12" fill="ink" text-anchor="middle">residual</text>
+  <text x="175" y="74" font-size="11" fill="mute" text-anchor="middle">each correction smaller</text>
+  <text x="90" y="152" font-size="11" fill="ink" text-anchor="middle">add a correction</text>
+  <text x="310" y="152" font-size="11" fill="ink" text-anchor="end">genuine flow</text>
+</svg>
